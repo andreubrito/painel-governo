@@ -1,0 +1,29 @@
+{
+ "chave": "PL-3905-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-11-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2100544"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-05-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2400379"
+   ],
+   "texto": "Ampliou de 90 para 120 dias o prazo para entregar os relatórios de prestação de contas do termo de execução cultural. Passou a exigir diálogo com a comunidade e os conselhos de cultura na elaboração da minuta de edital, antes facultativo. Permitiu ao agente cultural sugerir editais, com resposta em até 30 dias.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bdd9d0354355",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

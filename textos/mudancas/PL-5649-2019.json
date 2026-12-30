@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5649-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2018-03-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1642142"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2019-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1803682"
+   ],
+   "texto": "Detalhou quem pode receber bolsa dos Institutos Federais: no lugar de servidores, passou a citar docentes, ocupantes de cargo efetivo e detentores de função ou emprego público, e exigiu envolvimento efetivo nas atividades."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2019-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1803682"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-09-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2330731"
+   ],
+   "texto": "Permitiu que as Instituições Federais de Ensino deem bolsas de pesquisa, desenvolvimento, inovação e intercâmbio a técnico-administrativos efetivos envolvidos nessas atividades e incluiu a coordenação de projetos de pesquisa e extensão, com bolsa, entre atribuições da carreira."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "896ee6d58eaf",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

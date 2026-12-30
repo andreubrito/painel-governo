@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2349-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-06-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3d9c4d0c-16ca-4f36-8704-334425f332ec"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-05-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ecda290d-eb4b-4dc8-bc60-d0a6eba12e5e"
+   ],
+   "texto": "Tirou, das aplicações do patrimônio da Caixa de Assistência, a menção a títulos estaduais e a carteiras de poupança. Ficaram títulos públicos federais, títulos garantidos pelo Fundo Garantidor de Crédito, imóveis e outras aplicações permitidas por lei."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7f2cf9efe012",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

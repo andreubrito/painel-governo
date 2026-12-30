@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-243-2023",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-20",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/08c30de9-6558-4697-8466-d9fe154223a5"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376416"
+   ],
+   "texto": "Limitou a R$ 6 bilhões o gasto de 2023 com o programa de permanência no ensino médio que fica fora dos limites de despesa. Passou a exigir abertura de crédito adicional por projeto de lei para usar o superávit do fundo como fonte desse gasto."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "083a50be8324",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

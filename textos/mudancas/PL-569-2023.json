@@ -1,0 +1,28 @@
+{
+ "chave": "PL-569-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235762"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2024-11-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822105"
+   ],
+   "texto": "Ampliou a separação dos dados do SUS, antes só por sexo, para gênero, raça/etnia, idade, nacionalidade, orientação sexual e identidade de gênero. Estendeu a paridade entre homens e mulheres, antes exigida nas pesquisas clínicas, às pesquisas em saúde com seres humanos, e passou a falar em eliminar a discriminação e erradicar o assédio sexual, em vez de preveni-los."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5aee321298f0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

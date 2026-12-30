@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1312-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-09-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055032"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-02-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9c318a6b-ae10-4f06-a937-06c3ea8406d1"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "159551ee6e94",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

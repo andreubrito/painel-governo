@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6056-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2003-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=186571"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3053887"
+   ],
+   "texto": "Passou a obrigar a escola a exigir tarefa alternativa para compensar a falta abonada por convicção religiosa, o que antes era opcional. Incluiu que quem usar indevidamente os direitos previstos responde por crime de falsidade ideológica."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d499238cc183",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

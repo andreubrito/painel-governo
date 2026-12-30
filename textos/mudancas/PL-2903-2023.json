@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2903-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2007-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=444088"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2285554"
+   ],
+   "texto": "Tirou a demarcação por lei. Incluiu o marco temporal: a terra tradicionalmente ocupada é a que cumpria os requisitos em 5 de outubro de 1988, salvo conflito pela posse que persistia nessa data. Proibiu ampliar terras já demarcadas, permitiu contratos com não indígenas para atividades econômicas e autorizou bases militares e estradas estratégicas sem consulta às comunidades."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cafc7733635d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

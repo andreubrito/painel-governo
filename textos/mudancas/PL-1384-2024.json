@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1384-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411959"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-04-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103276"
+   ],
+   "texto": "Tornou o formato de colegiado das Film Commissions preferencial e permitiu estruturas próprias ou consorciadas. Listou suas tarefas, como orientar produtores, articular autorizações e mapear locações. Definiu órgãos federais de apoio, como os ministérios da Cultura e do Turismo e a Ancine, que poderão usar fundos para atrair produções."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "85e7e25f365a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

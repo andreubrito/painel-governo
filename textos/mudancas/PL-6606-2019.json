@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6606-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2012-11-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1037445"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-11-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2831140"
+   ],
+   "texto": "Tirou as regras de crédito para os empreendimentos solidários, inclusive sem garantia real, a autorização para equalizar juros, a de critérios diferenciados nas compras do governo e a de criar o Fundo Nacional de Economia Solidária. Incluiu um cadastro nacional de empreendimentos e passou a listá-los no Código Civil."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e223ae873a6e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

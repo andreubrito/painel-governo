@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1768-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256992"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364732"
+   ],
+   "texto": "Trocou a reabertura, até 31 de dezembro de 2023, de um prazo antigo de renegociação por novas repactuações de dívidas rurais, com juros, prazos e descontos próprios, inclusive de contratos até 31 de dezembro de 2022 de até R$ 100.000,00. Estendeu até 30 de dezembro de 2025 descontos e renegociações de uma lei de 2016 e suspendeu cobranças judiciais dessas dívidas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0ff4ad2d8704",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

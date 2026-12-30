@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2122-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899094"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023314"
+   ],
+   "texto": "Tirou as regras para conteúdos sobre sexualidade e relações interpessoais no currículo, que exigiam base em evidências científicas, linguagem adequada à idade, respeito à diversidade sem desrespeitar valores familiares e transparência à comunidade escolar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "490a4028b510",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "chave": "PL-182-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-06-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1355144"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384066"
+   ],
+   "texto": "Trocou a redução de IPI, PIS/Pasep e Cofins para produtos feitos com menos carbono por um mercado regulado de emissões: quem emite acima de 10.000 tCO2e por ano terá de monitorar e relatar emissões e, acima de 25.000, também compensá-las com cotas ou certificados. A produção primária agropecuária fica de fora.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-02-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384066"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825882"
+   ],
+   "texto": "Tirou a compensação de emissões cobrada dos donos de veículos e os Certificados de Recebíveis de Créditos Ambientais. Passou ao Comitê Interministerial sobre Mudança do Clima o papel de órgão deliberativo do mercado de emissões e destinou ao menos 75% dos recursos ao Fundo Nacional sobre Mudança do Clima, e não mais a um fundo no BNDES.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1ea7ce8b3cbc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

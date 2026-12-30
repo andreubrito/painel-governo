@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2015-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2896369"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060969"
+   ],
+   "texto": "Passou a exigir que os riscos psicossociais, além de considerados, sejam prevenidos, e trocou empregadores por contratantes responsáveis pelo meio ambiente do trabalho. Nos instrumentos a considerar, incluiu programa de gerenciamento de riscos e escuta de sindicatos e CIPA, tirou políticas de diversidade e inclusão e pôs políticas de equidade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8ec39a915170",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

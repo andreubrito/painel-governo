@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-725-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845351"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917231"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917231"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-06-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5a8c1e81-5b32-402d-a370-944198cc29bb"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b78d0f1345ca",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

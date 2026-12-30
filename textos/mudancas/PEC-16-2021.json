@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-16-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-06-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2034041"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-09-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328168"
+   ],
+   "texto": "Passou a declarar revogadas, de forma expressa, alíneas do parágrafo da Constituição que a proposta altera."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f4f0e42511fa",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

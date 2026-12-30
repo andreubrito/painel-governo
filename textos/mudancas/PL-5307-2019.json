@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5307-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-10-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1814294"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2312630"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-08-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2312630"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/80041cbb-1c5a-4743-91be-5b6155193994"
+   ],
+   "texto": "Trocou os encontros mensais em hospitais públicos entre associações e pacientes recém-diagnosticados por um programa permanente de educação em saúde na atenção primária e especializada do SUS. Ligou a prioridade nos exames, mantido o prazo de 30 dias, ao Programa Mais Acesso a Especialistas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "37915667a391",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

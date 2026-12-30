@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1237-2024",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2024-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451174"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-10-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e37da21e-8753-43b5-979a-c9649cb3f8d0"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dd17289dcb22",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

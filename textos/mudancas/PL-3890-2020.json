@@ -1,0 +1,29 @@
+{
+ "chave": "PL-3890-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-07-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1915623"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841969"
+   ],
+   "texto": "Ampliou o estatuto a vítimas de atos infracionais e detalhou direitos, como aviso sobre prisão ou soltura do suspeito, serviços de apoio e justiça restaurativa. Tirou a autorização de um fundo para custear o apoio e a ação penal pública incondicionada nos casos de vítimas especialmente vulneráveis. Passou de obrigatória a facultativa a perícia de danos psíquicos quando requisitada.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a58f22526178",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

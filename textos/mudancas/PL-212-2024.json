@@ -1,0 +1,28 @@
+{
+ "chave": "PL-212-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-02-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2386255"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2024-08-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2403348"
+   ],
+   "texto": "Estendeu o tratamento mais rigoroso em homicídio e lesão corporal a crimes contra cônjuge, companheiro ou parente até o terceiro grau do advogado, em razão dessa condição, e tirou a menção à inscrição na OAB. Tornou hediondas, nesses casos, a lesão gravíssima e a lesão seguida de morte."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f0edebf818bb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "chave": "PL-5482-2020",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2020-12-10",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/257a7823-3730-4b97-a687-fc75e35190ea"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-07-15",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/239de442-9e7b-4b11-bc6a-55c3b0166a42"
+   ],
+   "texto": "Tirou a proibição do fogo nos períodos de vazante e de seca, a exigência de compensação ambiental para cortar vegetação nativa e o veto ao corte em imóvel que tenha área desmatada aproveitável. Retirou também as condições previstas para a mineração no bioma. Ampliou de dois para 5 anos a validade do selo Pantanal Sustentável.",
+   "parte": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-07-15",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/239de442-9e7b-4b11-bc6a-55c3b0166a42"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2993167"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4b18ed8d33b0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

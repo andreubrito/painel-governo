@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5265-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2352773"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2843168"
+   ],
+   "texto": "Incluiu expressamente os roubos a instituições financeiras entre os alvos dos planos de defesa. Passou a alterar também a Bolsa-Formação do Pronasci, citando os servidores do sistema de execução penal entre os destinatários, e a revogar incisos e parágrafo da regra sobre o auxílio financeiro do programa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "39b0be0fad9f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

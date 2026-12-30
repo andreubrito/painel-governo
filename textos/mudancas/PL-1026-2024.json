@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1026-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2401666"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-04-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413262"
+   ],
+   "texto": "Trocou a redução gradual, que diminuía até 2026, por alíquota zero por 60 meses e ampliou as atividades beneficiadas. Incluiu empresas do lucro real ou arbitrado, com benefício restrito a parte dos tributos em 2025 e 2026. Limitou o custo a R$ 15 bilhões entre abril de 2024 e dezembro de 2026, com o fim do benefício se o teto for atingido."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1f5e32895ff6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

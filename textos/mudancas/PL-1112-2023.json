@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1112-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-03-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2243230"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948969"
+   ],
+   "texto": "Trocou a exigência de 80% da pena para progressão, prevista para homicídio contra agentes de segurança, por 80% para condenados por crime hediondo ou equiparado, por comando de organização criminosa voltada a esses crimes ou por constituição de milícia privada, sem livramento condicional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "19c6ee5b04cd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

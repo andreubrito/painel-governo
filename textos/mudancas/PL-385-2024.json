@@ -1,0 +1,42 @@
+{
+ "chave": "PL-385-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-02-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2388732"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965717"
+   ],
+   "texto": "Trocou as hipóteses de perda da função de conselheiro, antes ligadas ao mau funcionamento do conselho ou à desídia do membro, por uma lista de deveres cujo descumprimento leva à perda, por processo administrativo com ampla defesa ou por decisão judicial."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-08-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965717"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-05-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e0491545-c768-4dbe-973f-ee38b9e07af9"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "58c30f5e64a9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

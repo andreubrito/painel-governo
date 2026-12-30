@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1091-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868884"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123986"
+   ],
+   "texto": "Trocou a lista de adaptações nas praias, como rampas e cadeiras anfíbias, e de esportes adaptados por uma regra pela qual o município poderá regulamentar equipamentos e atividades, conforme o orçamento. Tirou as punições por descumprimento. Incluiu as praias na lei que exige acessibilidade em espaços de uso público e banheiros acessíveis."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dda42f463637",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

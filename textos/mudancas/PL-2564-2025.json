@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2564-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918863"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142448"
+   ],
+   "texto": "Trocou a proibição de embargo baseado só em detecção remota de desmatamento pela permissão de embargo e outras medidas cautelares com base em detecção remota de mudança na vegetação ou de indícios de infração, com notificação prévia para o administrado prestar esclarecimentos em prazo razoável."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "95641c90866d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

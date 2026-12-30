@@ -1,0 +1,45 @@
+{
+ "chave": "PL-2614-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-06-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443432"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3068404"
+   ],
+   "sem_tabela": true,
+   "texto": "Criou o Programa Nacional de Infraestrutura Escolar, com ao menos 85% dos recursos para a educação básica. Passou a exigir de União, estados, Distrito Federal e municípios um plano de ações educacionais a cada 2 anos. Para os planos de educação locais, trocou o prazo de um ano por 12 meses para estados e Distrito Federal e 15 meses para municípios.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3068404"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-30",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cb6cc728-b7e4-4230-b66d-0445a82dc579"
+   ],
+   "sem_tabela": true,
+   "texto": "Trocou a data da primeira publicação do monitoramento das metas, de até 31 de março de 2027 para depois de 18 meses de vigência da lei. O primeiro plano de ações educacionais, antes exigido até 30 de junho do primeiro ano do plano de educação, passou a ter prazo de até 6 meses após a publicação desse plano."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "11a05267018f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

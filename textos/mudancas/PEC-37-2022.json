@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-37-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-11-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/676bebff-aeb4-43a9-b416-e2aff15d88d9"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-05-29",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cba194d7-2d06-470d-8d44-655b5afe08ed"
+   ],
+   "texto": "Ampliou as atribuições das guardas municipais, que poderão se chamar polícias municipais, com policiamento ostensivo local e comunitário, ações de segurança no território e apoio aos demais órgãos de segurança. Exigiu concurso ou transformação de cargos para preencher o quadro onde houver mudança de nome. Incluiu o policiamento de trânsito na segurança viária."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c4473fd26a9a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

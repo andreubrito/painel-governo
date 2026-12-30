@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1296-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-04-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887613"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-08-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1d322cc7-2c46-40a0-aeee-10ef41355548"
+   ],
+   "texto": "Criou um comitê para acompanhar o Programa de Gerenciamento de Benefícios, com representantes da perícia médica e de órgãos federais, que dará parecer sobre a prorrogação do programa. Passou a exigir relatórios trimestrais públicos com processos analisados, perícias feitas, valores economizados, tempo médio de atendimento e impacto social estimado."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "86f7e117938a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

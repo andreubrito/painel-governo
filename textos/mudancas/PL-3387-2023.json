@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3387-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-07-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2296680"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158166"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c86afdaa2484",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

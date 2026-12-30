@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4892-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342102"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969793"
+   ],
+   "texto": "Tirou o reconhecimento do diagnóstico de autismo como retroativo ao nascimento e a lista de dados obrigatórios do laudo. Estendeu a validade permanente do laudo a deficiências permanentes e irreversíveis e deu à pessoa com suspeita de autismo direito a intervenção precoce por equipe multidisciplinar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d3437e646243",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

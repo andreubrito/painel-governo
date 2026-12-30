@@ -1,0 +1,29 @@
+{
+ "chave": "PL-2245-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265645"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-10-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344335"
+   ],
+   "texto": "Tirou a reserva de pelo menos 3% das vagas para pessoas em situação de rua em empresas com mais de cem empregados que têm incentivos fiscais, licitam ou contratam com o poder público, e as mudanças ligadas a isso na lei de licitações. Tirou também o prazo de dois anos para aderir à política dos entes com pessoas em situação de rua no CadÚnico.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2a2d92e694b6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

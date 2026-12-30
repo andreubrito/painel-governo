@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1049-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094366"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3101099"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3101099"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-05-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9881667a-5536-4b6b-a1f8-7f7c73f3988b"
+   ],
+   "texto": "Assegurou aos pais ou responsáveis o acesso aos resultados da triagem, incluiu nela o estudo de caso e deu à equipe do atendimento especializado a identificação pedagógica do estudante. A avaliação passou a ser multidimensional e a analisar a necessidade de enriquecimento curricular ou aceleração de estudos, no lugar de flexibilização. O monitoramento da política passou a ser bienal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9e19eeb9e279",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

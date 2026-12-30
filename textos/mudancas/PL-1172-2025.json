@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1172-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2870717"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024467"
+   ],
+   "texto": "Tirou a validade de 12 meses da carteira, a exigência de laudo médico para pedir e atualizar o documento e as sanções a quem recusasse a atualização dos dados. Deixou para o Poder Executivo definir as informações essenciais, antes listadas no projeto."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f90e81431583",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

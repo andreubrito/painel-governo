@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2352-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268150"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467759"
+   ],
+   "texto": "Passou a permitir a renovação de outorgas de radiodifusão, inclusive comunitária, mesmo sem pedido no prazo, e a aceitar pedidos atrasados já feitos. Tornou indeterminado o prazo da licença de funcionamento das estações. Passou a exigir recursos de acessibilidade para pessoas com deficiência na programação das concessionárias de radiodifusão de sons e imagens."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467759"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/42c354d3-2993-4dce-9171-68102fa79b6f"
+   ],
+   "texto": "Passou a exigir critérios mínimos de regulamento para a emissora mudar de enquadramento ao ampliar cobertura ou sinal. Obrigou o poder público a divulgar de forma ativa e atualizada a composição societária das emissoras. Determinou que irregularidade na acessibilidade da publicidade comercial seja apurada conforme a regulamentação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "61a4a62626a3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

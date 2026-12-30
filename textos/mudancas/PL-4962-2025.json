@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4962-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-08-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1373889"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3012607"
+   ],
+   "texto": "Passou a prever a terceirização do apoio à movimentação interna e ao monitoramento eletrônico de presos, em vez dos próprios serviços. Deixou de trazer a lista de funções que não podem ser delegadas, como aplicar sanções disciplinares, controlar rebeliões e classificar condenados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3418d67850c5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

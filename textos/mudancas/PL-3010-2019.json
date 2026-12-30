@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3010-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-05-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1750373"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-09-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2476508"
+   ],
+   "texto": "Deixou de considerar automaticamente a pessoa com fibromialgia como pessoa com deficiência: a equiparação passou a depender de avaliação biopsicossocial. Tirou a inclusão da fibromialgia entre as doenças que isentam aposentadoria do imposto de renda e passou a permitir estudos para um cadastro único dos pacientes."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-09-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2476508"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/eafd6d86-6311-433e-9519-2e1271f23d16"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3b2370980284",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

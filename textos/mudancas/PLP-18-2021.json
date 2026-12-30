@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-18-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-02-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1963997"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046442"
+   ],
+   "texto": "Limitou a inclusão do atendimento pré-hospitalar dos bombeiros militares ao custeio e investimento, para fins de emendas parlamentares, com requisitos definidos pelo Poder Executivo e despesas aprovadas pelo Ministério da Saúde. Deixou de fora a remuneração do pessoal ativo e inativo dos bombeiros."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046442"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b757b9b-9088-4059-ae78-cae22a01457d"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6ac91d78243b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

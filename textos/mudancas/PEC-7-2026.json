@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-7-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-11-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1620954"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120959"
+   ],
+   "texto": "Passou a exigir também de Estados, Distrito Federal e Municípios ao menos 1% da receita corrente líquida em assistência social, além do recebido da União. Criou transição de 0,3%, 0,5% e 0,75% nos três primeiros anos, com o piso de 1% valendo a partir do quarto, e excluiu da conta programas de transferência de renda e benefícios eventuais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5c49e1a13e09",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

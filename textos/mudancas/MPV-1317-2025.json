@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1317-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-09-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055040"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-02-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9b5ec8d1-521f-4ba3-aa0f-5a653fe4d22e"
+   ],
+   "texto": "Fixou em 17 de março de 2026 a entrada em vigor do Estatuto Digital da Criança e do Adolescente e revogou outra medida provisória, de 17 de setembro de 2025."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7233f39752e2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

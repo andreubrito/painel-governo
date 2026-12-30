@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5384-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1946595"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316363"
+   ],
+   "texto": "Trocou a reserva permanente de vagas por avaliação do programa a cada 10 anos e incluiu quilombolas e pessoas com deficiência, em proporção ao menos igual à da população da unidade da Federação. Reservou 50% das vagas do programa a alunos com renda familiar de até 1 salário mínimo por pessoa. Definiu que o candidato concorre primeiro na ampla concorrência e, sem nota para entrar, passa às vagas reservadas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3d5bc6b7ca0f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

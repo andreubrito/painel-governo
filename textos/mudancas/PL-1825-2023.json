@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1825-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2257899"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2385484"
+   ],
+   "texto": "Tirou a disputa de trabalhos dos alunos com jurados e prêmios, o encontro das escolas num mesmo estabelecimento e o transporte dos alunos pelo poder público. A semana, antes na primeira semana de outubro, passa a ser realizada no mês de outubro. Incluiu o incentivo à participação voluntária de artistas e de representantes da cultura popular."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "08b4104ed704",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

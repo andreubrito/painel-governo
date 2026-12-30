@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2452-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-07-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2039359"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060409"
+   ],
+   "texto": "Trocou a declaração da convenção das Assembleias de Deus no Pará (COMIEADEPA) e de seus eventos como patrimônio cultural do Brasil pelo reconhecimento dos eventos e manifestações culturais ligados a ela como manifestação da cultura nacional, e tirou a autorização para o Iphan inscrever o imóvel e esses eventos em seus livros."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d62aa9e5415b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

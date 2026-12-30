@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-143-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-05-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1898591"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2985577"
+   ],
+   "texto": "Deixou de excluir os profissionais da educação pública de parte das proibições da lei de 2020. Passou a permitir que lei de cada ente que decretou calamidade na pandemia autorize pagar retroativamente anuênio, triênio, quinquênio, sexta-parte, licença-prêmio e similares de 28 de maio de 2020 a 31 de dezembro de 2021, com orçamento próprio e sem repassar o custo a outro ente."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2985577"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/61462e91-54a2-4e8f-8734-382071fc4399"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "84e392d32cbe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

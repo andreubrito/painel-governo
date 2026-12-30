@@ -1,0 +1,56 @@
+{
+ "chave": "PLP-163-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967958"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008096"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-09-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008096"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-08",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3afbff36-6043-4e00-a9e7-8f33c1af9856"
+   ],
+   "texto": "Incluiu o marco \"a partir de 2025\" para as despesas temporárias de educação e saúde e passou a excluí-las da meta, e não da apuração, do resultado fiscal. Tirou a definição anual, na lei de diretrizes orçamentárias, dos percentuais para saúde e educação e das ações prioritárias. Tirou também das exceções ao limite as despesas financiadas por empréstimos internacionais."
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-12-08",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3afbff36-6043-4e00-a9e7-8f33c1af9856"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3068411"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "17852881659e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

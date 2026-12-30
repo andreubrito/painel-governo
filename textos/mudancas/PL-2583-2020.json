@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2583-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-05-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1892820"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2954946"
+   ],
+   "texto": "Tirou o regime tributário especial e a exigência de 51% de controle nacional para empresas estratégicas de saúde. Incluiu parcerias de produção local com compra pelo Ministério da Saúde, casos de compra sem licitação, margem de preferência para produtos nacionais e compensação tecnológica nas compras de importados."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-07-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2954946"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22ea3993-bdae-49d8-a8e5-f50281c46906"
+   ],
+   "texto": "Passou a exigir das empresas estratégicas de saúde capacidade técnica, operacional, econômico-financeira e regulatória para implantar, operar ou expandir parque industrial. Estendeu o monitoramento de preços a todos os produtos estratégicos de saúde, não só os das parcerias. Deixou de revogar parágrafos da lei sobre registro de medicamentos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b2238503783e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

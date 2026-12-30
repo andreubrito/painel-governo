@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2978-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-06-07",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1624499c-e4a0-4fb8-9be9-f1f71ba854e3"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-05-24",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b9b33e18-5bf5-484a-af8e-329a8b13eba7"
+   ],
+   "texto": "Incluiu nova redação da definição de Sociedade Anônima do Futebol, que abrange a companhia dedicada ao futebol feminino e masculino profissional e ligas, com aplicação subsidiária da Lei das Sociedades Anônimas e da Lei Geral do Esporte. O programa educacional obrigatório passou a ser também social."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-05-24",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b9b33e18-5bf5-484a-af8e-329a8b13eba7"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129593"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f1e515766a30",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

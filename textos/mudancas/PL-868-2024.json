@@ -1,0 +1,28 @@
+{
+ "chave": "PL-868-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2397074"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-06-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127173"
+   ],
+   "texto": "Trocou a reserva mínima de 20% dos leitos para alas geriátricas pela reserva de 10% dos leitos ou criação de unidades específicas para idosos, aceitou capacitação em geriatria para as equipes, tirou a previsão de penalidades aos gestores e ampliou de cento e oitenta para 360 dias o prazo para a lei entrar em vigor."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "43a265f5133d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

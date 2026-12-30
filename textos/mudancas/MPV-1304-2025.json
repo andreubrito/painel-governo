@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1304-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-07-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959261"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-10-31",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1fd7d0f9-3d3d-49d4-8d2a-6c33beee4a7f"
+   ],
+   "texto": "Incluiu o suprimento de última instância, a contratação de reserva com termelétricas a carvão até 2040 e a compensação a usinas eólicas e solares por cortes de geração. Trouxe regras para levar o mercado livre a consumidores abaixo de 2,3 kV e para o armazenamento de energia. Obrigou comercializadoras a aplicar ao menos 0,50% da receita em pesquisa e 0,50% em eficiência energética.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2bc1369d35ab",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

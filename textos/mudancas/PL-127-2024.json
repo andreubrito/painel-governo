@@ -1,0 +1,28 @@
+{
+ "chave": "PL-127-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384717"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2884806"
+   ],
+   "texto": "Ampliou o programa de saúde mental da população idosa de baixa renda para toda a população idosa, a cargo do SUS, com prioridade para quem está em situação vulnerável. Incluiu ações extensivas aos cuidadores, campanhas e capacitação e um relatório anual de atividades."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b62c7ebb6b89",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

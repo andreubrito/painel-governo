@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1708-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887413"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918993"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8df3b7578827",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

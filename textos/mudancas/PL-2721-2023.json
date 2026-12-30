@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2721-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2016-10-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1501503"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-05-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2276482"
+   ],
+   "texto": "Passou ao Poder Executivo a regulamentação que caberia a ministérios e atualizou a base da contratação direta dos Correios para a Lei de Licitações e Contratos Administrativos de 2021."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-05-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2276482"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2358713"
+   ],
+   "texto": "Incluiu a Telecomunicações Brasileiras S.A. na preferência de contratação direta pelos órgãos e entidades federais, para serviços de comunicação multimídia, inclusive conexão à internet."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9af86dbbc4ea",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

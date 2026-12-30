@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4075-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2489528"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-09-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2883432"
+   ],
+   "texto": "Trocou a criação do programa Horta nas Mãos, para hortas em escolas públicas e comunidades, por mudanças na lei de educação ambiental: incluiu a articulação com a educação alimentar e nutricional, o apoio à criação de hortas escolares e a disseminação de hortas coletivas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e85d59c56b04",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

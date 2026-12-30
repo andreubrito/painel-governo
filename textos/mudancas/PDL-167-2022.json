@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-167-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2176816"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923180"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923180"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-08-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cb544c70-d7f2-4ed7-bcd3-264589beae7d"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "55d3bc038d95",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-363-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853396"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2894051"
+   ],
+   "texto": "Incluiu a prorrogação até 2029 de benefícios fiscais do audiovisual, como a dedução no imposto de renda de investimentos e patrocínios, com custo fiscal de até R$ 300.000.000 em 2025. Na Lei Aldir Blanc, passou a exigir a execução de ao menos 60% dos recursos já repassados para que Estados e municípios recebam novos."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-04-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2894051"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-04-30",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2e05b731-79c6-443e-bb7c-b2b4afa62f9d"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4f03b0f9ff23",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

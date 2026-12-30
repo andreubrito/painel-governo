@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3397-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471935"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-07-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2951983"
+   ],
+   "texto": "Trocou a expressão “violência política de gênero e raça” por “violência política contra a mulher e por motivação racial”."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a44aa2a7edf8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

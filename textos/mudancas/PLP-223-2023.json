@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-223-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347654"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-02-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857361"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "323b0088fd2d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

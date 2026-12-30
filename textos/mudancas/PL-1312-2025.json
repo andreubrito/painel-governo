@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1312-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875106"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999095"
+   ],
+   "texto": "Tornou excepcional o repasse da Caixa para cobrir prejuízo da fundação, com relatório e aprovação do Conselho de Administração; incluiu Conselho Curador, Diretoria Executiva e Conselho Fiscal; submeteu ao Tribunal de Contas da União os valores recebidos da Caixa; e exigiu publicar estatuto, contratos, remuneração de dirigentes e relatórios."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7a5617e72208",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

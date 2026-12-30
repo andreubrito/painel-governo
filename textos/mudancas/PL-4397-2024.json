@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4397-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2821681"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117445"
+   ],
+   "texto": "Estendeu a locadores, administradoras e terceiros a proibição de restringir sedes de partidos que atendam às normas de segurança, acessibilidade e vizinhança. Tornou nula qualquer cláusula ou ato que restrinja o funcionamento partidário, com direito a reparação civil, e passou a exigir que o locatário avise antes o locador do uso do imóvel por partido."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "131aa83c8d24",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

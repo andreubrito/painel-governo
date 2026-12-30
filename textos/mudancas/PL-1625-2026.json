@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1625-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109125"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142442"
+   ],
+   "texto": "Reduziu a pena máxima de 5 para 4 anos e passou a exigir alta artificial de preço, com o fim específico de obter vantagem indevida. Passou a definir como sem justa causa a alta que decorra de conduta anticoncorrencial e não tenha fundamento econômico verificável. Retirou a instabilidade do mercado fornecedor da hipótese que cita calamidade pública e crise de abastecimento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3e73d7573b40",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

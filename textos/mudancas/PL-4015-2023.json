@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4015-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-03-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1316038"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2313998"
+   ],
+   "texto": "Criou proteção a juízes e membros do Ministério Público, com escolta e sigilo de dados, e reconheceu suas funções como de risco. Aumentou de um a dois terços a pena de lesão dolosa e tornou hediondas a gravíssima e a seguida de morte, quando ligadas à função, contra eles, agentes prisionais, da Força Nacional e outros, e parentes. Dobrou a multa por infração contra dados de juízes e promotores."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-08-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2313998"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-04-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887441"
+   ],
+   "texto": "Estendeu à Defensoria Pública o reconhecimento de atividade de risco e levou a ela e aos oficiais de justiça o programa de proteção e a multa em dobro por infração contra dados pessoais. Incluiu a Defensoria, a Advocacia Pública e os oficiais de justiça nas regras mais duras para homicídio e lesão corporal ligados à função."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8a4939b126c8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

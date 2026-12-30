@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1548-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-06-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2183072"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-04-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2409780"
+   ],
+   "texto": "Tirou o milho em grão da suspensão de PIS/Pasep e Cofins sobre a venda e incluiu nela os produtos do código 2303.30.00 da tabela do IPI. Esses produtos também passaram a entrar no cálculo do crédito presumido das duas contribuições."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4d6d6d8187d9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

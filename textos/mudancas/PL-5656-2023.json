@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5656-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363074"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2024-11-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822453"
+   ],
+   "texto": "Reescreveu o artigo principal, que isenta o requerente, ou seu responsável legal, de qualquer taxa pela 2ª via do RG ou do documento de identificação de estrangeiro emitida para incluir a informação sobre o transtorno do espectro autista."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "98b611d3a14f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

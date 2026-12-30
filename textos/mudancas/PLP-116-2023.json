@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-116-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2274856"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2370986"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8002eb2aff67",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1367-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-06-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157740"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3164083"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3390192f487e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

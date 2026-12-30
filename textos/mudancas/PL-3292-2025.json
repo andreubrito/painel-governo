@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3292-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2951186"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040850"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040850"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/86afb0cd-6929-4394-8a02-7ca2da179e87"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e9cee221bd72",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

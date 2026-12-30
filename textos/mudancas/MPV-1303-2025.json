@@ -1,0 +1,30 @@
+{
+ "chave": "MPV-1303-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-06-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934711"
+   ],
+   "para": [
+    "texto aprovado na comissão mista",
+    "2025-10-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3016020"
+   ],
+   "sem_tabela": true,
+   "texto": "Subiu de 17,5% para 18% o imposto retido na fonte sobre rendimentos de aplicações financeiras. Passou a prever isenção para LCI e Letras Hipotecárias, além da poupança. Criou regimes para regularizar recursos de apostas e ativos virtuais não declarados e deveres para bancos e instituições de pagamento contra apostas não autorizadas.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "61a40e42fc21",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

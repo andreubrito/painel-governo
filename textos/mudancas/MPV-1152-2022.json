@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1152-2022",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2022-12-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479813"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-04-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d007a7ca-06cf-4a66-926e-3a74f409fd3c"
+   ],
+   "texto": "Passou a incluir os preços praticados com partes não relacionadas (comparáveis internos), além dos preços de cotação, entre as informações que levam a considerar o método PIC o mais apropriado para commodities.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "886ba947e021",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

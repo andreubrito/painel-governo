@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1930-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2259281"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-10-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001742"
+   ],
+   "texto": "Reduziu de dez para cinco dias a antecedência da fatura de cartão enviada de graça ao idoso, que agora pode vir por correio, e-mail ou formato que permita imprimir. Deu prioridade a quem tem 80 anos ou mais. Considerou discriminatório exigir só do idoso ida presencial para operações financeiras, com exceções, e garantiu a ele usar serviços financeiros sem comparecer."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c54b76182353",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6139-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-12-20",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/49aa4fd5-c9c7-48ec-a4cc-ef42ebe4d524"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2025-08-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/67361205-e1ca-474f-919c-61499c836739"
+   ],
+   "texto": "Trocou a previsão de regras para atrair a rede privada pela possibilidade de habilitar financiadores e seguradores privados como operadores indiretos. Incluiu a proibição de novos financiamentos do BNDES à exportação de serviços a entes públicos estrangeiros inadimplentes com o Brasil, salvo dívida renegociada, e limitou a exposição do fundo garantidor ao teto fixado pelo Senado."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2025-08-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/67361205-e1ca-474f-919c-61499c836739"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091225"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bd174471fe1f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

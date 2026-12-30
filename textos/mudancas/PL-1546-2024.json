@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1546-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416595"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2993412"
+   ],
+   "texto": "Proibiu descontos de associações e sindicatos nos benefícios do INSS, mesmo autorizados, em vez de permiti-los com autorização. Obrigou a devolver em até 30 dias o que for descontado indevidamente, inclusive de consignado, com o INSS pagando se isso não ocorrer. Bloqueou os benefícios para consignado até autorização com biometria e assinatura eletrônica qualificada ou autenticação de múltiplos fatores."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2993412"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3177e7f6-bcda-4aec-a8c7-5d74e2ee5a29"
+   ],
+   "texto": "Trocou, entre os descontos no benefício, a amortização de operações de antecipação do benefício previdenciário pela de operações de consignação do benefício."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "012b3de85d63",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

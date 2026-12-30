@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-262-2019",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-11-20",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/30839625-ff27-4a77-a15a-dbf989394566"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3138169"
+   ],
+   "texto": "Tirou as sociedades cooperativas de que trata a Lei Complementar nº 130, de 2009, do trecho que define a quem se destinam os financiamentos; continuam as pessoas jurídicas e as cooperativas regidas pela Lei nº 5.764, de 1971."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4779e4f110b5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

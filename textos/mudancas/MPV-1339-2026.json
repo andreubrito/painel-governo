@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1339-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-03-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094410"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-07-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/283abb4a-e8da-43eb-9fe4-b17163e36d2c"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3796c9c72421",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

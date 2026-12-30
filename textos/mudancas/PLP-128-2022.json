@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-128-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-09-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2207488"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2993483"
+   ],
+   "texto": "Tirou a reserva mínima de dez por cento do Funpen para capacitação e deixou o valor, de destinação obrigatória, a cargo da lei orçamentária. Tirou o uso desses recursos para pagar adicional indenizatório a servidores capacitados. Incluiu a condução das atividades preferencialmente por instituições públicas, admitidos convênios com instituições de ensino."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2993483"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-06-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8a0de8bc-456e-47e3-a5eb-68226b9cfa2e"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6ffb44b288b7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

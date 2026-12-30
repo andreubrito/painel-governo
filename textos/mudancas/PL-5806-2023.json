@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5806-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2367778"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-08-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944617"
+   ],
+   "texto": "Estendeu os deveres a quem oferece crédito de qualquer natureza. Passou a exigir confirmação de identidade e consentimento de aposentados e pensionistas, sob pena de nulidade, e proibiu operações só por telefone ou telemarketing ativo, salvo se pedidas pelo consumidor. Tirou a punição específica a servidores que repassem dados e as campanhas educativas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ddad7ad0307a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

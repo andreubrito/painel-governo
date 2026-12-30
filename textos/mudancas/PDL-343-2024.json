@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-343-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471630"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-11-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825491"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-11-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825491"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a848281a-2457-4564-94e4-85d9fb8fe0fa"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "994326708187",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

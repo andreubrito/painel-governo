@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1275-2024",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2024-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2833827"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-04-07",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cac091a7-2c0a-450c-bacb-5d92652ceaa3"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a59c244dfa7c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

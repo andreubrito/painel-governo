@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1661-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256011"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060162"
+   ],
+   "texto": "Trocou a inclusão da Modamix, de Itabaianinha (SE), no Calendário Nacional de Eventos pela inclusão no Calendário Turístico Oficial do Brasil."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "df2a5448e333",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

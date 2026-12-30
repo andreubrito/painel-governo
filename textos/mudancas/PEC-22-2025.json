@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-22-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-05-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0cb32f26-a302-46a8-aeb0-771aaad3b972"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-02-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d14dc9a7-a03e-4317-a4c6-2ee6a8671a30"
+   ],
+   "texto": "Fixou em ao menos 11 horas o descanso diário em viagens de longa distância, com 8 ininterruptas, e condicionou a acordo ou convenção coletiva o fracionamento para motorista empregado. Tirou a chance de o motorista provar por conta própria a falta de local de descanso para não ser penalizado: ela precisa ser reconhecida pelo poder público. Permitiu acumular até 4 descansos semanais, se previsto em acordo ou convenção."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d9fdfbaea76c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

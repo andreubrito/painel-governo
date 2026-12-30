@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2922-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-12-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221003"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923631"
+   ],
+   "texto": "Trocou a exigência de botão de pânico nos celulares por um botão de emergência nas plataformas de transporte, para usuários e motoristas, que envia às autoridades de segurança a localização do veículo e dados de motorista e usuário. Previu advertência e multa de R$ 50.000,00 a R$ 300.000,00 às empresas e ampliou para 180 dias o prazo para a lei valer."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2838ec11cd25",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

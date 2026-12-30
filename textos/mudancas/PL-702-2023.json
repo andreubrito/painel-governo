@@ -1,0 +1,28 @@
+{
+ "chave": "PL-702-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2237941"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2023-11-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327495"
+   ],
+   "texto": "Juntou numa mesma regra de prioridade de tramitação os processos de crime hediondo e os de redução a condição análoga à de escravo, nessa ordem de preferência, em vez de criar um artigo próprio só para estes."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0ecf3c5a8174",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

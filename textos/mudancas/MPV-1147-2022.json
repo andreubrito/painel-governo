@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1147-2022",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2022-12-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479808"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-05-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8d9d52e1-16eb-4b54-bcda-341efe7c6d25"
+   ],
+   "texto": "Listou na lei as atividades de eventos com alíquota zero, antes definidas por ato ministerial, só para quem já as exercia em 18 de março de 2022. Zerou PIS/Cofins sobre diesel, biodiesel e gás liquefeito de petróleo até 31 de dezembro de 2023 e tirou o ICMS da base e dos créditos desses tributos. Reabriu a regularização de dívidas de santas casas, hospitais e entidades beneficentes de saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5265bd84a093",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6233-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382584"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398262"
+   ],
+   "texto": "Tirou o acréscimo de 0,5% ao mês da taxa legal de juros, que passou a ser a menor entre a média dos juros das NTN-B e a Selic descontada a atualização monetária. Afastou o Decreto nº 22.626, de 1933, que trata de juros, das operações do sistema financeiro e, entre outras, das obrigações entre empresas."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398262"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-06-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2434742"
+   ],
+   "texto": "Fixou a taxa legal como a Selic descontado o índice de atualização monetária, sem a comparação com as NTN-B, e igual a zero se o resultado for negativo. Estendeu a exceção ao Decreto nº 22.626, de 1933, a arrendamento mercantil, empresas simples de crédito, organizações de interesse público que dão crédito e operações nos mercados financeiro e de capitais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1637fcc7c42f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

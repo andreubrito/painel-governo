@@ -1,0 +1,56 @@
+{
+ "chave": "PL-2336-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267897"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451464"
+   ],
+   "texto": "Passou a exigir, no Código de Trânsito, treinamento especializado e reciclagem a cada 5 anos para conduzir ambulâncias. Trocou o adiamento da vigência de parte dos requisitos por um prazo de 60 meses para os condutores os cumprirem."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451464"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-10-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/51cc039b-edd9-46ad-acaa-9248d16569a8"
+   ],
+   "texto": "Tirou a exigência de habilitação na categoria D ou E e a equipe mínima de duas pessoas na ambulância. Listou as atribuições do condutor, deixou de fora motocicletas, socorristas e resgatistas e restringiu à acumulação de cargos o reconhecimento como profissional de saúde."
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-10-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/51cc039b-edd9-46ad-acaa-9248d16569a8"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017852"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1783ea77bfd2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

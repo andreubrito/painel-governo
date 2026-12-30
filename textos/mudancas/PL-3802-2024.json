@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3802-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2481379"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847414"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847414"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2024-12-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b7cd7e6e-d038-42fc-b31a-f546294da07a"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bd5f510eb833",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

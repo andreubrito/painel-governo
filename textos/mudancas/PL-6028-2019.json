@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6028-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-11-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1834945"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2021-10-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2085557"
+   ],
+   "texto": "Tirou a exigência de que passageiros e bagagens que entram no país passem por vistoria com cães farejadores, mantendo o uso obrigatório dos cães nas ações de defesa agropecuária em portos, aeroportos e fronteiras. Incluiu penalidades ao viajante que trouxer produto agropecuário proibido, restrito, controlado ou de risco: advertência, apreensão e multa de até R$ 5.000,00."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8490bb34e0a4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

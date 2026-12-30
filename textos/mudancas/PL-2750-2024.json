@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2750-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2449358"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471439"
+   ],
+   "texto": "Condicionou à disponibilidade orçamentária e financeira o aporte da União de até R$ 500 milhões no FGO para operações do Pronaf. A transferência de outros recursos para o fundo passou a depender de dotação orçamentária específica."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7926368c8d56",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

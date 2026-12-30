@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3455-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-07-06",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4318c61d-4aba-44c2-9977-218f7dd7de43"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-08-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0bce2246-ae10-4977-b3cc-4ff2f6184c03"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-08-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0bce2246-ae10-4977-b3cc-4ff2f6184c03"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/82e9eb66-45e0-459e-91d1-38be0541d0a3"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "451f2f7d6b9a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

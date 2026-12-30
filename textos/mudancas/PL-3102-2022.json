@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3102-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-12-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2228696"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067645"
+   ],
+   "texto": "Incluiu no plano de carreiras de ciência e tecnologia o Ministério da Saúde, os institutos de traumatologia e de cardiologia e hospitais federais, e revogou itens da lista atual. Deixou de criar a regra que considerava da área os órgãos criados a partir dos já listados e voltados à pesquisa e ao desenvolvimento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a91648adc6f9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

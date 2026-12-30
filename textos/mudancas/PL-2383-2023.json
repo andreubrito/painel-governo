@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2383-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269039"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836789"
+   ],
+   "texto": "Passou a mudar o Estatuto da Pessoa com Deficiência para assegurar acompanhante ou atendente pessoal em internações, observações, atendimentos, procedimentos e exames. Tirou a regra que mandava registrar em prontuário quando a presença do acompanhante fosse impossível por necessidade médica. A lei passa a valer na publicação, em vez de 90 dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6c9150d7ec52",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

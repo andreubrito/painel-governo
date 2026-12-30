@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3224-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2466237"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922167"
+   ],
+   "texto": "Tirou as sanções do projeto, como multa de até 10% do faturamento e proibição das atividades. Trocou a advertência sobre uso excessivo por regra no Código de Defesa do Consumidor: a publicidade de jogos, aplicações de internet e certos dispositivos terá classificação etária, advertência e informação sobre controle parental, se houver. A lei passa a valer 90 dias após a publicação, e não de imediato."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "76ed728810d4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

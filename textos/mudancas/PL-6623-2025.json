@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6623-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071633"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-06-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125554"
+   ],
+   "texto": "Tirou o uso do selo como pontuação extra, desempate ou prioridade em editais federais de cultura e a possibilidade de apoio financeiro aos premiados. Deixou para o regulamento o número de selos, os critérios de concessão e eventuais benefícios."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "793af4bbad65",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

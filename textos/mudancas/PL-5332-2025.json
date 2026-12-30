@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5332-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026223"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122699"
+   ],
+   "texto": "Trocou as regras de identificação prévia e bloqueio de chamadas em massa e de responsabilização das operadoras pela exigência de que quem faz grande volume de chamadas ao público em curtos períodos use código único não geográfico ou tecnologia equivalente. A vigência passou a começar trinta dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9611e0cd2d30",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-7906-2014",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2014-08-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1275249"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934850"
+   ],
+   "texto": "Passou a condicionar a criação dos cargos de juiz à autorização expressa na lei orçamentária anual, com dinheiro suficiente para o primeiro provimento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7496f1ec143f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

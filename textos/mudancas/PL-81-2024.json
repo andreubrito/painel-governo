@@ -1,0 +1,28 @@
+{
+ "chave": "PL-81-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384359"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2394394"
+   ],
+   "texto": "Tirou a regra que, a partir de 2025, igualava a faixa com alíquota zero da tabela a 2 salários mínimos. Mudou de abril para janeiro de 2024 o último mês de vigência da tabela anterior."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "09fcefd5b0c2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

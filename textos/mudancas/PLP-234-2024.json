@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-234-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844628"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957699"
+   ],
+   "texto": "Estendeu as regras de incentivo ao esporte a Estados e municípios, com ICMS e ISS. No imposto de renda federal, elevou de 2% para 3% o limite de dedução das empresas, mantido em 2% até 2027."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957699"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b91e0366-02c7-437f-be91-deb0e90897db"
+   ],
+   "texto": "Passou a condicionar o valor máximo anual das deduções no imposto de renda às metas fiscais e à lei orçamentária, e determinou que a renúncia de receita entre na estimativa do Orçamento federal a partir do ano seguinte a 2027."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a19023702d02",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

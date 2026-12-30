@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1515-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106877"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-08-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147114"
+   ],
+   "texto": "Tirou os crimes de milícia privada de intimidação e de obstrução de investigação e o registro obrigatório de emissões de títulos de captação massiva. Passou a proibir o bloqueio de bens por órgãos reguladores, antes permitido com homologação judicial; o bloqueio cabe ao juiz, que decide em 24 horas. A lei passa a valer 180 dias após a publicação, e não na data dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "906f2305a4d8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

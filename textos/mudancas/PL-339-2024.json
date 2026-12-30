@@ -1,0 +1,28 @@
+{
+ "chave": "PL-339-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2011-02-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=840358"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2386277"
+   ],
+   "texto": "Criou o crime de fabricar, vender ou portar cerol ou linha cortante para pipas sem autorização ou contra a lei, com detenção de 1 a 3 anos e multa, e previu multas administrativas. Passou a regular a pipa esportiva: linha de competição só em pipódromo, por adultos ou maiores de 16 anos autorizados pelos pais, inscritos em associação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1e62fa184a66",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

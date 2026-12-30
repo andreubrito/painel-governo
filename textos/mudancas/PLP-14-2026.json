@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-14-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078874"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-02-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3082992"
+   ],
+   "texto": "Incluiu limite de R$ 2 bilhões em 2026 para a renúncia fiscal de benefícios do Regime Especial da Indústria Química, além do limite de R$ 1,1 bilhão já previsto para outro benefício. Determinou que os benefícios sejam extintos a partir do mês seguinte àquele em que o Executivo demonstrar que o custo atingiu os limites."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-02-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3082992"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-02-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/dbb79f68-5890-4482-b13f-694e08a02ab5"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a8e0668ec356",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

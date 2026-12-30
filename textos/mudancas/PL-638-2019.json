@@ -1,0 +1,28 @@
+{
+ "chave": "PL-638-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-02-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1709696"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2946370"
+   ],
+   "texto": "Passou a prever uma conta-satélite para medir a economia do cuidado, sem entrar no cálculo do PIB. Tirou a coordenação pelo IBGE, a comissão que definiria a metodologia, com participação da sociedade civil, os relatórios semestrais do Conselho Nacional dos Direitos da Mulher e o dever de órgãos econômicos de usar o conceito nas políticas públicas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9726ddd502ad",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

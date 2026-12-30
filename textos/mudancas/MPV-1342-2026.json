@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1342-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099900"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6b7658d-2a94-450e-9781-eada979b8459"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "81624141df7c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

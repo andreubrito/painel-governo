@@ -1,0 +1,59 @@
+{
+ "chave": "PL-5582-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036273"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051278"
+   ],
+   "texto": "Incluiu um marco legal próprio contra organizações criminosas ultraviolentas, grupos paramilitares e milícias, com crimes novos tratados como hediondos, ação civil para perda de bens e banco nacional de dados. Fixou pena de 20 a 40 anos para homicídio cometido por integrante desses grupos em sua atuação e vedou o auxílio-reclusão pela prisão de membro deles por crimes da nova lei.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051278"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1aadc831-6002-4367-867f-c78201b5a587"
+   ],
+   "texto": "Trocou os crimes de domínio social estruturado por um de facção criminosa, com pena de 15 a 30 anos, e equiparou a milícia privada à facção. Criou a Cide-Bets, contribuição provisória de 15% sobre o dinheiro que pessoas físicas transferem a plataformas de apostas.",
+   "parte": true
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-12-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1aadc831-6002-4367-867f-c78201b5a587"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091571"
+   ],
+   "texto": "Retomou os crimes de domínio social estruturado, tratados como hediondos, e tirou o de facção criminosa com pena de 15 a 30 anos. Tirou também a Cide-Bets, contribuição de 15% sobre transferências a plataformas de apostas, e a declaração para operadores de apostas regularizarem tributos.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "524982a54355",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

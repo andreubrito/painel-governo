@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5230-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2351731"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399269"
+   ],
+   "texto": "Tirou o espanhol dos componentes obrigatórios e o deixou como oferta possível. Estendeu à formação técnica o mínimo de 2.100 horas de formação geral básica, antes ligado ao tempo parcial com curso técnico. Passou a exigir o aprofundamento de todas as áreas nas escolas, salvo nas que ofereçam formação técnica."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399269"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-07-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453607"
+   ],
+   "texto": "Passou a exigir dos Estados ao menos uma escola com ensino médio noturno em cada município, quando houver demanda comprovada. Incluiu assistência financeira do Ministério da Educação aos Estados e ao Distrito Federal. Passou ao Conselho Nacional de Educação as diretrizes de aprofundamento, antes a cargo do Ministério."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5762f0af25bb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

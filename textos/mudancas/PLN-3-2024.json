@@ -1,0 +1,30 @@
+{
+ "chave": "PLN-3-2024",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2024-04-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2408083"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2024-12-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7b08d74a-e711-48df-9262-d997a4916479"
+   ],
+   "sem_tabela": true,
+   "texto": "Previu no Orçamento emendas de comissões permanentes da Câmara, do Senado e do Congresso e mandou a execução das emendas seguir os beneficiários e a ordem de prioridades dos autores. Autorizou recursos adicionais para concluir obras paralisadas há mais de um ano e com orçamento defasado.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1cad9cfbd79d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

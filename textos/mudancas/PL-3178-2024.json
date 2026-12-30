@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3178-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2464899"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054735"
+   ],
+   "texto": "Trocou \"econômico-financeira\" por \"econômica\" nas atividades privativas e incluiu nelas a assistência em recuperação judicial e falências. Trocou a lista de atividades facultadas por uma regra geral e tirou o enquadramento do economista servidor efetivo como atividade típica de Estado. Deixou ao COFECON definir quando a Anotação de Responsabilidade Técnica é obrigatória, antes exigida para todo trabalho."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0ae639399380",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3880-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484097"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103212"
+   ],
+   "texto": "Ampliou a definição de violência vicária e criou o homicídio vicário, com pena de 20 a 40 anos para quem, em contexto de violência doméstica e familiar, matar descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da mulher para causar-lhe sofrimento, punição ou controle. Incluiu esse crime entre os hediondos."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103212"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-27",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cc670b30-9743-4931-a49d-aaaf2dc9064c"
+   ],
+   "texto": "Transformou o homicídio vicário em crime próprio, o vicaricídio, com a mesma pena de 20 a 40 anos, e o manteve entre os crimes hediondos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ecd886f30d7f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

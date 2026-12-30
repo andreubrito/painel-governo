@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4878-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010644"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103930"
+   ],
+   "texto": "Trocou a criação de um programa nacional contra o câncer do colo do útero entre mulheres negras e indígenas por diretrizes de equidade no SUS para populações mais vulneráveis, inclusive mulheres negras e indígenas. O registro de raça/cor deixou de ser obrigatório e passou a valer sempre que possível. Tirou a menção à autocoleta de exames e às campanhas em línguas indígenas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6cf22c759298",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

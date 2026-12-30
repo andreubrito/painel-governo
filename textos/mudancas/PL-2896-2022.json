@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2896-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-11-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2219764"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2022-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2223567"
+   ],
+   "texto": "Incluiu regras para indicações em estatais e agências reguladoras: quem atuou na direção de partido ou em campanha eleitoral precisa comprovar desligamento ao menos 30 dias antes da posse. Nas agências, uma das vedações passou a alcançar parentes até o terceiro grau."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b2e151690248",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

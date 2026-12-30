@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1292-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868075"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ab01cef7-1582-4388-b215-9842145ff3df"
+   ],
+   "texto": "Permitiu a motoristas e entregadores autônomos de aplicativo autorizar desconto de até 30% dos repasses para crédito. Criou multa de 30% ao empregador que retiver a parcela sem repassá-la ou não pagar o salário no prazo. Tornou automática a transferência do desconto a outro emprego em caso de rescisão ou suspensão, e exigiu biometria nas operações pelas plataformas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4409285d58c4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-22-2025",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-11",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9d02e1cd-f72c-48e6-9dab-f85aef101ddc"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869007"
+   ],
+   "texto": "Limitou a revalidação de restos a pagar não processados aos inscritos de 2019 a 2022 cuja licitação tenha sido iniciada ou ligados a convênios com cláusula suspensiva em resolução, e barrou pagamentos a obras e serviços sob investigação ou com indícios de irregularidade apontados pelo Tribunal de Contas da União, salvo apuração favorável ou correção."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "55ac09aac3f2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

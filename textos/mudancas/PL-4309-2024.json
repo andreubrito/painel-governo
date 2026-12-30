@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4309-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2818030"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-09-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2973057"
+   ],
+   "texto": "Incluiu a discriminação múltipla e o racismo na responsabilidade do fornecedor sem necessidade de culpa e passou a definir os termos pela Convenção Interamericana contra o Racismo. Tirou a menção expressa a atos fora do estabelecimento e no ambiente virtual e a previsão de sanções ligada ao treinamento de quem lida com o público."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b04d00f6d3f4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

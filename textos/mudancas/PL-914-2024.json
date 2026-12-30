@@ -1,0 +1,43 @@
+{
+ "chave": "PL-914-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398197"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-05-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430980"
+   ],
+   "texto": "Incluiu imposto de importação, no regime simplificado, de 20% nas remessas de até US$ 50 e de 60%, com dedução de US$ 20, de US$ 50,01 a US$ 3.000. Criou redução do IPI para bicicletas, inclusive elétricas, que cumpram etapas de produção, e exigência de conteúdo local mínimo, com multa, na exploração de petróleo e gás.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-05-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430980"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-06-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2438890"
+   ],
+   "texto": "Tirou a redução do IPI para bicicletas, inclusive elétricas, e a política de conteúdo local mínimo na exploração de petróleo e gás. Tirou a emissão de óxidos de nitrogênio e particulados das regras de alíquotas do IPI dos veículos e passou do CNPE ao Poder Executivo a definição de valores usados para apurar a emissão de dióxido de carbono."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c2704d744214",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

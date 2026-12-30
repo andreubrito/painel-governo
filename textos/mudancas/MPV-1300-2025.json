@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1300-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-05-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931807"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-09-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/503a843c-e919-442f-a0d5-c01bac8ab93b"
+   ],
+   "texto": "Tirou a abertura do mercado livre a consumidores atendidos abaixo de 2,3 kV, as regras de suprimento de última instância e de autoprodução e as restrições a descontos nas tarifas de uso da rede. Incluiu a repactuação das parcelas de Uso de Bem Público de hidrelétricas, com o dinheiro destinado a reduzir tarifas nas áreas da Sudam e da Sudene em 2025 e 2026."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "555bcc31a2a0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

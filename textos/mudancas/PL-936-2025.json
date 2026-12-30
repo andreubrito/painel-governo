@@ -1,0 +1,28 @@
+{
+ "chave": "PL-936-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865487"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158352"
+   ],
+   "texto": "Trocou as medidas contra a violência a crianças com autismo, como câmeras, canal de denúncia, afastamento do agressor e multas a instituições, pela obrigação de ações permanentes de conscientização e formação da comunidade escolar contra violência, discriminação e negligência contra estudantes com deficiência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ca99ce2ae79f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

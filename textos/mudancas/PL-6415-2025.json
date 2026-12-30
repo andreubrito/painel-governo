@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6415-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067753"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103827"
+   ],
+   "texto": "Passou a prever que a falta de assistência jurídica à vítima poderá anular atos do processo, em vez de determinar que anula, quando houver prejuízo comprovado e o ato não puder ser ratificado. Incluiu as Defensorias Públicas entre os órgãos que monitoram a política."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bf5e6c826d57",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

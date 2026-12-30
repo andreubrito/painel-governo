@@ -1,0 +1,42 @@
+{
+ "chave": "PL-545-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391284"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410491"
+   ],
+   "texto": "Incluiu mudanças no Fundo Nacional de Aviação Civil, que passa a servir também ao incremento do turismo. Destinou 30% da arrecadação do fundo ao Ministério do Turismo, para ações ligadas ao transporte aéreo e ao turismo, regra que vigora por 5 anos."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2410491"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-04-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d43e47fa-b158-4bdf-a30f-ae850bb38672"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c1edce975cfe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

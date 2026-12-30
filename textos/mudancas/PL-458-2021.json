@@ -1,0 +1,43 @@
+{
+ "chave": "PL-458-2021",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-02-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/88d3a4ca-902b-406a-afc0-222ac6ecc349"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3035302"
+   ],
+   "texto": "Reduziu o prazo de adesão de 210 para 90 dias e o parcelamento de até 60 meses para até 24 quotas. Trocou a alíquota de 1,5% na atualização de bens por 4% para pessoas físicas e previu multa de 100% na regularização. Incluiu a tributação de empréstimo de títulos e de operações de hedge e mudanças no seguro-defeso, na perícia da Previdência e em outras leis.",
+   "parte": true
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3035302"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3fe96b12-91a5-4ebd-a0e9-2e1cd333744b"
+   ],
+   "texto": "Ampliou de 24 para 36 o número máximo de quotas mensais para pagar os tributos e a multa na adesão ao Rearp."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "352887f9ff2d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

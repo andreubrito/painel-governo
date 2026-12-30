@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-139-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-11-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2213847"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-04-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2275216"
+   ],
+   "texto": "Incluiu prazo de até 10 dias, após o resultado definitivo do Censo 2022, para o Tribunal de Contas da União publicar o cálculo das quotas do FPM, com efeito ainda em 2023. Passou também a alterar a Lei nº 14.133, de 2021, fixando em 30 de dezembro de 2023 a data que atinge as Leis nº 8.666, de 1993, e nº 10.520, de 2002, e parte da Lei nº 12.462, de 2011."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "66c39b522698",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

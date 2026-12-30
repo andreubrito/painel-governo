@@ -1,0 +1,29 @@
+{
+ "chave": "PL-5662-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2012-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=994092"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037278"
+   ],
+   "texto": "Trocou a política de produção e consumo sustentáveis pela de economia circular, com direito de reparar e circularidade nas licitações. Tirou o selo sustentável e, ligados a ele, o desconto de 10% no imposto de renda e o IPI zero em máquinas de reciclagem. Passou a responsabilizar administradores de companhias abertas por prejuízos a investidores causados por informação incorreta, se houver dolo ou falta de diligência.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "38dddd4c2cb1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

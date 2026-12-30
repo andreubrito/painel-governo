@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1202-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-12-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479863"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2419110"
+   ],
+   "texto": "Tirou as alíquotas reduzidas da contribuição das empresas para as atividades listadas nos anexos, condicionadas à manutenção do número de empregados. Deixou de revogar uma lei de dezembro de 2023 e outras regras, inclusive uma que alcança IRPJ, CSLL, PIS/Pasep e Cofins."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8d05617be536",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

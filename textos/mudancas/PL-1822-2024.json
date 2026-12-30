@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1822-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2423598"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148461"
+   ],
+   "texto": "Trocou a garantia aos pais de internação imediata por duas formas: assistida, com consentimento dos pais e anuência do adolescente, ou voluntária, precedida de laudo médico. Incluiu o acolhimento voluntário em conjunto com os pais em instituições credenciadas e passou a exigir que internação e alta sejam comunicadas ao Conselho Tutelar e ao Ministério Público."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "573716d64fcd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

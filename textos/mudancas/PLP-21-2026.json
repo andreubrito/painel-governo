@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-21-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3080895"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142030"
+   ],
+   "texto": "Trocou a alíquota de 5% por 3% para tributos federais, 1% de CBS e 1% de IBS, e incluiu no regime as contribuições da empresa à seguridade social. Restringiu a opção a entidades certificadas e permitiu abater até 80% do valor devido com investimento em ao menos 6 modalidades olímpicas ou paralímpicas. Deixou de alterar a tributação da Sociedade Anônima do Futebol."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7e76d029e281",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

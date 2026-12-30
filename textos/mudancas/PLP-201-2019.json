@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-201-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-09-03",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/53eb8c52-976f-458c-bbae-bab914823ad1"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-04-07",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/92eab11c-f4a5-49d5-a0cd-adf0166f55bd"
+   ],
+   "texto": "Tirou a sanção administrativa da Corte de Contas ligada à participação popular nos planos e orçamentos e passou a falar em garantia de mecanismos que a viabilizem. A lei passa a valer no exercício financeiro seguinte à publicação, e não na data dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "14c2b39c458c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

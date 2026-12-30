@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1268-2024",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2024-10-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2633874"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-04-07",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3f417aa3-beac-4e7c-86c8-e6f8f38f2c74"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e28a5885fb5d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

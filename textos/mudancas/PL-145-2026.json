@@ -1,0 +1,28 @@
+{
+ "chave": "PL-145-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077560"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-06-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136153"
+   ],
+   "texto": "Trocou o \"enfoque de gênero\" na assistência técnica e nos protocolos de atendimento por enfoque na mulher, e a \"perspectiva de gênero\" na interpretação da lei por perspectiva da igualdade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ce2724c2fdb9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

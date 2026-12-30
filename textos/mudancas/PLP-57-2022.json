@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-57-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-04-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2159257"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-08-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465953"
+   ],
+   "texto": "Tirou os hospitais universitários federais da regra da conta-corrente específica para as transferências obrigatórias de saúde, que ficou para o custeio de serviços executados por prestadores privados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "71b8df2153e1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

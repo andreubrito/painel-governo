@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-185-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-11-11",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8ea9e045-ec08-43d7-9f14-c6c3082bdf80"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-11-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/66aea639-65c4-40f8-b0f2-a16b850ff4d4"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0c8f610fbb64",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

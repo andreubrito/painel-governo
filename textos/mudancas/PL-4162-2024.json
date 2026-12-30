@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4162-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2680292"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118190"
+   ],
+   "texto": "Incluiu a dispensa de licenciamento ambiental, ou licenciamento simplificado e autodeclarado, para aquicultura de baixo potencial de impacto ou de pequeno e médio portes. Tirou a dispensa de inscrição no Registro Geral da Atividade Pesqueira para a aquicultura em propriedade privada. Permitiu cultivar espécies ornamentais ameaçadas ou protegidas, para reposição ambiental e comércio, com matrizes de programas de pesquisa aprovados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "532c3c44c39d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

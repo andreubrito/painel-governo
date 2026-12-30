@@ -1,0 +1,28 @@
+{
+ "chave": "PL-365-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2016-04-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1451757"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071150"
+   ],
+   "texto": "Deixou de incluir na lei a matrícula obrigatória de alunos com deficiência sem taxa extra, a devolução em dobro de cobrança indevida e o encaminhamento ao Conselho Tutelar e outros órgãos de dúvidas sobre violação de direitos. Passou a prever no projeto pedagógico o atendimento educacional especializado, além das adaptações e da flexibilização curricular."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "87af322f79ac",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

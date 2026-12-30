@@ -1,0 +1,42 @@
+{
+ "chave": "PL-41-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-02-03",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/539539f4-6502-42d2-a73b-ce8047350d03"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/56cd952b-cab1-4c31-b6da-50d119b5e165"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/56cd952b-cab1-4c31-b6da-50d119b5e165"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2980840"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0f1024cb135f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

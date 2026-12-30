@@ -1,0 +1,29 @@
+{
+ "chave": "PL-15-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384062"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2838527"
+   ],
+   "texto": "Incluiu perdão de autuações em recurso de até R$ 10.000,00, o QuitaFazenda para antecipar parcelamentos e corte de até 70% em multas e juros para bons pagadores em dificuldade momentânea. Tirou o cadastro de devedores contumazes e tornou quem faz transações com eles corresponsável pelos tributos não pagos, salvo pessoas físicas e micro e pequenas empresas. Tirou a declaração obrigatória de benefícios fiscais e suas multas.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "225ae802abee",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

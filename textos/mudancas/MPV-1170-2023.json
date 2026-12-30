@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1170-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479831"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316504"
+   ],
+   "texto": "Incluiu os anistiados políticos que recebem reparação econômica em prestação mensal numa lista de uma lei de 2022 e fixou que a CODEVASF terá um diretor-presidente e 4 diretores nomeados pelo presidente da República. Passou a deixar com o INSS a descentralização do crédito orçamentário do programa contra a fila da Previdência, no limite das dotações.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f1f998a3ba01",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

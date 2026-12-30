@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1905-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893116"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-10-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2954448"
+   ],
+   "texto": "Deu nova redação a um artigo do projeto, que fica prevendo a ampla divulgação dos direitos aos beneficiários e a divulgação dos direitos ao cuidado por campanhas de conscientização e ações de disseminação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "56b246c73c34",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

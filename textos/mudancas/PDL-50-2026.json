@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-50-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088191"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-02-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088836"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-02-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088836"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-03-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/659c0999-8379-426e-a42e-018ad267b6ae"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "523b24032922",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

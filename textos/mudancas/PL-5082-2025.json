@@ -1,0 +1,29 @@
+{
+ "chave": "PL-5082-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2018-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1661921"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013259"
+   ],
+   "sem_tabela": true,
+   "texto": "Incluiu a regra de que a taxa ambiental é devida no último dia útil de cada trimestre e recolhida em conta vinculada ao Ibama até o quinto dia útil do mês seguinte."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8c9960427cfd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

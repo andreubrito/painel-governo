@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2241-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2265589"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-09-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998089"
+   ],
+   "texto": "Permitiu que a verificação das condições do usuário seja feita por autoatendimento nos guichês de pagamento e validação do estacionamento, com procedimento totalmente acessível a partir do interior do veículo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b23243bc7055",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

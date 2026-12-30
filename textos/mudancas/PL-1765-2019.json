@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1765-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-03-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1724106"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958792"
+   ],
+   "texto": "Incluiu a navegação de longo curso na prorrogação, até 2027, da não incidência do adicional de frete da Marinha Mercante com origem ou destino no Norte ou Nordeste. Tirou a redução anual de pelo menos 10% do benefício."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "53266ddb2694",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

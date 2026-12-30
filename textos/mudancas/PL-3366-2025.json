@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3366-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2955495"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-10-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013464"
+   ],
+   "texto": "Trocou o índice de combate à violência contra a mulher por um sobre infrações penais, com prioridade a organizações criminosas, para repartir verba do Fundo Nacional de Segurança Pública entre Estados e Distrito Federal. Substituiu a fatia de 5% por um percentual mínimo, sem indicar o número. A lei passa a valer na publicação, e não mais 180 dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "67065bfc0fd8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

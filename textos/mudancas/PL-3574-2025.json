@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3574-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960908"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-06-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126398"
+   ],
+   "texto": "Trocou a criação de um circuito pelo reconhecimento dos pontos e pontões de cultura indígena como Circuito Nacional de Cultura Indígena. Tirou Roraima como porta de entrada, a lista de ministérios de apoio e a previsão de um calendário nacional. Incluiu objetivos como ampliar o financiamento público das ações culturais nas comunidades indígenas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "45abaf471d15",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

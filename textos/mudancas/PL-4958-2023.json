@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4958-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344084"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2024-11-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2483028"
+   ],
+   "texto": "Passou a condicionar as isenções e os benefícios fiscais da zona franca a requisitos como uso sustentável dos recursos biológicos, repartição de benefícios no uso da biodiversidade e contribuição para o equilíbrio climático. Reescreveu a definição de bioeconomia, incluindo justiça, ética, inclusão e conhecimentos tradicionais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c74bc3b5c20a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

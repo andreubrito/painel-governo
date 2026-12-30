@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5041-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017762"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036726"
+   ],
+   "texto": "Limitou a voos domésticos a gratuidade da bagagem de mão, com volume de até 12 kg e item sob o assento; incluiu o despacho sem custo de 1 bagagem de até 23 kg e o fim da cobrança por assento padrão, inclusive em voos internacionais operados no país; proibiu cancelar a volta de quem não embarca na ida, salvo autorização; e permitiu barrar por até 12 meses passageiro com indisciplina gravíssima."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3564d142748c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

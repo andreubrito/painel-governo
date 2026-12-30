@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2874-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-05-14",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/eb9c747e-3db9-4d87-85ba-f960fcf7c8f9"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-10-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/848eb159-8612-40e1-b6ab-8db4053eb8e5"
+   ],
+   "texto": "Tirou a obrigação de atacadistas e varejistas doarem alimentos e a multa para quem descumprisse. Criou uma política contra a perda e o desperdício, o Selo Doador de Alimentos e dedução fiscal para doações, limitada a 5%."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-10-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/848eb159-8612-40e1-b6ab-8db4053eb8e5"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2999669"
+   ],
+   "texto": "Estendeu aos intermediários a regra de só responder civilmente por danos dos alimentos doados em caso de dolo. Definiu que o limite de 5% da dedução por doações é calculado sobre o lucro operacional e tirou a fabricação de ração animal dos destinos previstos para alimentos impróprios ao consumo humano."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ba1a57233205",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

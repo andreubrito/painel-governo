@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-177-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318934"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2900034"
+   ],
+   "texto": "Trocou o mínimo de 513 deputados por um total de 531 a partir da legislatura eleita em 2026. Tirou as punições a quem não participasse do censo, como suspensão do CPF e do título eleitoral, e a garantia de que nenhum Estado perderia representação. Vedou alterar a nova distribuição antes do próximo censo."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2900034"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942386"
+   ],
+   "texto": "Incluiu o congelamento, sem aumento real, da despesa total ligada ao mandato na próxima legislatura, apesar do aumento de deputados, com atualização monetária permitida. Tirou a proibição de usar pesquisas amostrais ou estimativas na distribuição das vagas e a auditoria e a contestação dos dados no Tribunal de Contas da União."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8912e1a60d63",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-327-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-02-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1961871"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399116"
+   ],
+   "texto": "Trocou a criação de uma política nacional de transição energética pelo Programa de Aceleração da Transição Energética (Paten). Criou o Fundo Verde, administrado pelo BNDES, para garantir financiamentos de projetos sustentáveis com créditos de empresas contra a União. Permitiu que empresas com projeto aprovado proponham acordo sobre dívidas com a União."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399116"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-01-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845509"
+   ],
+   "texto": "Incluiu entre as prioridades a energia nuclear, o gás natural no lugar de fontes mais poluentes e os fertilizantes nitrogenados, e hidrelétricas de qualquer porte, antes limitadas a 50 MW. Tornou projetos do Paten elegíveis a recursos do Fundo Nacional sobre Mudança do Clima. Destinou certos recursos do setor elétrico não comprometidos com projetos à redução de tarifas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9189f5274f3a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

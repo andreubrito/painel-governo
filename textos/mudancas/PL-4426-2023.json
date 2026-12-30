@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4426-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2326876"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-10-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342253"
+   ],
+   "texto": "Autorizou telemedicina ou análise documental em perícias médicas. Deixou de limitar o programa de redução de filas a servidores em exercício no INSS ou no Ministério da Previdência Social. Incluiu regras para policiais e bombeiros do Distrito Federal, como a possibilidade de o governo distrital pagar novas indenizações a policiais civis e militares."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f9d5193855e0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PLS-72-2010",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2010-03-23",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c7c5f3da-8aa5-42e4-b2dd-299be513c612"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2012-01-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b14633b1-48b5-4de0-978d-cb4dea693976"
+   ],
+   "texto": "Mudou o critério de tempo para a área atingida por calamidade pública no cálculo do ITR: em vez do período de até um ano antes da publicação do ato, passou a valer a calamidade decretada no ano anterior ao do fato gerador do imposto."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f3be4e73592c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4287-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-09-04",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c818dc00-c1c6-4271-b61a-69d140e0d0e8"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-09-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e3d8f72e-2f17-4a82-bcb4-1e6c77c629c2"
+   ],
+   "texto": "Trocou o prazo de adesão, de 31 de dezembro de 2023 para 90 dias após a regulamentação. Passou a zerar os juros de mora de quem pagar ao menos 50% à vista e o resto em até 48 prestações, no lugar de descontos escalonados e de até 60 parcelas. Limitou a 50% da dívida o uso de créditos de prejuízo fiscal e de base negativa da CSLL."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2023-09-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e3d8f72e-2f17-4a82-bcb4-1e6c77c629c2"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2358148"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3e902bc7e639",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

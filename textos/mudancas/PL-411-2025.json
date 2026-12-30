@@ -1,0 +1,28 @@
+{
+ "chave": "PL-411-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854697"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121965"
+   ],
+   "texto": "Passou a assegurar a participação de povos indígenas e comunidades tradicionais em todas as etapas do programa, com consulta prévia, e a exigir o consentimento deles quando houver acesso a seus conhecimentos. Tirou a execução pelo Centro de Biotecnologia da Amazônia e deixou a coordenação para regulamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6823b86e7cfd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

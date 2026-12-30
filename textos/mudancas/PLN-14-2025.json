@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-14-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-08-29",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/39b931d4-327c-44d8-9f9e-f2ab30b938a6"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-27",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1ea04ece-6f77-4cd3-900c-1f6d6a1674af"
+   ],
+   "sem_tabela": true,
+   "texto": "Reduziu o crédito suplementar para a Previdência e a Assistência Social de R$ 42.228.328.634,00 para R$ 34.328.328.634,00, assim como a emissão de títulos autorizada para pagá-lo. Tirou a permissão de levar saldos desses recursos para orçamentos de anos seguintes."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "725ee3095aa8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

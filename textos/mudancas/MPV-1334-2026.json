@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1334-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-01-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075288"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-05-29",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/89e60f71-44cc-4096-839a-26ea5d058187"
+   ],
+   "texto": "Incluiu o valor do piso, de R$ 5.130,63 mensais para formação em nível médio, e citou os contratados por tempo determinado entre os profissionais do magistério. Obrigou o Ministério da Educação a publicar todo ano a memória de cálculo do reajuste. Autorizou a Secretaria do Patrimônio da União a concluir até 31 de dezembro de 2028 a identificação de terrenos de marinha e marginais de rios federais navegáveis."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ad8d1db71f24",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-77-2026",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-24",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/dac0d0ca-47c7-409c-9099-7e30fe4d5677"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104953"
+   ],
+   "texto": "Restringiu às áreas de livre comércio a ressalva de regras fiscais antes dada a benefícios de 2026 com renúncia prevista no orçamento ou compensada. Incluiu na ressalva o crédito de PIS/Pasep e Cofins na compra de certos materiais, com isenção na venda de resíduos. Tirou a ressalva para despesas com ressarcimento de tributos por desoneração assumida em contrato pelo país."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "46a751054ad7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

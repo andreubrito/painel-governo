@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3070-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942113"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-10-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3028528"
+   ],
+   "texto": "Tirou a exigência de o Disque TEA funcionar sem interrupção, inclusive fins de semana e feriados, e as punições, como advertência e multa, a quem não divulgar o canal. Estendeu o dever de divulgação a quem tem concessão ou autorização do poder público e ampliou de 90 para 180 dias o prazo para regulamentar a lei."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e4206cb4d4fd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

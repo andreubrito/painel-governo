@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1085-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-03-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2242565"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2023-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268202"
+   ],
+   "texto": "Elevou de vinte para cem empregados o porte mínimo para publicar o relatório salarial, agora semestral, e mudou a multa para até 3% da folha, limitada a cem salários mínimos. Na discriminação, a multa passou a dez vezes o salário devido ao empregado, e não ao maior salário pago. Incluiu o trabalho de igual valor e tirou a presunção de discriminação a partir do relatório."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ed63935eceb4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-335-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707256"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2022-05-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2178377"
+   ],
+   "texto": "Incluiu as creches na divulgação da lista de espera por vagas, passou a pedir a lista também por unidade escolar, sempre que possível, e exigiu a divulgação dos critérios usados para montá-la."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2022-05-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2178377"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322182"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9eb860181653",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

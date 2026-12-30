@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-205-2023",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-29",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3be535f0-0747-4761-a97c-203c2e653e35"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2368064"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7a92129a9b1b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

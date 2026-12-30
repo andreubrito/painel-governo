@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1928-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2425928"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-04-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2885198"
+   ],
+   "texto": "Tirou a definição de artista visual, a carteira nacional, a lista de direitos, as diretrizes de políticas públicas, como linha de crédito, e as penalidades, como multa e suspensão do registro. O registro, antes ligado ao Ministério da Cultura ou entidade designada, passou à autoridade competente, e a fiscalização ficou para o regulamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5732a6cf8b6b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

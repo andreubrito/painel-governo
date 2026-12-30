@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3025-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-06-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2286678"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120819"
+   ],
+   "texto": "Criou o Sistema de Rastreabilidade do Ouro, de uso obrigatório, com marcação física e digital pela Casa da Moeda, e uma taxa de R$ 2,00 por guia de transporte e R$ 5,00 por grama de ouro marcado. Passou a exigir que instituições financeiras autorizadas guardem por 10 anos os documentos das alienações de ouro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ba92378e7f00",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

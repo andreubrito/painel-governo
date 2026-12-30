@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-66-2023",
+ "etapas": [
+  {
+   "onde": "no Senado, na Câmara, na volta ao Senado e na volta à Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-28",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fb4adb28-ec24-4466-9aee-a7a78e98e1f7"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958300"
+   ],
+   "texto": "Trocou o limite de 1% da receita para precatórios de Municípios por limites de 1% a 5% para Estados, Distrito Federal e Municípios, conforme a dívida em atraso. Ampliou o parcelamento de dívidas previdenciárias de 240 para até 300 prestações. Passou a corrigir os precatórios pelo IPCA com juros de 2% ao ano, limitados à Selic."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "38c84fead1dc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "chave": "PLN-4-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-04-14",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/60026cc3-42c1-433e-9116-68a0f6064cae"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2023-12-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/da312023-01e7-448f-9e97-559a1b1d30dc"
+   ],
+   "sem_tabela": true,
+   "texto": "Incluiu emendas de comissões da Câmara e do Senado, em montante de ao menos 0,9% da Receita Corrente Líquida de 2022. Mandou que a execução das emendas siga as indicações de beneficiários e a ordem de prioridades dos autores. Prorrogou até 31 de dezembro de 2024 convênios e contratos de repasse da Fundação Nacional de Saúde vencidos ou a vencer em 2023.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5765395b9de1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

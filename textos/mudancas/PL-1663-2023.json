@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1663-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256013"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2933178"
+   ],
+   "texto": "Incluiu o direito de o trabalhador pedir por meio digital o cancelamento da contribuição sindical. O sindicato passa a ter de confirmar o cancelamento em até 10 dias úteis, e a falta de resposta no prazo cancela o desconto automaticamente. Mudou também a lista de dispositivos da Consolidação das Leis do Trabalho que o projeto revoga."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "684218054fab",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

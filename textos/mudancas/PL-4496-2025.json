@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4496-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2995655"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-02-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066748"
+   ],
+   "texto": "Trocou a menção aos festivais Ronco do Bugio e Querência do Bugio por uma referência geral aos festivais dedicados ao ritmo musical."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "921eca0abecb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

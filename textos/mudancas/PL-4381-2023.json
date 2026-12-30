@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4381-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2325670"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-02-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2859168"
+   ],
+   "texto": "Tirou a previsão de um telefone nacional de denúncias, de perícia antropológica e de mutirões nas comunidades, e a presença de mais de um intérprete passou a ser garantida sempre que possível. Listou direitos da vítima indígena, como narrar os fatos sem interrupções e pedir medidas protetivas, e passou a prever a intimação da Funai."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "89dd14d9dba3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

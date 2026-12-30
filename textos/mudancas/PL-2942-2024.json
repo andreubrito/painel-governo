@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2942-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455837"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3095653"
+   ],
+   "texto": "Tornou imediata a monitoração eletrônica do agressor quando houver risco à mulher ou a seus dependentes, pelo juiz ou, em município que não é sede de comarca, pelo delegado. Aumentou a pena de 1/3 até a metade se o descumprimento violar a área de exclusão ou o dispositivo sem autorização judicial. Reservou ao menos 6% dos recursos empenhados do fundo de segurança pública ao combate à violência contra a mulher."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3095653"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5d89f91f-e627-43a5-9e20-ecf92cdecf39"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "090696a99f2e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-29-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-08-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322476"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2024-01-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e67ae2d9-0c0b-4183-832b-4202c1794ad4"
+   ],
+   "sem_tabela": true,
+   "texto": "Elevou a receita e a despesa de R$ 5.543.226.083.801,00 para R$ 5.566.284.810.373,00 e reduziu de R$ 200.274.983.589,00 para R$ 180.402.120.438,00 a parcela que depende de nova aprovação do Congresso. Estendeu das emendas de bancada estadual a todas as coletivas a proteção contra cortes em créditos suplementares, com exceções, e permitiu, a pedido do autor, remanejar emendas para o Novo PAC."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3e87ec3197f5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

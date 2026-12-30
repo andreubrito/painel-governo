@@ -1,0 +1,28 @@
+{
+ "chave": "PL-321-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2233109"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2815025"
+   ],
+   "texto": "Incluiu regras para a audiência de custódia por videoconferência: o juiz avalia o crime, a localidade, a periculosidade do preso e os custos para decidir se será presencial; o preso fica sozinho na sala, podendo ter o advogado presente, com mais de uma câmera ou câmera 360°, e faz exame de corpo de delito antes. Exigiu salas de videoconferência em todos os presídios."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "34dbd93c46de",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

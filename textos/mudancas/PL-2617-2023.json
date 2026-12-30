@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2617-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273738"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2298344"
+   ],
+   "texto": "Passou a priorizar escolas com estudantes em maior vulnerabilidade socioeconômica e limitou as novas matrículas de cada ente na primeira oferta. Fixou o mínimo do fomento anual por aluno em 25% do VAAF-MIN da matrícula em tempo integral. Incluiu mudanças na lei de acesso à internet na rede pública, com prazo até 31 de dezembro de 2026 para aplicar os recursos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e16af76b390b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

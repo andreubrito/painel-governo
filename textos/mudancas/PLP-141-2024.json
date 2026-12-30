@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-141-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2012-04-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=984052"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-09-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471905"
+   ],
+   "texto": "Trocou a retirada dos encargos sociais e das contribuições previdenciárias dos limites de despesa com pessoal pela retirada das subvenções sociais de fomento ao terceiro setor e das contratações de empresas, organizações sociais, cooperativas e outras entidades quando houver prestação de serviços."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5374402db4cb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

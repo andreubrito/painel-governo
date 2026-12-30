@@ -1,0 +1,29 @@
+{
+ "chave": "PL-3-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-01-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2383303"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2404875"
+   ],
+   "texto": "Incluiu mandato de até 3 anos para o administrador judicial, em regra sem recondução, e tetos de 2% a 5% para sua remuneração. Passou a exigir, para aprovar propostas de credores, maioria do valor dos créditos e também do número de credores presentes, com exceções. Reduziu para 10% dos créditos o mínimo para se opor ao plano de falência e incluiu teto de 200 salários-mínimos por credor nos créditos trabalhistas.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4e00c4412eba",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

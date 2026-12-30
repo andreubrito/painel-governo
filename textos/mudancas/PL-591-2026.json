@@ -1,0 +1,42 @@
+{
+ "chave": "PL-591-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3084630"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093987"
+   ],
+   "texto": "Tirou a criação de cargos em comissão e funções comissionadas no Conselho Nacional de Justiça para o novo departamento."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093987"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-05-27",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7dc1353b-eff5-4505-8da5-9fda16da7dff"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cd6c82c7b448",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

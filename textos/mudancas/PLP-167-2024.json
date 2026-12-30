@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-167-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488442"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864251"
+   ],
+   "texto": "Criou o Programa Acredita Exportação, que devolve resíduo tributário a micro e pequenas empresas do Simples Nacional, e deixou o percentual do Reintegra variar de 0,1% a 3% por bem e porte. Suspendeu PIS/Pasep e Cofins sobre serviços ligados à exportação, como transporte e seguro de cargas, para empresas habilitadas. Deu até 90 dias para regularizar débito e permanecer no Simples."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864251"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/48cd59a2-ed74-4da8-8686-133d52195cc1"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "88b3bafc4e3f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

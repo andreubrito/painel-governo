@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-32-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-11-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050478"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2fa95ca4-a7e7-4376-ad0c-c48ac911b8cc"
+   ],
+   "sem_tabela": true,
+   "texto": "Elevou o crédito especial, que era de R$ 500 milhões e ficou em R$ 6 bilhões, trocou o favorecido, do Ministério da Defesa para Operações Oficiais de Crédito, e a fonte dos recursos, de superávit financeiro de 2024 para excesso de arrecadação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bd5a9293a1f8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

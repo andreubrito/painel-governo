@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1164-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-03-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479825"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-05-31",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e1052969-6ae2-4d77-a92c-8e72170f516d"
+   ],
+   "texto": "Incluiu as nutrizes no Benefício Variável Familiar e o adicional bimestral do Auxílio Gás, de 50% do preço médio do botijão. Passou a prever correção dos valores em no máximo 24 meses (antes, no mínimo), sem redução. Fixou limite de desconto de consignado de 45% para aposentados e pensionistas e de 35% para quem recebe o benefício de prestação continuada."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e548c6c84b42",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

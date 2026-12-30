@@ -1,0 +1,29 @@
+{
+ "chave": "PL-4173-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2319365"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-10-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2352395"
+   ],
+   "texto": "Incluiu a tributação dos fundos de investimento no País, com retenção de 15% em maio e novembro como regra geral. Fixou em 15% a alíquota anual sobre rendimentos no exterior e reduziu para 8% a da atualização opcional de bens lá fora. Passou a permitir pagar 8% sobre rendimentos acumulados em certos fundos e a exigir 100 cotistas para a isenção em fundos imobiliários e Fiagro.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f1314251c673",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4476-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328450"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-10-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3010794"
+   ],
+   "texto": "Passou a permitir a emissão só por organização sem fins lucrativos habilitada pelo Ministério do Trabalho, sem exigir registro distribuído. Proibiu o poder público de contratar emissoras para políticas locais, salvo lei específica. Limitou a atuação ao município, as contas ativas a 5 mil e a conversão mensal a 2 salários mínimos por pessoa natural e 40 por empresa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5cb7d9eac9f7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

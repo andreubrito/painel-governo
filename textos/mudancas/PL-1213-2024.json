@@ -1,0 +1,30 @@
+{
+ "chave": "PL-1213-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405618"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-05-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2429176"
+   ],
+   "sem_tabela": true,
+   "texto": "Passou a permitir, com condições, outra atividade profissional a servidores de agências federais e, para policiais rodoviários federais, a acumulação de cargos prevista na Constituição, conforme regulamento. Fixou mandato de 5 anos, sem recondução, para diretores da Agência Nacional de Mineração; quem exercia o primeiro mandato em maio de 2024 mantém 4 anos, renovável uma vez.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b7c3115a7589",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

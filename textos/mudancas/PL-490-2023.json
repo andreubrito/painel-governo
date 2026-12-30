@@ -1,0 +1,28 @@
+{
+ "chave": "PL-490-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235004"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2968818"
+   ],
+   "texto": "Estendeu a centros comerciais e estabelecimentos semelhantes, além das administrações aeroportuárias, o dever de fornecer carros e cadeiras de rodas. Tirou a exigência de dispor de ao menos uma cadeira e deu prazo de cento e vinte dias para a lei entrar em vigor."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c46abe7d727a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

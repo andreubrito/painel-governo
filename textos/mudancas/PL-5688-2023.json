@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5688-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363991"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854683"
+   ],
+   "texto": "Tirou a garantia de que o SUS ofereça o teste genético molecular para identificar o HPV. Passou a listar ações de vacinação, diagnóstico, inclusive testes moleculares, e tratamento, previu acompanhamento clínico aos parceiros de pessoas infectadas e fixou prazo de 90 dias para a lei entrar em vigor."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2025-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854683"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-06-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/66bdd191-3c34-4f3a-b802-0c8adb6cc677"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9f7ae3715d78",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1637-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-03-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1721670"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841813"
+   ],
+   "texto": "Fixou internação mínima de 7 anos nos crimes com violência ou grave ameaça e de 15 anos nos com morte. Criou a liberdade vigiada para quem não exija internação compulsória. Passou a exigir laudo favorável, acompanhamento e fiscalização judicial para liberar, e definiu onde a internação é cumprida."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "17ab3f98922a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4527-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-08-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1790538"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2019-11-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1838096"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fa526cf2eb17",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

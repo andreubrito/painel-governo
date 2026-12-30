@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2641-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-05-07",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ad6c8da0-de3c-4b82-a668-cd8160e5e53c"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-05-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/51822d66-98d2-4480-a6c8-66150d634415"
+   ],
+   "texto": "Limitou as exigências na compra de equipamentos pelo SUS aos de valor ou custo anual de manutenção ou operação acima de um piso da Lei de Licitações; trocou a comprovação antes do contrato por demonstração de capacidade ou plano no edital e comprovação em até 6 meses após a entrega ou instalação; e afastou sanções em casos como força maior."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2023-05-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/51822d66-98d2-4480-a6c8-66150d634415"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944687"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "420c095eae0b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

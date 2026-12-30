@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1221-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2405743"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2024-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2426191"
+   ],
+   "texto": "Trocou a inclusão da Chapada Diamantina na rota nacional do turismo do vinho pela criação de uma rota própria da região, com lista de municípios baianos e apoio dos programas de regionalização do turismo. Incluiu entre os objetivos a capacitação de mão de obra, melhorias no acesso aos pontos turísticos e a busca de financiamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "89738d7e42ec",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

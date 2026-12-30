@@ -1,0 +1,56 @@
+{
+ "chave": "PL-715-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238211"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441760"
+   ],
+   "texto": "Trocou a garantia de manter benefícios sociais em contratos de safra de até 3 meses pela exclusão da remuneração de safra do cálculo da renda familiar, sem esse limite de duração, e mandou registrar esses contratos em campo específico do eSocial, acessível à gestão do Bolsa Família."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2441760"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/483e8507-89a1-4b8c-9cf2-9e1150351dbd"
+   ],
+   "texto": "Tirou a exclusão da remuneração de safra do cálculo da renda familiar. No lugar, manteve no Bolsa Família, pela regra de proteção, as famílias de safristas que superarem o limite de renda, garantiu retorno por até 36 meses a quem tiver o benefício cancelado ao fim desse período e mandou calcular a renda pela média anual."
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/483e8507-89a1-4b8c-9cf2-9e1150351dbd"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133073"
+   ],
+   "texto": "Voltou a excluir a remuneração de safra do cálculo da renda familiar para manter benefícios sociais, sem abranger outros contratos temporários, e tirou a permanência pela regra de proteção, o retorno ao Bolsa Família por até 36 meses e o cálculo pela média anual da renda."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c9f45de75a76",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

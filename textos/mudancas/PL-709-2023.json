@@ -1,0 +1,28 @@
+{
+ "chave": "PL-709-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2238137"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2429584"
+   ],
+   "texto": "Fixou em 8 anos os impedimentos a quem invadir imóvel rural, público ou privado, e incluiu a proibição de licitar, de se inscrever em concurso e de participar da reforma agrária. Alcançou invasões de prédios públicos, deixou de citar imóveis urbanos particulares e vetou recursos públicos a pessoas jurídicas que apoiem invasões."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "51473bc279b2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

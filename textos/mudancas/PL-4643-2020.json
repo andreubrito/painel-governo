@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4643-2020",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2020-09-17",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ef772323-bded-440a-bb8c-05c09fcd7447"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-03-07",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ea5d36de-56a5-4d17-a120-72ad0bd2d6bc"
+   ],
+   "texto": "Trocou a exigência de aceitar cartão de crédito e débito no pedágio pela de aceitar os meios digitais autorizados pela ANTT, sem aumento da tarifa. A regra passou a alcançar concessões federais licitadas após 1º de janeiro de 2025 e, gradualmente, as já em vigor, nas revisões quinquenais após 1º de janeiro de 2026."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-03-07",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ea5d36de-56a5-4d17-a120-72ad0bd2d6bc"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-11-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830347"
+   ],
+   "texto": "Trocou os meios digitais por outros meios além do dinheiro, sem a trava contra acréscimo na tarifa, e fixou 1º de janeiro de 2026 para os contratos em vigor se adequarem. Suspendeu por 12 meses as multas por falta de pagamento no sistema de livre passagem e permitiu usar no veículo dispositivo eletrônico complementar à placa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3f676d0de0ed",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

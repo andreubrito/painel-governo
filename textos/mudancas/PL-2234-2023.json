@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2234-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-04-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1316530"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117619"
+   ],
+   "texto": "Incluiu a destinação de 5% do valor das multas de trânsito ao Fundo Nacional de Segurança Pública, em depósitos mensais. Estendeu a Estados e ao Distrito Federal a regra sobre criar e manter órgão de segurança viária com agentes de trânsito em carreira, que antes tratava de Municípios."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c8c5375a4b71",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

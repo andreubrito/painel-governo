@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3838-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482958"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153862"
+   ],
+   "texto": "Trocou a exigência de que produtos e serviços da União Europeia compensassem de 15% a 50% da pegada de carbono, com multa de 10%, pela permissão de usar o ajuste de carbono nas fronteiras contra medidas unilaterais de país ou bloco que prejudiquem setores brasileiros regulados, após a implementação plena do mercado de emissões."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d4f8d971dcf0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

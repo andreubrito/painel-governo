@@ -1,0 +1,28 @@
+{
+ "chave": "PLS-342-2012",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2012-09-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7fc9e95b-4d5e-4f14-882d-7dd9c385de8e"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2013-07-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/783f132b-b135-46f1-89b4-7316d01c2d60"
+   ],
+   "texto": "Tirou a exigência de que o cartão do SUS informe o grupo sanguíneo, o fator Rh e os medicamentos e substâncias a que o usuário é alérgico. Passou a prever um cartão único de identificação, para uso em todo o país, criado sob coordenação do gestor federal do SUS, conforme regulamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "22ba7865bdac",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

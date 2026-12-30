@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2672-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2016-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1518292"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2920429"
+   ],
+   "texto": "Incluiu o homicídio de profissional da saúde, com reclusão de 12 a 30 anos, como crime hediondo; estendeu a proteção a profissionais da educação em lesão corporal, ameaça, desacato e crimes contra a honra; trocou o aumento de um terço na lesão por pena de 2 a 5 anos; e passou a dobrar a pena do desacato, sem limitar à rede pública de saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b46d08f1e36c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1150-2022",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2022-12-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479811"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2023-05-31",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9954076c-c913-4f2e-bcf7-97b4cd0a10fc"
+   ],
+   "texto": "Trocou o prazo para pedir adesão ao PRA, de regularização ambiental, de 180 dias da convocação para 1 ano da notificação. Garantiu a adesão a quem inscrever o imóvel no CAR até 2023 (acima de 4 módulos fiscais) ou 2025 (até 4 módulos). Dispensou estudo de impacto para suprimir Mata Atlântica em obras lineares, como linhas de transmissão."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9b1c2544354e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
