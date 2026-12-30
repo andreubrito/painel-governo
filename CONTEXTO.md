@@ -481,11 +481,11 @@ O André achou o Hoje da capa "pouco estruturado", pediu "um contorno melhor" e 
 
 ## O que mudou no projeto e o que estava em jogo (30/12/2026)
 
-Pedido do André em 30/12/2026, com o passado incluído, em blocos que ele aprova um a um. O bloco 1 (250 itens) está em `textos/`; faltam 863 projetos e 273 votações.
+Pedido do André em 30/12/2026, com o passado incluído, em blocos que ele aprova um a um. Os blocos 1 e 2 (250 e 591 itens) estão em `textos/`. As votações do passado acabaram; faltam 550 projetos, os mais antigos, que têm fontes maiores.
 
 - **O que mudou no projeto** (ficha, `mudou()` em `site/js/paginas/proposicao.js`): uma linha por etapa (na Câmara, no Senado, na volta à Câmara), com o link das duas versões comparadas. `ferramentas/explica/mudancas.py` acha as versões oficiais e compara artigo por artigo; o Sonnet escreve só sobre o que ficou diferente. Os textos ficam em `textos/mudancas/<chave>.json`, e `ler_mudancas()` em `scripts/montar_site.py` os põe nas mesmas fatias dos resumos. `igual` e `redacao` são do programa ou do redator que não achou efeito; `parte` avisa que mudou mais do que coube, e `sem_tabela`, que os valores do anexo não foram comparados.
 - **O que estava em jogo** (página da votação, listas e ficha do parlamentar): `recortes/em_jogo.py` diz, por regra fixa, o que o sim e o não faziam em todas as votações nominais. **O sentido do voto nunca é escrito por IA.** Nos destaques e emendas, o que o trecho fazia vem de `textos/votacoes/<votação>.json`; sem texto aprovado, fica só a regra. `testes/conferir_em_jogo.py` compara o sentido com o resultado oficial de cada destaque e roda em todo pedido de revisão.
-- **Como fazer o próximo bloco**: `ferramentas/explica/RODADA.md`, com o custo do primeiro. Nenhum bloco começa sem o sim do André.
+- **Como fazer o próximo bloco**: `ferramentas/explica/RODADA.md`, com o custo dos dois primeiros. Nenhum bloco começa sem o sim do André.
 - **Armadilhas da fonte.** A página do Diário Oficial traz vários atos, e o arquivo da medida provisória pode começar por outro. O carimbo “Autenticado Eletronicamente” é de cada folha, não o fim do texto. Uma linha que começa por “art.” minúsculo é a continuação da anterior. Artigo com letra (359-M-A, 7º-D) não é o artigo sem ela.
 
 ## Voto por tema (29/12/2026)

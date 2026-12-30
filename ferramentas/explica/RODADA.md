@@ -9,7 +9,7 @@ O método é o dos resumos (`ferramentas/resumos/RODADA.md`): um programa acha o
 teste automático confere números e nomes contra a fonte; outro Sonnet faz a segunda leitura; quem reprova ganha uma reescrita;
 só vai ao site o que passou nas duas.
 
-## Quanto custa: o bloco 1 (30/12/2026, das 11h18 às 11h44)
+## Quanto custou o bloco 1 (30/12/2026, das 11h18 às 11h44)
 
 - 250 itens (160 projetos e 90 votações), 64 agentes, até 7 ao mesmo tempo, 10,5 milhões de tokens pelo contador deles.
 - Aprovados: 155 projetos e 86 votações. Cinco projetos não tinham mudança a explicar, três votações não tinham fonte que bastasse e
@@ -18,7 +18,16 @@ só vai ao site o que passou nas duas.
   caracteres em `rodada.py`: o bloco 1 rodou com 87 mil em média.
 - Na primeira passada, 42 de 250 reprovaram. Boa parte vinha da fonte, não do redator: texto oficial cortado no meio ou artigo
   errado. Reprovação que se repete com o mesmo motivo é sinal de defeito no `preparar`: corrija ali antes de reescrever.
-- Falta o passado: 863 projetos e 273 votações.
+
+## Quanto custou o bloco 2 (30/12/2026, das 13h35 às 14h02)
+
+- 591 itens (322 projetos e 269 votações), 53 agentes, até 7 ao mesmo tempo, 10,1 milhões de tokens: 7,6 milhões nos projetos e
+  2,5 milhões nas votações. Com lotes de até 175 mil caracteres, o texto saiu por 17 mil tokens, contra 42 mil no bloco 1.
+- Aprovados: 321 projetos (38 só com mudança de redação) e 244 votações. Em 25 votações o texto oficial preparado não era o trecho
+  votado (emenda da outra Casa, subemenda, projeto apensado) e a página mostra só a regra fixa. Um projeto reprovou em todas as leituras.
+- Na primeira passada, 76 de 591 reprovaram; a reescrita resolveu 67, e 8 dos 9 últimos foram corrigidos um a um.
+- Faltam 550 projetos, com 7,5 milhões de caracteres de fonte (média de 14 mil, contra 8 mil no bloco 2): uns 44 lotes e, pela conta
+  de cima, perto de 20 milhões de tokens. É estimativa.
 
 ## O que o programa resolve sem IA
 
@@ -53,7 +62,8 @@ Da raiz do repositório, num ramo próprio a partir da `main` atualizada.
 > 1. Leia `ferramentas/explica/INSTRUCOES.md` inteiro. As regras valem sem exceção.
 > 2. As chaves do lote estão em `dados/explica/lotes/LOTE.txt`, uma por linha. Lote que começa com `m-` é da Parte 1 (o que mudou no
 >    projeto), com a fonte em `dados/explica/mudancas/fontes/<chave>.txt`; lote que começa com `v-` é da Parte 2 (o que estava em
->    jogo), com a fonte em `dados/explica/votacoes/fontes/<id>.txt`. Leia várias fontes de uma vez, em poucos comandos.
+>    jogo), com a fonte em `dados/explica/votacoes/fontes/<id>.txt`. Leia várias fontes de uma vez, em poucos
+>    comandos de até 28 mil caracteres cada um: a saída é cortada em 30 mil.
 > 3. Escreva o texto de cada item lendo a fonte você mesmo: nada de substituição automática nem de modelo de frase. Antes de escrever
 >    "tirou", procure o assunto no que entrou. Antes de escrever "de X para Y", confira o X no `ERA` e o Y no `FICOU`.
 > 4. Grave `dados/explica/rascunhos/LOTE.json`, no formato das instruções, na ordem das chaves.
@@ -68,7 +78,8 @@ Da raiz do repositório, num ramo próprio a partir da `main` atualizada.
 >
 > 1. Leia `ferramentas/explica/INSTRUCOES.md` inteiro, em especial "Os erros que esta parte não pode ter" e "Segunda leitura".
 > 2. Abra `dados/explica/rascunhos/LOTE.json`. Lote `m-` tem a fonte em `dados/explica/mudancas/fontes/<chave>.txt`; lote `v-`, em
->    `dados/explica/votacoes/fontes/<id>.txt`. Leia várias fontes de uma vez, em poucos comandos.
+>    `dados/explica/votacoes/fontes/<id>.txt`. Leia várias fontes de uma vez, em poucos
+>    comandos de até 28 mil caracteres cada um: a saída é cortada em 30 mil.
 > 3. Compare cada frase com a fonte e dê você mesmo o veredito de cada item, com o motivo: não monte os vereditos por script. Nos
 >    projetos, confira se o antes e o depois não estão trocados, se o que "saiu" não reaparece em outro lugar e se uma mudança do
 >    projeto não foi contada como mudança da lei em vigor. Nas votações, confira se o texto descreve só a parte votada e se não diz o

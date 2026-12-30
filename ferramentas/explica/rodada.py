@@ -77,9 +77,8 @@ def fila(tipo):
     return sorted(saida, reverse=True)
 
 
-def lotes(tipo, limite, nome):
-    ja = {k for f in glob.glob(os.path.join(PASTA, "lotes", "*.txt")) for k in open(f, encoding="utf-8").read().split()}
-    alvo = [x for x in fila(tipo) if x[1] not in ja][:limite]
+def _cestos(alvo, tipo):
+    """Divide [(…, id, caracteres)] em lotes que respeitam os dois limites: itens e caracteres de fonte."""
     n = -(-len(alvo) // POR_LOTE[tipo])
     # os maiores primeiro, cada um no lote mais vazio: os agentes terminam juntos
     while alvo:
@@ -87,10 +86,16 @@ def lotes(tipo, limite, nome):
         for x in sorted(alvo, key=lambda x: -x[2]):
             min((c for c in cestos if len(c) < POR_LOTE[tipo]), key=lambda c: sum(y[2] for y in c)).append(x)
         if max(sum(y[2] for y in c) for c in cestos) <= POR_LOTE_CARACTERES or n >= len(alvo):
-            break
+            return cestos
         n += 1
+    return []
+
+
+def lotes(tipo, limite, nome):
+    ja = {k for f in glob.glob(os.path.join(PASTA, "lotes", "*.txt")) for k in open(f, encoding="utf-8").read().split()}
+    alvo = [x for x in fila(tipo) if x[1] not in ja][:limite]
     saida = []
-    for k, c in enumerate(cestos if alvo else [], 1):
+    for k, c in enumerate(_cestos(alvo, tipo), 1):
         lote = f"{tipo[0]}-{nome}-{k:02d}"
         gravar(os.path.join(PASTA, "lotes", lote + ".txt"), "\n".join(x[1] for x in c) + "\n")
         saida.append(lote)
@@ -264,12 +269,13 @@ def refazer():
     rel = ler(os.path.join(PASTA, "relatorio.json"), [])
     for tipo in TIPOS.values():
         ruins = [x for x in rel if x["tipo"] == tipo and x["situacao"].startswith("reprovado") and not x["lote"].startswith("refazer")]
-        for k in range(0, len(ruins), POR_LOTE[tipo]):
+        for c in _cestos([(x, x["id"], len(fonte_de(tipo, x["id"]) or "")) for x in ruins], tipo):
             n = len(glob.glob(os.path.join(PASTA, "lotes", f"refazer-{tipo[0]}-*.txt"))) + 1
             nome = f"refazer-{tipo[0]}-{n:02d}"
-            gravar(os.path.join(PASTA, "lotes", nome + ".txt"), "\n".join(x["id"] for x in ruins[k:k + POR_LOTE[tipo]]) + "\n")
-            gravar(os.path.join(PASTA, "refazer", nome + ".json"), [{"id": x["id"], "anterior": x["texto"], "motivo": "; ".join(x["erros"]) or x["motivo"]} for x in ruins[k:k + POR_LOTE[tipo]]])
-            print(nome, len(ruins[k:k + POR_LOTE[tipo]]))
+            gravar(os.path.join(PASTA, "lotes", nome + ".txt"), "\n".join(i for _, i, _ in c) + "\n")
+            gravar(os.path.join(PASTA, "refazer", nome + ".json"),
+                   [{"id": i, "anterior": x["texto"], "motivo": "; ".join(x["erros"]) or x["motivo"]} for x, i, _ in c])
+            print(nome, len(c), "itens,", sum(t for _, _, t in c), "caracteres")
 
 
 def main():
