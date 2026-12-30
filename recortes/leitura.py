@@ -190,14 +190,16 @@ def prazo_resolvido(fase, situacao):
 
 def sem_repeticao(prazos):
     """A fonte lista o mesmo prazo de sanção duas vezes quando a Câmara aprovou um substitutivo (o projeto e o
-    "Substitutivo-CD"). Fica uma linha por projeto e data: a que está de fato na sanção, se houver."""
+    "Substitutivo-CD"). Fica uma linha por projeto e data: a que está de fato na sanção ou, depois dela, a que já virou lei
+    (a outra segue como "REMETIDA À CÂMARA DOS DEPUTADOS" e deixava o prazo aberto: PL 2331/2022, sancionado em 29/12/2026)."""
     grupos = {}
     for p in prazos:
         grupos.setdefault((p.get("chave") or p.get("identificacao"), (p.get("fim") or "")[:10]), []).append(p)
     saida = []
     for linhas in grupos.values():
         na_sancao = [p for p in linhas if "SANÇÃO" in (p.get("situacao") or "").upper()]
-        saida.append((na_sancao or linhas)[0])
+        com_desfecho = [p for p in linhas if prazo_resolvido(p.get("fase"), p.get("situacao"))]
+        saida.append((na_sancao or com_desfecho or linhas)[0])
     return saida
 
 

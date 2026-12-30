@@ -480,8 +480,10 @@ def main():
         {"chave": "PL-3220-2019", "identificacao": "PL 3220/2019", "fim": "2026-12-10", "situacao": "REMETIDA À CÂMARA DOS DEPUTADOS"},
         {"chave": "PL-3220-2019", "identificacao": "PL 3220/2019 (Substitutivo-CD)", "fim": "2026-12-10", "situacao": "REMETIDA À SANÇÃO"},
         {"chave": "PLP-230-2025", "identificacao": "PLP 230/2025", "fim": "2026-12-07", "situacao": "REMETIDA À SANÇÃO"},
+        {"chave": "PL-2331-2022", "identificacao": "PL 2331/2022", "fim": "2027-01-06", "fase": "Vigente", "situacao": "REMETIDA À CÂMARA DOS DEPUTADOS"},
+        {"chave": "PL-2331-2022", "identificacao": "PL 2331/2022 (Substitutivo-CD)", "fim": "2027-01-06", "fase": "Vigente", "situacao": "TRANSFORMADA EM NORMA JURÍDICA COM VETO PARCIAL"},
     ])
-    if [x["identificacao"] for x in dup] != ["PL 4767/2020", "PL 3220/2019 (Substitutivo-CD)", "PLP 230/2025"]:
+    if [x["identificacao"] for x in dup] != ["PL 4767/2020", "PL 3220/2019 (Substitutivo-CD)", "PLP 230/2025", "PL 2331/2022 (Substitutivo-CD)"]:
         falhas.append(f"prazo repetido: ficou {[x['identificacao'] for x in dup]}")
     for tipo, c, sn, cn, esperado in PROJETOS:
         fase = fase_do_projeto(tipo, c, sn, cn)
