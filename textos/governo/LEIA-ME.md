@@ -15,6 +15,10 @@ fontes não têm. Quem os lê é `tratamento/pastas.py`.
 - `eagendas`: o código do órgão no e-Agendas.
 - `cita`: como as ementas chamam o ministro, em expressão regular sem acento. Diz quem um pedido convoca e a quem uma indicação responde.
 - `desde` e `antes`: para ministério criado depois de 2023, a data e o ministério que cuidava do assunto. Pedido anterior à data conta para o antigo.
+- `site`: o portal do ministério no gov.br, de onde vêm as publicações (`coleta/publicacoes.py`). `funag` é a biblioteca da Fundação Alexandre de
+  Gusmão, usada no lugar do portal do Itamaraty, que não permite leitura automática.
+- `trecho`: para o ministério que ainda usa o portal de outro, a pasta que é dele. A Segurança Pública está em `assuntos/sua-seguranca/` do portal da
+  Justiça (30/12/2026). Quando ganhar portal, troque `site` e apague `trecho`.
 - `outros`: outros nomes por que se procura na busca ("Itamaraty").
 
 Ministério sem linha aqui aparece com o nome oficial, sem orçamento por código, sem temas e com o titular achado pelo nome do órgão. Vale acrescentar a linha.

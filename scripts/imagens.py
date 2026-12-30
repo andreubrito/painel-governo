@@ -1,12 +1,12 @@
-"""Fotos e desenhos dos mapas num segundo projeto da Vercel, servidos pelo mesmo endereço do site.
+"""Fotos, desenhos dos mapas e capas das publicações num segundo projeto da Vercel, servidos pelo mesmo endereço do site.
 
 O plano gratuito aceita 100 MB por envio, e as fotos e os mapas, que quase não mudam, ocupavam 30 dos 97 MB do pacote de cada rotina.
 Eles ficam em outro projeto gratuito, publicado só quando muda o bastante. O navegador não percebe a diferença: pede /recortes/fotos/...
-e /recortes/carta/... ao site, e o que não está no pacote do site a Vercel busca no outro projeto (rewrites do vercel.json; o arquivo que
+/recortes/carta/... e /recortes/capas/... ao site, e o que não está no pacote do site a Vercel busca no outro projeto (rewrites do vercel.json; o arquivo que
 está no pacote vem antes).
 
 Uso: python scripts/imagens.py PASTA [--tirar]
-  PASTA    onde estão fotos/ e carta/: dados/recortes ou .vercel/output/static/recortes
+  PASTA    onde estão fotos/, carta/ e capas/: dados/recortes ou .vercel/output/static/recortes
   --tirar  apaga da PASTA o que já está no ar, igual. O que é novo ou mudou fica: a foto do prefeito que assumiu hoje sai no pacote do site
 
 1. Lê no outro projeto a lista do que está no ar (lista.json: o caminho e o começo do sha1 de cada arquivo).
@@ -31,7 +31,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PROJETO = "prj_FztK2XR0KhNGNQ9IdMdgU0YXfldk"   # o segundo projeto na Vercel (identificador, não é segredo)
-PASTAS = ("fotos", "carta")
+PASTAS = ("fotos", "carta", "capas")
 LIMITE = 3_000_000      # até aqui, o que mudou vai no pacote do site; acima disso, o segundo projeto é publicado de novo
 AMOSTRA = 8
 PRAZO_ENVIO, PRAZO_LISTA = 1200, 180            # segundos: a publicação pode esperar outra terminar, porque a Vercel monta uma por vez

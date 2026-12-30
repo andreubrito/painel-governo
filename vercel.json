@@ -9,7 +9,8 @@
   "git": { "deploymentEnabled": { "main": false } },
   "rewrites": [
     { "source": "/recortes/fotos/:arquivo*", "destination": "https://painel-governo-imagens.vercel.app/recortes/fotos/:arquivo*" },
-    { "source": "/recortes/carta/:arquivo*", "destination": "https://painel-governo-imagens.vercel.app/recortes/carta/:arquivo*" }
+    { "source": "/recortes/carta/:arquivo*", "destination": "https://painel-governo-imagens.vercel.app/recortes/carta/:arquivo*" },
+    { "source": "/recortes/capas/:arquivo*", "destination": "https://painel-governo-imagens.vercel.app/recortes/capas/:arquivo*" }
   ],
   "headers": [
     {
@@ -22,7 +23,7 @@
       ]
     },
     {
-      "source": "/recortes/((?!fotos/camara-|fotos/senado-|carta/).*)",
+      "source": "/recortes/((?!fotos/camara-|fotos/senado-|carta/|capas/).*)",
       "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
     },
     {
@@ -31,6 +32,10 @@
     },
     {
       "source": "/recortes/carta/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "private, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/recortes/capas/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "private, max-age=86400, stale-while-revalidate=604800" }]
     },
     {
