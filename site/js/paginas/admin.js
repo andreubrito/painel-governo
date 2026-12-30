@@ -42,7 +42,7 @@
   function tela(s) {
     falta = s.tarefa || [];
     cx.innerHTML = `<div class="ad-cab"><h1>Admin</h1><p class="ad-quem"><span>${esc(s.email)}</span><button type="button" class="ad-lk" id="adSai">Sair</button></p></div>
-      <section class="ad-q"><h2>Dossiê de reunião</h2><p>Duas páginas de texto e a folha de dados, sobre um parlamentar, um município, um estado ou um ministério. O texto leva cerca de 10 minutos e usa a sua assinatura do Claude.</p>
+      <section class="ad-q"><h2>Dossiê de reunião</h2><p>Quatro páginas, duas de texto e duas de dados, sobre um parlamentar, um município, um estado ou um ministério. O texto leva cerca de 10 minutos e usa a sua assinatura do Claude.</p>
         <form class="ad-form" id="adPede" novalidate><div id="adAlvo"></div>
           <label class="campo"><span>Assunto da reunião, se houver</span><textarea class="inp" name="assunto" maxlength="400" aria-describedby="adPublico"></textarea></label>
           <p class="nota" id="adPublico">Escreva só o que pode ser público: o assunto vai para o Claude e para a busca de notícias.</p>
@@ -169,7 +169,7 @@
   }
   // a folha de dados sai da página /dossie de verdade, aberta fora da vista
   async function folhaDeDados(tipo, id) {
-    const f = document.createElement('iframe'); f.className = 'ad-oculta'; f.tabIndex = -1; f.title = 'Folha de dados'; f.setAttribute('aria-hidden', 'true'); f.src = `/dossie?${tipo}=${encodeURIComponent(id)}`;
+    const f = document.createElement('iframe'); f.className = 'ad-oculta'; f.tabIndex = -1; f.title = 'Folha de dados'; f.setAttribute('aria-hidden', 'true'); f.src = `/dossie?${tipo}=${encodeURIComponent(id)}&junto=1`;
     document.body.append(f);
     try {
       for (let i = 0; i < 300; i++) {
@@ -183,18 +183,16 @@
   }
 
   // ---------- o documento ----------
-  // a maior letra em que o texto cabe em duas páginas A4; se nem na menor couber, quem lê fica sabendo
-  const LETRAS = [13, 12.5, 12, 11.5], PAGINAS = 2 * 1012 - 70;   // a folga é o que se perde quando um parágrafo não se parte entre as páginas
+  // a maior letra em que o texto cabe nas duas páginas dele; se nem na menor couber, quem lê fica sabendo
   async function letraQueCabe(d, secoes, base, css) {
     const f = document.createElement('iframe'); f.className = 'ad-oculta'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.title = 'Medida do texto'; f.setAttribute('sandbox', 'allow-same-origin'); document.body.append(f);
     try {
-      for (const px of LETRAS) {
+      for (const px of D.LETRAS) {
         await new Promise(ok => { f.onload = ok; f.srcdoc = D.monta(secoes, base, { folha: d.folha, css, nome: d.nome, marca: P.CFG.nome, dia: d.dia, px }); });
         await f.contentDocument.fonts.ready;
-        const t = f.contentDocument.querySelector('.t-texto'); t.classList.add('d-sonda');
-        if (t.getBoundingClientRect().height * 718 / t.getBoundingClientRect().width <= PAGINAS) return [px, true];
+        if (D.cabe(f.contentDocument)) return [px, true];
       }
-      return [LETRAS[LETRAS.length - 1], false];
+      return [D.LETRAS[D.LETRAS.length - 1], false];
     } finally { f.remove(); }
   }
   let folhaCss = null;
@@ -213,7 +211,7 @@
     if (d !== atual) return;
     const nums = c.secoes.flatMap(s => s.b.flatMap(b => D.numeros(b.t))).length, arq = D.arquivo(d.nome, d.dia), toque = matchMedia('(pointer:coarse)').matches;
     sec.innerHTML = `<h2>${esc(d.nome)}</h2><p>${num(nums)} números e datas conferidos com ${num(Object.keys(d.fatos).length)} fatos do site e ${d.achados.length === 1 ? '1 notícia' : `${num(d.achados.length)} notícias`}. Levou ${num(Math.max(1, Math.round((Date.parse(d.pronto) - Date.parse(d.quando)) / 6e4)))} min.</p>
-      ${d.fora ? msg(`${d.fora === 1 ? 'Um parágrafo não passou' : `${num(d.fora)} parágrafos não passaram`} na conferência e ${d.fora === 1 ? 'ficou' : 'ficaram'} de fora.`) : ''}${coube ? '' : msg('O texto passa de duas páginas impressas. Corte um pouco em “Editar o texto”.')}
+      ${d.fora ? msg(`${d.fora === 1 ? 'Um parágrafo não passou' : `${num(d.fora)} parágrafos não passaram`} na conferência e ${d.fora === 1 ? 'ficou' : 'ficaram'} de fora.`) : ''}${coube ? '' : msg('O texto passa das duas páginas dele na impressão. Corte um pouco em “Editar o texto”.')}
       <div class="ad-bts" style="margin-top:18px"><button type="button" class="bt bt--pri" id="adImp">Imprimir ou PDF</button><button type="button" class="bt" id="adHtml">Baixar em HTML</button><button type="button" class="bt" id="adEnv" hidden>Enviar</button><button type="button" class="bt" id="adEdita" aria-expanded="false">Editar o texto</button></div>
       <div class="ad-ed" id="adEd" hidden></div><iframe class="ad-doc" id="adDoc" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox" title="Dossiê: ${esc(d.nome)}"></iframe>
       ${c.avisos.length ? `<details class="mais" style="margin-top:18px"><summary class="lnk">Para olhar antes de usar (${num(c.avisos.length)})</summary><ul class="ad-lista" style="margin-top:8px">${c.avisos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}`;

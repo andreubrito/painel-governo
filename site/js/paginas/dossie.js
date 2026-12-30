@@ -1,5 +1,5 @@
-/* Dossiê de uma folha: /dossie?estado=PE, ?municipio=2611606, ?parlamentar=camara-123 ou ?ministerio=saude. É o que a ficha tem de mais útil
-   antes de uma viagem, de uma audiência ou de uma reunião, numa página A4 que se imprime, vira PDF ou sai como um arquivo HTML só. Os números vêm dos mesmos recortes
+/* Dossiê: /dossie?estado=PE, ?municipio=2611606, ?parlamentar=camara-123 ou ?ministerio=saude. É o que a ficha tem de mais útil
+   antes de uma viagem, de uma audiência ou de uma reunião, numa página A4 (duas, no caso das cidades) que se imprime, vira PDF ou sai como um arquivo HTML só. Os números vêm dos mesmos recortes
    e das mesmas contas das fichas: aqui só se escolhe o que cabe.
    A folha se ajusta sozinha (ajusta): a maior letra em que o essencial cabe; se nem na menor couber, saem as últimas linhas dos quadros
    compridos, com o resto somado; sobrando espaço, entram os quadros extras. A tela, o papel e o arquivo mostram a mesma folha.
@@ -398,13 +398,13 @@
   if (tipo) {
     const [ajeita, monta, registro, titulo, procure] = TIPOS[tipo];
     // Brasília é o próprio Distrito Federal: a folha é uma só
-    if (tipo === 'municipio' && P.param(tipo) === T.BRASILIA) location.replace('/dossie?estado=DF');
+    if (tipo === 'municipio' && P.param(tipo) === T.BRASILIA) location.replace('/dossie?estado=DF' + (JUNTO ? '&junto=1' : ''));
     else monta(ajeita(P.param(tipo))).then(mostra).catch(e => P.falha(cx, e, 'o dossiê', { registro, titulo, procure }));
   } else escolha();
 
   function escolha() {
     cx.className = 'fch';
-    cx.innerHTML = `<section class="cab"><div><h1>Dossiê de uma folha</h1><p class="cab__sub">Uma página A4 com o que importa antes de uma viagem, de uma audiência ou de uma reunião, para imprimir, guardar em PDF ou mandar como arquivo. Ele também está nas fichas, no botão Dossiê.</p></div></section>
+    cx.innerHTML = `<section class="cab"><div><h1>Dossiê para imprimir</h1><p class="cab__sub">Uma página A4, ou duas no caso das cidades, com o que importa antes de uma viagem, de uma audiência ou de uma reunião, para imprimir, guardar em PDF ou mandar como arquivo. Ele também está nas fichas, no botão Dossiê.</p></div></section>
       ${Q.fx(Q.q('g', 'Viagem a um estado', 'Quem governa, bancada, prefeituras, emendas por pagar e requisitos do CAUC', `<ul class="d-esc">${Object.entries(P.UFS).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).map(([uf, nome]) => `<li><a class="lnk" href="/dossie?estado=${uf}">${esc(nome)}</a></li>`).join('')}</ul>`),
         Q.q('p', 'Cidade, audiência ou reunião', 'Abra a ficha da cidade, do parlamentar ou do ministério e use o botão Dossiê', ['<a class="bt" href="/municipios">Escolher a cidade</a>', '<a class="bt" href="/congresso/bancadas">Escolher o parlamentar</a>', '<a class="bt" href="/governo">Escolher o ministério</a>'].map((x, i) => `<p style="margin-top:${i ? 12 : 16}px">${x}</p>`).join('')))}`;
   }

@@ -120,10 +120,11 @@ def main():
         if nome not in tokens:
             falhas.append(f"o JavaScript pede o token --{nome}, que não existe em painel.css")
 
-    todos = set(re.findall(r"--([a-z0-9-]+):", css))
-    for arq in outras:   # estas folhas também usam medida e letra do painel, além do que elas próprias definem
+    # estas folhas também usam medida e letra do painel e o que uma define para a outra (as duas do dossiê vão juntas no mesmo arquivo)
+    todos = set(re.findall(r"--([a-z0-9-]+):", css + "".join(a.read_text(encoding="utf-8") for a in outras)))
+    for arq in outras:
         txt = arq.read_text(encoding="utf-8")
-        for nome in sorted(set(re.findall(r"var\(--([a-z0-9-]+)", txt)) - todos - set(re.findall(r"--([a-z0-9-]+):", txt)) - {"k", "px"}):
+        for nome in sorted(set(re.findall(r"var\(--([a-z0-9-]+)", txt)) - todos - {"k", "px"}):
             falhas.append(f"{arq.name} pede o token --{nome}, que não existe em painel.css")
 
     # 3. contraste

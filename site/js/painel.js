@@ -453,8 +453,8 @@
     const b = document.createElement('button');
     b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou&nbsp;</span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
     b.onclick = () => window.print();
-    const d = document.createElement('a');   // o dossiê de uma folha existe para estes quatro
-    if (['estado', 'municipio', 'parlamentar', 'ministerio'].includes(tipo)) { d.className = 'bt'; d.textContent = 'Dossiê'; d.title = 'O principal em uma página A4, para levar à viagem, à audiência ou à reunião'; d.href = `/dossie?${tipo}=${encodeURIComponent(id)}`; }
+    const d = document.createElement('a');   // o dossiê existe para estes quatro
+    if (['estado', 'municipio', 'parlamentar', 'ministerio'].includes(tipo)) { d.className = 'bt'; d.textContent = 'Dossiê'; d.title = `O principal em ${tipo === 'municipio' ? 'duas páginas' : 'uma página'} A4, para levar à viagem, à audiência ou à reunião`; d.href = `/dossie?${tipo}=${encodeURIComponent(id)}`; }
     document.getElementById('acoes').append(...[botaoAcompanhar(tipo, id, rotulo), d.href && d, b].filter(Boolean));
   }
   // o texto do método é o mesmo em várias páginas: fica recolhido, com o caminho para a explicação inteira. No papel ele sai aberto
@@ -688,7 +688,7 @@
     ['/municipios?aba=prefeitos', 'Prefeitos', 'Quem está no cargo e o partido', 'prefeitos|prefeito|prefeita|prefeitas|prefeituras|prefeitura'],
     ['/municipios?aba=repasses', 'Repasses da União', 'O que a União pagou a cada prefeitura', 'repasses da uniao|repasses|repasse|transferencias'],
     ['/municipios?aba=programas', 'Programas federais', 'Bolsa Família, Minha Casa, Mais Médicos e Novo PAC', 'programas federais|programas|bolsa familia|minha casa minha vida|mais medicos|novo pac|pac'],
-    ['/dossie', 'Dossiê de uma folha', 'Estado, cidade, parlamentar ou ministério em uma página A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia|reuniao'],
+    ['/dossie', 'Dossiê', 'Estado, cidade, parlamentar ou ministério em uma ou duas páginas A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia|reuniao'],
     ['/coalizoes', 'Simulador de coalizões', 'Que partidos fazem maioria em 2027', 'coalizoes|coalizao|simulador de coalizoes|simulador|simuladores'],
     ['/comissoes', 'Simulador de comissões e blocos', 'Como as vagas se dividem em 2027', 'comissoes e blocos|simulador de comissoes|simulador|simuladores'],
     ['/dados', 'Saúde dos dados', 'Quando cada fonte foi lida e o que falhou', 'saude dos dados|dados|atualizacao'],
