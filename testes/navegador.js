@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'regioes', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -1544,7 +1544,7 @@ const letraEToque = () => {
     }
     // o estado por região do IBGE: a escolha troca o mapa e a tabela, com a soma das cidades dividida pelos habitantes da região; vale para as
     // outras abas, fica na URL, e clicar numa região mostra só as cidades dela
-    for (const w of so('regioes', [390, 1280])) {
+    for (const w of so('municipios', [390, 1280])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra, acceptDownloads: true });
       const pg = await ctx.newPage(), L = `${w === 390 ? ' ' : ''}${w} regiões:`, falhas = [];
       pg.on('pageerror', e => falhas.push(e.message));
