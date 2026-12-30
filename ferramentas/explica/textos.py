@@ -49,11 +49,15 @@ def texto(url):
 # Carimbos, cabeçalhos e rodapés que a Câmara e o Senado põem em cada página e que não são do texto.
 _LIXO = re.compile(
     r"^\s*(?:\*[A-Z]{2}\d{6,}\*?.*|Apresenta[çc][ãa]o: .*|.*=>\s*(?:PL|PLP|PEC|MPV|PDL|PLN|PRC|PLV).*|(?:C[ÂA]MARA DOS DEPUTADOS|SENADO FEDERAL|CONGRESSO NACIONAL)|"
-    r"Gabinete d.*|LexEdit|\d{1,4}|\d{7,8}|Data do Documento: ?\d.*|P[áa]gina \d+.*|Para verificar a? ?assinatura.*|Assinado (?:eletronicamente|por chancela).*|Avulso d[oa] .*|"
+    r"(?:\d+ )?Autenticado Eletronicamente, ap[óo]s confer[êe]ncia.*|.*aspose-convert\S*\.tmp.*|\w*\.tmp|Gabinete d.*|LexEdit|\d{1,4}|\d{7,8}|Data do Documento: ?\d.*|P[áa]gina \d+.*|Para verificar a? ?assinatura.*|Assinado (?:eletronicamente|por chancela).*|Avulso d[oa] .*|"
     r"\(?[A-Z]{2,5} ?n\.? ?\d+(?:/\d{4})?\)?|Infoleg.*|.*infoleg-autenticidade.*|.*sdleg-getter.*|.*prop_mostrarintegra.*|.*CodArquivoTeor.*|"
     r"Barcode.*|SF[/ ]?\d{5}\.\d{5}-\d{2}.*|.*Pra[çc]a dos Tr[êe]s Poderes.*|Tel(?:efone|s?)?[.:].*|e-?mail:.*)\s*$", re.I)
-_FIM = re.compile(r"\n\s*(?:JUSTIFICA(?:[ÇC][ÃA]O|TIVAS?)|EXPOSI[ÇC][ÃA]O DE MOTIVOS|LEGISLA[ÇC][ÃA]O CITADA|Sala d(?:as?|e) (?:Sess|Comiss|Reuni)[^\n]*|"
-                  r"C[ÂA]MARA DOS DEPUTADOS, (?:em )?\d|Senado Federal, em \d|Congresso Nacional, em \d|Bras[íi]lia, (?:\d|na data d))", re.I)
+# O título que encerra a parte normativa vem sozinho na linha e com inicial maiúscula: "justificativa", no meio de um artigo que
+# quebrou de linha, não encerra nada.
+_FIM = re.compile(r"\n\s*(?:(?-i:JUSTIFICA[ÇCT][^\n]{0,40}|Justifica(?:ção|cao|tivas?)[ \t]*[:.]?[ \t]*|EXPOSI[ÇC][ÃA]O DE MOTIVOS[^\n]{0,40}|Exposição de [Mm]otivos[ \t]*|"
+                  r"LEGISLA[ÇC][ÃA]O CITADA[^\n]{0,40}|Legislação [Cc]itada[ \t]*)(?=\n|$)|Sala d(?:as?|e) (?:Sess|Comiss|Reuni)[^\n]*|"
+                  r"C[ÂA]MARA DOS DEPUTADOS, (?:em )?\d|(?-i:C[ÂA]MARA DOS DEPUTADOS), ?(?:em |na data d|de |\d)|Senado Federal, em \d|Congresso Nacional, em \d|"
+                  r"Bras[íi]lia, ?(?:\d|na data d|de +de |\s*(?-i:EXM|EMI?|aspose|PL-CR[ÉE]D)\b|\s*$)|(?-i:EXM|EMI?) n[ºo°] ?\d+/\d{4})", re.I)
 _INICIO = re.compile(r"(?i)(?:o congresso nacional|a c[âa]mara dos deputados|o senado federal)\s+(?:decreta|resolve|promulga)\s*:?|"
                      r"(?:com for[çc]a de lei|adota a seguinte medida provis[óo]ria)[^\n]*:?|promulgam a seguinte emenda[^\n]*:?")
 
@@ -77,14 +81,26 @@ def parte_normativa(txt):
             break
     corpo = txt[m.end():] if m else txt
     if not m:
-        a = re.search(r"(?:^|\n)\s*Art(?:igo)?\.? ?(?:1(?!\d)|[úu]nico)", corpo, re.I)
+        a = re.search(r"(?:^|\n)\s*(?-i:A(?:rt(?:igo)?|RT(?:IGO)?))\.? ?(?:1(?!\d)|[úu]nico)", corpo, re.I)
         corpo = corpo[a.start():] if a else corpo
     f = _FIM.search(corpo)
     return (corpo[:f.start()] if f else corpo).strip()
 
 
+def valores_do_anexo(txt):
+    """Os números das tabelas do anexo, que nem sempre vêm antes da assinatura: servem só para saber se a tabela mudou."""
+    txt = limpar(txt)
+    a = re.search(r"\n\s*ANEXO\b", txt)
+    if not a:
+        return None
+    corpo = txt[a.start():]
+    f = re.search(r"\n\s*(?:JUSTIFICA[ÇCT]|EXPOSI[ÇC][ÃA]O DE MOTIVOS|LEGISLA[ÇC][ÃA]O CITADA|(?:EXM|EMI?) n[ºo°])", corpo)
+    return sorted(re.findall(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+", corpo[:f.start()] if f else corpo))
+
+
 # ------------------------------------------------------------------ artigos
-_ART = re.compile(r'(?:^|\n)\s*(?P<asp>"?)\s*(?P<art>Art(?:igo)?\.? ?(?P<n>\d[\d.]*(?:-[A-Z]{1,2})*|[úu]nico)[º°oª]?(?:-[A-Z]{1,2}\b)?)', re.I)
+# Só com inicial maiúscula: "art. 2º desta Lei" no começo da linha é citação que quebrou de linha, não artigo
+_ART = re.compile(r'(?:^|\n)\s*(?P<asp>"?)\s*(?P<art>(?-i:A(?:rt(?:igo)?|RT(?:IGO)?))\.? ?(?P<n>\d[\d.]*(?:-[A-Z]{1,2})*|[úu]nico)[º°oª]?(?:-[A-Z]{1,2}\b)?)', re.I)
 _UNID = re.compile(r'\n\s*(?="?(?:§ ?\d+|Par[áa]grafo [úu]nico|[IVXLC]{1,7}(?:-[A-Z])? ?[-–—]|[a-z]\) |ANEXO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|T[ÍI]TULO))')
 
 

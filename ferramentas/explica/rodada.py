@@ -28,7 +28,7 @@ TIPOS = {"m": "mudancas", "v": "votacoes"}
 SAIDA = {t: os.path.join(RAIZ, "textos", t) for t in TIPOS.values()}
 SEM = "sem-texto.json"
 LIMITES = {"texto": (3, 450), "titulo": (1, 80), "trecho": (1, 260), "contexto": (2, 300)}
-POR_LOTE, POR_LOTE_CARACTERES = {"mudancas": 14, "votacoes": 25}, 90000     # um agente lê a fonte inteira de cada item: o lote para no que chegar primeiro
+POR_LOTE, POR_LOTE_CARACTERES = {"mudancas": 28, "votacoes": 45}, 175000     # o lote para no que chegar primeiro; cada agente gasta uns 120 mil tokens só para começar, e lote pequeno sai caro
 _PASSADO = re.compile(r"^(?:[A-ZÀ-Ý][\wÀ-ÿ]*(?:ou|eu|iu|uiu|ôs|ez|oi|ve|is)|Pôs|Deu|Fez)\b")
 _VEDADAS = {"texto": r"\b(?:o relator|a relatora|o texto|a vers[ãa]o|o substitutivo|art\.|artigo \d|inciso [IVX]|§)",
             "titulo": r"\b(?:destaque|trecho|art\.|inciso|emendas? (?:n[º°o.]|de plen|do relator|do senado|da c[âa]mara|aglutinativa))|§",
@@ -202,6 +202,8 @@ def montar():
         for i, lote in novo.items():
             if tipo_do_lote(lote) != tipo or i not in regs:
                 continue
+            if tipo == "mudancas" and not any(e.get("n") for e in regs[i].get("etapas") or []):
+                continue      # a comparação de agora não acha mudança a contar: quem diz isso é a regra, em sem_ia()
             r, reg, s = rasc[(lote, i)], regs[i], segunda.get((lote, i)) or {}
             erros, veredito = conferir_item(tipo, r), s.get("veredito") or "pendente"
             sit = ("reprovado no teste" if erros else "sem base" if tipo == "votacoes" and r.get("trecho") is None else
@@ -220,6 +222,8 @@ def montar():
                 dadas, etapas = {e["n"]: e for e in r["etapas"]}, []
                 for e in reg["etapas"]:
                     x = {"onde": e["onde"], "de": e["de"], "para": e["para"]}
+                    if e.get("sem_tabela"):
+                        x["sem_tabela"] = True
                     t = dadas.get(e.get("n")) or {}
                     etapas.append(x | ({"texto": t["texto"].strip()} | ({"parte": True} if e.get("cortou") else {}) if t.get("texto")
                                        else {"igual": True} if e["tipo"] == "igual" else {"redacao": True}))
@@ -251,7 +255,7 @@ def sem_ia(regs, hoje):
         es = reg.get("etapas") or []
         if es and all(e["tipo"] == "igual" for e in es) and not os.path.exists(os.path.join(SAIDA["mudancas"], i + ".json")):
             gravar(os.path.join(SAIDA["mudancas"], i + ".json"), json.dumps(
-                {"chave": i, "etapas": [{"onde": e["onde"], "de": e["de"], "para": e["para"], "igual": True} for e in es], "fonte_lida_em": reg.get("lido_em"),
+                {"chave": i, "etapas": [{"onde": e["onde"], "de": e["de"], "para": e["para"], "igual": True} | ({"sem_tabela": True} if e.get("sem_tabela") else {}) for e in es], "fonte_lida_em": reg.get("lido_em"),
                  "escrito_em": hoje, "feito_por": "regra: a comparação não achou diferença", "assinatura": assinatura("mudancas", reg),
                  "conferencia": {"comparacao": "por programa, sem IA"}}, ensure_ascii=False, indent=1) + "\n")
 

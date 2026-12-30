@@ -24,7 +24,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, RAIZ)
 from coleta.http import em_paralelo  # noqa: E402
 from ferramentas.explica.textos import (PASTA, comparar, gravar, ler, parte_normativa, so_formula, tamanho,  # noqa: E402
-                                        texto)
+                                        texto, valores_do_anexo)
 from ferramentas.resumos.preparar import (BRASILIA, camara, candidatos, data_br, legivel, recortar, senado,  # noqa: E402
                                           so_emendas)
 
@@ -32,7 +32,7 @@ from ferramentas.resumos.preparar import (BRASILIA, camara, candidatos, data_br,
 TIPOS = {"PL", "PLP", "PEC", "MPV", "PDL", "PRS", "PRC", "PLS", "PLN", "PLC", "PDC", "SCD", "PRN"}
 NO_CONGRESSO = {"MPV", "PLN", "PRN"}
 SO_UMA_CASA = {"PRC": "Câmara", "PRS": "Senado"}
-MAXIMO = 20000          # caracteres da fonte de uma etapa; acima disso, todos os trechos são encurtados por igual e a fonte avisa
+MAXIMO = 45000          # caracteres da fonte de uma etapa; acima disso, todos os trechos são encurtados por igual e a fonte avisa
 
 
 def com_resumo():
@@ -49,11 +49,28 @@ def baixar(chave):
     gravar(os.path.join(PASTA, "api", chave + ".json"), {"cam": cam, "sen": sen, "lido_em": dt.datetime.now(BRASILIA).date().isoformat()})
 
 
-def _abre(c):
+_ATO = r"(?-i:MEDIDA PROVIS[ÓO]RIA|LEI COMPLEMENTAR|LEI|DECRETO|EMENDA CONSTITUCIONAL|DESPACHOS?|PORTARIA|RESOLU[ÇC][ÃA]O)"
+
+
+def _so_o_ato(t, chave):
+    """A página do Diário Oficial traz vários atos: da medida provisória, fica só o trecho com o número dela."""
+    tipo, num, _ = chave.split("-")
+    if tipo != "MPV" or len(re.findall(r"(?:^|\n)\s*MEDIDA PROVIS[ÓO]RIA N", t)) < 2 and "IMPRENSA NACIONAL" not in t.upper():
+        return t
+    n = r"\.?".join([num[:-3], num[-3:]]) if len(num) > 3 else num
+    m = re.search(rf"(?:^|\n)\s*MEDIDA PROVIS[ÓO]RIA N[ºo°.]*\s*{n}\b", t)
+    if not m:
+        return t
+    fim = re.search(rf"\n\s*{_ATO}\s+N[ºo°.]+\s*[\d.]+,", t[m.end():])
+    return t[m.start():m.end() + fim.start()] if fim else t[m.start():]
+
+
+def _abre(c, chave):
     """O texto de uma versão, só a parte normativa; vazio se o documento não serve (ofício, digitalização, outro ato)."""
     t = texto(c["url"])
     if not t:
         return ""
+    t = _so_o_ato(t, chave)
     if c.get("recorte"):
         t = recortar(t, c["recorte"])
     if not t or not (legivel(t, 8) if c.get("recorte") == "emendas" else legivel(t)):
@@ -85,7 +102,7 @@ def etapas(chave, api):
     if volta_ao_senado(api):
         v0 |= {"desc": "substitutivo da Câmara", "casa": "Câmara"}
         primeira = "Câmara"
-    v0["txt"] = _abre(v0)
+    v0["txt"] = _abre(v0, chave)
     if not v0["txt"]:
         return None      # sem o texto inicial legível não há o que comparar
     if tipo in NO_CONGRESSO:
@@ -114,7 +131,7 @@ def etapas(chave, api):
             continue
         achou = None
         for x in sorted(firmes or xs, key=lambda x: (x["nivel"] == 5, x["data"], x["nivel"], x["pref"]), reverse=True)[:5]:
-            t = _abre(x)
+            t = _abre(x, chave)
             if t and not (x.get("recorte") != "emendas" and so_emendas(t)):
                 achou = dict(x, txt=t)
                 break
@@ -204,12 +221,20 @@ def preparar(chave):
             tam = tamanho(r)
             e |= {"tam": tam, "iguais": r["iguais"], "novos": len(r["novos"]), "tirados": len(r["tirados"]), "mudados": len(r["mudados"]),
                   "antes": r["n_antes"], "depois": r["n_depois"]}
+            # o anexo costuma vir depois da assinatura, fora da comparação dos artigos: se os números dele não batem, a página avisa
+            va, vb = (valores_do_anexo(_so_o_ato(texto(x["url"]), chave)) for x in (a, b))
+            mesma = va is not None and va == vb
+            if not mesma and (va or vb) and not ((va is None or vb is None) and "\nANEXO" in a["txt"] + b["txt"]):
+                e["sem_tabela"] = True
             if not tam or so_formula(r):
                 if nova:
                     reg["etapas"].append(e | {"tipo": "igual"})
                 continue      # as duas Casas já passaram e o texto final é o mesmo: não há etapa a contar
             e["tipo"] = "mudou"
             corpo, cortou = fonte_da_etapa(r)
+            if mesma or e.get("sem_tabela"):
+                corpo = ("TABELAS DO ANEXO: os números são os mesmos nas duas versões; se um anexo aparece abaixo como SAIU ou ENTROU, foi só mudança de lugar no documento.\n"
+                         if mesma else "TABELAS DO ANEXO: fora desta comparação; não diga que mudaram nem que ficaram iguais.\n") + corpo
         e["n"] = len(partes) + 1
         e["cortou"] = cortou
         reg["etapas"].append(e)

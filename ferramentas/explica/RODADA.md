@@ -2,12 +2,23 @@
 
 Pedido e aprovado pelo André em 30/12/2026, com o passado incluído, no Sonnet, dentro da assinatura dele e sem API. O passado
 vai em blocos: o Claude diz o tamanho do bloco, espera o sim dele, e ele mede o uso da janela de 5 horas antes e depois.
-**Nenhum bloco começa sem o sim, e nenhuma outra conversa pode estar gerando texto durante a medição.** Depois do passado, a
-rodada pega só o que ganhou texto novo ou foi votado na semana.
+**Nenhum bloco começa sem o sim.** O percentual que ele lê soma os outros trabalhos do momento; por isso a conta de tokens só do
+bloco vai junto. Depois do passado, a rodada pega só o que ganhou texto novo ou foi votado na semana.
 
 O método é o dos resumos (`ferramentas/resumos/RODADA.md`): um programa acha os textos oficiais e compara; o Sonnet escreve; o
 teste automático confere números e nomes contra a fonte; outro Sonnet faz a segunda leitura; quem reprova ganha uma reescrita;
 só vai ao site o que passou nas duas.
+
+## Quanto custa: o bloco 1 (30/12/2026, das 11h18 às 11h44)
+
+- 250 itens (160 projetos e 90 votações), 64 agentes, até 7 ao mesmo tempo, 10,5 milhões de tokens pelo contador deles.
+- Aprovados: 155 projetos e 86 votações. Cinco projetos não tinham mudança a explicar, três votações não tinham fonte que bastasse e
+  uma foi reprovada duas vezes: nessas quatro, a página mostra só a regra fixa.
+- Cada agente gasta uns 120 mil tokens só para começar, e mais 0,45 token por caractere de fonte. Daí o lote de até 175 mil
+  caracteres em `rodada.py`: o bloco 1 rodou com 87 mil em média.
+- Na primeira passada, 42 de 250 reprovaram. Boa parte vinha da fonte, não do redator: texto oficial cortado no meio ou artigo
+  errado. Reprovação que se repete com o mesmo motivo é sinal de defeito no `preparar`: corrija ali antes de reescrever.
+- Falta o passado: 863 projetos e 273 votações.
 
 ## O que o programa resolve sem IA
 

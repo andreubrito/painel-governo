@@ -29,7 +29,8 @@ Se tudo o que mudou na etapa for redação, sem efeito nenhum, escreva `"so_reda
 1. **A comparação é entre duas versões do projeto, não entre o projeto e a lei em vigor.** `[SAIU] Art. 5º Fica revogado o art. 10` quer dizer que o projeto deixou de revogar o art. 10, não que alguma coisa foi revogada. Um artigo de lei que saiu do projeto é uma mudança que o projeto deixou de fazer na lei: a lei continua como estava.
 2. `(...)` marca o que a versão não transcreveu. Um inciso que aparece como `(...)` não foi tirado.
 3. O que saiu de um lugar pode ter entrado em outro. Antes de escrever "tirou", procure o assunto nos `[ENTROU]` e nos `FICOU`. Se só mudou de lugar, não é mudança.
-4. Quando a fonte avisa que a comparação é maior do que o mostrado, ou traz `[trecho cortado]`, não escreva "só", "apenas", "todos" nem "nada mais", e não afirme nada sobre o que ficou depois do corte. Não anuncie o corte: a tela avisa.
+4. Quando a fonte avisa que a comparação é maior do que o mostrado, ou traz `[trecho cortado]`, não escreva "só", "apenas", "todos" nem "nada mais", e não afirme nada sobre o que ficou depois do corte. Não anuncie o corte: a tela avisa. Na linha `TABELAS DO ANEXO`, a fonte diz se os números das tabelas são os mesmos; quando elas estão fora da comparação, a tela avisa e o texto não fala delas.
+   Num projeto longo, leia a fonte inteira antes de escrever e comece pela mudança de maior peso para quem vai cumprir a lei: quem passa a ser alcançado, idade, valor, prazo, pena, obrigação nova ou retirada.
 5. `EMENDAS QUE A COMISSÃO APROVOU`: conte o que as emendas mandam fazer no texto inicial ("Suprima-se o art. 3º" sem o texto do artigo na fonte não basta para dizer o que saiu).
 
 ## Parte 2: o que estava em jogo na votação

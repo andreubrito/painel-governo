@@ -59,15 +59,22 @@ def _metadados(chave):
 
 
 # ------------------------------------------------------------------ o que foi votado
-_ARTS = re.compile(r"\bart(?:igo)?s?\b\.?,?\s*(\d[\d.]*(?:\s?[º°o]\b)?(?:-?[A-Z]{1,2}\b)?(?:(?:\s*,\s*|\s+e\s+)\d[\d.]*(?:\s?[º°o]\b)?(?:-?[A-Z]{1,2}\b)?)*)", re.I)
+# 5, 5º, 156-A, 30A, 3°-F e 359-M-A
+_NUM = r"\d[\d.]*(?:\s?[ºo]\b|°)?(?:(?:\s?-)?[A-Z]{1,2}\b)?(?:-[A-Z]{1,2}\b)*"
+_ARTS = re.compile(rf"\bart(?:igo)?s?\b\.?,?\s*({_NUM}(?:(?:\s*,\s*|\s+e\s+){_NUM})*)", re.I)
 _CAPITULO = re.compile(r"\bcap[íi]tulo\s+([IVXLC]+|\d+)\b", re.I)
 _LEIS = re.compile(r"(?:lei(?: complementar)?|decreto(?:-lei)?|mp|medida provis[óo]ria|constitui[çc][ãa]o)[^\d]{0,14}(\d{1,3}(?:\.\d{3})+|\d{3,5})", re.I)
 
 
 def _n(x):
-    """'156-A', '30A' e '5º' na mesma forma: 156-a, 30-a, 5."""
-    m = re.match(r"\s*(\d[\d.]*)\s?[º°ª]?(?:o\b)?\s?-?\s?([A-Za-z]{1,2})?\b", x)
-    return (m[1].replace(".", "") + ("-" + m[2].lower() if m[2] and m[2] not in ("o", "a", "e") else "")) if m else x.lower()
+    """'156-A', '30A', '5º' e '359 -M-A' na mesma forma: 156-a, 30-a, 5, 359-m-a."""
+    m = re.match(r"\s*(\d[\d.]*)\s?[º°ª]?(?:o\b)?((?:\s?-?\s?[A-Za-z]{1,2}\b)*)", x)
+    if not m:
+        return x.lower()
+    letras = [y for y in re.findall(r"[A-Za-z]{1,2}", m[2])]
+    if len(letras) == 1 and letras[0] in ("o", "a", "e"):
+        letras = []
+    return "-".join([m[1].replace(".", "")] + [y.lower() for y in letras])
 
 
 def citados(frase):
@@ -80,7 +87,7 @@ def citados(frase):
 
 
 def _rot(x):
-    m = re.search(r"\d[\d.]*[º°oª]?(?:-?[A-Z]{1,2}\b)?", x or "")
+    m = re.search(r"\d[\d.]*[º°oª]?(?:-?[A-Z]{1,2}\b)*", x or "")
     return _n(m[0]) if m else ("unico" if x else None)
 
 
@@ -95,9 +102,12 @@ def acha_trecho(corpo, q):
     asp = [chave_txt(a) for a in q["aspas"]]
     tem = lambda x: any(a and a in chave_txt(" ".join(x["unid"])) for a in asp)
     dentro = [x for x in A if x["dentro"] and _rot(x["rot"]) in q["arts"] and _rot(x["dentro"]) in q["arts"] and _rot(x["rot"]) != _rot(x["dentro"])]
+    letra = [a for a in q["arts"] if "-" in a]      # "art. 7º-D": é ele que se vota, e não o art. 3º citado junto
+    if letra:
+        dentro = [x for x in dentro if _rot(x["rot"]) in letra]
     if dentro:
         return 3, dentro
-    um = [x for x in A if _rot(x["rot"]) in q["arts"]]
+    um = [x for x in A if _rot(x["rot"]) in (letra or q["arts"])]
     if asp and any(tem(x) for x in um or A):
         return 3, [x for x in um or A if tem(x)][:2]
     if not um:
@@ -266,7 +276,7 @@ def _emenda(v, chave, frase):
         t = limpar(texto(u)) if u else ""
         if not t or not legivel(t, 5):
             continue
-        j = re.search(r"\n\s*JUSTIFICA(?:[ÇC][ÃA]O|TIVA)", t, re.I)
+        j = re.search(r"\n\s*(?:JUSTIFICA(?:[ÇC][ÃA]O|TIVA)|Justifica(?:ção|tiva)[ \t]*[:.]?[ \t]*(?=\n))", t)
         corpo, just = (t[:j.start()], t[j.end():]) if j else (t, "")
         cortou = len(corpo) > MAXIMO
         return {"trecho": corpo[:MAXIMO].strip() + (" [trecho cortado]" if cortou else ""), "justifica": re.sub(r"\s+", " ", just[:1500]).strip(),
