@@ -1,4 +1,4 @@
-"""Coletor das notícias das agências oficiais: Agência Câmara, Agência Senado, Agência Gov e Agência Brasil.
+"""Coletor das notícias das agências oficiais: Agência Câmara, Agência Senado, Agência Gov, Agência Brasil e, sobre o Supremo, a Advocacia-Geral da União.
 
 Serviços (testados em 29/12/2026; todos permitem a leitura no robots.txt):
   www.camara.leg.br/noticias/ultimas?pagina=N               lista da Agência Câmara, 10 por página, com título, hora e tema
@@ -7,6 +7,7 @@ Serviços (testados em 29/12/2026; todos permitem a leitura no robots.txt):
   www12.senado.leg.br/noticias/materias/{data}/{titulo}     a notícia, com as proposições e as etiquetas que a agência dá, senador inclusive
   agenciagov.ebc.com.br/RSS                                 as 15 mais novas da Agência Gov; a página de cada uma diz de que ministério veio ("Via MEC")
   agenciabrasil.ebc.com.br/rss/{editoria}/feed.xml          as 10 mais novas de cada editoria da Agência Brasil, com o texto
+  www.gov.br/agu/pt-br/search_rss?SearchableText=STF        as 15 notícias mais novas da Advocacia-Geral da União que citam o Supremo (testado em 30/12/2026)
 A página de notícias de cada deputado (/deputados/{id}/todas-noticias) fica fechada a robô no robots.txt da Câmara: não é usada.
 
 Cada canal guarda poucas notícias, e a lista anda: por isso a coleta acumula. A cada execução lê o que saiu desde a última e, no tempo que
@@ -36,9 +37,10 @@ PAGINA = {"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q
 CAMARA, SENADO = "https://www.camara.leg.br", "https://www12.senado.leg.br"
 GOV = "https://agenciagov.ebc.com.br/RSS"
 BRASIL = "https://agenciabrasil.ebc.com.br/rss/{}/feed.xml"
+AGU = "https://www.gov.br/agu/pt-br/search_rss?SearchableText=STF&portal_type=collective.nitf.content&sort_on=Date&sort_order=reverse"
 EDITORIAS = ("politica", "economia", "justica", "geral", "saude", "educacao", "direitos-humanos", "ultimasnoticias")
 PAUSA_BRASIL = 10         # segundos entre um pedido e outro, como pede o robots.txt da Agência Brasil
-VEICULOS = {"camara": "Agência Câmara", "senado": "Agência Senado", "gov": "Agência Gov", "brasil": "Agência Brasil"}
+VEICULOS = {"camara": "Agência Câmara", "senado": "Agência Senado", "gov": "Agência Gov", "brasil": "Agência Brasil", "agu": "Advocacia-Geral da União"}
 POR_PAGINA = {"camara": 10, "senado": 25}
 UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
 
@@ -49,6 +51,10 @@ _TIPOS = (("projeto de lei complementar", "PLP"), ("projeto de lei do congresso 
           ("proposta de emenda à constituição", "PEC"), ("proposta de emenda constitucional", "PEC"), ("medida provisória", "MPV"), ("projeto de decreto legislativo", "PDL"),
           ("plp", "PLP"), ("pln", "PLN"), ("pl", "PL"), ("pec", "PEC"), ("mpv", "MPV"), ("mp", "MPV"), ("pdl", "PDL"), ("prs", "PRS"), ("veto", "VET"), ("vet", "VET"))
 _PROPOSICAO = re.compile(r"\b(" + "|".join(t for t, _ in _TIPOS) + r")\s*(?:\([A-Z]+\)\s*)?(?:n[ºo°.]*\s*)?(\d{1,3}(?:\.\d{3})+|\d{1,5})\s*(?:/|,? de )\s*(\d{4}|\d{2})\b", re.I)
+# as normas que uma notícia cita: "Lei Complementar (LC) nº 214/2025", "Emenda Constitucional nº 141, de 5 de agosto de 2026"
+_LEI = re.compile(r"\b(Lei Complementar|Lei|Emenda Constitucional|LC|EC)\s*(?:\([A-Z]+\)\s*)?n?[ºo°.]*\s*(\d{1,3}(?:\.\d{3})+|\d{2,5})\s*(?:/|,? de (?:\d{1,2}º? de [a-zç]+ de )?)(\d{4})\b")
+_LEIS = {"LC": "Lei Complementar", "EC": "Emenda Constitucional"}
+_SUPREMO = re.compile(r"\b(?:STF|Supremo)\b")
 # "ex-ministro da Saúde" fala por si, e não pelo ministério
 _MINISTERIO = re.compile(r"(?<![Ee]x-)(?<![Ee]x )\b((?:[Mm]inist(?:ério|ro|ra)s?\s+d[aeo]s?\s+[A-ZÀ-Ý]|Casa Civil|Advocacia-Geral da União|Controladoria-Geral da União|Secretaria-Geral|"
                          r"Secretaria de (?:Relações|Comunicação)|Gabinete de Segurança)[^.;:!?()\n]{0,60})")
@@ -76,6 +82,11 @@ def proposicoes(texto):
         if 1988 <= int(ano) <= _agora().year + 1:
             out.append(f"{sigla}-{int(n.replace('.', ''))}-{ano}")
     return list(dict.fromkeys(out))
+
+
+def leis(texto):
+    """As leis e emendas à Constituição que um texto cita, como o site as escreve: "Lei Complementar 214/2025"."""
+    return list(dict.fromkeys(f"{_LEIS.get(t, t)} {int(n.replace('.', '')):,}/{a}".replace(",", ".") for t, n, a in _LEI.findall(texto)))
 
 
 def citacoes(titulo, apoio, corpo):
@@ -307,6 +318,42 @@ def brasil(d, corte, log):
     return list(lidas.values()), [], len(erros)
 
 
+def agu(d, corte, log):
+    """As da Advocacia-Geral da União que falam do Supremo no título, na linha de apoio ou no primeiro parágrafo (a busca do portal traz também a que
+    só o cita no fim). `lei` guarda as normas citadas, com onde cada uma aparece, como nos projetos."""
+    lidas = {x["l"]: x for x in d["noticias"] if x["v"] == "agu"}
+    novas = [x for x in _itens(AGU) if "/comunicacao/noticias/" in x["link"][0] and (x["link"][0] not in lidas or lidas[x["link"][0]].get("n") != LEITURA)]
+    erros = []
+
+    def ler(x):
+        url = x["link"][0]
+        try:
+            h = baixar(url, tentativas=2, tempo=40, cabecalhos=PAGINA).decode("utf-8", "replace")
+            a = h.find('id="parent-fieldname-text"')
+            if a < 0:
+                raise FalhaDeColeta(f"{url}: página sem o texto da notícia")
+            fim = h.find("Assessoria Especial de Comunicação Social da AGU", a)
+            corpo = [p for p in paragrafos(h[h.find(">", a) + 1:fim if fim > 0 else h.find("Compartilhe", a)]) if len(p) > 60]
+        except Exception as e:
+            erros.append(e)
+            return None
+        q = dt.datetime.strptime(x["date"][0][:16], "%Y/%m/%d %H:%M")
+        titulo, apoio = html.unescape(x["title"][0]), " ".join(paragrafos((x.get("description") or [""])[0]))
+        onde = {}
+        for i, p in enumerate([titulo, apoio, *corpo]):
+            for n in leis(p):
+                onde.setdefault(n, 0 if i == 0 else 1 if i <= 2 else 2)
+        return {"v": "agu", "q": q.strftime("%Y-%m-%dT%H:%M"), "t": titulo, "l": url, "r": "", "n": LEITURA, **citacoes(titulo, apoio, corpo), "o": [], "via": "AGU",
+                "lei": [[n, o] for n, o in onde.items()], "stf": bool(_SUPREMO.search(" ".join([titulo, apoio, *corpo[:1]])))}
+    with ThreadPoolExecutor(2) as ex:
+        achadas = [x for x in ex.map(ler, novas) if x]
+    if novas and not achadas:
+        raise FalhaDeColeta(f"nenhuma notícia abriu; {porque(erros)}")
+    lidas.update({x["l"]: x for x in achadas})
+    log(f"  manchetes, Advocacia-Geral da União: {len(achadas)} notícias lidas, {len(lidas)} guardadas")
+    return list(lidas.values()), [], len(erros)
+
+
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     d = {"casas": {}, "fila": [], "noticias": []}
@@ -317,7 +364,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     corte = (agora.date() - dt.timedelta(days=DIAS_GUARDA)).isoformat()
     fim = time.time() + min(SEGUNDOS, max(30, resta_do_prazo(600) - 60))
     canais = {"camara": lambda: casa("camara", d, corte, fim, log), "senado": lambda: casa("senado", d, corte, fim, log),
-              "gov": lambda: gov(d, corte, log), "brasil": lambda: brasil(d, corte, log)}
+              "gov": lambda: gov(d, corte, log), "brasil": lambda: brasil(d, corte, log),
+              "agu": lambda: agu(d, corte, log)}
     noticias, fila, avisos, sem_resposta = [], [], [], 0
     with ThreadPoolExecutor(len(canais)) as ex:
         tarefas = {k: ex.submit(f) for k, f in canais.items()}
@@ -331,7 +379,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         noticias += lidas
         fila += falta
     if len(avisos) == len(canais):
-        raise FalhaDeColeta("nenhuma das quatro agências respondeu; " + avisos[0])
+        raise FalhaDeColeta("nenhuma das agências respondeu; " + avisos[0])
     noticias = sorted((x for x in noticias if x["q"][:10] >= corte), key=lambda x: (x["q"], x["l"]), reverse=True)
     gravar_json(os.path.join(destino, "noticias.json"), {"em": agora.isoformat(timespec="minutes"), "casas": d["casas"], "fila": sorted(fila, reverse=True), "noticias": noticias})
     por = {k: [x["q"] for x in noticias if x["v"] == k] for k in VEICULOS}

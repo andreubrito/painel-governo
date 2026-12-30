@@ -595,6 +595,20 @@ Pedido do André em 30/12/2026: uma aba com os documentos e estudos que os próp
 - **Testes.** `testes/conferir_publicacoes.py` e o bloco `publicacoes` de `testes/navegador.js`.
 - **A acompanhar.** A regra lê título e pasta, e não o conteúdo: título vago pode ficar de fora ou no tipo errado. Com a troca de ministros em 05/01/2027, portal que mudar de endereço aparece em `/dados` como sem resposta, e a correção é no `site` de `pastas.json`.
 
+## Leis no Supremo (30/12/2026)
+
+Pedido do André em 30/12/2026, às 14h32; às 16h37 ele escolheu, entre três caminhos, tratar o Supremo como a última etapa da lei, dentro do Congresso.
+
+- **Onde está.** `/congresso/supremo`, a oitava e última aba do Congresso (ano, resultado, norma feita desde 2023 e texto na URL); a etapa “No Supremo”, no fim de “O caminho”, na ficha do projeto ou da medida provisória; “As cadeiras do Supremo”, em `/governo?aba=indicacoes`; “Prazos que o Supremo deu”, em `/congresso/prazos?aba=supremo`; e a decisão que acabou de sair no Diário Oficial em Hoje e nos fatos da nota do dia.
+- **Fonte** (`coleta/supremo.py`; endereços e data do teste no cabeçalho). A base de legislação do Senado, aberta e sem chave: ADI, ADPF e ADO julgadas desde 2023, com o texto, o Diário Oficial, a norma, o artigo, o efeito e a nota. Os sites do Supremo recusam leitura automática, e o `in.gov.br` a proíbe: não use nem tente contornar.
+- **O que falta na base.** As ações declaratórias (ADC), as liminares de um só ministro, os recursos e tudo o que ainda vai a julgamento. Também falta decisão que deveria estar: o marco temporal (Lei 14.701/2023), a ADI 7.697 e a ADI 7.635, em 30/12. O caminho para medir e cobrir isso é o INLABS, da Imprensa Nacional, que pede cadastro.
+- **As palavras** (`tratamento/supremo.py`, escrito para o leitor em `/sobre#supremo`). Cada expressão da base vira uma palavra por regra fixa ("Derrubou", "Manteve", "Fixou como se deve ler"); expressão nova sai como "Deu novo tratamento" e avisa em `/dados`. Ações julgadas no mesmo dia, com o mesmo texto, são um julgamento só: a aba conta ações no quadro do ano e julgamentos na lista. O nome da lei casa com o da ficha por `norma`.
+- **O que se confere à mão** está em `textos/supremo/`, com o `LEIA-ME.md`: os nove prazos dados ao Congresso, com o que ele fez de cada um, e as cadeiras. Conferir de novo quando `/dados` avisar, quando um projeto da lista virar lei e quando um ministro sair.
+- **Notícias.** A Advocacia-Geral da União entrou no coletor de manchetes só com o que trata do Supremo; liga-se à ficha pelo número da lei citada e aparece na aba. A notícia dela que não é do Supremo não entra em ficha nenhuma.
+- **De fora, por escolha:** processo criminal, placar de ministro, impeachment, previsão de resultado e lei estadual.
+- **Medido em 30/12:** 260 ações em 221 julgamentos; em 2026, 36 ações em 32. A decisão leva perto de 18 dias do julgamento ao Diário Oficial, e a base a registra no mesmo dia.
+- **Testes.** `testes/conferir_supremo.py` (com `--recortes dados/recortes`, confere o publicado; com `--fonte 8`, compara oito decisões com o Senado) e o bloco `supremo` de `testes/navegador.js`.
+
 ## Nota do dia na capa (30/12/2026)
 
 Pedido do André em 30/12/2026 ("Nota do dia vamos fazer logo"). Um parágrafo de até 380 caracteres no alto do quadro Hoje: o que mudou no Congresso e no governo desde o último dia útil e por que importa. É o primeiro texto do site escrito por IA todo dia; nenhum número sai dela.

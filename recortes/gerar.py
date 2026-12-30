@@ -156,6 +156,7 @@ class Recortes:
         self._partidos()
         self._bancadas()
         self._comissoes()
+        self._supremo()
         self._proposicoes()
         self._prazos()
         self._governo()
@@ -201,7 +202,8 @@ class Recortes:
                  "municipios": "IBGE", "mapas": "IBGE", "carta": "IBGE", "transferencias": "Portal da Transparência (CGU)", "empenhos": "Portal da Transparência (CGU)", "eleicoes": "TSE", "historico": "TSE",
                  "bolsa_familia": "Ministério do Desenvolvimento e Assistência Social", "mcmv": "Ministério das Cidades",
                  "carreiras": "TSE e Câmara dos Deputados", "mais_medicos": "Ministério da Saúde", "novo_pac": "Transferegov.br", "cauc": "Tesouro Nacional (CAUC)",
-                 "orcamento": "Ministério do Planejamento e Orçamento (Siop)", "ministerios": "Siorg (cadastro dos órgãos federais)", "titulares": "e-Agendas (CGU)", "agendas": "e-Agendas (CGU)", "viagens": "Portal da Transparência (CGU)", "publicacoes": ("portais dos ministérios no gov.br", "Biblioteca da Funag"), "manchetes": ("Agência Câmara", "Agência Senado", "Agência Gov", "Agência Brasil"),
+                 "orcamento": "Ministério do Planejamento e Orçamento (Siop)", "ministerios": "Siorg (cadastro dos órgãos federais)", "titulares": "e-Agendas (CGU)", "agendas": "e-Agendas (CGU)", "viagens": "Portal da Transparência (CGU)", "publicacoes": ("portais dos ministérios no gov.br", "Biblioteca da Funag"), "manchetes": ("Agência Câmara", "Agência Senado", "Agência Gov", "Agência Brasil", "Advocacia-Geral da União"),
+                 "supremo": "Senado Federal (base de legislação, a partir do Diário Oficial)",
                  "prefeitos_tse": "TSE", "cadsuas": "CadSUAS (MDS)", "digisus": "DigiSUS (Ministério da Saúde)", "diarios_municipais": "diários oficiais dos municípios",
                  "noticias_prefeitos": "imprensa (Projeto GDELT)", "sites_prefeituras": "sites das prefeituras",
                  "perfil": ("IBGE", "Atlas do Desenvolvimento Humano", "Inep", "Ministério da Saúde", "Tesouro Nacional")}
@@ -238,6 +240,22 @@ class Recortes:
             self.gov = gv.gerar(self, gravar) or {}
         except Exception as e:
             self.gov = {"erro": f"{type(e).__name__}: {e}"}
+            if os.environ.get("PAINEL_DEBUG"):
+                raise
+
+    def _supremo(self):
+        """O que o Supremo decidiu sobre normas federais (recortes/supremo.py). Uma falha aqui só tira o Supremo das telas."""
+        self.sup, self.sup_prop = None, {}
+        if not self.m.fontes_ok.get("supremo"):
+            gravar(self.saida, "supremo.json", {"itens": [], "falta": True})
+            return
+        from recortes import supremo
+        try:
+            self.sup = supremo.gerar(self, gravar)
+            self.sup_prop = self.sup.por_prop()
+        except Exception as e:
+            self.sup = None
+            gravar(self.saida, "supremo.json", {"itens": [], "falta": True, "erro": f"{type(e).__name__}: {e}"})
             if os.environ.get("PAINEL_DEBUG"):
                 raise
 
@@ -945,6 +963,7 @@ class Recortes:
             reg["fonte"] = self._fonte(*([f for f, x in (("camara", p.get("camara")), ("senado", p.get("senado")), ("congresso", p.get("congresso"))) if x] or ["camara"]))
             reg.pop("fonte", None)
             reg["manchetes"] = self.man["prop"].get(k)
+            reg["supremo"] = self.sup_prop.get(k)
             fatias[p["numero"] % N_FATIAS][k] = {kk: vv for kk, vv in reg.items() if vv not in (None, [], {})}
             # mensagem (MSC) fica fora: é tratado ou acordo, e aqui só há as que foram a voto ou estão na pauta
             if p.get("executivo") and p["tipo"] != "MSC" and (p["ano"] >= self.m.cfg["ano_inicial"] or reg["fase"] in EM_ANDAMENTO):
@@ -1338,7 +1357,7 @@ class Recortes:
         for x in (*sancao, *outros):
             x.update(self._temas_de(x["chave"]))
         gravar(self.saida, "prazos.json", {"mpvs": mpvs, "vetos": vetos, "sancao": sancao, "outros": outros, "temas": self._nomes_dos_temas((*mpvs, *vetos, *sancao, *outros)),
-                                          "fonte": self._fonte("congresso"), "recesso": m.cfg.get("recesso")})
+                                          **self._prazos_do_supremo(), "fonte": self._fonte("congresso"), "recesso": m.cfg.get("recesso")})
         lim, folga = ((self.hoje + dt.timedelta(days=n)).isoformat() for n in (7, 10))
         da_sancao = lambda x: {"tipo": "Sanção ou veto", "chave": x["chave"], "identificacao": x["identificacao"], "fim": x["fim"],
                                "dias": x["dias"], "ementa": x["ementa"], "apelido": self._apelidos().get(x["chave"]), "url": x["url"]}
@@ -1352,6 +1371,17 @@ class Recortes:
         self.prazos_resolvidos_7 = [da_sancao(x) | {"desfecho": x["situacao"]} for x in sancao if x["fim"] and x["fim"][:10] <= lim and x["resolvido"]]
         self.prazos_lidos = {"mpvs": mpvs, "sancao": sancao, "vetos": vetos, "outros": outros}
         self.cont.update(mpvs=len(mpvs), vetos=len(vetos))
+
+    def _prazos_do_supremo(self):
+        """Os prazos que o Supremo deu ao Congresso para fazer uma lei, com o que aconteceu com cada um."""
+        if not self.sup:
+            return {}
+        def situacao(k):
+            p = self.m.props[k]
+            datas = [((p.get(c) or {}).get("data_situacao") or (p.get(c) or {}).get("data") or "")[:10] for c in ("camara", "senado", "congresso")]
+            return self._situacao(p, self._fase(p)), max(datas) or None
+        l = self.sup.prazos(situacao)
+        return {"supremo": l, "supremo_fonte": self._fonte("supremo"), "supremo_em": self.sup.curadoria.get("conferido_em")} if l else {}
 
     def _apelidos(self):
         """O nome de uso que o Congresso e o Senado registram ("Desenrola Brasil 3.0"), pela chave da proposição. Nos créditos do
@@ -1486,7 +1516,7 @@ class Recortes:
             "mpvs_novas": mpv_novas, "vetos_novos": vetos_novos, "pauta_hoje": ev_hoje, "fora_hoje": fora_hoje, "pauta_semana": ev_semana,
             "prazos_7": self.prazos_7, "prazos_folga": self.prazos_folga, "prazos_resolvidos_7": self.prazos_resolvidos_7, "proximo_evento": prox, "recesso": recesso,
             "orgaos": self._orgaos(x.get("orgao") for a in andamentos[:60] for x in [a] + a["outros"]),
-            "emendas": self.em.get("hoje"), "municipios": self.mun.get("hoje"), "quadro": self._quadro(),
+            "emendas": self.em.get("hoje"), "municipios": self.mun.get("hoje"), "quadro": self._quadro(), "supremo": self.sup.novas(desde)[:20] if self.sup else [],
             "fontes": {"camara": self._fonte("camara"), "senado": self._fonte("senado"), "congresso": self._fonte("congresso")}})
 
     # ------------------------------------------------------------------ busca

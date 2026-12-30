@@ -212,6 +212,20 @@
   }
 
   // ---------- indicações ao Senado ----------
+  // as cadeiras do Supremo: quantas estão ocupadas e o que o Senado decidiu sobre cada nome indicado desde 2023 (recortes/supremo.py)
+  const POR_EXTENSO = ['Nenhum', 'Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Onze'], MES_NOME = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
+  function cadeiras(S) {
+    if (!S) return '';
+    const mes = d => `${MES_NOME[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`, vaga = v => `desde a saída de ${esc(v.de)}, em ${mes(v.desde)}`, V = S.vagas;
+    const frase = !V.length ? `As ${S.total} cadeiras estão ocupadas.` : `${POR_EXTENSO[S.ocupadas]} ministros e ${V.length === 1 ? `uma cadeira vaga ${vaga(V[0])}` : `${POR_EXTENSO[V.length].toLowerCase()} cadeiras vagas: ${V.map(v => `uma ${vaga(v)}`).join('; ')}`}.`;
+    const msg = x => `<a class="ext" href="https://www25.senado.leg.br/web/atividade/materias/-/materia/${x.cod}" target="_blank" rel="noopener">${esc(x.id)}</a>`, placar = x => x.v ? `<a href="/congresso/votacoes?id=${encodeURIComponent(x.v[2])}">${n(x.v[0])} a ${n(x.v[1])}</a>` : '<span class="nada">Sem voto</span>';
+    const sit = x => `${GV.SITUACAO[x.sit]}<span class="sub">${x.sit === 'espera' ? 'desde' : 'em'} ${data(x.quando)}</span>`;
+    return fx(`<div class="q i" id="supremo"><h2>As cadeiras do Supremo</h2><p class="sub">${frase}</p>
+      <div class="cds" role="img" aria-label="${n(S.ocupadas)} de ${n(S.total)} cadeiras ocupadas">${Array.from({ length: S.total }, (_, i) => `<i${i < S.ocupadas ? '' : ' class="vaga"'}></i>`).join('')}</div>
+      ${S.nomes.length ? `${Q.tq([['Indicado desde 2023'], ['Vaga de'], ['Sim e Não', 1], ['No Plenário']], S.nomes.map(x => [`<b>${esc(x.n)}</b><span class="sub">${msg(x)}</span>`, x.de ? esc(x.de) : '—', placar(x), sit(x)]), 'tq--cds')}
+      <div class="pe">${Q.csv('cadeiras_do_supremo', [['Indicado', x => x.n], ['Mensagem', x => x.id], ['Vaga de', x => x.de], ['Sim', x => x.v && x.v[0]], ['Não', x => x.v && x.v[1]], ['Situação', x => GV.SITUACAO[x.sit]], ['Data', x => x.quando]], S.nomes)}</div>` : ''}
+      <p class="fonte">O voto é secreto, e a aprovação pede 41 votos, a maioria absoluta do Senado (Constituição, art. 101). Quem ocupa cada vaga foi conferido em ${data(S.conferido_em)}${V.length && V[0].fonte ? `, com a <a href="${esc(V[0].fonte.url)}" target="_blank" rel="noopener">${esc(V[0].fonte.nome)}</a>` : ''}. <a href="/congresso/supremo">Leis no Supremo</a></p></div>`);
+  }
   async function indicacoes(alvo, vale) {
     const D = await uma('governo/indicacoes.json');
     if (!vale()) return;
@@ -222,6 +236,7 @@
     alvo.innerHTML = `${fx(q('g', esp.length ? `<b>${n(esp.length)}</b> ${esp.length === 1 ? 'indicação espera' : 'indicações esperam'} o Senado` : 'Nenhuma indicação à espera do Senado',
         esp.length ? `Da que espera há mais tempo à mais nova, até ${data(em)}` : 'Todas as mensagens com nome de autoridade já foram decididas.', esp.length ? '<div id="esperaI"></div>' : ''),
       q('p', `O Senado leva ${n(geral)} dias para decidir`, `Na indicação do meio, entre as ${n(votadas(dec).length)} votadas desde ${desde}. Por grupo:`, Q.bh(gr.map(([k, l]) => [`${GV.GRUPOS[k]}<span class="sub">${plural(l.length, 'votada', 'votadas')}</span>`, plural(meio(l), 'dia', 'dias'), meio(l)]))))}
+      ${cadeiras(D.supremo)}
       <div id="decididas">${fx(q('i', `${n(dec.length)} já decididas desde ${desde}`, 'O voto do Plenário é secreto: a fonte traz só o placar', `<form class="filtros" id="f">
         <label class="campo"><span>Grupo</span><select class="sel" name="grupo"><option value="">Todos</option>${Object.entries(GV.GRUPOS).map(op).join('')}</select></label>
         <label class="campo"><span>Situação</span><select class="sel" name="situacao"><option value="">Todas</option>${Object.entries(GV.SITUACAO).filter(([k]) => dec.some(x => x.sit === k)).map(op).join('')}</select></label>

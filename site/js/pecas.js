@@ -84,7 +84,7 @@ window.Q = (function () {
   // votação nominal: a barra do placar (Sim cheio, Não claro) e a linha com o que foi a voto, o resultado e a orientação do Governo
   const COR_CASA = { camara: 'cam', senado: 'sen' };
   // as fontes por assunto, na ordem das áreas do painel; a que nascer sem assunto cai em "Outras". Devolve [[assunto, [ids]]]
-  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos']], ['Governo federal', ['ministerios', 'titulares', 'agendas', 'viagens', 'publicacoes']], ['Dinheiro federal', ['orcamento', 'emendas', 'empenhos', 'transferencias']],
+  const TEMAS = [['Congresso', ['camara', 'senado', 'congresso', 'discursos', 'supremo']], ['Governo federal', ['ministerios', 'titulares', 'agendas', 'viagens', 'publicacoes']], ['Dinheiro federal', ['orcamento', 'emendas', 'empenhos', 'transferencias']],
     ['Municípios e programas', ['municipios', 'perfil', 'mapas', 'carta', 'bolsa_familia', 'mcmv', 'mais_medicos', 'novo_pac', 'cauc']], ['Eleições', ['tse', 'eleicoes', 'historico', 'carreiras']],
     ['Quem é o prefeito', ['prefeitos_tse', 'cadsuas', 'digisus', 'diarios_municipais', 'noticias_prefeitos', 'sites_prefeituras']], ['Notícias', ['manchetes']]];
   function porTema(ids) {
@@ -261,9 +261,9 @@ window.Q = (function () {
   // as últimas notícias das agências oficiais ligadas à ficha, até três (tratamento/manchetes.py): lado a lado no computador, em lista no celular.
   // O recorte guarda a agência e o resto do endereço, e assim o link só leva ao site dela. de = de quem é a ficha
   const AGENCIAS = { camara: ['Agência Câmara', 'https://www.camara.leg.br/noticias/'], senado: ['Agência Senado', 'https://www12.senado.leg.br/noticias/materias/'],
-    gov: ['Agência Gov', 'https://agenciagov.ebc.com.br/noticias/'], brasil: ['Agência Brasil', 'https://agenciabrasil.ebc.com.br/'] };
-  const manchetes = (l, de) => (l || []).length ? fx(q('i', 'Nas agências oficiais', `${l.length > 1 ? `As ${l.length === 2 ? 'duas' : 'três'} notícias mais novas` : 'A notícia mais nova'} ${l.length > 1 ? de : de.replace(/^que citam/, 'que cita')}. <a class="liga" href="/sobre#manchetes">Como são escolhidas</a>`,
-    `<ul class="mch">${l.map(([quando, tit, ag, fim]) => `<li><a href="${esc(AGENCIAS[ag][1] + fim)}" target="_blank" rel="noopener">${esc(tit)}</a><span class="sub">${AGENCIAS[ag][0]}, ${P.dataHora(quando)}</span></li>`).join('')}</ul>`)) : '';
+    gov: ['Agência Gov', 'https://agenciagov.ebc.com.br/noticias/'], brasil: ['Agência Brasil', 'https://agenciabrasil.ebc.com.br/'], agu: ['Advocacia-Geral da União', 'https://www.gov.br/agu/pt-br/comunicacao/noticias/'] };
+  const noticias = (l, cls = '') => `<ul class="mch ${cls}">${l.map(([quando, tit, ag, fim]) => `<li><a href="${esc(AGENCIAS[ag][1] + fim)}" target="_blank" rel="noopener">${esc(tit)}</a><span class="sub">${AGENCIAS[ag][0]}, ${P.dataHora(quando)}</span></li>`).join('')}</ul>`;
+  const manchetes = (l, de) => (l || []).length ? fx(q('i', 'Nas agências oficiais', `${l.length > 1 ? `As ${l.length === 2 ? 'duas' : 'três'} notícias mais novas` : 'A notícia mais nova'} ${l.length > 1 ? de : de.replace(/^que citam/, 'que cita')}. <a class="liga" href="/sobre#manchetes">Como são escolhidas</a>`, noticias(l))) : '';
   // quadros de número com o desenho embaixo: x = [rótulo, valor, desenho, frase, medida]. Com medida, o quadro inteiro é um botão que
   // abre a comparação em tamanho grande (paginas/comparar.js)
   const regs = (l, nota) => l.length ? `<div class="regs${l.some(x => x[4]) ? ' regs--a' : ''}">${l.map(x => { const t = `<span>${x[0]}${x[4] ? AMPLIA : ''}</span><strong>${x[1]}</strong>${x[2]}<span class="sub">${x[3]}</span>`; return x[4] ? `<button type="button" data-cmp="${x[4]}" aria-haspopup="dialog">${t}</button>` : `<div>${t}</div>`; }).join('')}${nota ? `<p class="fonte">${naTela(nota)}</p>` : ''}</div>` : '';
@@ -398,5 +398,5 @@ window.Q = (function () {
   });
   window.addEventListener('scroll', some, { passive: true });
 
-  return { porTema, manchetes, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, noPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, opTemas, noTema, temasDe, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, rec, subrec, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
+  return { porTema, manchetes, noticias, n, R, Rx, inteiro, pc, plural, soma, MES, part, comPart, doPart, paraPart, peloPart, noPart, faixas, cinco, legCinco, histo, aVista, cidades, variou, lk, lMun, lPar, av, avFolha, folha, fotoPar, retrato, nada, LUPA, AMPLIA, leg2, EMP_PAGO, cols, eixoAnos, toque, trilho, bh, fila, rank, pes, avUf, cel, opTemas, noTema, temasDe, tq, mini, mudou, cadeiras, porPartido, tabPartidos, urna, mediana, regua, reguaTracos, linhasDePontos, linha, pontos, nuvem, fx, rec, subrec, curto, naTela, q, vai, aoLado, regs, aberto, preside, encarte, janela, troca, csv, abre, achados, semPlacar, placar, orientou, resultado, porProjeto, desfecho, projeto, votoProjeto, votoFilha, minuscula, trocou, marcas, COR_CASA };
 })();

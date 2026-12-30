@@ -2,7 +2,8 @@
 
 A ligação é a que a própria agência faz, e não uma leitura do assunto (coleta/manchetes.py guarda as citações):
 - parlamentar: o nome seguido de partido e estado, como as agências escrevem na primeira citação; a etiqueta da Agência Senado; ou o nome no título;
-- projeto: a proposição que a Câmara ou o Senado ligam à notícia; sem essa ligação, a que o texto cita no título ou no começo, ou a única que cita;
+- projeto: a proposição que a Câmara ou o Senado ligam à notícia; sem essa ligação, a que o texto cita no título ou no começo, ou a única que cita. Na
+  Advocacia-Geral da União, também o projeto que deu origem à lei citada: as ações no Supremo tratam da lei, e não do projeto;
 - ministério: o que assina a notícia na Agência Gov ("Via MEC"), o da etiqueta da Agência Senado ou o citado no título, na linha de apoio ou no
   primeiro parágrafo;
 - cidade: o nome com o estado entre parênteses ("Santarém (PA)") no título, na linha de apoio ou no primeiro parágrafo.
@@ -18,11 +19,12 @@ import re
 
 from .nomes import simples
 from .pastas import _plano
+from .supremo import leis_do_modelo
 
 MAXIMO = 3
 # o endereço de cada agência: o recorte leva só o resto dele, e o link da página nunca sai do site dela
 AGENCIAS = {"camara": "https://www.camara.leg.br/noticias/", "senado": "https://www12.senado.leg.br/noticias/materias/",
-            "gov": "https://agenciagov.ebc.com.br/noticias/", "brasil": "https://agenciabrasil.ebc.com.br/"}
+            "gov": "https://agenciagov.ebc.com.br/noticias/", "brasil": "https://agenciabrasil.ebc.com.br/", "agu": "https://www.gov.br/agu/pt-br/comunicacao/noticias/"}
 DO_CONGRESSO = ("camara", "senado")
 GENTE_DEMAIS, PROJETOS_DEMAIS = 8, 3        # acima disso, a notícia é uma lista
 _ABREVIA = {"DOUTOR": "DR", "DOUTORA": "DRA", "PROFESSOR": "PROF", "PROFESSORA": "PROFA", "PASTOR": "PR", "PASTORA": "PRA", "CORONEL": "CEL", "CAPITAO": "CAP",
@@ -60,8 +62,9 @@ class Manchetes:
     `pastas`: [{slug, sigla, curto, nome, cita}]; `cidades`: {(nome igual, UF): código do IBGE}. Cada tipo de ficha devolve {ficha: vale}: 1 se a
     notícia trata dela, 0 se ela só está numa lista."""
 
-    def __init__(self, noticias, parl, com_ficha, da_camara, pastas=(), cidades=None):
+    def __init__(self, noticias, parl, com_ficha, da_camara, pastas=(), cidades=None, leis=None):
         self.noticias, self.com_ficha, self.da_camara, self.cidades = noticias, com_ficha, da_camara, cidades or {}
+        self.leis = leis or {}                # "Lei Complementar 214/2025" → chave da ficha do projeto
         self.pessoas, self.senadores, self.no_titulo = {}, {}, {}
         for pid, p in parl.items():
             n, ex = nome_igual(p["nome"]), bool(p.get("em_exercicio"))
@@ -114,7 +117,8 @@ class Manchetes:
         oficiais = list(dict.fromkeys(filter(None, (self.da_camara.get(k) if k.isdigit() else self.com_ficha(_numero(k)) for k in x["o"]))))
         if oficiais:
             return {k: int(len(oficiais) <= PROJETOS_DEMAIS or i == 0 or onde.get(k, 2) <= 1) for i, k in enumerate(oficiais)}
-        return {k: 1 for k, o in onde.items() if k and (o <= 1 or len(x["x"]) == 1)}
+        citadas = x.get("lei") or []
+        return {k: 1 for k, o in onde.items() if k and (o <= 1 or len(x["x"]) == 1)} | {self.leis[n]: 1 for n, o in citadas if n in self.leis and (o <= 1 or len(citadas) == 1)}
 
     def pasta_citada(self, texto):
         """O ministério de um trecho que começa em "Ministério da…", "ministro do…" ou no nome de um órgão da Presidência."""
@@ -162,6 +166,8 @@ class Manchetes:
         for x in self.noticias:
             if not x["l"].startswith(AGENCIAS[x["v"]]) or _CAMPANHA.search(simples(x["t"]).lower()):
                 continue
+            if x["v"] == "agu" and not x.get("stf"):          # a busca da Advocacia-Geral da União traz também o que não é do Supremo
+                continue
             eleicoes = bool(_EM_ELEICOES.match(x.get("r") or ""))
             achados = {"prop": self.projetos(x)} | ({} if eleicoes else {"parl": self.gente(x), "pasta": self.ministerios(x), "mun": self.lugares(x)})
             for tipo, d in achados.items():
@@ -178,4 +184,4 @@ def das_fichas(m, com_ficha):
     arq = os.path.join(m.base, "municipios", "municipios.parquet")
     cidades = {(simples(n), uf): str(i) for i, n, uf in m.con.execute(f"select ibge, nome, uf from read_parquet('{arq}')").fetchall()} if os.path.exists(arq) else {}
     da_camara = {str(p["camara"]["id"]): k for k, p in m.props.items() if (p.get("camara") or {}).get("id")}
-    return Manchetes(noticias, m.parl, com_ficha, da_camara, Pastas(m.base, m.parl, m.hoje).lista, cidades).ligar()
+    return Manchetes(noticias, m.parl, com_ficha, da_camara, Pastas(m.base, m.parl, m.hoje).lista, cidades, leis_do_modelo(m)).ligar()

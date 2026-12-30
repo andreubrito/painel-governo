@@ -1,10 +1,10 @@
-/* Prazos do Congresso em quatro partes: medidas provisórias em vigor, projetos à espera de sanção ou veto, vetos à espera do
-   Congresso e os outros prazos. Cada parte abre com um gráfico pequeno e termina na tabela inteira. O filtro por tema vale para as quatro. */
+/* Prazos do Congresso em cinco partes: medidas provisórias em vigor, projetos à espera de sanção ou veto, vetos à espera do Congresso, os outros
+   prazos e os que o Supremo deu para fazer uma lei. Cada parte termina na tabela inteira. O filtro por tema vale para as quatro primeiras. */
 (function () {
   'use strict';
   const { esc, json, num, data, lProp, fonte } = P;
   const { fx, q, bh, cols, toque, tq, leg2 } = Q;
-  const ABAS = ['mpv', 'sancao', 'vetos', 'outros'];
+  const ABAS = ['mpv', 'sancao', 'vetos', 'outros', 'supremo'];
   const dia = d => data(d).slice(0, 5);
   const mais = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
   const semanaDe = d => mais(d, -((new Date(d + 'T12:00:00').getDay() + 6) % 7));
@@ -138,10 +138,36 @@
     if (sel.value) filtra();
   }
 
-  const DESENHO = { mpv, sancao, vetos, outros };
+  // ---------- prazos do Supremo: a lei que falta, até quando e o que o Congresso fez ----------
+  const MESES = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '), FIM = { corre: 'Ainda corre', passou: 'Prazo terminado', lei: 'Virou lei' };
+  const ate = f => f.length > 7 ? data(f) : `${MESES[+f.slice(5) - 1]} de ${f.slice(0, 4)}`;
+  function supremo(el) {
+    const l = tudo.supremo, k = s => l.filter(x => x.st === s).length, frases = [[k('corre'), 'ainda corre', 'ainda correm'], [k('passou'), 'terminou', 'terminaram'], [k('lei'), 'já virou lei', 'já viraram lei']].filter(x => x[0]).map(([n, um, v]) => pl(n, um, v));
+    const acao = x => `<a class="ext" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.a)}</a>`, credito = f => f ? `<a class="ext" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}, ${data(f.data)}</a>` : '';
+    const projeto = p => `${p.k ? lProp(p.k, p.n) : p.url ? `<a class="ext" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.n)}</a>` : esc(p.n)}${p.sit ? `<span class="sub">${esc(P.frase(p.sit))}${p.d ? `, ${data(p.d)}` : ''}</span>` : ''}`;
+    const lei = x => `<b>${esc(x.lei.n)}</b><span class="sub">de ${data(x.lei.d)}${x.lei.k ? `, do ${lProp(x.lei.k)}` : ''}</span>`;
+    const feito = x => [x.lei && lei(x), ...(x.pr_no || []).map(projeto), x.nota && `<span class="sub">${esc(x.nota)}.</span>`, x.fonte && `<span class="sub">${credito(x.fonte)}</span>`].filter(Boolean).map(t => `<div class="efe">${t}</div>`).join('') || '<span class="nada">Nenhum projeto acompanhado</span>';
+    const emTexto = x => [x.lei && `${x.lei.n}, de ${data(x.lei.d)}`, ...(x.pr_no || []).map(p => `${p.n}${p.sit ? `: ${P.frase(p.sit)}` : ''}`), x.nota].filter(Boolean).join('; ');
+    el.innerHTML = `<div class="fch">${fx(q('i', `${pl(l.length, 'prazo que o Supremo deu', 'prazos que o Supremo deu')} ao Congresso`, `O Supremo decidiu que falta uma lei que a Constituição manda fazer, ou que uma lei precisa ser refeita, e marcou prazo. ${P.maiuscula(frases.length > 1 ? `${frases.slice(0, -1).join(', ')} e ${frases[frases.length - 1]}` : frases[0])}.`, '<div id="t"></div>'))}</div>
+      ${fonte(tudo.supremo_fonte, `assuntos, prazos e projetos conferidos em ${data(tudo.supremo_em)}`)}
+      <p class="nota">Quando o prazo é em meses ou dias e a fonte não diz em que dia ele começou, o painel conta do julgamento e mostra só o mês em que termina. <a href="/sobre#supremo">Como a lista é feita</a> &nbsp; <a href="/congresso/supremo">Leis no Supremo</a></p>`;
+    P.tabela('#t', {
+      linhas: l, nomeCsv: 'prazos_do_supremo', limite: 50, contagem: n => pl(n, 'prazo', 'prazos'),
+      celular: x => `<div class="blk__l1"><span>${acao(x)}</span><span class="blk__dest">${FIM[x.st]}</span></div><div class="blk__tit">${esc(x.s)}</div>
+        ${P.pares([['Prazo', x.pr], [x.st === 'corre' ? 'Termina em' : 'Terminava em', ate(x.fim)], ['Julgado em', data(x.d)], ['Onde', x.onde && esc(x.onde)]])}<div class="blk__txt">${feito(x)}</div>`,
+      colunas: [{ id: 's', rot: 'Assunto', cls: 'larga', v: x => x.s, html: x => `<b>${esc(x.s)}</b><span class="sub">${esc(x.onde || '')}</span><span class="sub">${acao(x)}, julgada em ${data(x.d)}</span>` },
+        { id: 'fim', rot: 'Prazo', cls: 'nw', v: x => x.fim, html: x => `${x.pr ? `${x.pr}<span class="sub">até ${ate(x.fim)}</span>` : `até ${ate(x.fim)}`}` },
+        { id: 'st', rot: 'Como está', cls: 'nw', v: x => FIM[x.st], html: x => FIM[x.st] },
+        { id: 'pr', rot: 'No Congresso', cls: 'larga', semOrdem: true, html: feito }],
+      csvColunas: [['Assunto', x => x.s], ['Onde', x => x.onde], ['Ação', x => x.a], ['Julgado em', x => x.d], ['Prazo dado', x => x.pr || `até ${data(x.fim)}`], ['Termina em', x => x.fim], ['Como está', x => FIM[x.st]], ['No Congresso', emTexto], ['Texto da decisão', x => x.url]].map(([rot, v], i) => ({ id: `c${i}`, rot, v })),
+    });
+  }
+
+  const DESENHO = { mpv, sancao, vetos, outros, supremo };
   const botoes = () => document.querySelectorAll('.segs [data-aba]');
   function desenha(aba) {
     botoes().forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba));
+    document.getElementById('tema').closest('.campo').hidden = aba === 'supremo';   // são poucos, e de assuntos sem tema na fonte
     DESENHO[aba](document.getElementById('prazos'));
   }
   // o número de cada botão acompanha o tema
@@ -149,12 +175,13 @@
     const t = P.param('tema', '');
     d = { ...tudo };
     Object.values(PARTES).forEach(k => { d[k] = tudo[k].filter(x => Q.noTema(x, t)); });
-    botoes().forEach(b => { b.querySelector('small').textContent = num(d[PARTES[b.dataset.aba]].length); });
+    botoes().forEach(b => { b.querySelector('small').textContent = num((b.dataset.aba === 'supremo' ? tudo.supremo || [] : d[PARTES[b.dataset.aba]]).length); });
   }
   document.addEventListener('DOMContentLoaded', async () => {
     try { [tudo, RES] = await Promise.all([json('prazos.json'), P.resumosDe('hoje'), P.glossario()]); } catch (e) { P.falha('#prazos', e, 'os prazos'); return; }
     [[tudo.mpvs, 'prazo_fim'], [tudo.sancao, 'fim'], [tudo.outros, 'fim']].forEach(([l, k]) => l.forEach(x => { x.dias = P.faltam(x[k]); }));
-    const sel = document.getElementById('tema');
+    const sel = document.getElementById('tema'), temSupremo = (tudo.supremo || []).length > 0;   // sem a fonte, a parte não aparece
+    document.querySelector('.segs [data-aba="supremo"]').hidden = !temSupremo;
     let aba = P.param('aba', '');
     botoes().forEach(b => { b.onclick = () => { aba = b.dataset.aba; P.params({ aba, tipo: '', fim: '' }); desenha(aba); }; });
     sel.innerHTML = Q.opTemas(tudo.temas, 1);
@@ -164,7 +191,7 @@
     // sem aba no endereço, abre a do prazo mais próximo entre os dois que mudam a lei ao vencer: a medida provisória perde a validade,
     // e o projeto sem resposta do presidente vira lei
     const falta = l => Math.min(...l.filter(x => !x.resolvido).map(x => x.dias).filter(k => k != null && k >= 0));
-    if (!ABAS.includes(aba)) aba = falta(d.sancao) <= falta(d.mpvs) && d.sancao.length ? 'sancao' : 'mpv';
+    if (!ABAS.includes(aba) || (aba === 'supremo' && !temSupremo)) aba = falta(d.sancao) <= falta(d.mpvs) && d.sancao.length ? 'sancao' : 'mpv';
     desenha(aba);
   });
 })();

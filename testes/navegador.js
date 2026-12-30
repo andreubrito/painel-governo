@@ -18,7 +18,8 @@
    um cargo e quem está na prefeitura; a votação responde como votou um nome ou um estado; e a ficha acha o voto por projeto. As votações vêm juntas por
    projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. O voto por tema é refeito da lista de votações, na aba, nas
    fichas e no CSV. Os ministérios, os pedidos de convocação, os requerimentos de informação, as reuniões, as viagens e as indicações são
-   refeitos do recorte, e a troca de ministro é conferida antes e depois da posse. Quando config/site.json tem endereço
+   refeitos do recorte, e a troca de ministro é conferida antes e depois da posse. As decisões do Supremo são somadas do recorte na aba, e a etapa da ficha, as cadeiras, os prazos
+   e o bloco de Hoje são conferidos um a um. Quando config/site.json tem endereço
    antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador. A página admin é conferida do pedido ao arquivo, com o servidor de mentira. No celular, as abas da ficha ficam
    logo abaixo do nome, os números numa faixa que desliza e os quadros secundários recolhidos, que abrem no título, pelo índice da
    página e na impressão; em qualquer tela, "Baixar CSV" e o método têm um estilo só, e as réguas da ficha, a mesma escala.
@@ -36,14 +37,14 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'publicacoes', 'manchetes', 'dossie', 'admin', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'nota', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'publicacoes', 'supremo', 'manchetes', 'dossie', 'admin', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'nota', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
 const SELO_RESUMO = /^Fonte: texto[^,]*, lido em \d\d\/\d\d\/\d{4}$/;   // "texto oficial" ou qual texto foi lido e a data dele
 const ROTAS_PADRAO = [
   '/', '/congresso', '/busca?q=lira', '/busca?q=PL%201087%2F2025', '/congresso/bancadas', '/congresso/bancadas?casa=senado&aba=comissoes',
-  '/congresso/votacoes', '/congresso/votacoes?aba=temas', '/congresso/votacoes?aba=temas&casa=senado&ano=2025', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos',
+  '/congresso/votacoes', '/congresso/votacoes?aba=temas', '/congresso/votacoes?aba=temas&casa=senado&ano=2025', '/congresso/semana', '/congresso/semana?semana=2026-12-07&casa=camara', '/congresso/proposicoes', '/congresso/pauta', '/congresso/prazos', '/congresso/prazos?aba=supremo', '/congresso/supremo', '/congresso/supremo?ano=todos&resultado=derrubou', '/proposicao?id=PLP-68-2024',
   '/parlamentar?id=camara-160541', '/parlamentar?id=senado-5672', '/parlamentar?id=camara-160541&aba=votos', '/parlamentar?id=camara-160541&aba=discursos',
   '/parlamentar?id=camara-160541&aba=emendas', '/parlamentar?id=senado-5672&aba=proposicoes', '/parlamentar?id=camara-74784&aba=emendas', '/partido?sigla=PT', '/partido?sigla=PT&aba=governo', '/partido?sigla=PT&aba=prefeitos', '/proposicao?id=MPV-1381-2026',
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
@@ -1054,6 +1055,83 @@ const letraEToque = () => {
         }
         await vai('/sobre#publicacoes'); confere(await pg.evaluate(() => { const d = document.getElementById('publicacoes'), r = d.getBoundingClientRect(); return d.open && r.top >= 0 && r.top < innerHeight; }), `${L} o método abre no lugar certo`);
       } catch (e) { confere(false, `${L} publicações dos ministérios`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // o Supremo: a aba soma o recorte, os botões filtram, o CSV traz uma linha por norma; a última etapa da ficha, as cadeiras, os prazos e Hoje dizem o mesmo
+    for (const w of so('supremo', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true }), pg = await ctx.newPage(), L = `${String(w).padStart(4)} Supremo:`, larga = w > 860, defeitos = [], { recorte, vai, br, num, abreFiltros, lerCsv } = daArea(pg);
+      const limpo = `document.documentElement.scrollWidth <= document.documentElement.clientWidth && !/undefined|NaN|null|Infinity/.test(document.querySelector('main').textContent)`;
+      pg.on('pageerror', e => defeitos.push(String(e)));
+      try {
+        const D = await recorte('supremo');
+        if (!D.itens.length) {   // o servidor do Senado não respondeu nesta coleta
+          await vai('/congresso/supremo'); confere(/não vieram nesta atualização/.test(await pg.textContent('#supremo')), `${L} sem a fonte, a aba diz o que falta`, falharam);
+          await vai('/congresso/prazos'); confere(await pg.evaluate(() => document.querySelector('.segs [data-aba="supremo"]').hidden), `${L} sem a fonte, Prazos não abre a parte do Supremo`);
+          await ctx.close(); continue;
+        }
+        const acoes = l => l.reduce((a, j) => a + j.a.length, 0), ano = D.itens.map(j => j.d.slice(0, 4)).sort().pop(), doAno = D.itens.filter(j => j.d.startsWith(ano));
+        const le = () => pg.evaluate(l => ({ h2: document.querySelector('#resumo h2').textContent.replace(/\s+/g, ' '), barras: [...document.querySelectorAll('#resumo [data-resultado]')].map(b => [b.dataset.resultado, +b.querySelector('b').textContent.replace('.', ''), b.getAttribute('aria-pressed')]), conta: document.querySelector('#t .contagem').textContent,
+          linhas: document.querySelectorAll('#t tbody tr, #t .blk').length, normas: [...document.querySelectorAll('#t tbody tr td:first-child b, #t .blk__tit')].map(x => x.textContent), limpo: eval(l) }), limpo);
+
+        // 1. a aba: o ano mais novo, somado do recorte
+        await vai('/congresso/supremo'); await pg.waitForSelector('#t .contagem', { timeout: 20000 });
+        const v = await le(), por = k => acoes(doAno.filter(j => j.r === k));
+        confere(v.h2 === `Em ${ano}, o Supremo julgou ${br(acoes(doAno))} ações sobre normas federais` && v.barras.reduce((a, x) => a + x[1], 0) === acoes(doAno) && v.barras.every(x => x[1] === por(x[0])) && v.conta.startsWith(`${doAno.length} julgamentos`) && v.linhas === Math.min(doAno.length, larga ? 15 : 8) && v.limpo, `${L} ${acoes(doAno)} ações de ${ano}, em ${doAno.length} julgamentos, repartidas pelo resultado`, v);
+        // 2. a barra filtra, marca o botão e vai para a URL; de novo, desfaz
+        const [k] = v.barras[0];
+        await pg.click(`#resumo [data-resultado="${k}"]`);
+        const f1 = await le(), url1 = new URL(pg.url()).searchParams.get('resultado');
+        await pg.click(`#resumo [data-resultado="${k}"]`);
+        const f2 = await le(), url2 = new URL(pg.url()).searchParams.get('resultado');
+        confere(f1.conta.startsWith(`${doAno.filter(j => j.r === k).length} `) && f1.barras[0][2] === 'true' && url1 === k && f2.conta === v.conta && !url2, `${L} a barra “${D.resultados[k]}” filtra a lista e, de novo, desfaz`, { f1, f2, url1, url2 });
+        // 3. todos os anos, só as normas feitas desde 2023, com o CSV
+        await vai('/congresso/supremo?ano=todos&feita=nova'); await pg.waitForSelector('#t .contagem', { timeout: 20000 });
+        const novas = D.itens.filter(j => j.n.some(x => x.y >= 2023)), n = await le(), c = await lerCsv('#t [data-csv]');
+        confere(n.h2.startsWith('Desde 2023, o Supremo julgou ' + br(acoes(D.itens))) && n.conta.startsWith(`${novas.length} julgamentos`) && n.normas.every(x => D.itens.some(j => j.n.some(y => y.n === x))) && c.ls.length === novas.reduce((a, j) => a + j.n.length, 0) && c.ls.every(l => l['Texto da decisão'].startsWith('https://') && /^\d{4}-/.test(l['Julgado em'])) && c.nome.startsWith('leis_no_supremo_todos'), `${L} ${novas.length} julgamentos de normas feitas desde 2023, e o CSV com ${c.ls.length} linhas, uma por norma`, { ...n, nome: c.nome, ls: c.ls.length, l0: c.ls[0] });
+        // 4. a busca acha pelo número da ação, com e sem ponto, e pela lei
+        const alvo = D.itens.find(j => /\d\.\d{3}/.test(j.a[0][0])), num1 = alvo.a[0][0];
+        await vai('/congresso/supremo?ano=todos'); await pg.waitForSelector('#t .contagem', { timeout: 20000 }); await abreFiltros();
+        const achou = [];
+        for (const t of [num1, num1.replace('.', ''), alvo.n[0].n]) { await pg.fill('#f [name=q]', t); await pg.waitForTimeout(150); achou.push((await le()).normas.includes(alvo.n[0].n)); }
+        await pg.fill('#f [name=q]', 'zzzz'); await pg.waitForTimeout(150);
+        confere(achou.every(Boolean) && /Nenhuma decisão com estes filtros/.test(await pg.textContent('#t')), `${L} a busca acha ${num1} com e sem ponto e pela norma`, achou);
+        // 5. as notícias da AGU, na ordem e com o endereço do portal
+        const nt = await pg.evaluate(() => [...document.querySelectorAll('#resumo .mch li')].map(li => [li.querySelector('a').textContent, li.querySelector('a').href, li.querySelector('.sub').textContent]));
+        confere(nt.length === D.noticias.length && nt.every((x, i) => x[0] === D.noticias[i][1] && x[1].startsWith('https://www.gov.br/agu/') && x[2].startsWith('Advocacia-Geral da União, ')), `${L} ${nt.length} notícias da Advocacia-Geral da União`, nt);
+
+        // 6. a ficha: toda norma ligada a um projeto abre nele a última etapa, com a data e o texto da decisão
+        const fichas = [...new Set(D.itens.flatMap(j => j.n.map(x => x.k)).filter(Boolean))];
+        for (const id of fichas.slice(0, larga ? 40 : 3)) {
+          await vai(`/proposicao?id=${id}`); await pg.waitForSelector('.passos', { timeout: 20000 });
+          const js = D.itens.filter(j => j.n.some(x => x.k === id)), s = await pg.evaluate(l => { const li = [...document.querySelectorAll('.passos > li')], u = li[li.length - 1], r = u.getBoundingClientRect(); return { h3: u.querySelector('h3').textContent, t: u.textContent, a: [...u.querySelectorAll('a')].map(a => a.href), w: Math.round(r.width), fim: Math.round(r.right), n: li.length, limpo: eval(l) }; }, limpo);
+          const d = js[0].d.split('-').reverse().join('/');
+          confere(s.h3 === 'No Supremo' && s.t.includes(d) && s.a.includes(js[0].a[0][1]) && s.w >= 120 && s.fim <= w && s.limpo, `${L} ${id}: “No Supremo” é a última de ${s.n} etapas, com a decisão de ${d}`, s);
+        }
+
+        // 7. as cadeiras, na aba Indicações
+        const S = (await recorte('governo/indicacoes')).supremo;
+        await vai('/governo?aba=indicacoes#supremo'); await pg.waitForSelector('#supremo .cds', { timeout: 20000 });
+        const cd = await pg.evaluate(l => { const q = document.getElementById('supremo'), i = [...q.querySelectorAll('.cds i')]; return { n: i.length, vagas: i.filter(x => x.classList.contains('vaga')).length, larg: i.map(x => Math.round(x.getBoundingClientRect().width)), nomes: [...q.querySelectorAll('tbody tr')].map(r => r.textContent.replace(/\s+/g, ' ')), limpo: eval(l) }; }, limpo);
+        confere(cd.n === S.total && cd.vagas === S.vagas.length && S.ocupadas + S.vagas.length === S.total && Math.min(...cd.larg) >= 12 && cd.nomes.length === S.nomes.length && S.nomes.every((x, i) => cd.nomes[i].includes(x.n) && (!x.v || cd.nomes[i].includes(`${x.v[0]} a ${x.v[1]}`))) && cd.limpo, `${L} ${S.ocupadas} de ${S.total} cadeiras ocupadas e os ${S.nomes.length} nomes indicados`, cd);
+
+        // 8. os prazos dados ao Congresso
+        const Z = (await recorte('prazos')).supremo;
+        await vai('/congresso/prazos?aba=supremo'); await pg.waitForSelector('#t .contagem', { timeout: 20000 });
+        const pz = await pg.evaluate(l => ({ h2: document.querySelector('#t').closest('.q').querySelector('h2').textContent, conta: document.querySelector('.segs [data-aba="supremo"] small').textContent, texto: [...document.querySelectorAll('#t tbody tr, #t .blk')].map(x => x.textContent.replace(/\s+/g, ' ')), limpo: eval(l) }), limpo), cz = await lerCsv('#t [data-csv]');
+        confere(pz.h2.startsWith(`${Z.length} prazos`) && num(pz.conta) === Z.length && pz.texto.length === Z.length && Z.every((x, i) => pz.texto[i].includes(x.s) && pz.texto[i].includes(x.a) && pz.texto[i].includes({ corre: 'Ainda corre', passou: 'Prazo terminado', lei: 'Virou lei' }[x.st])) && cz.ls.length === Z.length && pz.limpo, `${L} os ${Z.length} prazos do Supremo, com o que o Congresso fez`, pz);
+
+        // 9. Hoje: a decisão que saiu no Diário Oficial entra em Novo desde, e sem nenhuma a página diz
+        const uma = { d: '2026-12-18', p: diaDoDado, r: 'derrubou', a: [['ADI 7.633', 'https://legis.senado.leg.br/norma/1/publicacao/2']], n: 'Lei 14.784/2023', u: 'Prorroga a desoneração', f: 'Derrubou (art. 1º)', mais: 2 };
+        for (const l of [[uma], []]) {
+          const p = await ctx.newPage(); p.on('pageerror', e => defeitos.push(String(e)));
+          await p.route('**/recortes/hoje.json*', async r => { const x = await r.fetch(), j = await x.json(); await r.fulfill({ response: x, json: { ...j, supremo: l } }); });
+          await vai('/congresso', p); await p.waitForFunction(() => document.getElementById('hojeDesde').textContent.length > 5, null, { timeout: 20000 });
+          const h = await p.evaluate(() => ({ t: document.getElementById('hojeNovo').textContent.replace(/\s+/g, ' '), d: document.getElementById('hojeDesde').textContent }));
+          confere(l.length ? /decisão do Supremo no Diário Oficial/i.test(h.d) && h.t.includes('Lei 14.784/2023') && h.t.includes('Derrubou (art. 1º)') && h.t.includes('com efeito em mais 2 normas') : /decisão do Supremo sobre norma federal/.test(h.d) && !h.t.includes('No Supremo'), `${L} Hoje ${l.length ? 'mostra a decisão publicada' : 'diz que não houve decisão'}`, h);
+          await p.close();
+        }
+        confere(!defeitos.length, `${L} sem erro de programa`, defeitos);
+      } catch (e) { confere(false, `${L} as decisões do Supremo`, { erro: e.message.slice(0, 300), defeitos }); }
       await ctx.close();
     }
     for (const w of so('manchetes', [1280, 390])) {

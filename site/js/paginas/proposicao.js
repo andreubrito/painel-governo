@@ -88,6 +88,12 @@
     return [ult('texto', 'texto_base', 'turno2') || ult('turno1'), ult('emendas_senado')].filter(Boolean)
       .map(v => [rotulo ? `${rotulo}, ${data(v.data)}` : `${v.rot}, ${data(v.data)}`, `${lVot(v.id, Q.resultado(v))}, ${num(v.s)} a ${num(v.n)}`]);
   }
+  // o que o Supremo decidiu sobre a norma que veio do projeto: as decisões do mesmo dia, juntas, com o efeito, os artigos e o texto de cada ação
+  function noSupremo(l) {
+    const dias = [...new Set(l.map(x => x.d))].map(d => { const v = l.filter(x => x.d === d), ef = v.flatMap(x => x.e); return [d, v.flatMap(x => x.a), ef.filter(([e, t], i) => ef.findIndex(y => y[0] === e && y[1] === t) === i)]; });
+    return dl(dias.slice(0, 3).map(([d, a, ef]) => [`${data(d)}, ${a.map(x => esc(x[0])).join(' e ')}`, ef.map(([e, t]) => `${esc(e)}<span class="sub">${esc(t)}</span>`).join('')]))
+      + sub(dias.slice(0, 3).flatMap(x => x[1]).map(([a, u]) => link(u, `Texto da ${esc(a)}`)).concat('<a class="liga" href="/congresso/supremo">Leis no Supremo</a>').join(' &nbsp; '));
+  }
   // cada passo: [nome, estado (feito, atual, falta ou fim), corpo]
   const DEPOIS = /san[çc][ãa]o|\bvet(o|ad[ao])\b|norma jur[íi]dica/i;   // situação de quem já aprovou: o que ela conta é do passo seguinte
   function caminho(p, comRes) {
@@ -136,6 +142,11 @@
       ps.push([promulga ? 'Promulgação' : 'Lei', 'falta', '']);
     } else {
       ps.push([lei ? p.norma || 'Norma jurídica' : /vetad/i.test(p.sit || '') ? 'Vetada' : p.fase === '—' ? 'Sem desfecho na fonte' : p.virou ? `Virou o ${rotProp(p.virou)}` : p.fase, 'fim', sub(p.virou ? '' : lei ? virouLei(p) : p.fase === 'Perdeu a eficácia' && quando(p.congresso) ? `R${registro(p.congresso).slice(1)}` : p.sit && P.semAcento(frase(p.sit)) !== P.semAcento(p.fase) ? esc(frase(p.sit)) : '')]);
+    }
+    if (p.supremo) {   // a lei ou a medida provisória que o Supremo já julgou: a última etapa
+      const u = ps[ps.length - 1];
+      if (u[1] === 'fim') u[1] = 'feito';
+      ps.push(['No Supremo', 'fim', noSupremo(p.supremo.l)]);
     }
     return `<ol class="passos" style="--n:${ps.length}">${ps.map(([nome, estado, html]) => `<li class="${estado}"${estado === 'atual' ? ' aria-current="step"' : ''}><h3>${esc(nome)}</h3>${html}</li>`).join('')}</ol>`;
   }
@@ -186,7 +197,7 @@
         <p class="sub cabf__de">${esc(TIPO[p.tipo] || p.descricao_tipo || p.tipo)}${autoria}${chegou}.${outros(k => +k.split('-')[2] <= p.ano)}${outros(k => +k.split('-')[2] > p.ano)}${p.mp ? ` É o texto da ${lProp(p.mp)} com as mudanças do Congresso.` : ''}${(p.temas || []).length ? ` ${Q.temasDe(p.temas)}.` : ''}</p></div>
       ${res ? fx(`<div class="q g" id="emPoucas"><h2>Em detalhe</h2>${resumo}</div>`, q('p', 'Onde está agora', '', onde)) : tramita ? fx(q('', 'Onde está agora', '', onde), q('', 'Como tramita', '', `<div class="tramita">${tramita}</div>`)) : fx(q('i', 'Onde está agora', '', onde))}
       ${fx(mudou(res && res.mudou))}
-      ${cam ? fx(q('i', 'O caminho', '', cam + fonteDe(fontes, meta, '', !!p.executivo))) : ''}
+      ${cam ? fx(q('i', 'O caminho', '', cam + fonteDe(p.supremo ? fontes.concat('supremo') : fontes, meta, '', !!p.executivo))) : ''}
       ${Q.manchetes(p.manchetes, `sobre ${/^(PEC|MPV|MSC)$/.test(p.tipo) ? 'a' : 'o'} ${esc(rotProp(k))}`)}
       ${vts.length ? fx(q('i', 'Como o Plenário votou', vts.length === 1 ? 'A única votação nominal desde 2023.' : `As ${num(vts.length)} votações nominais desde 2023, da mais recente para a mais antiga.`,
         Q.abre(vts.length, 6, n => `<ul class="vts vts--2">${vts.slice(0, n).map(linhaVoto).join('')}</ul>`, { rotulo: `Mostrar as ${num(vts.length)} votações` }) + fonteDe([...new Set(vts.map(v => v.casa))].sort(), meta))) : ''}

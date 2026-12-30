@@ -25,7 +25,7 @@ window.FATOS = (function () {
   }
   const rotulo = k => { const m = String(k).match(/^([A-Z]+)-(\d+)-(\d{4})$/); return m ? `${m[1]} ${m[2]}/${m[3]}` : k; };
   const manchetes = l => (l || []).map(([h, t, ag, fim]) => ({ t: `${data(h.slice(0, 10))}, ${AG[ag] ? AG[ag][0] : ag}: “${lim(t)}”`, f: AG[ag] && AG[ag][0], d: h.slice(0, 10), u: linkManchete(ag, fim) }));
-  const AG = { camara: ['Agência Câmara'], senado: ['Agência Senado'], gov: ['Agência Gov'], brasil: ['Agência Brasil'] };
+  const AG = { camara: ['Agência Câmara'], senado: ['Agência Senado'], gov: ['Agência Gov'], brasil: ['Agência Brasil'], agu: ['Advocacia-Geral da União'] };
   // o endereço da notícia sai da própria peça do site, para não repetir aqui o começo de cada um
   function linkManchete(ag, fim) { const d = document.createElement('div'); try { d.innerHTML = Q.manchetes([['2026-01-01T00:00', 'x', ag, fim]], 'que citam'); } catch (e) { return ''; } const a = [...d.querySelectorAll('a')].find(x => /^https?:/.test(x.getAttribute('href') || '')); return a ? a.href : ''; }
 
