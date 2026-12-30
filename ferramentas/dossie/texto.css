@@ -1,0 +1,37 @@
+/* As páginas de texto do dossiê de reunião: entram no mesmo HTML da folha de dados (site/estilo/dossie.css) e usam os tokens dela */
+@page{@bottom-right{content:counter(page) " de " counter(pages);font:400 8pt Geist,sans-serif;color:#666D75}}
+.t-texto.dossie{display:block;min-height:0;line-height:1.5}
+.t-texto .d-pes{margin-bottom:1.3em}
+.t-texto > .d-sub{margin-bottom:1em}
+.t-q{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:0 2.2em;padding:1.15em 0 1.25em;border-top:1px solid var(--line)}
+.t-texto .t-q h2{font-size:1.15em;line-height:1.35}
+.t-q p{text-wrap:pretty;orphans:3;widows:3}
+.t-q p + p{margin-top:.6em}
+.t-texto h3{margin:0;font-size:1.08em;line-height:1.35;font-weight:500;text-wrap:balance;break-after:avoid}
+.t-texto h3 + p{margin-top:.15em}
+.t-q p + h3{margin-top:1.15em}
+.t-texto .t-p{margin-top:.4em;padding-left:.95em;border-left:2px solid var(--area-3);break-inside:avoid}
+.t-p span{display:block;color:var(--area);font-size:.9em}
+.t-i{padding-left:.95em;text-indent:-.95em}
+.t-i::before{content:"–";display:inline-block;width:.95em;text-indent:0;color:var(--sec)}
+.t-texto sup{margin-left:.15em;font-size:.68em;line-height:0;vertical-align:.45em;color:var(--sec);white-space:nowrap}
+.t-fontes{grid-template-columns:11.57em minmax(0,1fr);gap:0 2.65em;color:var(--sec);font-size:.83em;line-height:1.42}
+.t-texto.dossie .t-fontes h2{font-size:1.38em}
+.t-fontes ol{columns:2;column-gap:2.4em;margin:0;padding:0;list-style:none}
+.t-fontes li{position:relative;padding-left:1.9em;break-inside:avoid}
+.t-fontes li span{position:absolute;left:0;width:1.4em;text-align:right}
+.t-fontes li:target{color:var(--ink)}
+.t-fontes p{margin-top:.8em}
+.t-texto + .dossie{break-before:page}
+@media screen and (max-width:980px){
+  .t-texto + .dossie{margin-top:40px;border-top:1px solid var(--line-2);padding-top:28px}
+  .t-q{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0 24px}
+  .dossie.t-texto:not(.d-sonda) .t-q h2{font-size:21px}
+  .t-texto h3{font-size:17px}
+  .t-texto .t-p span{font-size:14px}
+  .t-texto .t-fontes{font-size:14px}
+  .dossie.t-texto:not(.d-sonda) .t-fontes h2{font-size:21px}
+  .t-fontes ol{columns:1}
+  .t-fontes li{padding-top:5px;padding-bottom:5px}
+  .t-texto sup{font-size:12px}
+}
