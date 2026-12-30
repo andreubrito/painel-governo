@@ -1,0 +1,22 @@
+{
+ "chave": "PL-334-2023",
+ "rotulo": "PL 334/2023",
+ "dica": "Prorroga até o fim de 2027 a opção de empresas de contribuir sobre a receita bruta em vez da folha e reduz a contribuição previdenciária sobre a folha de municípios, conforme o PIB por habitante.",
+ "ficha": "Estende até 31 de dezembro de 2027 a contribuição sobre a receita bruta no lugar de contribuições sobre a folha, nos casos dos arts. 7º e 8º da Lei nº 12.546, e o acréscimo de 1 ponto percentual na Cofins-Importação de certos bens. No mesmo prazo, municípios e Distrito Federal pagam sobre a folha alíquotas de 8% a 18%, menores para os de menor PIB por habitante.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2372903",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/155787",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321914"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2321914",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-08-31",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

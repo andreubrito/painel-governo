@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5873-2025",
+ "rotulo": "PL 5873/2025",
+ "dica": "Cria regras para os serviços de streaming audiovisual ofertados a usuários no Brasil ou que gerem receita no país, incluindo vídeo sob demanda, televisão pela internet e compartilhamento de vídeos.",
+ "ficha": "Regula os serviços de streaming audiovisual ofertados a usuários no Brasil ou com receita no país, mesmo que o provedor tenha sede fora. Ficam fora, entre outros, serviços sem fins lucrativos, religiosos, jornalísticos, de difusão de eventos esportivos, estritamente educacionais, de comunicação pública e de jogos eletrônicos. Entre os princípios estão a valorização do conteúdo audiovisual brasileiro e o estímulo à produção brasileira independente e regional.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2157806",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171664",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044424"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044424",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-14",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,18 +1,18 @@
 {
  "chave": "PL-2720-2023",
  "rotulo": "PL 2720/2023",
- "dica": "Veda que instituições financeiras recusem abrir ou manter conta, ou conceder crédito, exclusivamente por a pessoa ser exposta politicamente, define quem são essas pessoas e institui o Fundo para Supervisão do Sistema Financeiro Nacional.",
- "ficha": "A recusa deve ser motivada por escrito, com fundamento técnico e objetivo, no prazo de 5 dias úteis, e cabe recurso em 30 dias úteis. Medidas de avaliação de risco, diligência reforçada, monitoramento e comunicação ao Conselho de Controle de Atividades Financeiras não são discriminação. A condição de pessoa exposta politicamente dura 180 dias após a pessoa deixar as posições previstas na lei. Familiares, estreitos colaboradores e pessoas jurídicas que ela controle ou de que seja beneficiária final também são alcançados pela proteção da lei.",
+ "dica": "Proíbe instituições financeiras de recusar conta ou crédito a alguém só por ser pessoa exposta politicamente, mesmo que investigada, e exige que a recusa seja justificada por escrito.",
+ "ficha": "Proíbe instituições financeiras e administradoras de meios de pagamento de recusar conta ou crédito exclusivamente pela condição de pessoa exposta politicamente, fixa sanções para o descumprimento e institui o Fundo para Supervisão do Sistema Financeiro Nacional (FSUP). A recusa deve ser motivada por escrito em 5 dias úteis, com recurso do cliente em 30 dias úteis. A proteção alcança familiares, estreitos colaboradores e pessoas jurídicas que a pessoa controle ou das quais seja beneficiária final, e a condição dura 180 dias após a saída do cargo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2364109",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158351",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/124f386e-8e53-4363-8c17-60b68ef6cd11"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221388"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/124f386e-8e53-4363-8c17-60b68ef6cd11",
- "fonte_lida_em": "2026-12-19",
- "texto_lido_desc": "texto aprovado pelo Senado",
- "texto_lido_data": "2026-12-16",
- "escrito_em": "2026-12-19",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221388",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-29",
+ "escrito_em": "2026-12-29",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

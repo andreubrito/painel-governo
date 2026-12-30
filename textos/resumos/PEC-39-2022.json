@@ -1,0 +1,21 @@
+{
+ "chave": "PEC-39-2022",
+ "rotulo": "PEC 39/2022",
+ "dica": "Define na Constituição que os Tribunais de Contas são instituições permanentes e essenciais ao controle externo e veda sua extinção, criação ou instalação.",
+ "ficha": "Muda a Constituição para declarar os Tribunais de Contas instituições permanentes, essenciais ao exercício do controle externo. Veda a extinção, criação ou instalação desses tribunais, inclusive dos Tribunais e Conselhos de Contas dos Municípios.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2341717",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3038893"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3038893",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-04",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

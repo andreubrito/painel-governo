@@ -1,0 +1,22 @@
+{
+ "chave": "PL-418-2024",
+ "rotulo": "PL 418/2024",
+ "dica": "Obriga os órgãos gestores do SUS a publicar na internet listas de pacientes à espera de procedimentos e resultados de exames, com acesso restrito, além do tamanho e do tempo médio das filas.",
+ "ficha": "As listas de pacientes ficam acessíveis a gestores, profissionais de saúde e aos pacientes listados ou responsáveis, são atualizadas a cada quinzena e só podem ser alteradas por critério médico fundamentado e registrado. Os resultados de exames são acessados com senha pessoal. Os gestores divulgam todo mês o número de pacientes nas filas por especialidade e o tempo médio de espera.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2173222",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162181",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2388813"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2388813",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-02-23",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

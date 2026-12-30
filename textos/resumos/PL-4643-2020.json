@@ -1,0 +1,22 @@
+{
+ "chave": "PL-4643-2020",
+ "rotulo": "PL 4643/2020",
+ "dica": "Exige que concessões de rodovias federais aceitem outras formas de pagar pedágio além do dinheiro em espécie e suspende por 12 meses as multas por não pagamento no sistema de livre passagem.",
+ "ficha": "Contratos licitados após 1º de janeiro de 2025 deverão prever pagamento do pedágio por outros meios além do dinheiro em espécie; os já em vigor, a partir de 1º de janeiro de 2026. Multas por não pagamento no sistema de livre passagem ficam suspensas por 12 meses. Depois, são arquivadas se o pedágio for pago ou se não forem cumpridos os requisitos de aviso e meios de pagamento; sem pagamento, e cumpridos os requisitos, são reativadas.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2421315",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/144735",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830347"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830347",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-11-27",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

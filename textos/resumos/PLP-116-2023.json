@@ -1,0 +1,21 @@
+{
+ "chave": "PLP-116-2023",
+ "rotulo": "PLP 116/2023",
+ "dica": "Impede a cobrança de ICMS na transferência de mercadoria entre estabelecimentos do mesmo dono, mantendo os créditos, e permite que o contribuinte opte por tributar a operação.",
+ "ficha": "Muda a Lei Kandir para que a saída de mercadoria de um estabelecimento para outro do mesmo titular não gere ICMS, mantido o crédito das operações anteriores, inclusive entre estados. Como alternativa, o contribuinte pode optar por equiparar a transferência a uma operação tributada, com as alíquotas internas ou interestaduais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2363309",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2370986"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2370986",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-12-12",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "chave": "PDL-615-2025",
+ "rotulo": "PDL 615/2025",
+ "dica": "Aprova o Acordo de Sede da COP30, firmado entre o Brasil e o Secretariado da Convenção-Quadro das Nações Unidas sobre Mudança do Clima.",
+ "ficha": "Aprova o Acordo de Sede da COP30, entre o Governo do Brasil e o Secretariado da Convenção-Quadro das Nações Unidas sobre Mudança do Clima, assinado em Bonn, Alemanha, em 20 de junho de 2025. Atos que possam resultar em denúncia ou revisão do acordo, e ajustes complementares com encargos ou compromissos gravosos ao patrimônio nacional, precisam de aprovação do Congresso.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2549715",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170001",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6a6b2b2e-7c6f-4814-ae89-29a7b69cb3d8"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6a6b2b2e-7c6f-4814-ae89-29a7b69cb3d8",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2025-09-10",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

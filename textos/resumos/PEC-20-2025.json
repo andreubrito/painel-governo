@@ -1,0 +1,21 @@
+{
+ "chave": "PEC-20-2025",
+ "rotulo": "PEC 20/2025",
+ "dica": "Inclui o saneamento básico entre os direitos sociais previstos na Constituição.",
+ "ficha": "Muda o art. 6º da Constituição para incluir o saneamento básico na lista de direitos sociais, ao lado de direitos como educação, saúde, alimentação e moradia.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2503919",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898170"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898170",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2025-05-05",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

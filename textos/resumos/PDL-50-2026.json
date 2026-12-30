@@ -1,0 +1,22 @@
+{
+ "chave": "PDL-50-2026",
+ "rotulo": "PDL 50/2026",
+ "dica": "Aprova o Acordo sobre a 15ª Reunião da Conferência das Partes da Convenção sobre a Conservação das Espécies Migratórias de Animais Silvestres, assinado em Nairóbi.",
+ "ficha": "Aprova o texto do Acordo sobre a 15ª Reunião da Conferência das Partes da Convenção sobre a Conservação das Espécies Migratórias de Animais Silvestres, assinado em Nairóbi, Quênia, em 21 de dezembro de 2025. Atos que possam resultar em denúncia ou revisão do acordo, e ajustes complementares com encargos ou compromissos gravosos ao patrimônio nacional, precisam de aprovação do Congresso.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2604784",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172822",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/659c0999-8379-426e-a42e-018ad267b6ae"
+ ],
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/659c0999-8379-426e-a42e-018ad267b6ae",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-03-03",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

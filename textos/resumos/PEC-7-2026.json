@@ -1,0 +1,22 @@
+{
+ "chave": "PEC-7-2026",
+ "rotulo": "PEC 7/2026",
+ "dica": "Fixa gasto anual mínimo em assistência social, após transição: 1% da receita corrente líquida para a União e, além do que recebem dela, 1% para estados, Distrito Federal e municípios.",
+ "ficha": "Exige no mínimo 1% da receita corrente líquida em assistência social pela União e, além dos repasses federais, por estados, Distrito Federal e municípios. Nos três primeiros exercícios após a publicação, os mínimos são de 0,3%, 0,5% e 0,75%; o 1% vale a partir do quarto ano. Não entram na conta o benefício do art. 203, V, da Constituição, os que cumprem a finalidade do art. 203, VI, o do art. 6º, parágrafo único, outros programas de transferência de renda e benefícios eventuais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2162116",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/173841",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120959"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120959",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-04-30",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

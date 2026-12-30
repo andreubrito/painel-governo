@@ -1,0 +1,22 @@
+{
+ "chave": "PL-795-2024",
+ "rotulo": "PL 795/2024",
+ "dica": "Fixa diretrizes nacionais para a Tarifa Social de Água e Esgoto, um desconto na conta para famílias de baixa renda, com renda por pessoa de até meio salário mínimo e que atendam a critérios de cadastro ou benefício.",
+ "ficha": "Inclui famílias com renda por pessoa de até meio salário mínimo cujo responsável esteja no CadÚnico ou que tenham pessoa com deficiência ou idosa, com 65 anos ou mais, sem meios de se manter e que receba o BPC. A tarifa, nos primeiros 15 m³, será de no máximo o menor valor entre 50% da tarifa da primeira faixa de consumo e 7,5% do valor-base do Bolsa Família. O custo é rateado, prioritariamente, entre todas as classes de consumidores finais atendidas pelo prestador.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2167882",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/162642",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392012"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392012",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-02-28",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

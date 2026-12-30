@@ -1,17 +1,17 @@
 {
  "chave": "PL-6969-2025",
  "rotulo": "PL 6969/2025",
- "dica": "Cria a suspensão cautelar do direito de dirigir quando o condutor é identificado em crime de trânsito com lesão corporal ou morte, decretada pela autoridade policial, pelo Ministério Público ou pelo juiz, por até 6 meses, prorrogável por igual período.",
- "ficha": "O bloqueio da CNH não depende de exame toxicológico, bafômetro, perícia ou laudo prévio, bastando indícios razoáveis. Vale para crimes dos arts. 302, 303, 306 e 308 do Código de Trânsito, podendo valer para os dos arts. 305 e 307 se houver vítima identificada ou presumida. Durante a suspensão não se pode conceder permissão para dirigir ou documento substitutivo; descumprir é crime autônomo, com pena em dobro.",
+ "dica": "Manda a polícia avaliar se pede a suspensão cautelar do direito de dirigir quando houver indícios de certos crimes de trânsito com morte ou lesão grave ou gravíssima, e lista o que o juiz deve considerar.",
+ "ficha": "A autoridade policial deverá avaliar a conveniência de pedir a suspensão cautelar da permissão ou habilitação quando houver indícios dos crimes dos arts. 302, 303, 306 ou 308 do Código de Trânsito com morte ou lesão grave ou gravíssima. O juiz considerará, entre outros elementos, a gravidade da conduta, o risco de repetição, indícios de álcool ou outra substância psicoativa, a fuga do local e a proteção da segurança viária e da ordem pública.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2599573",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072492"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204800"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072492",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial",
- "texto_lido_data": "2025-12-22",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204800",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-29",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
