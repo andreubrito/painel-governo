@@ -1,22 +1,23 @@
 {
  "chave": "PLN-15-2025",
  "rotulo": "PLN 15/2025",
- "dica": "Estima a receita da União para 2026 em R$ 6.530.011.778.873,00 e fixa a despesa em igual valor, nos orçamentos Fiscal, da Seguridade Social e de Investimento das empresas em que a União, direta ou indiretamente, detenha a maioria do capital social com direito a voto.",
- "ficha": "Nos Orçamentos Fiscal e da Seguridade Social, a receita é estimada em R$ 6.332.155.956.312,00, e a despesa é fixada no mesmo valor, incluído o refinanciamento da dívida pública federal. Dessa receita, R$ 2.912.131.952.276,00 são do Orçamento Fiscal, R$ 1.597.051.836.559,00 da Seguridade Social e R$ 1.822.972.167.477,00 do refinanciamento da dívida pública federal.",
+ "dica": "Estima a receita da União para 2026 em R$ 6.542.612.741.768,00 e fixa a despesa em igual valor, nos orçamentos Fiscal, da Seguridade Social e de Investimento das empresas em que a União, direta ou indiretamente, detenha a maioria do capital social com direito a voto.",
+ "ficha": "Nos Orçamentos Fiscal e da Seguridade Social, a receita é estimada em R$ 6.344.718.539.207,00, incluído o refinanciamento da dívida pública federal. Dessa receita, R$ 2.925.343.059.882,00 são do Orçamento Fiscal, R$ 1.596.403.311.848,00 da Seguridade Social e R$ 1.822.972.167.477,00 do refinanciamento da dívida pública federal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2562917",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170202",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004197"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6f6b4900-42e9-488e-bba6-090030819829"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004197",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6f6b4900-42e9-488e-bba6-090030819829",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente",
+  "nota": "corrigido à mão em 30/12/2026: cada valor foi conferido com o texto enviado à sanção, sem leitor separado"
  }
 }

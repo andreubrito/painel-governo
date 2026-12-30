@@ -1,22 +1,23 @@
 {
  "chave": "PLN-4-2026",
  "rotulo": "PLN 4/2026",
- "dica": "Reforça com R$ 240.000.000,00 o orçamento do Ministério da Fazenda, na ação de implantação das soluções tecnológicas da reforma tributária, e autoriza contratação de operação de crédito externa para o PROFISCO-III.",
- "ficha": "Abre ao Orçamento Fiscal da União, em favor do Ministério da Fazenda, crédito suplementar de R$ 240.000.000,00, para a ação Implantação das Soluções Tecnológicas Decorrentes da Reforma Tributária. Os recursos decorrem de anulação de dotação orçamentária, indicada no Anexo II. Autoriza a contratação de operação de crédito externa para financiar o Programa de Modernização da Gestão Fiscal do Ministério da Fazenda – PROFISCO-III, sem prejuízo da competência privativa do Senado Federal.",
+ "dica": "Reforça com R$ 34.000.000,00 o orçamento do Ministério da Fazenda, na ação de implantação das soluções tecnológicas da reforma tributária, e autoriza a contratação de operação de crédito externa para o PROFISCO-III.",
+ "ficha": "Abre ao Orçamento Fiscal da União, em favor do Ministério da Fazenda, crédito suplementar de R$ 34.000.000,00, para a ação Implantação das Soluções Tecnológicas Decorrentes da Reforma Tributária. Os recursos decorrem de anulação de dotação orçamentária, indicada no Anexo II. Autoriza a contratação de operação de crédito externa para financiar o Programa de Modernização da Gestão Fiscal do Ministério da Fazenda – PROFISCO-III, sem prejuízo da competência privativa do Senado Federal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2618621",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173740",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118524"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b67dc502-a4ad-406e-b662-5d2b1ac96820"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3118524",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b67dc502-a4ad-406e-b662-5d2b1ac96820",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente",
+  "nota": "corrigido à mão em 30/12/2026: cada valor foi conferido com o texto enviado à sanção, sem leitor separado"
  }
 }

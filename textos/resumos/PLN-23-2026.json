@@ -1,22 +1,23 @@
 {
  "chave": "PLN-23-2026",
  "rotulo": "PLN 23/2026",
- "dica": "Abre crédito suplementar de R$ 185.555.629.364,00 ao Orçamento da Seguridade Social, em favor dos Ministérios da Previdência Social e do Desenvolvimento e Assistência Social, Família e Combate à Fome.",
- "ficha": "Abre ao Orçamento da Seguridade Social da União (Lei nº 15.346, de 14 de janeiro de 2026) crédito suplementar de R$ 185.555.629.364,00, com recursos de anulação de dotações orçamentárias. Autoriza a receita de operações de crédito por emissão de Títulos de Responsabilidade do Tesouro Nacional, até o mesmo valor. No Anexo I, R$ 150.995.494.425 vão a Benefícios Previdenciários, R$ 26.000.000.000 ao Programa Bolsa Família e R$ 8.560.134.939 aos Benefícios de Prestação Continuada e à Renda Mensal Vitalícia.",
+ "dica": "Abre crédito suplementar de R$ 149.440.254.385,00 ao Orçamento da Seguridade Social, em favor dos Ministérios da Previdência Social e do Desenvolvimento e Assistência Social, Família e Combate à Fome.",
+ "ficha": "Os recursos vêm da anulação de dotações orçamentárias. Autoriza a receita de operações de crédito por emissão de Títulos de Responsabilidade do Tesouro Nacional, até o mesmo valor. No Anexo I, R$ 119.009.130.055 vão a Benefícios Previdenciários, R$ 26.000.000.000 ao Programa Bolsa Família e R$ 4.431.124.330 aos Benefícios de Prestação Continuada à pessoa idosa e à Renda Mensal Vitalícia por idade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2641296",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175221",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165204"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a90bf558-0767-4d70-b09f-72c2f631a17e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165204",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a90bf558-0767-4d70-b09f-72c2f631a17e",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente",
+  "nota": "corrigido à mão em 30/12/2026: cada valor foi conferido com o texto enviado à sanção, sem leitor separado"
  }
 }

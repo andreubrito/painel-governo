@@ -1,22 +1,23 @@
 {
  "chave": "PLN-32-2025",
  "rotulo": "PLN 32/2025",
- "dica": "Abre crédito especial de R$ 500 milhões em favor do Ministério da Defesa, no Comando da Marinha, para a participação da União no capital da Empresa Gerencial de Projetos Navais, com superávit financeiro de 2024.",
- "ficha": "Abre crédito especial de R$ 500 milhões ao Orçamento Fiscal da União em favor do Ministério da Defesa, na unidade Comando da Marinha, para a ação de participação da União no capital da Empresa Gerencial de Projetos Navais. Os recursos vêm da incorporação de superávit financeiro apurado no balanço patrimonial de 2024, relativo a Recursos Livres da União.",
+ "dica": "Abre crédito especial de R$ 6 bilhões ao Orçamento Fiscal da União, em favor de Operações Oficiais de Crédito, para financiar a compra de caminhões novos ou seminovos, na renovação de frota.",
+ "ficha": "O crédito especial de R$ 6 bilhões fica nos recursos sob supervisão do Ministério da Fazenda, na ação de financiamento a pessoas físicas e jurídicas de direito privado para a compra de caminhões novos ou seminovos para renovação de frota. Os recursos vêm do excesso de arrecadação de Recursos Livres da União.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2586875",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171716",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050478"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2fa95ca4-a7e7-4376-ad0c-c48ac911b8cc"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3050478",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2fa95ca4-a7e7-4376-ad0c-c48ac911b8cc",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente",
+  "nota": "corrigido à mão em 30/12/2026: cada valor foi conferido com o texto enviado à sanção, sem leitor separado"
  }
 }

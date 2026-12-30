@@ -1,22 +1,23 @@
 {
  "chave": "PLN-12-2026",
  "rotulo": "PLN 12/2026",
- "dica": "Reforça com R$ 543.145.850,00 o orçamento dos Ministérios da Justiça e Segurança Pública, das Comunicações, da Cultura e da Integração e do Desenvolvimento Regional e de Operações Oficiais de Crédito.",
- "ficha": "Os recursos vêm de R$ 135.844.459,00 de superávit financeiro de 2025 e de R$ 407.301.391,00 da anulação de dotações. O valor substitui o do projeto original, que era de R$ 563.492.379,00, depois de retirada a suplementação de R$ 20.346.529,00 do Ministério da Justiça e Segurança Pública na ação de prevenção e repressão ao tráfico ilícito de drogas.",
+ "dica": "Reforça com R$ 168.145.850,00 o orçamento dos Ministérios da Justiça e Segurança Pública, das Comunicações, da Cultura e da Integração e do Desenvolvimento Regional e de Operações Oficiais de Crédito.",
+ "ficha": "Os recursos vêm de R$ 135.844.459,00 de superávit financeiro de 2025 e de R$ 32.301.391,00 da anulação de dotações.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2623368",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174078",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159095"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/054ee64e-a989-44db-8854-2b801d15b3ff"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159095",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/054ee64e-a989-44db-8854-2b801d15b3ff",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente",
+  "nota": "corrigido à mão em 30/12/2026: cada valor foi conferido com o texto enviado à sanção, sem leitor separado"
  }
 }
