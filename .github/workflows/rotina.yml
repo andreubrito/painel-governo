@@ -161,6 +161,14 @@ jobs:
             dados/base/transferencias
             dados/base/_parcial_transferencias
           key: repasses-${{ github.run_id }}
+      # a nota do dia (.github/workflows/nota.yml), para a rotina da tarde não a tirar da capa. Sem nota guardada, o site sai sem ela
+      - name: Nota do dia
+        if: steps.rede.outputs.trocar != 'sim'
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/nota
+          key: nota-${{ github.run_id }}
+          restore-keys: nota-
       - name: Monta e publica na Vercel
         if: steps.rede.outputs.trocar != 'sim'
         env:

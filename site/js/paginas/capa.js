@@ -1,6 +1,6 @@
 /* Capa: a busca, o dia num quadro de contorno fino e os três painéis (Congresso, Emendas, Estados e municípios), do mesmo tamanho;
-   depois a lista de quem usa e os estados. Os números vêm de capa.json, mapa/novos.json e hoje.json. As frases são montadas aqui,
-   por regra fixa; nenhum texto é gerado por IA. */
+   depois a lista de quem usa e os estados. Os números vêm de capa.json, mapa/novos.json e hoje.json, e as frases são montadas aqui,
+   por regra fixa. A exceção é a nota do dia (nota.json), escrita por IA fora do site e conferida contra os dados (ferramentas/nota). */
 (function () {
   'use strict';
   const { esc, json, data, diaSemana, lProp } = P, { n, R, pc, plural, part, lk, lMun, lPar, cols, pontos } = Q;
@@ -59,7 +59,17 @@
       return [...dia, a[0], a[1] + (b ? ` e ${b.join(' ')}` : ''), k <= 1];
     });
   }
-  function hoje(h) {
+  // a nota do dia abre o quadro. Só entra a de hoje: sem nota, com a de outro dia ou malfeita, o quadro fica como sempre foi. O texto vai escapado, e
+  // a ligação só leva a página do site ou a agência oficial
+  const AGENCIA = /^https:\/\/(?:www\.camara\.leg\.br|www12\.senado\.leg\.br|agenciagov\.ebc\.com\.br|agenciabrasil\.ebc\.com\.br)\//;
+  function nota(t) {
+    try {
+      if (!t || t.dia !== P.hojeISO() || !t.frases.length) return '';
+      const liga = ([a, u]) => /^\/(?!\/)/.test(u) ? `<a href="${esc(u)}">${esc(a)}</a>` : AGENCIA.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>` : esc(a);
+      return `<section class="agora__nota" aria-label="Nota do dia"><p>${t.frases.map(f => f.map(x => typeof x === 'string' ? esc(x) : liga(x)).join('')).join(' ')}</p><p>Escrita às ${esc(P.hora(t.hora))}. <a href="/sobre#nota-do-dia">Como é feita</a></p></section>`;
+    } catch (e) { return ''; }
+  }
+  function hoje(h, t) {
     const recesso = h.recesso && h.hoje >= h.recesso.inicio && h.hoje < h.recesso.fim, A = prazos(h), B = [], C = [], sess = (h.pauta_hoje || []).filter(e => e.plenario), onde = e => esc(PLENARIO[e.casa] || e.orgao_nome || e.orgao);
     if (sess.length === 1) A.unshift([esc(P.hora(sess[0].hora) || 'Hoje'), esc(sess[0].tipo || 'Sessão'), onde(sess[0])]);
     else if (sess.length) A.unshift(['Hoje', `${n(sess.length)} sessões de Plenário`, sess.map(e => `${CASA[e.casa] || onde(e)}${e.hora ? `, ${esc(P.hora(e.hora))}` : ''}`).join('; ')]);
@@ -81,10 +91,10 @@
     }
     const dia = new Date(h.hoje + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     const fim = h.recesso && new Date(h.recesso.fim + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }).replace(/^1 de/, '1º de');
-    const nota = [recesso && `Congresso em recesso até ${fim}`, h.coleta && `Dados de ${curta(h.coleta)}`].filter(Boolean).join('. ');
+    const linha = [recesso && `Congresso em recesso até ${fim}`, h.coleta && `Dados de ${curta(h.coleta)}`].filter(Boolean).join('. ');
     // o assunto sem nada no dia diz isso, em vez de sumir: cada um fica sempre no mesmo lugar
-    const ate = (h.quadro || {}).ate, tres = [['Sessões e prazos', A, `Nenhuma sessão de Plenário hoje nem prazo${ate ? ` até ${curta(ate)}` : ' à vista'}.`], ['Novo no Congresso', B, `Nenhuma novidade de peso desde ${curta(h.desde || h.hoje)}.`], ['Emendas', C, 'Sem valor novo nesta atualização.']];
-    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}</h2>${nota ? `<p>${nota}</p>` : ''}<a href="/congresso">Ver o dia completo</a></header>`
+    const ate = (h.quadro || {}).ate, tres = [['Sessões e prazos', A, `Nenhuma sessão de Plenário hoje nem prazo${ate ? ` até ${curta(ate)}` : ' à vista'}.`], ['Novo no Congresso', B, `Nenhuma votação, medida provisória ou troca de partido desde ${curta(h.desde || h.hoje)}.`], ['Emendas', C, 'Sem valor novo nesta atualização.']];
+    el('capaHoje').innerHTML = `<header><h2>Hoje, ${dia}</h2>${linha ? `<p>${linha}</p>` : ''}<a href="/congresso">Ver o dia completo</a></header>${nota(t)}`
       + tres.map(([tit, l, nada]) => `<div><h3>${tit}</h3>${l.length ? `<ul>${l.slice(0, 3).map(([a, b, c, ja]) => `<li${ja ? ' class="ja"' : ''}><span>${a}</span><span><b>${b}</b>${c ? `<small>${c}</small>` : ''}</span></li>`).join('')}</ul>` : `<p>${nada}</p>`}</div>`).join('');
   }
 
@@ -108,7 +118,9 @@
       const f = await saude;
       el('capaFonte').innerHTML = `${f.length ? `${f.length > 2 ? `${n(f.length)} fontes ficaram fora da última atualização` : `Fora da última atualização: ${f.map(k => esc(P.FONTES[k] || k)).join(' e ')}`}. Vale o último dado bom. <a href="/dados">Detalhes</a><br>` : ''}Fontes: ${esc(fs.join(', '))} e Congresso Nacional (prazos). A data de cada uma está na <a href="/dados">saúde dos dados</a>. Malha municipal do IBGE. Bandeiras: Wikimedia Commons, domínio público.`;
     }).catch(e => P.falha('#capaAviso', e, 'os números da capa'));
-    json('hoje.json').then(P.noDia).then(hoje).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
+    // o quadro não espera a nota por mais de três segundos
+    const daNota = Promise.race([json('nota.json').catch(() => null), new Promise(ok => setTimeout(ok, 3000, null))]);
+    json('hoje.json').then(P.noDia).then(async h => hoje(h, await daNota)).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();

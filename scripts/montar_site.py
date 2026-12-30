@@ -264,6 +264,9 @@ def montar(dados, saida, demo):
     rec = os.path.join(dados, "recortes")
     if os.path.isdir(rec):
         shutil.copytree(rec, os.path.join(saida, "recortes"))
+        # a última nota do dia (ferramentas/nota). Vai como está, com a data: é a capa que só a mostra no dia dela (site/js/paginas/capa.js)
+        nota = os.path.join(dados, "nota", "nota.json")
+        gravar(os.path.join(saida, "recortes", "nota.json"), ler(nota) if os.path.isfile(nota) else "{}")
     if resumos:
         gravar_resumos(saida, resumos)
     termos = gravar_glossario(saida)
