@@ -109,9 +109,10 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs__op:hover,.cs__op[aria-selected="true"]{background:var(--tinta);color:var(--ink)}
 .cs__op--todos{display:block;color:var(--area)}
 .cs__op--todos:hover,.cs__op--todos[aria-selected="true"]{color:var(--area)}
-.cs__conta{font-size:14px;color:var(--sec);white-space:nowrap}
+.cs__conta{display:flex;align-items:center;gap:0 16px;flex:none;font-size:14px;white-space:nowrap}   /* discreto, depois das áreas, no canto direito */
 .cs__conta:empty,.cs__conta .cs__quem{display:none}   /* no computador falta largura para o e-mail; ele aparece no menu do celular e na página admin */
-.cs__conta :is(a,button),.cs-nav__conta :is(a,button){background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cs__conta :is(a,button),.cs-nav__conta :is(a,button){display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--sec);text-decoration:none}
+:is(.cs__conta,.cs-nav__conta) :is(a,button):hover,.cs__conta a[aria-current]{color:var(--area)}
 .cs__bt{display:none;flex:none;align-items:center;height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--tinta);color:var(--ink);font-size:15px}
 .cs__bt[aria-expanded="true"]{background:var(--ink);color:var(--branco)}
 /* as áreas; no computador, só a linha de cima: as páginas de cada uma ficam nas abas da própria página (.abas) */
@@ -130,17 +131,21 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__selo{grid-column:2;line-height:16px}
 }
 @media screen and (max-width:1080px){
-  .cs__bt--busca{display:inline-flex;margin-left:auto}
+  .cs__marca{margin-right:auto}   /* na capa não há o botão Buscar, e o menu fica à direita do mesmo jeito */
+  .cs__bt--busca{display:inline-flex}
   .cs-nav{margin-left:0}
   .cs__linha{flex-wrap:wrap}
   .cs__busca:not(.cs__busca--capa){display:none;order:9;flex:1 0 100%}
   .cs--busca .cs__busca:not(.cs__busca--capa){display:flex}
 }
+@media screen and (min-width:901px) and (max-width:1010px){   /* com "Admin" e "Sair", a linha só cabe mais apertada */
+  .cs__linha{gap:8px 14px}.cs-nav__areas{gap:0 14px}.cs__conta{gap:0 11px}
+  .cs__nome{font-size:21px}.cs-nav__area{font-size:14px}.cs__conta{font-size:13px}
+  .cs__bt--busca{padding:0 13px;font-size:14px}
+}
 @media screen and (max-width:900px){
   :root{--topo-fixo:60px}
   .cs__linha{gap:8px;min-height:60px;padding:8px var(--m)}
-  .cs__marca{margin-right:auto}
-  .cs__bt--busca{margin-left:0}
   .cs__conta{display:none}
   .cs__bt{display:inline-flex}
   .cs__busca input,.cs__busca--capa input{font-size:16px}  /* abaixo de 16 pixels o iPhone amplia a página ao focar o campo */
@@ -157,8 +162,8 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs-nav__sub a[aria-current="page"]{color:var(--area)}
   .cs-nav__areas > li.cs-nav__mais{display:block;grid-column:1/-1;padding:8px 0 0;border-top:1px solid var(--line)}
   .cs-nav__mais a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;text-decoration:none}
-  .cs-nav li.cs-nav__conta:not([hidden]){display:block;grid-column:1/-1;padding:10px 0;color:var(--sec);font-size:14px}
-  .cs-nav__conta :is(a,button){display:inline-flex;align-items:center;min-height:44px}
+  .cs-nav li.cs-nav__conta:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;grid-column:1/-1;padding:6px 0;color:var(--sec);font-size:14px}
+  .cs__quem{overflow-wrap:anywhere}
 }
 @media screen and (max-width:600px){
   .cs-nav__areas{grid-template-columns:minmax(0,1fr)}
