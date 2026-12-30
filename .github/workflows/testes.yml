@@ -143,6 +143,9 @@ jobs:
       - name: Página admin por dentro (entrada, pedido, entrega e saída, com o e-mail e o Claude de mentira)
         if: steps.rede.outputs.trocar != 'sim'
         run: node testes/admin.js
+      - name: Nota do dia (os fatos que ela pode usar e o que a reprova, em casos fictícios e nos fatos do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_nota.py --recortes dados/recortes
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py
