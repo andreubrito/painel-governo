@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2979-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-06-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2285636"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023979"
+   ],
+   "texto": "Trocou a campanha nacional de adesão das escolas e o selo para as participantes por uma regra na Lei de Diretrizes e Bases: a educação financeira será componente curricular do ensino fundamental e do médio, como tema transversal e integrador."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023979"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213726"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9e4266b6cb4f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

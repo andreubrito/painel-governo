@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2297-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126722"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182093"
+   ],
+   "texto": "Passou a permitir que o juiz isente, total ou parcialmente, quem comprovar falta de recursos para pagar. Tirou a conversão automática da dívida em serviço não remunerado e a falta grave, com regressão de regime, para o descumprimento injustificado. Incluiu a devolução dos valores pagos por investigado ou acusado absolvido em decisão definitiva."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "32452343eb34",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

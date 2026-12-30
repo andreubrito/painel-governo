@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1398-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-10-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185402"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0314a108-f88f-4d64-85a0-f3cec4679249"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b8933412117b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

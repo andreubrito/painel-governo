@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1799-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-04-23",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0d8fc3c4-ef23-4478-861d-abd13e5b5779"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/de8859a9-64ac-48bb-aa25-118804a3cc5e"
+   ],
+   "texto": "Tirou os artigos sobre a realização de atividades, eventos e campanhas no Dia Nacional, em parceria com o Sesc e o Senac ou organizados pela sociedade civil com o poder público."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "07daff322d0a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

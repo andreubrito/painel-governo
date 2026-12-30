@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4829-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-09-30",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5a2254a2-118c-474d-b23a-a1b951af9c19"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/25d34868-4cdd-4d12-a5e0-5a01ecb3a3a1"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4a1b929bbac6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

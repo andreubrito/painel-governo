@@ -1,0 +1,20 @@
+{
+ "id": "camara-2579088-31",
+ "prop": "PLP-226-2025",
+ "titulo": "Emendas de bancada com repasse a mais de um ente ou entidade",
+ "trecho": "veda emendas de bancada estadual que possam resultar em repasses a mais de um ente federativo ou entidade privada, salvo os feitos a fundos municipais de saúde e de assistência social",
+ "contexto": null,
+ "fonte": [
+  "SBT 1",
+  "2026-12-21",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213802"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f98f46cebcf4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

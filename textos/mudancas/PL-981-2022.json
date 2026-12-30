@@ -1,0 +1,28 @@
+{
+ "chave": "PL-981-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-04-20",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/40ff74d7-bbc1-44cd-954f-c067fb61de3e"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/812c5c58-b5a7-44e2-82e6-b822066ad2e4"
+   ],
+   "texto": "Fixou a multa em até 10% do faturamento do grupo econômico no Brasil, sem os tributos, e trocou o bloqueio de acesso por suspensão temporária ou proibição de funcionamento do site ou aplicativo. A aplicação da obrigação passa a considerar o porte e o número de usuários do provedor, entre outros critérios, e a lei passa a valer 180 dias após a publicação, não mais na data dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9e3467419535",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

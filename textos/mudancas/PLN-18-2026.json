@@ -1,0 +1,26 @@
+{
+ "chave": "PLN-18-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-06-17",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9b67a33b-950a-4f7d-8c66-69abc25c8c06"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/31ccb680-7e84-4a32-ac05-87a33707947b"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "1ccf9de686eb",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

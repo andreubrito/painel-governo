@@ -1,0 +1,26 @@
+{
+ "chave": "PL-5070-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-08-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4ff7e946-e836-4af1-b63a-e2d8f5acd3e2"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6c0d25c8-afb6-42ce-bc35-d6af1dca92bf"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "3a4bacc991ac",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

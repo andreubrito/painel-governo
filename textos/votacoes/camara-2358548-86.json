@@ -1,0 +1,20 @@
+{
+ "id": "camara-2358548-86",
+ "prop": "PL-2162-2023",
+ "titulo": "Alcance da regra de 25% da pena para réu primário",
+ "trecho": "limita aos crimes dos Títulos I e II da Parte Especial do Código Penal a exigência de cumprir ao menos 25% da pena para progredir, no caso de réu primário condenado por crime com violência ou grave ameaça",
+ "contexto": "A regra geral do trecho é cumprir ao menos 1/6 da pena para progredir, com exceções que exigem frações maiores.",
+ "fonte": [
+  "SBT 1",
+  "2025-12-09",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3064269"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ab9d255f4ead",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

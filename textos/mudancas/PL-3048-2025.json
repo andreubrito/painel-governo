@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3048-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941185"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211277"
+   ],
+   "texto": "Passou a obrigar a União a dar apoio financeiro aos Centros de Referência de Atendimento à Mulher, o que antes era facultativo, e incluiu o financiamento deles no Fundo Nacional de Segurança Pública. Criou um programa federal de apoio a Centros Especializados de Atendimento às Mulheres."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a17c8d82a9a3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

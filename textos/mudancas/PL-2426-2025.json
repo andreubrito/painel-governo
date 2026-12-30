@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2426-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2914808"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204839"
+   ],
+   "texto": "Tirou o prazo mínimo de cinco anos para guardar os dados de veículos com registro baixado e a lista do que deveria ser mantido. Passou a prever no Código de Trânsito que as informações antigas continuam preservadas no Renavam mesmo após a baixa, observada a proteção de dados pessoais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "32aa671dd085",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

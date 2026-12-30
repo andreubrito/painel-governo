@@ -1,0 +1,26 @@
+{
+ "chave": "PLN-7-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-07-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949508"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/925a651f-9ecf-4022-9d78-7ce7976d1428"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "a88029bf5205",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

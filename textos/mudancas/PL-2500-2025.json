@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2500-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916635"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218189"
+   ],
+   "texto": "Passou a dispensar da exigência de reparar a vítima ou devolver o produto do crime, para progredir de regime, quem comprovar falta de condições econômicas. Deixou de propor, no Código Penal, o cumprimento de metade da pena em regime fechado; o mínimo de 50% da pena continua na mudança à Lei de Execução Penal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "80b7e8f5a5c9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2581700-31",
+ "prop": "MPV-1323-2025",
+ "titulo": "Entidades da pesca confirmando a identidade de pescadores",
+ "trecho": "permite que entidade representativa da pesca artesanal credenciada confirme a identidade do pescador, no lugar da autenticação de um fator para acesso aos sistemas digitais",
+ "contexto": "A regra é de transição, para defesos iniciados entre 1º de novembro de 2025 e 31 de outubro de 2026. Servidor público habilitado também pode fazer a confirmação.",
+ "fonte": [
+  "PLV 1",
+  "2026-03-25",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3105307"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "577e17c5cf1c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

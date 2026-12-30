@@ -1,0 +1,29 @@
+{
+ "chave": "PL-5960-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051792"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215814"
+   ],
+   "texto": "Tirou as regras para sistemas de IA sobre citar fontes, pagar pelo uso de conteúdos de terceiros e ter consentimento para usar imagem ou voz de pessoas, além do fundo FNED e do Sistema Nacional de Certificação de IA. Incluiu uma política de desenvolvimento da economia digital, com créditos de computação, regras para dados públicos e compras federais de nuvem e apoio por fundos como FNDCT e Fust.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "530ac0ae6f0b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

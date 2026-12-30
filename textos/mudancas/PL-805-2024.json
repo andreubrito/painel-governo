@@ -1,0 +1,42 @@
+{
+ "chave": "PL-805-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-03-15",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/84da1673-8c33-48ee-9235-b33eda33ae57"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-11-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6c1cc74-4d8f-41ac-9cf6-5b5152f05877"
+   ],
+   "texto": "Passou a proibir redução de funções ou alertas de erro que impeçam o reparo com peças usadas ou do mercado secundário, garantiu o reparo com essas peças, vedou programas de serialização de peças que prejudiquem o aparelho e facilitou o acesso a peças e manuais a todo serviço de reparo legalmente constituído."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-11-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6c1cc74-4d8f-41ac-9cf6-5b5152f05877"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221343"
+   ],
+   "texto": "Reduziu o teto da multa por desrespeito ao direito ao reparo de R$ 50.000.000,00 para R$ 50.000,00, tirou a proibição específica de programas de serialização de peças e retirou a possibilidade de regulamento fixar prazo de oferta de peças e ferramentas acima do mínimo de 5 anos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "04156749b66b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

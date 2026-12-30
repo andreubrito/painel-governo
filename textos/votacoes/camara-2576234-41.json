@@ -1,0 +1,20 @@
+{
+ "id": "camara-2576234-41",
+ "prop": "PLP-204-2025",
+ "titulo": "Restos a pagar fora da meta de resultado primário",
+ "trecho": "deixa fora da meta de resultado primário os restos a pagar das despesas tratadas no projeto, qualquer que seja o ano em que forem executadas",
+ "contexto": null,
+ "fonte": [
+  "texto aprovado pelo Senado",
+  "2025-10-23",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/15fff6d9-2c9d-42a1-8c6a-cb622e9ea5dd"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "30c05d7e7f97",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

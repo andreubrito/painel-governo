@@ -1,0 +1,20 @@
+{
+ "id": "senado-7043",
+ "prop": "PLP-128-2025",
+ "titulo": "Alíquotas para seguradoras, capitalização e instituições de pagamento",
+ "trecho": "altera a lei de 1988 para fixar alíquotas de 12% a 20% para seguradoras, capitalização, instituições de pagamento e outras entidades",
+ "contexto": "Instituições de pagamento e outras pagam 12% até o fim de 2027 e 15% desde 2028; as de capitalização e outras, 17,5% e depois 20%.",
+ "fonte": [
+  "P.S 216/2025 - PLEN",
+  "2025-12-17",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7d0e9ca6-c056-4c76-b9e6-62d57c68bcf8"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5f4e898ef030",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

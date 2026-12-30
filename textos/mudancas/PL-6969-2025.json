@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6969-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072492"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204800"
+   ],
+   "texto": "Trocou a suspensão imediata do direito de dirigir pelo dever da polícia de avaliar se pede a suspensão quando houver indícios de certos crimes de trânsito com morte ou lesão grave ou gravíssima. Listou o que o juiz deve considerar e tirou a duração inicial de até 6 meses e a pena em dobro por descumprimento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "58bb202364a8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5354-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-09-11",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/84ac3832-d1ba-4ddc-a4ec-a520105a499e"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a9fd9645-1d8a-4eb3-8212-8c717a5f4a53"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5348c65c08e5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

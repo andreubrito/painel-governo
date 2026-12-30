@@ -1,0 +1,56 @@
+{
+ "chave": "PL-2720-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2276307"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-06-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2294464"
+   ],
+   "texto": "Estendeu a proteção a quem responde a inquérito ou outra investigação e, entre os crimes, manteve o de negar conta ou crédito, mas tirou os de injúria e de barrar cargo público ou emprego. Tirou a punição ao responsável pela conformidade do banco na reincidência. Fixou em 5 dias úteis o prazo para justificar por escrito a recusa, no lugar de 72 horas para abrir conta e de 10 dias para crédito."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-06-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2294464"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/124f386e-8e53-4363-8c17-60b68ef6cd11"
+   ],
+   "texto": "Tirou o crime com pena de reclusão e a proteção a investigados e réus, e sujeitou os bancos infratores a multa e outras penalidades. Reduziu de 5 anos para 180 dias o tempo em que a pessoa segue considerada exposta politicamente após deixar o cargo. Permitiu recurso contra a recusa, assegurou conta com serviços essenciais, com ressalvas, e adiou a vigência para 180 dias após a publicação."
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-12-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/124f386e-8e53-4363-8c17-60b68ef6cd11"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221388"
+   ],
+   "texto": "Deixou expresso que a proibição de recusar conta ou crédito e o direito de manter conta com serviços essenciais alcançam também a pessoa exposta politicamente que responda a inquérito ou a outro procedimento de investigação penal, civil ou administrativa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7d6795250390",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

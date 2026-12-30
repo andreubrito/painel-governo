@@ -1,0 +1,28 @@
+{
+ "chave": "PL-8085-2014",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2014-11-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1285897"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218213"
+   ],
+   "texto": "Passou a permitir habilitação na categoria B a maiores de 16 anos; até os 18, só em via urbana, a partir das 5h e antes da meia-noite, com acompanhante adulto habilitado há pelo menos dois anos. Permitiu avançar o sinal vermelho das 23h às 5h a até 30 km/h e criou regras para equipamentos autopropelidos, como capacete e homologação. Criou apoio de R$ 1.000,00 mensais por instrutor às Escolas de Trânsito, por 6 meses, prorrogáveis."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d8cbe7bbc9f5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

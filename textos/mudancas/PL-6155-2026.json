@@ -1,0 +1,43 @@
+{
+ "chave": "PL-6155-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-12-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215229"
+   ],
+   "sem_tabela": true,
+   "texto": "Incluiu alíquotas e regras do Imposto Seletivo e passou a cobrar IR de 5% na fonte de pessoas físicas sobre LCI, CRI, LCA, CRA e LIG, exceto os títulos emitidos e integralizados até 31 de dezembro de 2026. Permitiu reduzir em até 75% a alíquota da CIDE-Digital conforme o uso intensivo de mão de obra com vínculo empregatício no Brasil, nos termos de regulamento."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215229"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214855"
+   ],
+   "texto": "Passou a cobrar imposto de renda na fonte de 5% sobre os rendimentos de fundos imobiliários e Fiagro em aplicações nos títulos que o projeto passou a tributar, rendimentos que antes ficavam fora dessa cobrança se cumpridos os requisitos da lei desses fundos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3118f81b2249",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

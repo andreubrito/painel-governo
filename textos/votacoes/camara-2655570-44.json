@@ -1,0 +1,20 @@
+{
+ "id": "camara-2655570-44",
+ "prop": "PLP-299-2026",
+ "titulo": "Teto de 2% ao ano para o crescimento real da despesa",
+ "trecho": "limita a 2% ao ano o crescimento real da despesa, a partir de 2027, nos anos em que forem adotadas as medidas de contenção previstas em lei",
+ "contexto": null,
+ "fonte": [
+  "texto aprovado pelo Senado",
+  "2026-11-19",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fbcb6261-9de0-468f-bb86-0d68883ae790"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6c3c859bd3c1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

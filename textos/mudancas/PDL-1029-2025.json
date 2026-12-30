@@ -1,0 +1,28 @@
+{
+ "chave": "PDL-1029-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054706"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220186"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "49fd1b81e455",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

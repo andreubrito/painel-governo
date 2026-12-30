@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4843-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-07-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3167660"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215615"
+   ],
+   "texto": "Deu nova redação ao trecho que aumenta em 1/3 as penas de certos crimes quando a vítima se encontra sob os cuidados ou a responsabilidade de quem os comete."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "902963f8e66c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

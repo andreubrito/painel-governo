@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2493-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132976"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220089"
+   ],
+   "texto": "Reduziu penas: no crime básico, de 2 a 6 anos para 1 a 3; no suicídio consumado, de 12 a 30 para 4 a 8. Contra menor de 14 anos ou quem não tem discernimento ou não pode resistir, lesão gravíssima, suicídio ou morte passam a ser punidos como outros crimes. Deixou de exigir violência psicológica, incluiu o uso de rede social entre os casos de pena duplicada e reformulou regras de investigação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f424d4d2a265",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

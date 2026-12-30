@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1024-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-03-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1870516"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121288"
+   ],
+   "texto": "Estendeu a fiscalização aos tecnólogos e mandou o Confea apontar as áreas de atuação privativas e as compartilhadas. Destinou a entidades de classe 10% da receita líquida dos Creas com Anotação de Responsabilidade Técnica e fixou multa de 2% e juros de 1% ao mês na anuidade paga com atraso. Trocou o quórum de dois terços pela maioria absoluta nas decisões do Confea sobre atribuições."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121288"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/002bf429-8b2f-41d2-905b-22af3609a793"
+   ],
+   "texto": "Limitou a reserva de certas atividades a quando exercidas nas profissões de engenheiro e engenheiro-agrônomo. A nulidade de contratos com quem não é habilitado passou de qualquer ramo da engenharia ou agronomia para qualquer trabalho desses profissionais. O Confea deverá observar limites legais e regulamentares ao detalhar as áreas de atuação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "25ff884f404f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

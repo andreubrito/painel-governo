@@ -1,0 +1,26 @@
+{
+ "chave": "PLN-10-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-07-11",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/768187c8-6f21-41af-a7f1-3dccc8adb36b"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4a404c1b-be3e-4036-bf0f-bb3a682b4837"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "6c15a61c06d4",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

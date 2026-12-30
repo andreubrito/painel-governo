@@ -1,0 +1,26 @@
+{
+ "chave": "PL-1366-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-05-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2175957"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-05-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2419748"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "ce1ef2480d45",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

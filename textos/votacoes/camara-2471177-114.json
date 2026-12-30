@@ -1,0 +1,20 @@
+{
+ "id": "camara-2471177-114",
+ "prop": "PL-4497-2024",
+ "titulo": "Aval do Congresso para ratificar imóveis rurais de grande área",
+ "trecho": "condiciona à aprovação do Congresso Nacional a ratificação do registro de imóveis com área superior a 2.500 hectares, com aprovação tácita se não houver decisão em 2 anos",
+ "contexto": "Até a decisão do Congresso, o registro de imóveis recebe uma ratificação provisória.",
+ "fonte": [
+  "EMS 4497",
+  "2025-11-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3042038"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f89e57151c45",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

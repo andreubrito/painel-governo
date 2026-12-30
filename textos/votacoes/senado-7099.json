@@ -1,0 +1,20 @@
+{
+ "id": "senado-7099",
+ "prop": "PLP-18-2021",
+ "titulo": "Emendas parlamentares de saúde para bombeiros voluntários",
+ "trecho": "acrescenta os corpos de bombeiros voluntários às corporações que podem receber emendas parlamentares destinadas a ações e serviços públicos de saúde",
+ "contexto": "O projeto trata dos corpos de bombeiros militares dos Estados e do Distrito Federal.",
+ "fonte": [
+  "EMENDA 2 PLEN - PLP 18/2021",
+  "2026-07-07",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1e93b878-ed2f-4465-a3ef-96f272e0e75b"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f5cb68254479",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

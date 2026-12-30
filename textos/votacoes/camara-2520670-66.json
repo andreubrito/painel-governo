@@ -1,0 +1,20 @@
+{
+ "id": "camara-2520670-66",
+ "prop": "PLP-128-2025",
+ "titulo": "Imposto de renda na fonte de 17,5% sobre juros",
+ "trecho": "cobra imposto de renda na fonte de 17,5% sobre os juros previstos na Lei nº 9.249, de 1995, na data do pagamento ou do crédito ao beneficiário",
+ "contexto": null,
+ "fonte": [
+  "SBT 1",
+  "2025-12-16",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3069252"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2b3c4d80f919",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

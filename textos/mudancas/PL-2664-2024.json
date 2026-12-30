@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2664-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-07-02",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/af5d2458-7da3-40f5-9821-ea32e86bd0f9"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cfabb64e-8251-4d15-8f05-0da5693a9af7"
+   ],
+   "texto": "Passou a prever que o crime de feminicídio é imprescritível."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "424eec1ee18d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

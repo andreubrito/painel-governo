@@ -1,0 +1,26 @@
+{
+ "chave": "PL-5383-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-10-23",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/359cd7ee-0f79-4963-942a-b97eee30b24d"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f7b36629-22f2-4128-a889-7b13cb6f2414"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "a5822ff7df0f",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

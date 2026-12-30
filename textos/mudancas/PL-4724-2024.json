@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4724-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835327"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216094"
+   ],
+   "texto": "Incluiu nova pena para o crime do Código Eleitoral: reclusão de até 5 anos e pagamento de 5 a 15 dias-multa. Manteve a pena em dobro quando o crime for praticado por associação ou organização criminosa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e32953b3c5f8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

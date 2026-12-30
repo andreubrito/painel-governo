@@ -1,0 +1,20 @@
+{
+ "id": "camara-2596663-47",
+ "prop": "PL-6415-2025",
+ "titulo": "Fontes para pagar advogados de vítimas vulneráveis",
+ "trecho": "permite pagar os advogados do programa de assistência jurídica a vítimas com orçamento público, cotas de empresas privadas e outras fontes previstas em lei",
+ "contexto": null,
+ "fonte": [
+  "SBT 1",
+  "2026-03-11",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3096343"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "63fbdab574e7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

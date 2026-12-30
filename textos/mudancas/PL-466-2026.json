@@ -1,0 +1,28 @@
+{
+ "chave": "PL-466-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081519"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189352"
+   ],
+   "texto": "Tirou a operação que deu origem à apreensão como critério para receber o repasse automático de 50% da venda dos bens apreendidos. Deu prioridade, no recebimento direto dos bens, aos órgãos de segurança que participaram diretamente da investigação ou repressão do crime, nos termos do regulamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2172dc41ce6e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

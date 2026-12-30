@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5859-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046699"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212720"
+   ],
+   "texto": "Trocou o piso de 1,5 salário mínimo, para até 44 horas semanais, por R$ 3.242,00 para quarenta horas no setor privado, com reajuste anual pelo INPC. Tirou o cadastro nacional de cuidadores, o passe estudantil para alunos dos cursos e a carga mínima de 200 horas da formação, que passa a ser definida em regulamento. Incluiu a proibição de dar remédio por via que não seja a oral, salvo autorização legal específica."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6958a279c836",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-780-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088354"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216574"
+   ],
+   "texto": "Passou a pôr as regras no Estatuto dos Direitos do Paciente e incluiu o cuidador ou pessoa de referência entre quem pode pedir informações, na falta de vontade prévia ou de representante designado. Tirou o cadastro prévio de pessoas autorizadas, as sanções por descumprimento e o prazo para o Executivo regulamentar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a0c3a409037e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

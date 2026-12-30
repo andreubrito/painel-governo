@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4257-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816286"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217099"
+   ],
+   "texto": "Tirou a garantia de que empresas em operação poderiam continuar formulando gasolina e diesel por mistura mecânica. Passou a proibir a autorização para essa atividade exclusiva e a extinguir em 180 dias as autorizações excepcionais vigentes. A proibição alcança também refinarias e centrais petroquímicas quando venderem produtos de formulação, conforme regras da ANP."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cfe486be59a3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

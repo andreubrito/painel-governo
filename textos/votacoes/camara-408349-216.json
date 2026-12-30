@@ -1,0 +1,20 @@
+{
+ "id": "camara-408349-216",
+ "prop": "PL-3935-2008",
+ "titulo": "Exigência de ligação com o parto para prorrogar licença-paternidade",
+ "trecho": "só prorroga a licença-paternidade por internação da mãe ou do recém-nascido se for comprovado o nexo com o parto",
+ "contexto": "A prorrogação dura o mesmo período da internação, e o prazo volta a correr após a alta, o que ocorrer por último.",
+ "fonte": [
+  "SSP 1",
+  "2025-11-04",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039295"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3d371e465b41",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

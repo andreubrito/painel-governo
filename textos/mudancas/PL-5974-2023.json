@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5974-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374424"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216080"
+   ],
+   "texto": "Ampliou o uso permitido de obras adaptadas, antes voltado a pessoas com deficiência intelectual, para pessoas com deficiência, em especial a intelectual. Além da linguagem simples, passou a admitir outro procedimento congênere de adaptação, em qualquer suporte."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dc45937f9078",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "chave": "PL-5660-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363298"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044570"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "f08d646b2142",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

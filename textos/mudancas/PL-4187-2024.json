@@ -1,0 +1,40 @@
+{
+ "chave": "PL-4187-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2803391"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-03-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864255"
+   ],
+   "igual": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-03-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864255"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a05b5b2-9b69-4085-8655-13bdfa9cde46"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "27e1b37d60f6",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

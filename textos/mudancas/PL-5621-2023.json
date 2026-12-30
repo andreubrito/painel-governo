@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5621-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2362038"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210345"
+   ],
+   "texto": "Trocou a criação de um grupo prioritário no Minha Casa, Minha Vida, para famílias com crianças ou adolescentes com câncer, por uma precedência para elas dentro de grupos que já têm prioridade."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210345"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b7f1e2e0-e5ac-4b62-bd22-156f326f6616"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b2682359aae2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

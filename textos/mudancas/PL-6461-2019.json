@@ -1,0 +1,43 @@
+{
+ "chave": "PL-6461-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1847157"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125623"
+   ],
+   "texto": "Reduziu de 3 para 2 anos o prazo máximo geral do contrato, com exceções, e trocou a multa de R$ 1.000,00 por multas de R$ 3.000,00, inclusive por aprendiz não contratado para a cota mínima. Nas empresas de saúde, limitou a base de cálculo da cota a funções administrativas. Levou as regras da aprendizagem para a CLT.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125623"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218735"
+   ],
+   "texto": "Reduziu de R$ 3.000,00 para R$ 1.500,00 a multa por aprendiz não contratado para a cota mínima e tirou desse item a possibilidade de dobrá-la. Incluiu lista do que fica fora do cálculo da cota, como funções proibidas a menores de 18 anos ou que exijam formação específica, atividades externas e contratos de safra."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "13c9b1dc3f6b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

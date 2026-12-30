@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5956-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3051672"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199187"
+   ],
+   "texto": "Trocou o mínimo de um socorrista por socorristas em número proporcional ao público e incluiu estabelecimentos similares de entretenimento. Tirou a definição de grande circulação como público de 100 pessoas ou mais, a aplicação a eventos com mais de 50 pessoas e a exigência de equipamentos mínimos para o socorrista."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0f585388a959",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2288-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-05-11",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/409ba63c-31ec-4bcb-9cd5-a13110322d83"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/667625ef-69a2-4a83-bdfc-067b267872a2"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6ed8ac9df592",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

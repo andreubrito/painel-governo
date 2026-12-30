@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4133-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318092"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161285"
+   ],
+   "texto": "Passou a obrigar a empresa beneficiada pela política a cumprir contrapartidas, sob pena de perder o acesso aos instrumentos por 1 a 3 anos. Incluiu margem de preferência em licitações de até 20% para itens nacionais, ou 30% para os sustentáveis ou de inovação feita no País, e permitiu editais que exijam bens e serviços nacionais ou só admitam empresas brasileiras de capital nacional. Mudou as regras de contramedidas a outros países."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3161285"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/67855cb3-02a4-4d52-9652-dd8aca55d684"
+   ],
+   "texto": "Incluiu as cooperativas, ao lado das empresas brasileiras de capital nacional, na participação exclusiva que editais podem prever. Tirou a garantia de dotação orçamentária adequada e a menção a concursos públicos para implementar a política. Proibiu usar o licenciamento não automático de comércio exterior para controle aduaneiro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "55169d669383",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

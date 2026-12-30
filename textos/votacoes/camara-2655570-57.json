@@ -1,0 +1,20 @@
+{
+ "id": "camara-2655570-57",
+ "prop": "PLP-299-2026",
+ "titulo": "Limite anual a repasse previsto em lei de 2020",
+ "trecho": "limita a R$ 2 bilhões por ano, até 2030, a entrega de recursos prevista na lei de 2020, com o saldo recomposto em partes iguais de 2028 a 2030",
+ "contexto": null,
+ "fonte": [
+  "texto aprovado pelo Senado",
+  "2026-11-19",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fbcb6261-9de0-468f-bb86-0d68883ae790"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "40c07211f40f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

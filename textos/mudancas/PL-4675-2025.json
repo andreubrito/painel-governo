@@ -1,0 +1,43 @@
+{
+ "chave": "PL-4675-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212802"
+   ],
+   "texto": "Passou a exigir, além do faturamento mínimo, que o grupo econômico seja controlador de acesso ou de ecossistema digital e reúna todas as características listadas, antes não cumulativas. Reduziu o prazo máximo da designação de dez para 6 anos. Proibiu que as obrigações violem a liberdade de expressão do usuário, inclusive sobre moderação de conteúdo.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212802"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2d5890b7-9e0c-422e-8c0b-6f59c2a1eeab"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "aa459928e1b5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

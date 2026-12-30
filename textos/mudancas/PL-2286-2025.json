@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2286-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2905872"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206746"
+   ],
+   "texto": "Trocou o programa de visitas domiciliares de enfermagem pelo Programa de Atenção Domiciliar à Pessoa Idosa (Padi Brasil), incluído no Estatuto da Pessoa Idosa e na Lei Orgânica da Saúde, com atuação de equipes multiprofissionais, cuidados paliativos e apoio ao cuidador, para idosos a partir de 60 anos, como os com dificuldade de ir à unidade de saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b6c2f0b641fc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

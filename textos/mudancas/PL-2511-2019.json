@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2511-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-04-24",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/db89c1df-1861-4069-b843-1e8eea5c667c"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/70b4ab6c-80e4-4d91-bb0c-a9ea4477f0e9"
+   ],
+   "texto": "Passou a transformar a Reserva Biológica de Santa Isabel em Parque Nacional, com novos limites e área que vai de 5.199 para 5.302 hectares. Tirou o mínimo de 3 km da zona de amortecimento, que será definida pelo órgão competente. Incluiu entre os objetivos do parque proteger áreas de desova de tartarugas-marinhas e desenvolver educação ambiental e turismo ecológico."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5cb72f934dbe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

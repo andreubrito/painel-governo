@@ -1,0 +1,20 @@
+{
+ "id": "camara-2234260-164",
+ "prop": "PL-6461-2019",
+ "titulo": "Multas por infrações no trabalho de menores e na aprendizagem",
+ "trecho": "fixa multa de R$ 3.000 por criança ou adolescente em situação irregular, de R$ 3.000 por aprendiz que falte na cota e por mês, e de R$ 1.500 por aprendiz afetado por outras infrações, podendo dobrar na reincidência ou embaraço",
+ "contexto": "A multa da cota conta os meses de descumprimento durante a ação fiscal, até 5 no mesmo auto de infração. Os valores são reajustados todo ano pelo IPCA, e o pagamento pode ser flexibilizado por regulamento.",
+ "fonte": [
+  "PEP 2",
+  "2026-04-22",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3030485"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ea9e6f839340",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

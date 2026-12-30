@@ -1,0 +1,20 @@
+{
+ "id": "camara-589982-126",
+ "prop": "PL-1029-2026",
+ "titulo": "Desaparecimento forçado como crime permanente",
+ "trecho": "define o desaparecimento forçado como crime permanente, que se consuma enquanto a pessoa não for libertada ou não se esclarecer seu paradeiro, mesmo que já tenha morrido",
+ "contexto": null,
+ "fonte": [
+  "PPP 1",
+  "2026-03-02",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089781"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2e56992b13e9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

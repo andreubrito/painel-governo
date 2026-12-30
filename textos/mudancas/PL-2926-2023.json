@@ -1,0 +1,43 @@
+{
+ "chave": "PL-2926-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-06-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284019"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-11-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2826898"
+   ],
+   "texto": "Retirou, das normas sobre a administração das operadoras, a menção a restrições ao controle societário e à governança. Deixou de exigir autorização prévia em qualquer caso para incluir outras atividades no objeto social, e admitiu que as normas a dispensem. Limitou a vigilância do Banco Central e da Comissão de Valores Mobiliários sobre as operadoras às atividades próprias de infraestrutura do mercado.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-11-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2826898"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/739d5cef-fa75-4658-8eb8-e1e5c1e681d5"
+   ],
+   "texto": "Admitiu que a titularidade dos ativos guardados em depositário central seja transferida no ambiente de qualquer depositário central, e não só no daquele em que estão. Incluiu que o registro tratado na lei é só o de ativos financeiros e valores mobiliários e não se confunde com o registro público dos serviços notariais e de registro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1cc6d69c54fe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

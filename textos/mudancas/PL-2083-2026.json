@@ -1,0 +1,26 @@
+{
+ "chave": "PL-2083-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-04-29",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b362ea3b-9db5-4947-a916-dae757c99533"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/86b1cca7-b357-4fb0-80e8-e0d6495c3776"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "8321a9d3599f",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

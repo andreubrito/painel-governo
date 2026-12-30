@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5289-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025360"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206457"
+   ],
+   "texto": "Tirou a obrigação expressa de as concessionárias instalarem pontos de descanso e a distância máxima de 100 quilômetros entre eles; nos trechos concedidos, a União deverá regulamentar a distância mínima. Tirou também as punições, como a multa de R$ 50 mil por ponto não instalado ou precário, e o prazo de 2 anos para adequação dos trechos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8c33d9bf0543",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

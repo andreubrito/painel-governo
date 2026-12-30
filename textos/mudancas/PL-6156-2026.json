@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6156-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a20dd6d6-92ad-4164-bb38-3480e5d07abc"
+   ],
+   "para": [
+    "texto aprovado em comissão do Senado",
+    "2026-12-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f9098b92-b4d3-4aac-97f5-f20cc7e38d3f"
+   ],
+   "texto": "Passou a vincular a validade do procedimento simplificado também à posição do programa estrangeiro, e não só à da instituição, na época da diplomação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4d2e96cbfb9f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

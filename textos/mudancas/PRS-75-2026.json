@@ -1,0 +1,28 @@
+{
+ "chave": "PRS-75-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-09",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/520c590f-d752-4b2b-845e-0297c4bf8475"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cf7aeb4c-2487-4e91-854d-6f3d572a59cf"
+   ],
+   "texto": "Passou a prever que a frente parlamentar não é desativada no fim da legislatura: na seguinte, os membros reeleitos continuam nela, salvo manifestação em contrário, e os novos parlamentares são convidados a entrar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c24bd03de5a6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

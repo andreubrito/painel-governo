@@ -1,0 +1,26 @@
+{
+ "chave": "PRS-76-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-09",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/96d1e73f-6404-4f13-87bc-2096794fc929"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7f4d3873-8d5d-4886-9fa6-c94f650ae982"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "fd6c3066767e",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

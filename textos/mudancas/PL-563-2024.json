@@ -1,0 +1,28 @@
+{
+ "chave": "PL-563-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391441"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204620"
+   ],
+   "texto": "Trocou as exigências de 1 ano de habilitação na categoria B e de não ter mais de uma infração gravíssima em 12 meses pela de cumprir as regras de trânsito para mudar de categoria. Deu prioridade a mulheres de baixa renda do CadÚnico. Trocou o financiamento com 10% das multas de trânsito por orçamento dos entes participantes, multas (só para as de baixa renda) e outras fontes, e tirou os incentivos fiscais às autoescolas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "389e32a8c97c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
