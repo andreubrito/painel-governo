@@ -60,6 +60,14 @@ PARES = [
     ("area-lav", "area", "texto de apoio no quadro pintado da Hoje"),
     ("ink", "area-4", "calendário de prazos, dia com até três"),
     ("ink", "area-3", "calendário de prazos, dia com quatro a nove"),
+    ("dos-azul", "fundo", "dossiê, título e número do assunto"),
+    ("dos-azul", "dos-azul-lav", "dossiê, título e número do assunto"),
+    ("dos-ocre", "fundo", "dossiê, título e número do assunto"),
+    ("dos-ocre", "dos-ocre-lav", "dossiê, título e número do assunto"),
+    ("dos-verde", "fundo", "dossiê, título e número do assunto"),
+    ("dos-verde", "dos-verde-lav", "dossiê, título e número do assunto"),
+    ("dos-ameixa", "fundo", "dossiê, título e número do assunto"),
+    ("dos-ameixa", "dos-ameixa-lav", "dossiê, título e número do assunto"),
 ]
 def luminancia(cor):
     cor = cor.lstrip("#")

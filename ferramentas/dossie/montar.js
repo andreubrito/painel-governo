@@ -2,7 +2,7 @@
      node ferramentas/dossie/montar.js <pasta do dossiê>        (--rascunho só confere os números, sem abrir as notícias nem gerar arquivo)
    Lê na pasta: texto.md, fatos.json, folha.html e, se houver, achados.json: [{ c: "E1", d: "2026-12-21", v: "veículo", t: "título", u: "endereço", tr: "trecho literal" }]
    Grava Dossie_<quem>_<dia>.html, um arquivo só, e o .pdf. Não grava se um número não estiver no fato citado, se um parágrafo não tiver
-   fonte, se um trecho de notícia não estiver na página dela ou se o texto passar de duas páginas. */
+   fonte, se um trecho de notícia não estiver na página dela ou se o documento passar de quatro páginas: duas de texto e duas de dados, com as fontes no fim. */
 'use strict';
 const fs = require('fs'), path = require('path'), D = require('../../site/js/dossie/texto.js'), { le } = require('./ler.js');
 const CFG = JSON.parse(fs.readFileSync(path.join(__dirname, '../../config/site.json'), 'utf8'));
@@ -11,7 +11,8 @@ const CFG = JSON.parse(fs.readFileSync(path.join(__dirname, '../../config/site.j
 async function confere(dir, { noticias = true } = {}) {
   const ler = f => fs.readFileSync(path.join(dir, f), 'utf8'), J = JSON.parse(ler('fatos.json')), ach = fs.existsSync(path.join(dir, 'achados.json')) ? JSON.parse(ler('achados.json')) : [], base = { ...J.fatos };
   ach.forEach(a => { base[a.c] = D.daNoticia(a); });
-  const conhecido = `${J.nome} ${J.sub} ${CFG.nome || ''}`, secoes = D.le(ler('texto.md')), { erros, avisos } = D.confere(secoes, base, conhecido), ruins = new Set(), usados = new Set(secoes.flatMap(s => s.b.flatMap(b => b.cit)));
+  const conhecido = `${J.nome} ${J.sub} ${CFG.nome || ''}`, secoes = D.le(ler('texto.md')), { erros, avisos } = D.confere(secoes, base, conhecido), ruins = new Set(), usados = new Set(secoes.flatMap(s => s.b.flatMap(b => b.cit))), tam = D.tamanho(secoes);
+  if (tam > D.TAMANHO) erros.push(`o texto tem ${tam} caracteres; o limite é ${D.TAMANHO}`);
   if (noticias) await Promise.all(ach.filter(a => usados.has(a.c)).map(async a => {
     try { const p = await le(a.u); D.foraDaPagina(a.tr, p.tudo).forEach(x => { ruins.add(a.c); erros.push(`${a.c}: o trecho não está em ${a.u}: “${x.slice(0, 80)}”`); }); if (p.dia && p.dia !== a.d) avisos.push(`${a.c}: a página diz ${p.dia}, achados.json diz ${a.d}`); }
     catch (e) { ruins.add(a.c); erros.push(`${a.c}: não consegui abrir a notícia (${e.message}): ${a.u}`); }
@@ -36,7 +37,7 @@ if (require.main === module) (async () => {
     const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true }), pag = (pdf.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
     for (const w of [390, 1280]) { await p.setViewportSize({ width: w, height: 900 }); const s = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (s > 0) falhas.push(`rolagem horizontal de ${s} px em ${w}`); }
     if (falhas.length) throw new Error(falhas.join('; '));
-    if (pag > 3) { console.error(`O documento tem ${pag} páginas: o texto passou de duas. Corte e rode de novo.`); process.exitCode = 1; fs.writeFileSync(path.join(require('os').tmpdir(), nome + '.pdf'), pdf); return; }
+    if (pag > 4) { console.error(`O documento tem ${pag} páginas, e o limite é quatro: duas de texto e duas de dados, com as fontes no fim. Corte e rode de novo.`); process.exitCode = 1; fs.writeFileSync(path.join(require('os').tmpdir(), nome + '.pdf'), pdf); return; }
     fs.writeFileSync(sai + '.html', html); fs.writeFileSync(sai + '.pdf', pdf); console.log(`${pag} páginas\n${sai}.html\n${sai}.pdf`);
   } finally { await b.close(); }
 })().catch(e => { console.error('Falhou:', e.message); process.exit(1); });

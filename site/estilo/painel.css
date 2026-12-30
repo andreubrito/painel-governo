@@ -25,6 +25,9 @@
   --mapa-1:#ECEFF1;--mapa-2:#D3E2E5;--mapa-3:#A3C6CD;--mapa-4:#5B9CAA;--mapa-5:#0A6B7E;--mapa-vazio:#FFFFFF;--mapa-agua:#EEF4F6;--mapa-fora:#F7F9FA;--mapa-fio:#C3CED3;
   /* o mapa desenhado das fichas: terra, outro estado, outro país, água, área urbana (e dentro da cidade da ficha), divisa, rodovias e o lugar da ficha */
   --carta-terra:#F6F7F8;--carta-fora:#EDEFF1;--carta-pais:#E6E9EB;--carta-agua:#C6DEE6;--carta-urb:#DFE2E5;--carta-urb-eu:#B4D0D6;--carta-div:#C5CCD1;--carta-via:#C0C7CC;--carta-br:#8C969E;--carta-eu:#D5E8EB;
+  /* dossiê: um tom por assunto, cheio, claro e lavado (pedido do André em 30/12/2026); com o petróleo e o verde da Câmara, são os cinco da folha */
+  --dos-azul:#3B62A8;--dos-azul-2:#B7CAE8;--dos-azul-lav:#F1F5FB;--dos-ocre:#9A5F12;--dos-ocre-2:#E9CF9F;--dos-ocre-lav:#FCF6EC;
+  --dos-verde:#35784C;--dos-verde-2:#AFD3BA;--dos-verde-lav:#EFF7F1;--dos-ameixa:#85486E;--dos-ameixa-2:#DDBFD1;--dos-ameixa-lav:#FAF3F7;
   --veu:rgb(23 25 28/.42);
   --sombra:rgb(23 25 28/.14);--fio-foto:rgb(0 0 0/.1);
   --m:clamp(20px,3.2vw,32px);--larg:1264px;--z:1;
