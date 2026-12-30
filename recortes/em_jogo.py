@@ -39,7 +39,7 @@ def especie(frase):
     f = frase or ""
     if re.match(r"\W*Vota[çc][ãa]o (?:nominal )?das? emendas\b", f, re.I) or re.search(r"prefer[êe]ncia", f, re.I):
         return None
-    if re.search(r"vota[çc][ãa]o em separado", f, re.I):
+    if re.search(r"vota[çc][ãa]o em separado|^\W*(?:mantid|suprimid)o o texto", f, re.I):   # sem a frase de abertura, o resultado diz o mesmo
         return "dvs"
     if re.search(r"\b(?:sub)?emenda\b(?! [àa] Constitui)", f, re.I) and not re.search(r"^\W*Vota[çc][ãa]o nominal (?:d[oa]s? )?(?:§|art\.|express|dispositiv|cap[íi]tulo)", f, re.I):
         return "emenda"
@@ -80,8 +80,9 @@ def _requerimento(objeto, prop):
 
 
 def em_jogo(tipo, casa, prop, desc, frase=None, objeto=None, ia=None):
-    """{sim, nao, titulo, texto}: sim e nao completam "Votar sim ..." e "Votar não ..."; titulo é a forma curta, para as listas, e
-    só existe onde a descrição oficial não diz do que se trata; texto explica o que o trecho faz.
+    """{sim, nao, titulo, texto, fonte}: sim e nao completam "Votar sim ..." e "Votar não ..."; titulo é a forma curta, para as listas, e
+    só existe onde a descrição oficial não diz do que se trata; texto explica o que o trecho faz; fonte, [versão, data, link], é o texto
+    oficial que o redator leu. None quando nenhuma regra serve.
 
     tipo: o de DELIBERACOES (recortes/leitura.py); desc: o resultado oficial; frase: como a Mesa pôs a votação."""
     desc, frase = desc or "", frase or desc or ""
@@ -99,12 +100,12 @@ def em_jogo(tipo, casa, prop, desc, frase=None, objeto=None, ia=None):
         elif re.search(r"\bEmendas\b", frase):
             r |= {"sim": "aprovava as emendas", "nao": "rejeitava as emendas"}
         else:
-            r |= {"sim": "aprovava o que foi posto em votação", "nao": "rejeitava"}
+            return None
         if ia and e:
             verbo = {"dvs": ("mantinha", "retirava"), "emenda": ("aprovava", "rejeitava")}[e]
             coisa = {"dvs": "o trecho que", "emenda": "a emenda que"}[e]
             r |= {"titulo": ia["titulo"], "texto": ia.get("contexto"), "sim": f"{verbo[0]} {coisa} {ia['trecho'].rstrip('.')}",
-                  "nao": f"{verbo[1]} {'esse trecho' if e == 'dvs' else 'essa emenda'}", "ia": True}
+                  "nao": f"{verbo[1]} {'esse trecho' if e == 'dvs' else 'essa emenda'}", "fonte": ia.get("fonte")}
     elif tipo in ("texto", "texto_base"):
         versao = bool(re.search(r"Substitutiv", desc, re.I))
         r |= {"sim": f"aprovava {'a versão do relator para ' + p if versao else p}", "nao": f"rejeitava {'essa versão' if versao else p}"}

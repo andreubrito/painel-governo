@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_NIVEL, VETO_TOTAL, andamento_camara, andamento_senado, apensada_a, desfecho_item,
                               desfecho_passagem, estado_evento, fase_da_mp, fase_do_projeto, fora_da_agenda, movimento_mandato, nome_bancada, nome_orgao, norma_curta, data_da_norma, passagens, prazo_resolvido, proposicao_citada, sem_repeticao, situacao_da_fase,
                               tipo_votacao, ultima_saida, votos_necessarios)
-from recortes import capa
+from recortes import capa, em_jogo
 from recortes import discursos as disc
 from recortes import temas
 from recortes.trajetoria import com_saida
@@ -283,6 +283,18 @@ class Recortes:
         return v.get("titulo") or curto(v.get("descricao"), 60)
 
     # ------------------------------------------------------------------ votações e governismo
+    def _em_jogo(self):
+        """O que estava em jogo em cada votação nominal: o sentido do sim e do não, por regra, e o que faz o trecho votado, de textos/votacoes."""
+        ia, saida = em_jogo.textos(), {}
+        for vid, v in self.m.votacoes.items():
+            if v.get("secreta") and not v.get("prop"):
+                continue      # escolha de um nome entre vários: não há sim nem não
+            tipo = tipo_votacao(v["casa"], v.get("descricao"), bool(v.get("secreta")))
+            r = em_jogo.em_jogo(tipo, v["casa"], v.get("prop"), limpo(v.get("descricao")), limpo(v.get("frase")), v.get("objeto"), ia.get(vid))
+            if r:
+                saida[vid] = r
+        return saida
+
     def _votacoes(self):
         m = self.m
         lista = []
@@ -290,6 +302,7 @@ class Recortes:
         grupos, self.frases = {}, []                      # passagem → posição da frase dela
         self.voto_em = defaultdict(dict)                  # parlamentar → {posição nessa ordem: (voto, partido no dia)}
         recentes = (self.hoje - dt.timedelta(days=7)).isoformat()
+        self.jogo = self._em_jogo()
         deps = [p for p in m.parl.values() if p["casa"] == "camara" and p.get("exercicio")]
         for vid, v in sorted(m.votacoes.items(), key=lambda x: (x[1]["data"] or "", x[1].get("hora") or ""), reverse=True):
             vs = m.votos.get(vid, [])
@@ -318,6 +331,8 @@ class Recortes:
                     "sec": bool(v.get("secreta")), "pp": {k: x for k, x in pp.items()} if og in ("S", "N") else None, "tm": v.get("temas") or None}
             if self._apelidos().get(v.get("prop")):
                 item["ap"] = self._apelidos()[v["prop"]]
+            if (self.jogo.get(vid) or {}).get("titulo"):   # o assunto do destaque, da emenda ou do requerimento, que a descrição oficial não diz
+                item["tt"] = self.jogo[vid]["titulo"]
             if v.get("reg"):   # votada no registro de outra, a que a Câmara apensou: "PEC 287/2016", no caso da PEC 26/2026
                 item["reg"] = rotulo_prop(v["reg"])
             frase, juntas = self.passagem.get(vid) or (None, [vid])
@@ -339,7 +354,7 @@ class Recortes:
                         "votos": [[pid.split("-", 1)[1], voto, part, uf] for pid, voto, part, uf in vs],
                         "por_partido": {k: dict(c) for k, c in sorted(cont_p.items(), key=lambda x: -sum(x[1].values()))},
                         "governismo_partidos": {k: x for k, x in pp.items()} if og in ("S", "N") else None,
-                        "tipo": DELIBERACOES[tipo][0], "termo": DELIBERACOES[tipo][1], "temas": self._temas(v.get("temas")),
+                        "jogo": self.jogo.get(vid), "tipo": DELIBERACOES[tipo][0], "termo": DELIBERACOES[tipo][1], "temas": self._temas(v.get("temas")),
                         # a coleta rápida refaz as votações recentes: da Câmara pela API (provisórias) e do Senado dos últimos 7 dias
                         "fonte": self._fonte(v["casa"], rapida=bool(v.get("provisoria")) or (v["casa"] == "senado" and (v.get("data") or "") >= recentes))})
             gravar(self.saida, f"votacao/{vid}.json", det)
@@ -884,6 +899,8 @@ class Recortes:
                    for vid in sorted(set(p.get("votacoes") or []), key=lambda v: (m.votacoes[v]["data"] or "", m.votacoes[v]["casa"], m.votacoes[v].get("ordem") or 0, m.votacoes[v].get("hora") or "", v))]
             for v in vot:
                 v["rot"] = DELIBERACOES[v["tp"]][0]
+                if (self.jogo.get(v["id"]) or {}).get("titulo"):
+                    v["tt"] = self.jogo[v["id"]]["titulo"]
             rel = (p.get("camara") or {}).get("relator")
             reg = {k2: p.get(k2) for k2 in ("chave", "tipo", "numero", "ano", "descricao_tipo", "ementa", "apresentacao", "executivo", "autores",
                                             "n_autores", "camara", "senado", "congresso", "tramitacao", "relator_texto", "inteiro_teor")}

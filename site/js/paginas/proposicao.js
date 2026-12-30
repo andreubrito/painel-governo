@@ -141,9 +141,13 @@
   }
 
   // o que se votou, quando o tipo da votação não basta: "Rejeitada a Emenda de Plenário nº 104"
-  const oQue = v => ['destaque', 'emenda', 'requerimento', 'recurso', 'preferencia', 'outro', 'emendas_senado'].includes(v.tp) && v.desc ? v.desc.replace(/\s*(Sim|Total): .*$/i, '').replace(/^Votação nominal d[aoe]s? /i, '').replace(/[.\s]+$/, '').replace(/^(Aprovad|Rejeitad)[oa]s? [oa]s? (Requerimento|Destaque|Emenda|Recurso)$/i, '') : '';
+  const oQue = v => v.tt || (['destaque', 'emenda', 'requerimento', 'recurso', 'preferencia', 'outro', 'emendas_senado'].includes(v.tp) && v.desc ? v.desc.replace(/\s*(Sim|Total): .*$/i, '').replace(/^Votação nominal d[aoe]s? /i, '').replace(/[.\s]+$/, '').replace(/^(Aprovad|Rejeitad)[oa]s? [oa]s? (Requerimento|Destaque|Emenda|Recurso)$/i, '') : '');
   const linhaVoto = v => { const o = orientacao(v), d = oQue(v); return `<li class="vt"><span>${lVot(v.id, v.rot)}</span><b>${esc(Q.resultado(v))}</b>${d ? `<span class="sub vt__q">${esc(d[0].toUpperCase() + d.slice(1))}</span>` : ''}${Q.placar(v.s, v.n, v.casa)}<span class="sub">${CASA[v.casa].split(' ')[0]}, ${data(v.data)}, ${o}</span><span class="sub">${num(v.s)} a ${num(v.n)}</span></li>`; };
   const orientacao = v => { const o = Q.orientou(v); return /^Gov/.test(o) ? o : o[0].toLowerCase() + o.slice(1); };
+
+  // o que mudou de uma versão oficial para a outra, em cada Casa: textos/mudancas (ferramentas/explica). Sem mudança, quem diz é a comparação
+  const mudou = m => m && m.length ? q('i', 'O que mudou no projeto', '', `<ol class="mud">${m.map(e => `<li><h3>${esc(P.maiuscula(e.onde))}</h3><div><p>${esc(e.texto || (e.igual ? 'O texto ficou igual.' : 'Só ajustes de redação, sem efeito no que o projeto faz.'))}</p>
+    <p class="fonte">${e.parte ? 'Mudou mais do que cabe aqui. ' : ''}Comparação: ${P.versao(e.de)}, e ${P.versao(e.para)}.</p></div></li>`).join('')}</ol>`) : '';
 
   async function iniciar() {
     let k = P.param('id');
@@ -179,6 +183,7 @@
         <h1>${esc(rotProp(k))}</h1>${apelido ? `<p class="cabf__ap">${esc(apelido)}</p>` : ''}<p class="cabf__sub">${res ? esc(res.dica) : ementa}</p>
         <p class="sub cabf__de">${esc(TIPO[p.tipo] || p.descricao_tipo || p.tipo)}${autoria}${chegou}.${outros(k => +k.split('-')[2] <= p.ano)}${outros(k => +k.split('-')[2] > p.ano)}${p.mp ? ` É o texto da ${lProp(p.mp)} com as mudanças do Congresso.` : ''}${(p.temas || []).length ? ` ${Q.temasDe(p.temas)}.` : ''}</p></div>
       ${res ? fx(`<div class="q g" id="emPoucas"><h2>Em detalhe</h2>${resumo}</div>`, q('p', 'Onde está agora', '', onde)) : tramita ? fx(q('', 'Onde está agora', '', onde), q('', 'Como tramita', '', `<div class="tramita">${tramita}</div>`)) : fx(q('i', 'Onde está agora', '', onde))}
+      ${fx(mudou(res && res.mudou))}
       ${cam ? fx(q('i', 'O caminho', '', cam + fonteDe(fontes, meta, '', !!p.executivo))) : ''}
       ${Q.manchetes(p.manchetes, `sobre ${/^(PEC|MPV|MSC)$/.test(p.tipo) ? 'a' : 'o'} ${esc(rotProp(k))}`)}
       ${vts.length ? fx(q('i', 'Como o Plenário votou', vts.length === 1 ? 'A única votação nominal desde 2023.' : `As ${num(vts.length)} votações nominais desde 2023, da mais recente para a mais antiga.`,

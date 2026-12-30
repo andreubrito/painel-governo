@@ -475,7 +475,7 @@
     const trata = v => P.doQueTrata(res, v.prop, v.ementa), hora = v => v.hora ? ', ' + esc(v.hora) : '';
     const colunas = [
       { id: 'data', rot: 'Data', cls: 'nw', html: v => data(v.data), ordem: 'desc', v: v => v.data + ' ' + (v.hora || ''), filha: v => `${P.dataCurta(v.data)}${hora(v)}` },
-      { id: 'rot', rot: 'Votação', cls: 'larga', html: v => Q.projeto(lVot(v.id, v.rot), v.ap, trata(v)), filha: v => lVot(v.id, Q.semPlacar(v.desc)) },
+      { id: 'rot', rot: 'Votação', cls: 'larga', html: v => Q.projeto(lVot(v.id, v.rot), v.ap, trata(v)), filha: v => lVot(v.id, v.tt || Q.semPlacar(v.desc)) },
       { id: 'tp', rot: 'O que foi a voto', v: v => tipos[v.tp], html: (v, abre) => `${esc(tipos[v.tp])}${abre}` },
       { id: 'voto', rot: 'Voto', v: v => VOTOS[v.voto] || v.voto, html: v => `<b>${esc(VOTOS[v.voto] || v.voto)}</b>` },
       { id: 'og', rot: 'Governo orientou', v: v => VOTOS[v.og] || 'Sem orientação', html: v => esc(VOTOS[v.og] || 'Sem orientação') },
@@ -491,7 +491,7 @@
     if (new Set(todos.map(v => v.partido)).size < 2) colunas.pop();
     const voto = v => `<b class="blk__dest">${esc(VOTOS[v.voto] || v.voto)}</b>`, pares = v => P.pares(colunas.slice(4).map(c => [c.rot, c.html(v)]));
     const celular = (v, abre) => `<div class="blk__l1"><span>${data(v.data)}</span>${voto(v)}</div><div>${Q.projeto(lVot(v.id, v.rot), v.ap, trata(v))}</div><div class="blk__txt blk__txt--sec">${esc(tipos[v.tp])}</div>${pares(v)}${abre}`;
-    const celularFilha = v => `<div class="blk__f"><div class="blk__l1"><span>${P.dataCurta(v.data)}${hora(v)}</span>${voto(v)}</div><div class="dqt">${lVot(v.id, Q.semPlacar(v.desc))}</div>${pares(v)}</div>`;
+    const celularFilha = v => `<div class="blk__f"><div class="blk__l1"><span>${P.dataCurta(v.data)}${hora(v)}</span>${voto(v)}</div><div class="dqt">${lVot(v.id, v.tt || Q.semPlacar(v.desc))}</div>${pares(v)}</div>`;
     let f = FILTROS_VOTO.find(x => x.id === P.param('votos', '')) || FILTROS_VOTO[0];
     let k = 0;   // quantos votos há na lista, que junta os do mesmo projeto numa linha
     const linhas = () => { const l = todos.filter(x => (!f.tem || f.tem(x)) && Q.noTema(x, sel.value) && casa(campo.value)(x)); k = l.length; return Q.porProjeto(l); };
