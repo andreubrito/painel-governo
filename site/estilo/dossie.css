@@ -128,6 +128,7 @@
   .dossie:not(.d-sonda) .d-q{padding-bottom:32px}
   .dossie:not(.d-sonda) :is(td,tbody th){padding-top:8px;padding-bottom:8px}
   .dossie:not(.d-sonda) .d-def th{width:7.4em}
+  .dossie:not(.d-sonda) .d-def td{overflow-wrap:anywhere}
   .dossie:not(.d-sonda) td a{display:inline-block;min-height:24px}
 }
 @media screen and (max-width:560px){
