@@ -72,6 +72,7 @@ jobs:
           PAINEL_NOTICIAS_DIAS: "5"
           PAINEL_DIARIO_SC_DIAS: "3"
           PAINEL_CARREIRAS_SEGUNDOS: "120"   # votos antigos em partes: na produção a leitura termina na próxima rotina
+          PAINEL_PUBLICACOES_SEGUNDOS: "120"   # parte do acervo de cada ministério; na produção ele se completa em algumas rotinas
           PAINEL_MANCHETES_SEGUNDOS: "45"   # as notícias mais novas; na produção a leitura volta até um ano, um pouco por rotina
           # fotos: só as primeiras cidades, para conferir o caminho; na produção elas vêm todas
           PAINEL_FOTOS_SEGUNDOS: "30"
@@ -143,6 +144,9 @@ jobs:
       - name: Manchetes das agências oficiais (a quem cada notícia se liga e as três de cada ficha, em casos fictícios e nas fichas do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_manchetes.py --recortes dados/recortes
+      - name: Publicações dos ministérios (o que entra, a série, o título, a data e a capa, em casos fictícios e nas fichas do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_publicacoes.py --recortes dados/recortes
       - name: Texto do dossiê (número fora do fato citado reprova o documento)
         if: steps.rede.outputs.trocar != 'sim'
         run: node testes/dossie_texto.js

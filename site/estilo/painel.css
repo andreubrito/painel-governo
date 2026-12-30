@@ -154,6 +154,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 }
 @media screen and (max-width:600px){
   .cs-nav__areas{grid-template-columns:minmax(0,1fr)}
+  .cs-nav__areas > li{padding:4px 0 10px}
   .cs-nav__sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0 12px}   /* três por linha: as cinco áreas cabem na tela sem rolar */
   .cs-nav__sub a{height:100%;line-height:1.2;font-size:15px}
   .cs__marca{flex-direction:column;padding:4px 0}
@@ -994,6 +995,14 @@ html:has(.jan[open]){overflow:hidden}
 .mch{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 64px}
 .mch a{color:inherit;line-height:1.5;text-decoration:underline;text-decoration-color:var(--ponto);text-underline-offset:3px}.mch a:hover{color:var(--area);text-decoration-color:currentColor}
 .mch .sub{display:block;margin-top:6px}
+/* publicações dos ministérios: a capa num quadro da mesma altura, encostada embaixo, para os títulos começarem na mesma linha */
+.pubs{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:40px 32px}
+.pub{min-width:0}.pub__c{display:flex;align-items:flex-end;aspect-ratio:1/1.36}
+.pub__c img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border:1px solid var(--line-2)}.pub__c:hover img{border-color:var(--area-2)}
+.pub__sem{display:flex;align-items:flex-end;width:72%;height:86%;padding:12px;border:1px solid var(--line-2);background:var(--tinta);color:var(--sec);font-size:13px;line-height:18px}
+.pub__o{margin-top:12px}.pub__t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;color:inherit;font-size:15px;line-height:21px;font-weight:400;text-decoration:none;overflow-wrap:anywhere}
+.pub__t:hover{color:var(--area);text-decoration:underline;text-underline-offset:3px}.pub .sub{margin-top:4px;font-size:13px;line-height:18px}
+.pub__s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pub__n{font-size:13px;line-height:18px;color:var(--sec)}.pubs-k{margin-top:20px}.pubs-k + div .pubs{margin-top:16px}
 .vts{list-style:none;margin:10px 0 0;padding:0}
 .vt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .vts > .vt:last-child{border-bottom:0}
@@ -1290,7 +1299,7 @@ html:has(.jan[open]){overflow:hidden}
 @media screen and (min-width:1081px) and (max-width:1180px){.q.t .tq :is(th,td){padding-right:12px}.q.t .tq :is(th,td):last-child{padding-right:0}}
 @media screen and (max-width:1100px){
 }
-@media screen and (min-width:1081px){.abas--pg:has(> :nth-child(7)) button{padding:0 10px}}
+@media screen and (min-width:1081px){.abas--pg:has(> :nth-child(7)) button{padding:0 10px}.abas--pg:has(> :nth-child(8)){grid-auto-columns:auto}}   /* com oito, a largura de cada uma é a do que ela diz */
 html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alguma aba não cabe inteira: saem todas (P.abasDaFicha mede) */
 @media screen and (max-width:1180px){.abas--area:has(small) a{min-height:58px}.abas--area small{display:none}}   /* as notas das sete abas do Congresso não cabem em linha */
 @media screen and (max-width:1279px){
@@ -1349,6 +1358,8 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .item__quando ~ .item__o{grid-column:1/-1;grid-row:2}.item__quando ~ .item__lado{text-align:right}
   .q :is(.item,.item--sem-quando){grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
   .mch{grid-template-columns:minmax(0,1fr);margin-top:6px}.mch li{padding:12px 0;border-bottom:1px solid var(--line)}.mch li:last-child{border-bottom:0;padding-bottom:0}.mch .sub{margin-top:2px}
+  .pubs{grid-template-columns:minmax(0,1fr);gap:0;margin-top:10px}.pub{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .pub__c{align-items:flex-start;aspect-ratio:auto;max-height:122px}.pub__c img{max-height:122px}.pub__sem{width:84px;height:112px;padding:8px}.pub__o{margin-top:0}.pub__t{font-size:16px;line-height:22px}
   .cifra__n{font-size:min(28px,7.2vw);line-height:36px}
   .cifras{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px}
   .bt.filtros__bt{display:inline-flex}

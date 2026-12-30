@@ -83,7 +83,7 @@ class Pastas:
         return {"cod": p["cod"], "nome": p["nome"], "sigla": p["sigla"], "curto": curto, "slug": c.get("slug") or re.sub(r"[^a-z0-9]+", "-", _plano(curto)).strip("-"),
                 "orcamento": c.get("orcamento"), "unidades": c.get("unidades"), "orcamento_em": c.get("orcamento_em"), "temas": c.get("temas") or [],
                 "eagendas": c.get("eagendas"), "cita": c.get("cita") or re.escape(_plano(curto)), "desde": c.get("desde"), "antes": c.get("antes"),
-                "outros": c.get("outros") or []}
+                "outros": c.get("outros") or [], "site": c.get("site"), "trecho": c.get("trecho")}
 
     def do_orcamento(self, orgao, unidade, orgao_nome=None):
         """A pasta de uma linha do orçamento. Pasta nova, sem código em pastas.json, se acha pelo nome do órgão."""

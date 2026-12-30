@@ -341,6 +341,18 @@ FONTES = {
         ],
         "aviso": "As quatro agências autorizam a reprodução com o crédito. O painel mostra só o título, a data e a hora, com o link; o texto não é guardado. A lista vai até um ano atrás na Câmara e no Senado; as outras duas só publicam as mais novas, e contam desde 29/12/2026.",
     },
+    "publicacoes": {
+        "nome": "Portais dos ministérios no gov.br e Biblioteca da Funag — publicações",
+        "pagina": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "documentacao": "https://www.gov.br/robots.txt",
+        "servicos": [
+            ("Busca de arquivos no portal de cada ministério, em RSS", "https://www.gov.br/{ministério}/pt-br/search_rss?portal_type=File&sort_on=created", "2026-12-30"),
+            ("A mesma busca nos portais já na versão nova do gov.br, em JSON", "https://www.gov.br/{ministério}/++api++/pt-br/@search?portal_type=File", "2026-12-30"),
+            ("O arquivo PDF, de que se leem a primeira página, a data e o número de páginas", "https://www.gov.br/{ministério}/pt-br/{arquivo}/@@display-file/file", "2026-12-30"),
+            ("Livros da Fundação Alexandre de Gusmão, ligada ao Itamaraty", "https://funag.gov.br/biblioteca-nova/produto/1-{número}", "2026-12-30"),
+        ],
+        "aviso": "Os portais publicam sob licença Creative Commons Atribuição-SemDerivações 3.0. A escolha do que é publicação é do painel, por regra fixa. O portal do Itamaraty não permite leitura automática: as publicações dele vêm da Funag. O Ministério da Segurança Pública ainda não tem portal: as dele estão no da Justiça.",
+    },
     "prefeitos_tse": {
         "nome": "Tribunal Superior Eleitoral — prefeitos eleitos, suplementares e registros de partido",
         "pagina": "https://dadosabertos.tse.jus.br/",

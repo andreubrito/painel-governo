@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 
 import duckdb
 
-from recortes import ministros
+from recortes import ministros, publicacoes
 from recortes.emendas import DESDE, ano_da_vez
 from recortes.gerar import curto
 from recortes.leitura import DELIBERACOES, EM_ANDAMENTO
@@ -308,6 +308,7 @@ def gerar(r, gravar):
     grupos, por_ano, ondes = convocacoes(base, pastas, m.parl)
     inds = indicacoes(base, pastas, r.lista_votacoes)
     mais = ministros.gerar(r, gravar, pastas)
+    pub = _publicacoes(r, gravar, pastas)
     pago = {a: sum(f[a]["t"][2] for f in orc.values() if a in f) for a in sorted({a for f in orc.values() for a in f})}
     # de que é feito o orçamento de todas as pastas juntas
     cat = {a: {c: [sum(f[a]["cat"].get(c, (0, 0, 0))[i] for f in orc.values() if a in f) for i in range(3)] for c in dict.fromkeys(CATEGORIAS.values())} for a in pago}
@@ -364,7 +365,7 @@ def gerar(r, gravar):
             "orgaos": r._orgaos({q["onde"] for g in gs for q in g["q"]}),
             "ric": {"grupos": mais["grupos"].get(s) or [], "anos": mais["ric_anos"].get(s) or {}}, "agenda": mais["agenda"].get(s) or {}, "viagens": mais["viagens"].get(s) or {}, "ano_ag": max(mais["resumo"]["agenda"], default=None), "hoje": m.hoje.isoformat(),
             "ind": ind_da_pasta[s], "temas": [[t, temas[t][0]] for t in p["temas"] if t in temas], "cn": congresso(r, p["temas"]) if p["temas"] else None,
-            **({"manchetes": r.man["pasta"][s]} if s in r.man["pasta"] else {}),
+            **({"manchetes": r.man["pasta"][s]} if s in r.man["pasta"] else {}), **({"pub": pub[s]} if s in pub else {}),
             "fontes": {"orc": f_orc, "pastas": f_pas, "titulares": f_tit, "em": f_em, "conv": f_con, "ind": f_ind, "agenda": f_age, "viagens": f_via, "cn": r._fonte("camara", "senado", "congresso", rapida=True)}})
     res = mais["resumo"]
     r.cont.update(pastas=len(pastas.lista), pedidos_convocacao=sum(por_ano.values()), indicacoes=len(inds), informacoes_abertas=(res["ric"] or [0])[0],
@@ -372,6 +373,19 @@ def gerar(r, gravar):
     outros = {p["slug"]: p["outros"] for p in pastas.lista}
     return {"pastas": [{**x, "outros": outros[x["slug"]]} for x in linhas], "registro_em": pastas.registro_em, "sem_titular": [p["curto"] for p in pastas.lista if not p["titular"]], "emendas_resto": resto,
             "emendas": {s: {a: x["t"] for a, x in f.items()} for s, f in emd.items()}, "sem_pasta": sum(len(g["q"]) for g in grupos if not g["p"])}
+
+
+def _publicacoes(r, gravar, pastas):
+    """O que cada ministério publicou (recortes/publicacoes.py). Uma falha aqui só tira a aba: o resto da área sai normalmente."""
+    if not r.m.fontes_ok.get("publicacoes"):
+        return publicacoes.vazio(r, gravar)
+    try:
+        return publicacoes.gerar(r, pastas, Acentos(r.m.base), gravar)
+    except Exception as e:
+        print(f"  aviso: publicações dos ministérios fora desta rodada: {type(e).__name__}: {e}")
+        if os.environ.get("PAINEL_DEBUG"):
+            raise
+        return publicacoes.vazio(r, gravar)
 
 
 def _pessoa(t, tudo=False):

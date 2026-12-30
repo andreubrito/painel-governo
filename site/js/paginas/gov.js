@@ -1,5 +1,6 @@
 /* Peças da área Governo (window.GV): a lista dos ministérios, a ficha de cada um e o dossiê usam as mesmas. De que é feito o orçamento, os
-   pedidos de convocação e de informação, as reuniões, as viagens e as indicações ao Senado. Os recortes vêm de recortes/governo.py e ministros.py. */
+   pedidos de convocação e de informação, as reuniões, as viagens, as indicações ao Senado e as publicações. Os recortes vêm de recortes/governo.py,
+   ministros.py e publicacoes.py. */
 window.GV = (function () {
   'use strict';
   const { esc, data } = P, { n, R, pc, q, plural, part } = Q;
@@ -222,10 +223,50 @@ window.GV = (function () {
     });
   }
 
+  // ---------- filtros de uma lista ----------
+  const op = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`, campo = (nome, rot, tudo, l) => `<label class="campo"><span>${rot}</span><select class="sel" name="${nome}"><option value="">${tudo}</option>${l.map(([v, t]) => op(v, t)).join('')}</select></label>`;
+  const busca = (rot, dica) => `<label class="campo campo--larga"><span>${rot}</span><input class="inp" name="q" type="search" placeholder="${dica}"></label><button class="lnk" type="button" id="limpa">Limpar filtros</button>`;
+  // liga o formulário à página: lê os filtros da URL, chama pinta(filtros) a cada mudança e guarda a escolha na URL
+  function filtra(chaves, pinta) {
+    const form = document.getElementById('f'), ler = () => Object.fromEntries(chaves.map(k => [k, form.elements[k].value.trim()])), muda = () => { P.params(ler()); pinta(ler()); };
+    chaves.forEach(k => { form.elements[k].value = P.param(k, ''); if (form.elements[k].selectedIndex < 0) form.elements[k].value = ''; });
+    form.oninput = form.onchange = muda; form.onsubmit = ev => ev.preventDefault();
+    document.getElementById('limpa').onclick = () => { chaves.forEach(k => { form.elements[k].value = ''; }); muda(); };
+    P.filtros(form);
+    pinta(ler());
+  }
+  // ---------- publicações ----------
+  /* D = {itens, tipos: {chave: nome}}; cada item = {p: ministério, t: título, s: o que o portal diz dela, k: tipo, d: data, g: páginas, m: MB, c: capa,
+     a: altura sobre largura, u: o documento, o: a página do portal, n: edições da mesma série} (recortes/publicacoes.py). o = {nomeCsv, pastas: {slug:
+     nome}, só na lista geral} */
+  const UMA = { estudo: 'Estudo', nota: 'Nota técnica', relatorio: 'Relatório', guia: 'Cartilha, guia ou manual', boletim: 'Boletim', livro: 'Livro ou revista', plano: 'Plano ou estratégia', outro: 'Documento' };
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const mes = d => d.length > 4 ? `${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}` : d;   // do livro da Funag só se sabe o ano
+  const METODO = ['O painel lê a lista de arquivos do portal de cada ministério e separa, pelo título e pela pasta, o que é estudo, relatório, cartilha, boletim, livro ou plano. Edital, ata, portaria, contrato, agenda e formulário ficam de fora. A escolha é por regra fixa, sem leitura do conteúdo: algum documento pode faltar ou estar no tipo errado.',
+    'A capa é a primeira página do arquivo. A data é a do arquivo ou a da entrada no portal, a que for mais antiga, porque os portais republicam documentos velhos com data nova. Das séries, como um boletim mensal, aparece a edição mais nova.'];
+  const CREDITO = 'conteúdo dos portais sob licença <a class="ext" href="https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-ND 3.0</a>';
+  function publicacao(x, pastas) {
+    const fora = u => `href="${esc(u)}" target="_blank" rel="noopener"`, alt = x.a || 1.414;
+    const capa = x.c ? `<img src="/recortes/capas/${esc(x.c)}" alt="" width="280" height="${Math.round(280 * alt)}" loading="lazy" decoding="async">` : `<span class="pub__sem">${UMA[x.k]}</span>`;
+    return `<li class="pub"><a class="pub__c" ${fora(x.u)} tabindex="-1" aria-hidden="true">${capa}</a><div class="pub__o"><a class="pub__t" ${fora(x.u)}>${esc(x.t)}</a>${x.s ? `<span class="sub pub__s">${esc(x.s)}</span>` : ''}
+      <span class="sub">${pastas ? `${Q.lk(`/ministerio?id=${x.p}&aba=publicacoes`, esc(pastas[x.p]))}. ` : ''}${UMA[x.k]}, ${mes(x.d)}${x.g ? `, ${plural(x.g, 'página', 'páginas').replace(' ', '\u00a0')}` : ''}</span>${x.n ? `<a class="pub__n liga" ${fora(x.o)}>Mais ${plural(x.n - 1, 'edição', 'edições')} no portal</a>` : ''}</div></li>`;
+  }
+  function publicacoes(alvo, D, o) {
+    const cx = document.querySelector(alvo), tipos = Object.entries(D.tipos), chaves = [o.pastas && 'pasta', tipos.length > 1 && 'tipo', 'q'].filter(Boolean), temPasta = new Set(D.itens.map(x => x.p));
+    const texto = new Map(D.itens.map(x => [x, P.semAcento(`${x.t} ${x.s || ''}`)]));
+    cx.innerHTML = `<form class="filtros" id="f">${o.pastas ? campo('pasta', 'Ministério', 'Todos', Object.entries(o.pastas).filter(([s]) => temPasta.has(s))) : ''}${tipos.length > 1 ? campo('tipo', 'Tipo', 'Todos', tipos) : ''}${busca('Título', 'Palavra ou tema')}</form><div class="pubs-l" aria-live="polite"></div>`;
+    const lst = cx.lastElementChild;
+    filtra(chaves, f => {
+      const b = P.semAcento(f.q).trim(), l = D.itens.filter(x => (!f.pasta || x.p === f.pasta) && (!f.tipo || x.k === f.tipo) && (!b || texto.get(x).includes(b))), filtrou = f.pasta || f.tipo || b;
+      const cols = [o.pastas && ['Ministério', x => o.pastas[x.p]], ['Título', x => x.t], ['Descrição', x => x.s], ['Tipo', x => UMA[x.k]], ['Data', x => x.d], ['Páginas', x => x.g], ['Tamanho (MB)', x => x.m ? Q.n(x.m, 1) : ''], ['Edições da série', x => x.n || 1], ['Documento', x => x.u], ['Página no portal', x => x.o]].filter(Boolean);
+      lst.innerHTML = !l.length ? Q.nada('Nenhuma publicação com estes filtros.') : `${filtrou ? `<p class="sub pubs-k">${plural(l.length, 'publicação', 'publicações')}</p>` : ''}${Q.abre(l.length, P.celular() ? 12 : 24, k => `<ul class="pubs">${l.slice(0, k).map(x => publicacao(x, o.pastas)).join('')}</ul>`, { rotulo: 'Mostrar mais', passo: 48, pe: Q.csv(o.nomeCsv, cols, l) })}`;
+    });
+  }
+
   // ---------- fontes ----------
   // várias fontes numa linha só: os nomes de cada uma, uma vez, e a data da coleta mais antiga
   const juntas = (...l) => { const f = l.filter(Boolean); return { fontes: [...new Set(f.flatMap(x => x.fontes))], atualizado_em: f.map(x => x.atualizado_em).filter(Boolean).sort()[0] }; };
 
   return { CATEGORIAS, AUT_PAGO, livre, fatia, composicao, pago, comBarra, dia, titular, muda, passou, anuncio, CASAS, conta, assunto, numero, assina, autor, pedidos, porPartido, RESPOSTA, QUANDO, quando, doPartido, limite, abertos, vencidos, porAnoResposta, respostas, recebidos, porBancada, quadroBancadas, quadroRecebidos, reunioes,
-    lugares, quadroLugares, gasto, viagens, GRUPOS, SITUACAO, dias, mensagem, indicado, espera, indicacoes, juntas };
+    lugares, quadroLugares, gasto, viagens, GRUPOS, SITUACAO, dias, mensagem, indicado, espera, indicacoes, juntas, campo, busca, filtra, METODO, CREDITO, publicacoes };
 })();

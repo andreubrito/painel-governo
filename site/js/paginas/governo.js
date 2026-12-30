@@ -1,10 +1,10 @@
-/* Área Governo. Seis abas: os ministérios numa tabela só, com o orçamento, as emendas e o que o Congresso cobra; os pedidos de convocação, um
-   assunto por linha; os requerimentos de informação à espera de resposta; quem os ministros recebem; para onde viajam; e as indicações ao
-   Senado. Quem está à frente de cada pasta vem do registro oficial: a troca de ministro entra pela atualização dos dados (tratamento/pastas.py). */
+/* Área Governo. Sete abas: os ministérios numa tabela só, com o orçamento, as emendas e o que o Congresso cobra; os pedidos de convocação, um
+   assunto por linha; os requerimentos de informação à espera de resposta; quem os ministros recebem; para onde viajam; as indicações ao
+   Senado; e o que cada ministério publica. Quem está à frente de cada pasta vem do registro oficial: a troca de ministro entra pela atualização dos dados (tratamento/pastas.py). */
 (function () {
   'use strict';
   const { esc, json, data, reaisCsv, fonte } = P, { n, R, Rx, pc, q, fx, plural, part } = Q;
-  const el = id => document.getElementById(id), guarda = {}, uma = u => guarda[u] || (guarda[u] = json(u));
+  const { campo, busca, filtra } = GV, el = id => document.getElementById(id), guarda = {}, uma = u => guarda[u] || (guarda[u] = json(u));
   const limpa = s => P.semAcento(s).trim(), lista = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0];
   const espera = o => `<p class="carregando carregando--alto">Carregando ${o}…</p>`;
   const anosDe = (anos, eu, rotulo) => `<div class="ord" role="group" aria-label="${rotulo}">${anos.slice().reverse().map(a => `<button type="button" data-ano="${a}" aria-pressed="${a === eu}">${a}</button>`).join('')}</div>`;
@@ -120,18 +120,7 @@
   }
 
   // ---------- o que as três listas têm em comum ----------
-  const op = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`, campo = (nome, rot, tudo, l) => `<label class="campo"><span>${rot}</span><select class="sel" name="${nome}"><option value="">${tudo}</option>${l.map(([v, t]) => op(v, t)).join('')}</select></label>`;
-  const busca = (rot, dica) => `<label class="campo campo--larga"><span>${rot}</span><input class="inp" name="q" type="search" placeholder="${dica}"></label><button class="lnk" type="button" id="limpa">Limpar filtros</button>`;
   const porNome = l => l.sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')), usadas = (P0, tem) => Object.entries(P0).filter(([s]) => tem.has(s));
-  // liga o formulário à página: lê os filtros da URL, chama pinta(filtros) a cada mudança e guarda a escolha na URL
-  function filtra(chaves, pinta) {
-    const form = el('f'), ler = () => Object.fromEntries(chaves.map(k => [k, form.elements[k].value.trim()])), muda = () => { P.params(ler()); pinta(ler()); };
-    chaves.forEach(k => { form.elements[k].value = P.param(k, ''); if (form.elements[k].selectedIndex < 0) form.elements[k].value = ''; });
-    form.oninput = form.onchange = muda; form.onsubmit = ev => ev.preventDefault();
-    el('limpa').onclick = () => { chaves.forEach(k => { form.elements[k].value = ''; }); muda(); };
-    P.filtros(form);
-    pinta(ler());
-  }
   const numerao = l => `<div class="fatos fatos--k" style="--k:${l.length}">${l.map(([rot, v, sub, ir]) => `<${ir ? `a href="${ir}"` : 'div'}><span class="fatos__r">${rot}</span><span class="fatos__v"><strong>${v}</strong></span><span class="sub">${sub}</span></${ir ? 'a' : 'div'}>`).join('')}</div>`;
   const barrasPastas = (l, pastas, aba, ...resto) => Q.abre(l.length, 8, k => Q.bh(l.slice(0, k).map(x => [Q.lk(`/ministerio?id=${x[0]}&aba=${aba}`, esc(pastas[x[0]])), x[1], x[2], x[3]]), l[0][2]) + resto.join(''));
   const conta = (ls, f) => ls.reduce((m, l) => { const k = f(l); (m[k] = m[k] || []).push(l); return m; }, {});
@@ -252,10 +241,23 @@
     pinta();
   }
 
+  // ---------- publicações ----------
+  async function publicacoes(alvo, vale) {
+    const D = await uma('governo/publicacoes.json');
+    if (!vale()) return;
+    if (!D.itens.length) { alvo.innerHTML = '<p class="vazio">As publicações dos ministérios não vieram nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.</p>'; return; }
+    const com = new Set(D.itens.map(x => x.p)), nomes = l => esc(lista(l.map(([, t]) => t))), pastas = Object.entries(D.pastas), fora = k => pastas.filter(([s]) => !com.has(s) && (D.portais[s] || {}).sit === k);
+    const notas = [[fora('falha'), l => `${l.length === 1 ? 'O portal deste ministério não respondeu' : 'Os portais destes ministérios não responderam'} à leitura: ${nomes(l)}.`], [fora('nenhuma'), l => `Sem publicação desde ${D.desde} que o painel reconheça: ${nomes(l)}.`], [fora('lendo'), l => `Ainda em leitura: ${nomes(l)}.`]].filter(([l]) => l.length).map(([l, f]) => f(l)).join(' ');
+    alvo.innerHTML = `${fx(q('i', `<b>${n(D.itens.length)}</b> publicações de ${plural(com.size, 'ministério', 'ministérios')}`, `Estudos, relatórios, cartilhas, boletins e livros, até os ${D.limite} mais recentes de cada ministério desde ${D.desde}. A capa abre o documento.`, `<div id="pub"></div>${notas ? `<p class="fonte">${notas}</p>` : ''}`))}
+      ${P.comoCalcula(GV.METODO, 'publicacoes')}
+      ${fonte(D.fonte, GV.CREDITO)}`;
+    GV.publicacoes('#pub', D, { pastas: D.pastas, nomeCsv: 'publicacoes_dos_ministerios' });
+  }
+
   // ---------- montagem ----------
   const ABAS = { '': [ministerios, 'os ministérios'], convocacoes: [convocacoes, 'os pedidos de convocação'], requerimentos: [requerimentos, 'os requerimentos de informação'], agenda: [agenda, 'as reuniões dos ministros'], viagens: [viagens, 'as viagens dos ministros'],
-    indicacoes: [indicacoes, 'as indicações'] };
-  const FILTROS = ['ano', 'troca', 'pasta', 'casa', 'situacao', 'partido', 'uf', 'pais', 'q', 'grupo'];
+    indicacoes: [indicacoes, 'as indicações'], publicacoes: [publicacoes, 'as publicações'] };
+  const FILTROS = ['ano', 'troca', 'pasta', 'casa', 'situacao', 'partido', 'uf', 'pais', 'q', 'grupo', 'tipo'];
   let vez = 0;
   async function desenha() {
     const aba = P.param('aba', '') in ABAS ? P.param('aba', '') : '', eu = ++vez, vale = () => eu === vez, alvo = el('governo');

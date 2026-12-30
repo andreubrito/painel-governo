@@ -206,6 +206,19 @@
       cx.innerHTML = Q.tq([['Tema'], ['Câmara', 1], ['Senado', 1]], [...d.temas.map(([k, t]) => [esc(t), ...casas.map(c => cel(c, do_(c, k)))]), ['Todos os temas', ...casas.map(c => cel(c, do_(c, TM.TODAS)))]]) + '<a class="ver" href="/congresso/votacoes?aba=temas">Comparar os temas</a>';
     } catch (e) { cx.innerHTML = '<p class="sub">A comparação por tema não está disponível nesta atualização.</p>'; }
   }
+  // ---------- publicações ----------
+  async function publicacoes() {
+    const cx = el('cPu');
+    let D;
+    try { D = await json(`governo/publicacoes/${d.slug}.json`); } catch (e) { P.falha(cx, e, 'as publicações'); return; }
+    const p = D.portal || {}, k = D.itens.length, portal = t => `<a class="ext" href="${esc(p.url)}" target="_blank" rel="noopener">${t}</a>`;
+    const origem = p.de === 'funag' ? `O portal do Itamaraty não permite leitura automática. Estes são os livros da ${portal('Fundação Alexandre de Gusmão')}, ligada a ele.` : p.de === 'justica' ? `O ministério ainda não tem portal próprio: estas saíram na área de segurança pública do ${portal('portal da Justiça')}.` : '';
+    const vazio = p.sit === 'falha' || !p.url ? `O portal do ministério não respondeu à leitura do painel.${p.url ? ` Veja as publicações ${portal('na página dele')}.` : ''}` : p.sit === 'lendo' ? `O acervo do ${portal('portal do ministério')} ainda está sendo lido. As publicações entram nas próximas atualizações.` : `O painel não achou estudo, relatório, cartilha ou outra publicação desde ${D.desde} no ${portal('portal do ministério')}.`;
+    const nota = k ? [p.atraso && p.em && `O portal não respondeu na última leitura: a lista é a de ${data(p.em)}.`, p.sit === 'lendo' && 'O acervo do portal ainda está sendo lido: publicações mais antigas entram nas próximas atualizações.'].filter(Boolean).join(' ') : '';
+    cx.innerHTML = fx(q('i', k ? `<b>${n(k)}</b> ${k === 1 ? 'publicação' : 'publicações'} ${k >= D.limite ? 'mais recentes' : `desde ${D.desde}`}` : 'Publicações', k ? `${origem || `Estudos, relatórios, cartilhas e outros documentos do ${portal('portal do ministério')}.`} A capa abre o documento.` : '', k ? `<div id="pub"></div>${nota ? `<p class="fonte">${nota}</p>` : ''}` : `<p class="vazio">${vazio}</p>`))
+      + P.comoCalcula(GV.METODO, 'publicacoes') + P.fonte(D.fonte, p.de === 'funag' ? '' : GV.CREDITO);
+    if (k) GV.publicacoes('#pub', D, { nomeCsv: `publicacoes_${d.slug}` });
+  }
   const coleta = () => String(d.fontes.ind.atualizado_em).slice(0, 10);
 
   // ---------- montagem ----------
@@ -227,9 +240,10 @@
     if (Object.keys(d.ric.anos).length) { const [k, v] = GV.abertos(d.ric.grupos); abas.requerimentos = 'Requerimentos'; notas.requerimentos = v ? plural(v, 'vencido', 'vencidos') : k ? `${n(k)} à espera` : 'Nenhum à espera'; }
     if (anosAg().length) { const a = anoAg(), k = (d.agenda[a] || [0])[0]; abas.agenda = 'Agenda'; notas.agenda = k ? plural(k, 'reunião', 'reuniões') : plural((d.viagens[a] || [0])[0], 'viagem', 'viagens'); }
     if (d.cn || d.ind.length) { abas.congresso = 'Congresso'; notas.congresso = d.cn ? 'Prazos e votações' : plural(d.ind.length, 'indicação', 'indicações'); }
-    const corpo = { '': resumo, orcamento: () => `<div id="cOrc">${orcamento()}</div>`, emendas: () => `<div id="cEm">${emendas()}</div>`, convocacoes, requerimentos, agenda: () => '<div id="cAg"><p class="carregando carregando--alto">Carregando a agenda…</p></div>', congresso };
+    if (d.pub) { abas.publicacoes = 'Publicações'; notas.publicacoes = d.pub.n ? `${n(d.pub.n)} com capa e link` : 'Nenhuma lida'; }
+    const corpo = { '': resumo, orcamento: () => `<div id="cOrc">${orcamento()}</div>`, emendas: () => `<div id="cEm">${emendas()}</div>`, convocacoes, requerimentos, agenda: () => '<div id="cAg"><p class="carregando carregando--alto">Carregando a agenda…</p></div>', congresso, publicacoes: () => '<div id="cPu"><p class="carregando carregando--alto">Carregando as publicações…</p></div>' };
     const depois = { '': () => { const l = d.ind.filter(x => x.sit === 'espera'); if (l.length) GV.espera('#esperaR', l, coleta(), null, 3); }, emendas: depoisEmendas, convocacoes: () => GV.pedidos('#tConv', d.conv, { orgaos: d.orgaos, situacoes: d.situacoes, nomeCsv: `convocacoes_${d.slug}` }),
-      requerimentos: () => { if (d.ric.grupos.length) GV.respostas('#tReq', d.ric.grupos, { hoje: d.hoje, nomeCsv: `requerimentos_${d.slug}` }); }, agenda, congresso: depoisCongresso };
+      requerimentos: () => { if (d.ric.grupos.length) GV.respostas('#tReq', d.ric.grupos, { hoje: d.hoje, nomeCsv: `requerimentos_${d.slug}` }); }, agenda, congresso: depoisCongresso, publicacoes };
     P.abasDaFicha(alvo, { abas, notas, corpo: k => corpo[k](), depois: k => depois[k] && depois[k](), onde: Object.fromEntries([['livre', 'orcamento'], ['autores', 'emendas'], ['frente', 'congresso'], ['votadas', 'congresso'], ['indicacoes', 'congresso'], ['viagens', 'agenda'], ['ligados', '']].filter(x => x[1] in abas)) });
     alvo.addEventListener('click', ev => {
       const b = ev.target.closest('[data-ano]');
