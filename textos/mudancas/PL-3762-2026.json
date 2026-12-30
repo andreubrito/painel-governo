@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3762-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-07-16",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5d96a7f8-5026-4cd0-b892-660251566e58"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/61d7fe5e-d2da-4116-b15b-8bcdcf3e0581"
+   ],
+   "texto": "Incluiu a recomposição das aprendizagens, especialmente em matemática, entre os objetivos e eixos da política, o protagonismo do estudante entre os princípios e a coerência pedagógica entre as diretrizes. Passou a permitir que a adesão se apoie em política, e não apenas em programa específico da rede de ensino."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1803918c8b65",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

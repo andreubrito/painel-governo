@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3232-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151021"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215454"
+   ],
+   "texto": "Incluiu a proibição de vigilância generalizada de pessoas e imóveis e de sanções baseadas exclusivamente em resultados automatizados sem avaliação da autoridade. Vedou usar a política como fundamento para identificação biométrica remota indiscriminada, salvo atividades autorizadas em lei específica, e detalhou a proteção de dados pessoais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "272bdf82154c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

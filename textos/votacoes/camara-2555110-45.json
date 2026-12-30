@@ -1,0 +1,20 @@
+{
+ "id": "camara-2555110-45",
+ "prop": "PL-4333-2025",
+ "titulo": "Registro dos atos da audiência de custódia no processo",
+ "trecho": "manda documentar os atos da audiência de custódia e anexá-los aos autos, para aproveitamento na instrução do processo",
+ "contexto": null,
+ "fonte": [
+  "PPP 1",
+  "2025-11-26",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3052959"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "91bd6b09d649",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1627-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109151"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216151"
+   ],
+   "texto": "Trocou o programa que reservava ao menos 10% da frota como espaços seguros para mulheres, com multa às operadoras, por mudanças nas leis de mobilidade e transporte coletivo, com campanhas, treinamento e protocolos de atendimento. Espaços exclusivos para mulheres nos veículos só serão adotados se estudos técnicos mostrarem necessidade e viabilidade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4ebc394dc161",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

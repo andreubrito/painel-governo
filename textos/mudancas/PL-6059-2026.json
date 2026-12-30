@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6059-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208346"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221297"
+   ],
+   "texto": "Passou a exigir ao menos 1 profissional de educação física presente em cada unidade. Trocou o questionário PAR-Q por um questionário de saúde previsto em regulamento (até lá, o do anexo da lei) e passou a admitir que o regulamento preveja dispensa do atestado médico ou triagem complementar para quem der resposta afirmativa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b1b1fee3d524",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

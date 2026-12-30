@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4734-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2835637"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213541"
+   ],
+   "texto": "Passou a exigir aviso 3 dias antes do fim do teste grátis (na contratação, se o teste for de até 3 dias), sem o qual a cobrança não começa. Limitou o aviso de renovação aos contratos renovados por 12 meses ou mais, não mais a todos os de renovação automática, e ampliou a antecedência de sete para 30 dias. Passou a tratar como abusivas barreiras artificiais ao cancelamento e adiou a vigência para 30 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a5f0ac2a6af4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

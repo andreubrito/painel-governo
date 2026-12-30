@@ -1,0 +1,20 @@
+{
+ "id": "camara-2279186-92",
+ "prop": "PL-458-2021",
+ "titulo": "Imposto de renda no empréstimo de títulos e valores mobiliários",
+ "trecho": "cria regras de tributação para o empréstimo de títulos e valores mobiliários no País, com imposto de renda retido na fonte sobre a remuneração de quem empresta",
+ "contexto": null,
+ "fonte": [
+  "SBT 1",
+  "2025-10-29",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3034350"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "845e775f818d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

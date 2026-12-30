@@ -1,0 +1,26 @@
+{
+ "chave": "PL-87-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-01-09",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/93527498-3888-4bca-b293-5471bcf229e0"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f90858f9-ecac-4fa8-b8fc-82d1cb62354b"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "df6d9ec4839a",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "chave": "PDL-249-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara e no Senado",
+   "de": [
+    "texto inicial",
+    "2026-04-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3113426"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-04-15",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4286ed8c-4977-45c5-ad81-bd6b7df15b8e"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "d68386ef55b3",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

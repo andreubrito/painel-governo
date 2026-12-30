@@ -1,0 +1,29 @@
+{
+ "chave": "PL-2905-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara e no Senado",
+   "de": [
+    "texto inicial",
+    "2006-06-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1735271"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/08871cc8-2755-49fa-b8f2-7d99b7024f67"
+   ],
+   "sem_tabela": true,
+   "texto": "Deixou de criar o regime de segurança máxima e passou a obrigar as operadoras a dar acesso a informações e tecnologias para impedir a radiocomunicação em presídios. Incluiu crimes como o de preso em regime fechado ter celular sem autorização judicial e o de facilitar a entrada do aparelho. Tornou hedionda a constituição de milícia privada, com pena de 6 a 12 anos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "36783ce87e73",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

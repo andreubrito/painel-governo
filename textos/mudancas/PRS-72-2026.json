@@ -1,0 +1,28 @@
+{
+ "chave": "PRS-72-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2367ad2d-73dc-4600-a47e-afd76ba986d6"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/714eb939-8f7c-4edf-a1f3-db8fa1edc77c"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5e4d23637468",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

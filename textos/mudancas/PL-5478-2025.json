@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5478-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3033767"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216980"
+   ],
+   "texto": "Passou a calcular a remuneração dos exames no SUS pelos custos reais de produção, em vez de atualizá-la todo ano por índice pactuado. Permitiu ao Ministério da Saúde fazer registro de preços de saúde para estados, Distrito Federal e municípios, e a entidades beneficentes, estatais e concessionárias que atendem o SUS aderir a registros, se houver vantagem e autorização. Tirou o comitê de coordenação e incluiu a vigilância laboratorial."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216980"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6254a818-a761-4ce4-9015-99a008d2bf01"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "97dc9e2215e5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

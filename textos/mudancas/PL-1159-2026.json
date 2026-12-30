@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1159-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-03-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7e66b1a1-6a5e-4eab-9662-56cd57789455"
+   ],
+   "para": [
+    "texto aprovado em turno no Senado",
+    "2026-12-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e842d23-da4f-498a-8a50-284041a770e2"
+   ],
+   "texto": "Estendeu ao consumidor e ao usuário de serviço público o direito, antes previsto para a pessoa idosa, a atendimento presencial e suporte humano em serviços essenciais, a pedido. Passou a permitir que o fornecedor só digital atenda por pessoa, a distância e de graça, se houver opção presencial em outros fornecedores."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "272463093620",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

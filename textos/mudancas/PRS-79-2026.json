@@ -1,0 +1,28 @@
+{
+ "chave": "PRS-79-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-15",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/213a4c19-74f9-42e0-8ea4-94ae735df461"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a3233e6c-a228-4c46-97cf-4c242de1d2c4"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "91c4e1f43f27",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

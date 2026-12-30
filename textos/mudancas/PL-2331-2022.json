@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2331-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-08-23",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6a385e75-e73e-4432-9077-7c68c5773e66"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-04-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/feb8e9aa-e10b-47b9-b315-32aabcb0c759"
+   ],
+   "texto": "Reduziu de até 4% para até 3% a alíquota da Condecine sobre vídeo sob demanda e estendeu a cobrança a plataformas de vídeos e televisão por internet. Passou a exigir quantidade mínima e destaque de obras brasileiras no catálogo de vídeo sob demanda e credenciamento na Ancine, com sanções como multa e cancelamento do credenciamento. A vigência passou para um ano após a publicação."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-04-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/feb8e9aa-e10b-47b9-b315-32aabcb0c759"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1f0882ff-d68f-400d-9df2-d25fefa5b4fc"
+   ],
+   "texto": "Trocou o mínimo de obras brasileiras no vídeo sob demanda por cota de 10% de conteúdos brasileiros, com dispensas, iniciada em 2% após um ano e ampliada em 1,6% ao ano. Criou para plataformas de compartilhamento tabela de até 0,8% de Condecine e manteve o teto de 3% para vídeo sob demanda e televisão por internet. Só estes dois podem deduzir até 60%, com licenciamento de conteúdo brasileiro independente e capacitação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d52af2a3c588",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

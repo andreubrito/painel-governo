@@ -1,0 +1,20 @@
+{
+ "id": "camara-2119881-463",
+ "prop": "PEC-26-2026",
+ "titulo": "Correção da despesa com pessoal pelo IPCA quando a dívida cresce",
+ "trecho": "limita à variação do IPCA do ano anterior a correção da despesa com pessoal e encargos de cada Poder ou órgão autônomo quando a dívida bruta cresce em relação ao PIB",
+ "contexto": "Ficam fora do limite a reposição do quadro para manter o quantitativo, os valores por sentença judicial e os devidos por determinação legal anterior.",
+ "fonte": [
+  "texto enviado à promulgação",
+  "2026-12-11",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b3d9f817-0e78-4e78-9213-2862d6dd6c20"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "754b003fe7ee",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

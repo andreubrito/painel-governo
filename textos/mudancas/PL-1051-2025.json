@@ -1,0 +1,29 @@
+{
+ "chave": "PL-1051-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868538"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3217343"
+   ],
+   "texto": "Tirou o comitê de triagem que o projeto criava para restringir ou vetar investimentos estrangeiros, a notificação prévia obrigatória e a multa de até 15% do valor da operação. Incluiu regras para facilitar esses investimentos, com procedimentos simplificados, informações claras ao investidor e consultas públicas anuais, sem novas exigências de registro ou autorização. A lei passa a valer 180 dias após a publicação.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9abe16925723",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

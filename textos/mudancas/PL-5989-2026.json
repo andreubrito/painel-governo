@@ -1,0 +1,43 @@
+{
+ "chave": "PL-5989-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-03-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1315063"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198874"
+   ],
+   "sem_tabela": true,
+   "texto": "Tirou a criação de 7 Varas do Trabalho na 4ª Região e de cargos de provimento efetivo, e especificou que os cargos de juiz criados são de Juiz do Trabalho Substituto. Continuam os cargos em comissão e as funções comissionadas."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198874"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d0c0828e-ad92-4bf0-9ed4-66c213d924e8"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "82efb46d5ede",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

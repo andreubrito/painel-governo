@@ -1,0 +1,28 @@
+{
+ "chave": "PRC-71-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001346"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219463"
+   ],
+   "texto": "Fixou mandato de 1 ano na coordenação e nas vice-coordenadorias da bancada, com uma única recondução na mesma legislatura. Incluiu regras de eleição no início de cada sessão legislativa, por voto secreto e maioria simples dos presentes, admitida a aclamação quando houver consenso."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ff2de7a25b2a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "chave": "PL-5987-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-01-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1296311"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198871"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198871"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/da91ee12-c156-43db-b80e-f20c4ee78ccc"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "87ec4eaa3eca",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

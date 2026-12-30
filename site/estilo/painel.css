@@ -580,6 +580,16 @@ div.blk__tit{margin-top:2px}
 .folha__txt{margin:6px 0 0;font-size:17px;line-height:1.45}
 .folha__acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .em-poucas{margin:0;font-size:17px;line-height:1.55;max-width:75ch}
+/* o que estava em jogo na votação e o que mudou no projeto de uma versão para a outra */
+.q > .jogo__t{margin:16px 0 0;font-size:17px;line-height:26px;font-weight:500;max-width:60ch}
+.jogo{display:grid;grid-template-columns:1fr 1fr;gap:18px 64px;margin:14px 0 0}
+.jogo dt{color:var(--sec);font-size:14px;line-height:20px}.jogo dd{margin:3px 0 0;font-size:17px;line-height:26px;max-width:52ch}
+.jogo + .jogo__x{margin-top:16px;max-width:75ch}
+.q > .versoes{list-style:none;margin:16px 0 0;padding:0}
+.versoes li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:18px 0 16px;border-top:1px solid var(--line)}
+.versoes h3{margin:0;font-size:16px;line-height:26px}.versoes p{margin:0;font-size:17px;line-height:26px;max-width:75ch}
+.q .versoes .fonte{margin-top:6px;font-size:13px;line-height:19px;max-width:none}
+@media (max-width:860px){.jogo,.versoes li{grid-template-columns:minmax(0,1fr)}.versoes p{font-size:16px}}
 /* dica do parlamentar (painel.js): miniatura da foto oficial ao lado do texto */
 .dica-p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
 .dica-p__foto{display:block;width:54px;height:72px;object-fit:cover;border-radius:8px;background:var(--track)}

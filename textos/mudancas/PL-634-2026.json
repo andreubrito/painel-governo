@@ -1,0 +1,28 @@
+{
+ "chave": "PL-634-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085791"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192271"
+   ],
+   "texto": "Limitou a um décimo do patrimônio o que se pode destinar ao cuidado do animal. Sem guardião indicado, os herdeiros, se concordarem, poderão defini-lo por escritura pública, em vez de o juiz nomear. Incluiu guarda provisória desde a abertura da sucessão pelo indicado ou, sem ele, por herdeiros que moram no imóvel ou quem tiver as chaves."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "52d8da80f428",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

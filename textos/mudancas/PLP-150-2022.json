@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-150-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-12-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2221184"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213272"
+   ],
+   "texto": "Trocou a destinação de ao menos 30% dos fundos constitucionais regionais por parcelas para bioeconomia de 2,5% no primeiro ano, 4% no segundo e 5,5% do terceiro ao quinto, por no máximo 5 anos. Incluiu margem de preferência em licitações de até 20% ou 30% para bens e serviços nacionais da bioeconomia. Tirou a redução de encargos em financiamentos ambientais."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213272"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d313b55a-ba0d-4d87-b620-5287570846d5"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ec2924322564",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "chave": "PL-2899-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-06-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e052c47d-61a9-4bc2-b38c-fac2ea7893be"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6d65df0b-03b5-4e49-852b-ceb5b6b855e8"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "d107f9474be3",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5086-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-08-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172575"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220915"
+   ],
+   "texto": "Restringiu a lei a associações criadas antes da Lei nº 9.656, de 1998, que já mantinham assistência mútua nessa data; antes, bastava terem sido criadas antes da nova lei. Limitou a aplicação à assistência ligada à saúde, principalmente aos atendimentos e coberturas já ofertados na publicação, e vedou incluir depois modalidades que alterem o rol de atendimentos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "98193f2f672a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

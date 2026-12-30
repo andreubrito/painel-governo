@@ -1,0 +1,20 @@
+{
+ "id": "senado-7103",
+ "prop": "PLP-114-2026",
+ "titulo": "Antecipação em 2026 de recursos previstos para 2027",
+ "trecho": "autoriza o governo federal a antecipar para 2026 até R$ 3 bilhões de uma destinação prevista em lei para 2027",
+ "contexto": "Nesse caso, não se aplica uma regra da Lei Complementar nº 200, de 2023.",
+ "fonte": [
+  "P.S 141/2026 - PLEN",
+  "2026-08-12",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1d49c468-d9f9-49b3-986f-9567900aed97"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "78aced6e9ddb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2413-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-05-14",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f9f14597-a847-4b9b-83b9-2ce1cc3fbfbf"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5d4733d6-c277-4ab7-960a-be7f7a4d35d1"
+   ],
+   "texto": "Trocou a triagem obrigatória de autismo e outros transtornos do neurodesenvolvimento em crianças de até 5 anos por vigilância contínua do desenvolvimento infantil no SUS. Em vez de encaminhar com prioridade à equipe especializada quem tem sinais de risco, prevê atenção especializada quando houver indicação clínica. Incluiu intervenção precoce mesmo sem diagnóstico e apoio às famílias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6b6664abafb1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

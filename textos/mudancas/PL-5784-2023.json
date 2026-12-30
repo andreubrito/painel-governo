@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5784-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2367155"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998203"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998203"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bc686c72-e87b-41b5-9642-9408669364d9"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "77f785e8f355",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "chave": "PL-5610-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-11-21",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/66987b7f-adf8-479b-adb1-a80fd0e69add"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-12-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1109a4ab-dd3f-45bf-aebb-8e93cd310df6"
+   ],
+   "igual": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2023-12-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1109a4ab-dd3f-45bf-aebb-8e93cd310df6"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382230"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "b608ab5aaef2",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

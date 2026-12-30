@@ -1,0 +1,26 @@
+{
+ "chave": "PLN-16-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-06-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147063"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/91496fff-8ff6-4297-8934-c543d6a47e5e"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "82eb4a290ed6",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

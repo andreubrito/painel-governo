@@ -1,0 +1,20 @@
+{
+ "id": "camara-2119881-431",
+ "prop": "PEC-26-2026",
+ "titulo": "Limite ao crescimento das despesas em caso previsto na Constituição",
+ "trecho": "limita a 1,80% o crescimento real da despesa sujeita ao teto do regime fiscal quando aplicada uma regra específica da Constituição sobre o orçamento",
+ "contexto": "Essa redução é temporária e não entra na base de cálculo do limite, ressalvada a regra para o primeiro ano em que deixar de ser aplicada.",
+ "fonte": [
+  "texto enviado à promulgação",
+  "2026-12-11",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b3d9f817-0e78-4e78-9213-2862d6dd6c20"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3a79835a35cf",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

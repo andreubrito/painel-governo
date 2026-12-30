@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4754-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836245"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220223"
+   ],
+   "texto": "Ampliou os crimes alcançados pelos efeitos da condenação: além do estupro de vulnerável, entraram o estupro, o crime praticado contra a mulher por razões da condição do sexo feminino e crimes listados do Estatuto da Criança e do Adolescente."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b1aa11870b7a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

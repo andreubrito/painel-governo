@@ -1,0 +1,20 @@
+{
+ "id": "camara-2358548-90",
+ "prop": "PL-2162-2023",
+ "titulo": "Redução de pena para quem cumpre prisão em casa",
+ "trecho": "permite reduzir a pena por remição também quando ela é cumprida em regime domiciliar",
+ "contexto": null,
+ "fonte": [
+  "SBT 1",
+  "2025-12-09",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3064269"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8891d627e226",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

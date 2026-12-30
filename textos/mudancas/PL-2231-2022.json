@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2231-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2012-10-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1029772"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2022-05-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2163405"
+   ],
+   "texto": "Restringiu a sustentação oral, antes prevista para julgamentos em qualquer tribunal ou órgão colegiado, judicial ou administrativo, ao habeas corpus e ao agravo contra decisão de um só magistrado que o extinga ou lhe negue seguimento. Tirou o intervalo mínimo de cinco dias entre a pauta e a sessão."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2022-05-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2163405"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/498dda11-76bf-4358-8893-9a27a1d43301"
+   ],
+   "texto": "Tirou o trecho que previa decisão por maioria e, no empate, voto de desempate do presidente que não tivesse votado ou, se já tivesse votado, a decisão mais favorável ao paciente."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c5e94b9588cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

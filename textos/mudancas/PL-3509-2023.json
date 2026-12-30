@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3509-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-07-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2299402"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213330"
+   ],
+   "texto": "Trocou a Secretaria de Agricultura do município por órgão definido em regulamento no registro eletrônico de cada produto. Para o selo ou certificado distintivo, deixou de exigir que o acompanhamento técnico seja de pessoal do serviço municipal ou credenciado por órgão do município."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cabc1a206957",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

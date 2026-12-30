@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6124-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-10-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1608410"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210635"
+   ],
+   "texto": "Trocou a mudança na autorização especial de trânsito por permissão para tratores usarem, se necessário, parte das faixas e do acostamento em rodovias, sem invadir a contramão. Permitiu que veículos agrícolas acima das dimensões circulem conforme norma do Contran. Previu carteira de motorista também digital e excluiu das atividades privativas de leiloeiros os leilões só pela internet e os serviços de apoio, salvo lei específica."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210635"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218914"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8badcf90bb44",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

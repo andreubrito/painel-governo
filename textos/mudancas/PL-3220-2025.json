@@ -1,0 +1,26 @@
+{
+ "chave": "PL-3220-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948514"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190282"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "593c33d34516",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

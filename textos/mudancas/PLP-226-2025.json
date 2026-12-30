@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-226-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3034664"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220858"
+   ],
+   "texto": "Incluiu regra para emendas de bancada divisíveis: cada parte não pode ser inferior a 10% do valor da emenda, salvo no atendimento a ações de saúde e a ações de assistência social executadas pelos fundos municipais de assistência social."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6fb6f6cfdf23",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

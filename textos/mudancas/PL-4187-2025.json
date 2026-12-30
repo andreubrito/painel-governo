@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4187-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2983376"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212307"
+   ],
+   "texto": "Incluiu povos e comunidades tradicionais na isenção do Renasem, que passou a exigir troca ou venda entre si, salvo fornecimento de espécie nativa a projetos de restauração. Trocou a dispensa do RNC para espécies de interesse ambiental por uma só para espécie nativa destinada exclusivamente à restauração. Incluiu ecólogos e técnicos agrícolas como responsáveis técnicos e deixou de prever o Ibama na certificação e análise."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "69ee23d9ed86",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

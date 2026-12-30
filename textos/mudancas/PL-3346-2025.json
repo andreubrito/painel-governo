@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3346-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2953784"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145275"
+   ],
+   "texto": "Tirou a previsão de que o Dia Nacional da Previdência Complementar integre o Calendário Oficial de Datas e Eventos Nacionais. Passou a incluir, entre os objetivos da data, reconhecer também o papel das entidades abertas de previdência complementar, ao lado das fechadas."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145275"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7c86505a-a8bf-4b47-843e-d462d2f3d057"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b924360fcff3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -447,12 +447,13 @@ class Modelo:
                  g as (select idVotacao, any_value(orientacao) o from read_parquet('{b}/orientacoes.parquet') where siglaBancada = 'Governo' group by 1)
             select v.id, v.data, v.dataHoraRegistro, v.descricao, v.aprovacao, v.votosSim, v.votosNao, v.votosOutros, v.idEvento,
                    v.ultimaApresentacaoProposicao_idProposicao, vp.t, vp.num, vp.a, vp.em, g.o, n.n, n.ditos,
-                   v.ultimaApresentacaoProposicao_descricao
+                   v.ultimaApresentacaoProposicao_descricao, v.ultimaAberturaVotacao_descricao
             from v join n on n.idVotacao = v.id left join vp on vp.idVotacao = v.id left join g on g.idVotacao = v.id
             order by v.dataHoraRegistro"""
         idx_cam = {p["camara"]["id"]: k for k, p in self.props.items()}
+        objetos = ler(self.base, "camara", "objetos_votacao.json") if existe(self.base, "camara", "objetos_votacao.json") else {}
         for r in self.con.execute(q).fetchall():
-            (vid, data, dh, desc, aprov, s, n, o, evento, idprop, t, num, a, em, og, nv, ditos, apresentacao) = r
+            (vid, data, dh, desc, aprov, s, n, o, evento, idprop, t, num, a, em, og, nv, ditos, apresentacao, abertura) = r
             k = chave_prop(t, num, a) if t and num and a else idx_cam.get(int(idprop)) if idprop and idprop.isdigit() else None
             vid2 = f"camara-{vid}"
             self.votacoes[vid2] = {
@@ -464,6 +465,8 @@ class Modelo:
                 "secreta": not ditos,
                 # a eleição para um conselho não tem projeto, e a descrição da votação só traz o placar: o nome dela está no que foi apresentado
                 "titulo": None if ditos or k else next(iter(re.findall(r'"([^"]+)"', apresentacao or "")), None),
+                # como a Mesa pôs a votação ("Destaque para Votação em Separado do art. 6º") e, no requerimento, o que ele pedia: recortes/em_jogo.py
+                "frase": re.sub(r"\s+", " ", abertura or "").strip() or None, "objeto": objetos.get(vid) or None,
                 "url": f"https://www.camara.leg.br/presenca-comissoes/votacao-portal?reuniao={evento}&itemVotacao={vid.split('-')[-1]}" if evento and evento != "0" else None,
                 "url_api": f"https://dadosabertos.camara.leg.br/api/v2/votacoes/{vid}",
             }

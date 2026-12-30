@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-321-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205402"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218456"
+   ],
+   "texto": "Trocou as alíquotas de referência do crédito presumido na compra de resíduos de coletores por percentuais fixos: IBS de 1,7% em 2029 até 17% a partir de 2033 e CBS de 9,5% a partir de 2027, e criou regras para passagens aéreas. Tirou da base de impostos sobre a renda os recursos de fomento de agentes culturais e proponentes, salvo a parcela que remunera o próprio trabalho deles."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218456"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9d9f350-4707-4812-b113-b5a6db097f61"
+   ],
+   "texto": "Especificou que a regulamentação do transporte aéreo regional poderá ser diferente, por até 5 anos, para empresa aérea que comece a prestar o serviço depois de publicada essa regulamentação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d25aae8c935f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

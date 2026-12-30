@@ -1,0 +1,20 @@
+{
+ "id": "camara-2471177-117",
+ "prop": "PL-4497-2024",
+ "titulo": "Aprovação tácita de ratificação de grandes imóveis",
+ "trecho": "manda averbar, na ratificação provisória, o aviso de que a confirmação depende do Congresso Nacional e que a falta de decisão em 2 anos do recebimento dos autos vale como aprovação automática",
+ "contexto": "Vale para imóveis com área superior a 2.500 hectares.",
+ "fonte": [
+  "EMS 4497",
+  "2025-11-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3042038"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a7f26dc7b4a7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

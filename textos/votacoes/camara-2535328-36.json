@@ -1,0 +1,20 @@
+{
+ "id": "camara-2535328-36",
+ "prop": "MPV-1304-2025",
+ "titulo": "Cobrança sobre a energia elétrica compensada",
+ "trecho": "cobra, até 31 de dezembro de 2028, R$ 20,00 a cada 100 kWh compensados de quem pedir acesso ou aumento de potência no sistema de compensação após a publicação, exceto microgeração com autoconsumo local",
+ "contexto": "O valor é atualizado pelo IPCA ou índice que o substituir, e o arrecadado é revertido em benefício da modicidade tarifária.",
+ "fonte": [
+  "PLV 10",
+  "2025-10-30",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3035274"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9c87efb80ea9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

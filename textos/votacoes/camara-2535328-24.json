@@ -1,0 +1,20 @@
+{
+ "id": "camara-2535328-24",
+ "prop": "MPV-1304-2025",
+ "titulo": "Contratação de energia eólica na Região Sul",
+ "trecho": "acrescenta a contratação de energia eólica em leilão no último trimestre de 2026, com limite de 100 megawatts médios para cada um dos Estados do Paraná, Santa Catarina e Rio Grande do Sul",
+ "contexto": "O leilão é para usinas ainda não existentes, com fornecimento a partir do segundo semestre de 2032, por vinte e cinco anos.",
+ "fonte": [
+  "EMC 23",
+  "2025-07-15",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3035180"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3826bbf1a5e6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-749470-479",
+ "prop": "PL-8085-2014",
+ "titulo": "Idade mínima de 16 anos para dirigir",
+ "trecho": "fixa em 16 anos a idade mínima para se habilitar a dirigir veículo automotor, exceto na categoria A e na autorização para ciclomotor, que exigem dezoito anos",
+ "contexto": "O menor de dezoito anos na categoria B só dirige em área urbana, das cinco horas às vinte e três horas e cinquenta e nove minutos, acompanhado e supervisionado por maior de dezoito anos habilitado há pelo menos dois anos.",
+ "fonte": [
+  "SSP 1",
+  "2026-12-16",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218751"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6106945b6adb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

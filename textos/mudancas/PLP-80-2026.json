@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-80-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104722"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-08-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172238"
+   ],
+   "texto": "Incluiu uma regra da Lei Complementar nº 200, de 2023, entre as que não se aplicam a esta lei complementar e aos atos do Executivo dela decorrentes, e tirou dessa lista uma das regras da Lei nº 15.321, de 2025."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-08-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172238"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f1f1005e-02c0-459a-9dec-9fee00288db6"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "297a7687c3f7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

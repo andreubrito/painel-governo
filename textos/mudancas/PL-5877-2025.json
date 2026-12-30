@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5877-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047868"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207560"
+   ],
+   "texto": "Passou a exigir que policiais e guardas municipais mobilizados na Força Nacional sejam efetivos, em atividade, selecionados, avaliados física e psicologicamente, treinados e certificados. Proibiu que exerçam atribuições privativas de polícia judiciária, perícia oficial ou polícia penal. Assegurou a eles porte de arma institucional em todo o país, apenas durante a mobilização e para a missão."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cf92603b7e8f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

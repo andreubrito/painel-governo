@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6147-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-12-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211125"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220294"
+   ],
+   "texto": "Incluiu aumento de pena de 1/3 em crimes dolosos com violência ou grave ameaça quando o autor usa máscara ou outro meio para esconder o rosto ou dificultar a identificação, salvo se isso já integrar o crime, o qualificar ou for causa especial de aumento. No roubo, trocou a pena em dobro por aumento de 1/3 até a metade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8d50293e1ea4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

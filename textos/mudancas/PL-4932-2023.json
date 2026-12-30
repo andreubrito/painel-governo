@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4932-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2343259"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-11-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822509"
+   ],
+   "texto": "Tirou os requisitos para autorizar prestadoras de ativos virtuais e a proibição de ofertarem derivativos sem aval da Comissão de Valores Mobiliários. Incluiu deveres válidos até a regulamentação, como constituir-se no País e comunicar operações ao Coaf, e a devolução dos recursos e ativos aos clientes em caso de falência ou liquidação."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-11-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2822509"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/43399bf9-2c02-4718-86f6-7d8aced77cf0"
+   ],
+   "texto": "Tirou os deveres que as prestadoras de ativos virtuais teriam até a regulamentação, como constituir-se no País, identificar clientes, registrar transações acima de R$ 10.000,00 e comunicar operações ao Coaf."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f0e1c0d749c6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

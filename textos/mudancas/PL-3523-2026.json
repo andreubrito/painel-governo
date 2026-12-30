@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3523-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-07-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157940"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207470"
+   ],
+   "texto": "Reduziu de 180 para sessenta dias o prazo para a lei entrar em vigor, tirou o prazo para estados e Distrito Federal adaptarem suas leis tributárias e ressalvou as cobranças legalmente devidas pelo licenciamento anual. Proibiu o órgão de trânsito de cobrar quando o próprio dono imprime o documento digital."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e8c5f9c14772",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

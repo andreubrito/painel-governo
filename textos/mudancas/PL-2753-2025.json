@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2753-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928723"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193406"
+   ],
+   "texto": "Passou a exigir que o produtor rural siga as normas de segurança da ANTT para produtos perigosos ao transportar combustível, em vez de dispensá-lo da Resolução ANTT nº 5.947/2021 e de atos infralegais. Reduziu de 1.000 para 500 litros por viagem o limite dos combustíveis que não são óleo diesel."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "95bfe4a076d6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4874-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-08-04",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1c2ed556-7c84-4b6a-801a-a603cc8dd86e"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ef6e4ffa-a157-4f59-adec-70471de84e63"
+   ],
+   "texto": "Passou a exigir que os órgãos federais que acompanham as contrapartidas divulguem todo ano na internet os valores aplicados na parcela reservada a instituições do Acre, Amapá, Rondônia, Roraima e Amazonas, exceto a região metropolitana de Manaus, com beneficiárias, projetos apoiados, estados de execução e tipos de gasto."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3906f4a09d5d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

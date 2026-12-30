@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2826-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453342"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216315"
+   ],
+   "texto": "Aumentou a pena do atentado contra o transporte marítimo, fluvial ou aéreo de dois a cinco anos para 4 a 6 anos. No uso de aeronave ou embarcação remota com arma ou explosivo, trocou a mesma pena do parágrafo anterior por aumento de 1/3. Na direção de aeronave sem licença, a multa deixou de ser alternativa à detenção e passou a somar-se a ela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "597984b3cb29",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

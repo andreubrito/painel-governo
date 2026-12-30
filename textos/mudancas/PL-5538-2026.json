@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5538-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-10-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183407"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219282"
+   ],
+   "texto": "Tornou obrigatório intensificar as campanhas educativas de conscientização e acolhimento entre 10 de setembro, Dia Mundial de Prevenção do Suicídio, e 10 de outubro, Dia Mundial da Saúde Mental; antes, isso era opcional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8d9e420f1458",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

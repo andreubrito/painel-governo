@@ -146,6 +146,8 @@
   const COM_PAGINA = new Set(CFG.partidos || []);
   function lPart(s) { return !s ? '' : s === 'S/PARTIDO' ? 'Sem partido' : COM_PAGINA.size && !COM_PAGINA.has(s) ? esc(partido(s)) : `<a href="/partido?sigla=${encodeURIComponent(s)}">${esc(partido(s))}</a>`; }
   function lProp(k, texto) { return k ? `<a href="/proposicao?id=${encodeURIComponent(k)}">${esc(texto || rotProp(k))}</a>` : esc(texto || ''); }
+  // uma versão oficial de um texto: [o que é, data, endereço] vira "texto aprovado pela Câmara, de 28/12/2026", com o link
+  const versao = ([nome, dia, url]) => `${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(nome)}</a>` : esc(nome)}${dia ? `, de ${data(dia)}` : ''}`;
   function lVot(id, texto) { return `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}">${esc(texto)}</a>`; }
   function lMun(ibge, nome) { return ibge ? `<a href="/municipio?id=${encodeURIComponent(ibge)}">${esc(nome || ibge)}</a>` : esc(nome || ''); }
   function lEst(uf, nome) { return uf ? `<a href="/estado?uf=${encodeURIComponent(uf)}">${esc(nome || UFS[uf] || uf)}</a>` : esc(nome || ''); }
@@ -1350,7 +1352,7 @@
 
   window.P = {
     CFG, VOLTANDO, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoCurto, orgaoTxt, pares,
-    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
+    UFS, partido, lParl, lPart, lProp, lVot, versao, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, celular, recolhe, comoCalcula, resumoCompleto, seloResumo, resumosDe, doQueTrata,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, zoom, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };

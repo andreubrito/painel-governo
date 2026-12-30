@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2143-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899446"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158568"
+   ],
+   "texto": "Reduziu de 20 para 15 anos o prazo geral de proteção das cultivares, mantidos os 25 anos para videiras, árvores frutíferas, florestais e ornamentais e cana-de-açúcar. Tirou o trecho que deixava a cultura de flores e plantas ornamentais fora de parte das regras sobre cultivares."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-07-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158568"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/32bafa9f-2f44-481b-a92c-12e767403fcf"
+   ],
+   "texto": "Incluiu o trecho que deixa a cultura de flores e plantas ornamentais fora de parte das regras sobre cultivares."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "45f0ef93c0bb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

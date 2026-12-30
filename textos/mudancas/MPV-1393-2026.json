@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1393-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-09-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3182103"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/657bd2ed-007d-4aad-baf6-726c29c9719a"
+   ],
+   "texto": "Incluiu os microempreendedores individuais no Desenrola e o cancelamento de protestos antigos de pequeno valor e prorrogou por cinco anos o Auxílio Gás do Povo. Reduziu a multa do varejista de combustíveis no Código de Defesa do Consumidor para R$ 5.000,00 a R$ 1.000.000,00 e levou para a lei aplicada pela ANP a de R$ 20.000,00 a R$ 500.000.000,00 por elevar sem justa causa o preço ou recusar o fornecimento sem justificativa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "47ab0d92fbb8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

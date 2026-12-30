@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6465-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3068779"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206461"
+   ],
+   "texto": "Trocou a política nacional contra o assédio no transporte coletivo por regras na lei da importunação sexual: o poder público divulgará o crime e a pena, inclusive em veículos e terminais, e operadores de transporte deverão capacitar os trabalhadores. Tirou a obrigação das concessionárias de divulgar canais de denúncia, como o telefone 180, e de adotar protocolos de resposta imediata."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4a056133f171",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

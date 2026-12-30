@@ -1,0 +1,20 @@
+{
+ "id": "camara-2600838-46",
+ "prop": "PL-278-2026",
+ "titulo": "Estudo de impacto socioambiental para datacenters no Redata",
+ "trecho": "acrescenta a exigência de relatório de impacto socioambiental e plano de mitigação antes de um datacenter ser habilitado no regime especial de tributação (Redata)",
+ "contexto": "O relatório é pago pelo interessado, mas contratado por órgão público ambiental ou entidade de fiscalização competente.",
+ "fonte": [
+  "EMP 68",
+  "2026-02-24",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087271"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "14b37511d0dc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

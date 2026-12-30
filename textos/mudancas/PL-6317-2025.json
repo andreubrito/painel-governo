@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6317-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3065039"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3200768"
+   ],
+   "texto": "Tirou as proibições de processo disciplinar correr junto com Conselho de Disciplina ou de Justificação pelo mesmo fato e de abrir esses conselhos após punição com os mesmos fundamentos de fato. Incluiu diretrizes para militares estaduais e do Distrito Federal, como vedar dupla punição quando conduta, acusação e fundamento forem substancialmente os mesmos, sem afastar consequências independentes previstas em lei."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4921d7fe5896",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

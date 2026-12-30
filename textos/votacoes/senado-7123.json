@@ -1,0 +1,20 @@
+{
+ "id": "senado-7123",
+ "prop": "PL-6461-2019",
+ "titulo": "Base de cálculo e multa da cota de aprendizagem",
+ "trecho": "exclui funções e contratos da base da cota de aprendizagem e fixa multa de R$ 1.500,00 por aprendiz não contratado, por mês de cota descumprida durante a ação fiscal, até 5 meses no mesmo auto de infração",
+ "contexto": "Entre as exclusões estão os aprendizes já contratados, as funções em atividades externas permanentes ou sazonais, as incompatíveis com menores de 18 anos e as sob contrato de safra.",
+ "fonte": [
+  "EMENDA 16 PLEN - PL 6461/2019",
+  "2026-08-12",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8d6cea52-1751-4cd3-ae72-a019c63c197a"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d862bea33458",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

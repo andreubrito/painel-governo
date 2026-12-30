@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-557-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139887"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194450"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-11-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194450"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b1e54538-b1ec-4d1e-b53e-a96ac3a00264"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1d119ea4318a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2890-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142375"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208209"
+   ],
+   "texto": "Trocou a criação do Programa Nacional Passaporte do Esporte por um dever na Lei nº 14.597, de 2023: o poder público estimulará o reconhecimento, a capacitação e a certificação de quem faz atividades esportivas gratuitas para a comunidade. Saíram a prioridade em editais e a previsão de bolsas e auxílios aos participantes."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cf300cf66a45",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

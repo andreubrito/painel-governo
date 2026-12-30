@@ -53,7 +53,7 @@
     let d, trata;
     try {
       const [l, pps, res] = await Promise.all([json('votacoes.json'), json('votacoes_partidos.json'), P.resumosDe('votacoes')]);
-      d = { ...l, votacoes: l.votacoes.map(x => ({ ...x, pp: pps[x.id], resumo: res[x.prop], busca: P.semAcento(`${x.rot} ${x.reg || ''} ${x.ap || ''} ${x.desc} ${x.ementa} ${res[x.prop] || ''}`) })) };
+      d = { ...l, votacoes: l.votacoes.map(x => ({ ...x, pp: pps[x.id], resumo: res[x.prop], busca: P.semAcento(`${x.rot} ${x.reg || ''} ${x.ap || ''} ${x.tt || ''} ${x.desc} ${x.ementa} ${res[x.prop] || ''}`) })) };
       trata = x => P.doQueTrata(res, x.prop, x.ementa);
     } catch (e) { P.falha(el, e, 'as votações'); return; }
     // o que o Plenário decidiu sobre o projeto naquela passagem: a frase é a mesma da Pauta e de O que se votou
@@ -94,7 +94,7 @@
       P.recolhe(document.getElementById('painelVot'));
       const colunas = [
         { id: 'data', rot: 'Data', cls: 'nw', ordem: 'desc', v: x => x.data + ' ' + (x.hora || ''), html: x => `${data(x.data)}<span class="sub">${NOME[x.casa]}${x.hora ? ', ' + esc(x.hora) : ''}</span>`, filha: x => `${P.dataCurta(x.data)}${x.hora ? ', ' + esc(x.hora) : ''}` },
-        { id: 'rot', rot: 'Votação', cls: 'larga', html: x => Q.projeto(lVot(x.id, x.rot), x.ap, trata(x)), filha: x => lVot(x.id, semPlacar(x.desc)) },
+        { id: 'rot', rot: 'Votação', cls: 'larga', html: x => Q.projeto(lVot(x.id, x.rot), x.ap, trata(x)), filha: x => lVot(x.id, x.tt || semPlacar(x.desc)) },
         { id: 'tp', rot: 'O que foi a voto', v: x => d.tipos[x.tp], html: (x, abre) => `${esc(d.tipos[x.tp])}${abre}` },
         { id: 'res', rot: 'Resultado', v: x => desf(x)[0], html: x => (([r, no]) => `${esc(r)}${no ? `<span class="sub">${esc(no)}</span>` : ''}`)(desf(x)), filha: x => esc(Q.resultado(x)) },
         { id: 's', rot: 'Placar', cls: 'n col-barra', ordem: 'desc', html: x => `${n(x.s)} a ${n(x.n)}${placar(x.s, x.n, x.casa)}`, csv: x => x.s },
@@ -103,7 +103,7 @@
       ];
       // no arquivo, uma linha por votação: a principal de cada projeto e, logo depois, as outras dele
       const csvLinhas = ls => ls.flatMap(x => [x, ...x.mais]);
-      const csvColunas = [{ rot: 'Data', v: x => x.data }, { rot: 'Hora', v: x => x.hora }, { rot: 'Casa', v: x => NOME[x.casa] }, { rot: 'Votação', v: x => x.rot }, { rot: 'Nome de uso', v: x => x.ap }, { rot: 'Do que trata', v: x => x.resumo || x.ementa }, { rot: 'Temas', v: x => (x.tm || []).map(t => nomeTema[t]).join('; ') }, { rot: 'O que foi a voto', v: x => d.tipos[x.tp] },
+      const csvColunas = [{ rot: 'Data', v: x => x.data }, { rot: 'Hora', v: x => x.hora }, { rot: 'Casa', v: x => NOME[x.casa] }, { rot: 'Votação', v: x => x.rot }, { rot: 'Nome de uso', v: x => x.ap }, { rot: 'Do que trata', v: x => x.resumo || x.ementa }, { rot: 'Temas', v: x => (x.tm || []).map(t => nomeTema[t]).join('; ') }, { rot: 'O que foi a voto', v: x => d.tipos[x.tp] }, { rot: 'Assunto do trecho ou do requerimento', v: x => x.tt },
         { rot: 'Descrição', v: x => x.desc }, { rot: 'Resultado', v: x => x.res }, { rot: 'Resultado do projeto na Casa', v: x => (fim(x) || [])[1] }, { rot: 'Sim', v: x => x.s }, { rot: 'Não', v: x => x.n }, { rot: 'Outros', v: x => x.o },
         { rot: 'Governo orientou', v: x => x.sec ? 'Secreta' : (VOTOS[x.og] || 'Sem orientação') }, { rot: 'Votos com o governo (%)', v: x => x.base ? Math.round(1000 * x.al / x.base) / 10 : null }];
       const dia = x => x.data.startsWith(anos[0]) ? P.dataCurta(x.data) : data(x.data);
@@ -183,12 +183,15 @@
     const trata = P.doQueTrata(res, v.prop, v.ementa_prop), [r, noFim] = Q.desfecho(v, v.fim), fem = /^(PEC|MPV|MSF|MSC|REP|SAP|CMC)/.test(v.prop || v.rot);
     const daProp = `d${fem ? 'a' : 'o'} ${esc(v.rot)} ${casa === 'camara' ? 'na Câmara' : 'no Senado'}`, todas = `/congresso/votacoes?casa=${casa}&q=${encodeURIComponent(v.rot)}`;
     const total = v.s + v.n, casaTxt = `três quintos ${casa === 'camara' ? 'dos deputados' : 'dos senadores'}`;
+    // o que o sim e o não faziam, por regra (recortes/em_jogo.py), e o que diz o trecho votado, com o texto oficial de onde saiu
+    const jg = v.jogo, jogo = !jg ? '' : q('i', 'O que estava em jogo', '', `${jg.titulo ? `<p class="jogo__t">${esc(jg.titulo)}</p>` : ''}<dl class="jogo"><div><dt>Votar sim</dt><dd>${esc(P.maiuscula(jg.sim))}.</dd></div><div><dt>Votar não</dt><dd>${esc(P.maiuscula(jg.nao))}.</dd></div></dl>${jg.texto ? `<p class="sub jogo__x">${esc(jg.texto)}</p>` : ''}${jg.fonte ? `<p class="fonte">Fonte: ${P.versao(jg.fonte)}.</p>` : ''}`);
     const quorum = v.min ? `Precisava de ${n(v.min)} votos Sim, ${/^PEC/.test(v.prop || '') ? casaTxt : 'a maioria absoluta da Casa'}` : '';
     el.className = 'fch';
     el.innerHTML = `<div class="cabf"><div class="trilha"><a href="/congresso">Congresso</a><a href="${esc(volta)}" id="volta">Votações</a><span>${P.CASAS[casa]}, ${data(v.data)}${v.hora ? ' às ' + esc(v.hora) : ''}</span><span>${v.termo ? P.termo(v.termo, v.tipo) : esc(v.tipo)}</span></div>
         <h1>${esc(v.rot)}</h1>${v.ap ? `<p class="cabf__ap">${esc(v.ap)}</p>` : ''}${trata ? `<p class="cabf__sub">${trata}</p>` : ''}
         <p class="sub cabf__de">${esc(semPlacar(v.descricao))}${v.juntas > 1 ? ` <a class="liga" href="${todas}">As ${n(v.juntas)} votações ${daProp}</a>` : ''}</p>${(v.temas || []).length ? `<p class="sub cabf__de">${Q.temasDe(v.temas, casa)}</p>` : ''}${v.reg ? `<p class="sub cabf__de">A Câmara registrou esta votação ${/^(PEC|MPV|MSC)/.test(v.reg) ? 'na' : 'no'} ${esc(v.reg)}. O resultado oficial diz que foi a voto ${/^(PEC|MPV|MSC)/.test(v.prop) ? 'a' : 'o'} ${esc(v.rot)}.</p>` : ''}
         ${v.sec ? '' : `<form class="comovotou" id="comoVotou" role="search"><label class="campo"><span>Como votou</span><input class="inp" id="fNome" type="search" autocomplete="off" spellcheck="false" placeholder="Nome, estado ou partido"></label></form><div id="achou" aria-live="polite"></div>`}</div>
+      ${fx(jogo)}
       ${fx(q('p', esc(v.res ? r : 'Sem resultado na fonte'), [noFim && esc(noFim), v.provisoria ? 'Registro do dia, ainda sem o arquivo consolidado' : 'Resultado registrado pela Casa'].filter(Boolean).join('. '), `
           <div class="placar"><div><b>${n(v.s)}</b><span class="sub">Sim</span></div><div><b>${n(v.n)}</b><span class="sub">Não</span></div></div>
           <span class="plc plc--g ${cor}" style="--s:${total ? (100 * v.s / total).toFixed(1) : 0}%" aria-hidden="true"></span>

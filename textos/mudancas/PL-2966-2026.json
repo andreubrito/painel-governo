@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2966-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143592"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196857"
+   ],
+   "texto": "Ampliou a isenção do Imposto de Renda, antes restrita a profissionais de estatuto militar, para policiais federais, penais e civis, peritos criminais, guardas municipais, agentes de trânsito, polícia legislativa e judicial e agentes socioeducativos, entre outros. Deixou expresso que não vale para pensões por morte. Tirou a exigência de estimativa de impacto com medidas de compensação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "259fb55008cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
