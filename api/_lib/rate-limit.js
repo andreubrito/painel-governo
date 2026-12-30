@@ -32,14 +32,4 @@ function check(key, max, windowMs) {
   return { ok: true, remaining: max - entry.hits.length };
 }
 
-const HOUR = 60 * 60 * 1000;
-
-function checkEmail(email) {
-  return check(`email:${email}`, 5, HOUR); // 5 magic links por hora por email
-}
-
-function checkIp(ip) {
-  return check(`ip:${ip}`, 20, HOUR); // 20 requests por hora por IP
-}
-
-module.exports = { check, checkEmail, checkIp };
+module.exports = { check };

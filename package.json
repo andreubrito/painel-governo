@@ -1,10 +1,9 @@
 {
   "name": "painel-governo",
   "private": true,
-  "description": "Funções de login (copiadas do Panorama Eleitoral), página admin e testes no navegador",
+  "description": "Funções do login (o desenho é o do Panorama Eleitoral) e da página admin, e testes no navegador",
   "dependencies": {
     "@vercel/functions": "^4.0.9",
-    "googleapis": "^144.0.0",
     "jsonwebtoken": "^9.0.2",
     "resend": "^4.0.0"
   }

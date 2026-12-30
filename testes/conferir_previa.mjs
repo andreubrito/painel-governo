@@ -1,10 +1,10 @@
 /* A prévia do link (middleware.js): quem monta o cartão do WhatsApp recebe o nome da cidade, do parlamentar, do ministério, do
-   projeto ou da votação; gente e endereço errado recebem a página de sempre. O servidor local não roda o middleware: aqui ele é chamado
-   direto, e lê as páginas e os recortes do site servido.
+   projeto ou da votação; gente e endereço errado recebem a página de sempre. Vale com o site aberto. O servidor local não roda o middleware: aqui ele é
+   chamado direto, e lê as páginas e os recortes do site servido.
 
    Uso: node testes/conferir_previa.mjs http://localhost:8000 */
-delete process.env.AUTH_JWT_SECRET;
-const { default: middleware } = await import('../middleware.js');
+import carrega from './_middleware.js';
+const middleware = await carrega({ fechado: false });
 const base = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
 const ler = async c => { const r = await fetch(`${base}/recortes/${c}.json`); if (!r.ok) throw new Error(`${c}: ${r.status}`); return r.json(); };
 const pedir = (rota, quem) => middleware(new Request(base + rota, { headers: { 'user-agent': quem } }));

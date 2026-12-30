@@ -1114,34 +1114,54 @@ const letraEToque = () => {
       } catch (e) { confere(false, `${L} dossiê`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
-    // admin: desligada, diz o que falta; ligada, manda o link; por dentro, pede, espera, monta o arquivo, corrige o texto e apaga. O servidor é de
-    // mentira: o de verdade é conferido em testes/admin.js
+    // login: a página entende cada resposta do servidor. admin: desligada, diz o que falta; sem sessão, leva ao login; por dentro, pede, espera, monta o arquivo, corrige o texto e apaga. O servidor é de
+    // mentira: o de verdade é conferido em testes/login.js
     for (const w of so('admin', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true }), pg = await ctx.newPage(), L = `${String(w).padStart(4)} admin:`, erros = [], id = '11111111-1111-4111-8111-111111111111';
       pg.on('console', m => { if (m.type() === 'error') erros.push(m.text()); }); pg.on('pageerror', e => erros.push(String(e)));
-      let sessao = { ligado: false, falta: ['ADMIN_JWT_SECRET', 'ADMIN_EMAILS'] }, pedido = null; const mandados = [];
+      let sessao = { ligado: false, falta: ['GOOGLE_SERVICE_ACCOUNT_KEY', 'RESEND_API_KEY'] }, eu = { ligado: false }, pedido = null, saiu = 0; const mandados = [];
       const texto = '# Em resumo\n\nRecife tem **1.487.526** habitantes [F1].\n\n# Para a conversa\n\n## Água\n\nA obra foi retomada em dezembro de 2026 [E1].\n\n# Quem governa\n\nO prefeito tomou posse em 2025 [F2].\n\n# O que falta saber\n\n- Quem recebe.\n';
       const pronto = { texto, fora: 0, sub: 'Pernambuco.', dia: '2026-12-30', fatos: { F1: { t: 'População: 1.487.526', f: 'IBGE', d: '2026-12-30', u: 'https://exemplo.com/a' }, F2: { t: 'Posse em 2025', f: 'TSE', d: '2026-12-30', u: 'https://exemplo.com/b' } }, achados: [{ c: 'E1', d: '2026-12-22', v: 'Jornal', t: 'Obra retomada', u: 'https://exemplo.com/c', tr: 'a obra foi retomada em dezembro de 2026' }] };
       const agora = () => pg.evaluate(() => new Date(Date.now()).toISOString());   // o relógio do navegador, que o teste acerta pelo dia do dado
       await ctx.route('**/api/admin/**', async r => {
         const q = r.request(), u = new URL(q.url()), m = q.method(), j = x => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(x) });
         if (m === 'POST') mandados.push([u.pathname.split('/').pop(), q.postDataJSON()]);
-        if (/sessao$/.test(u.pathname)) return j(sessao);
-        if (/entrar$/.test(u.pathname)) return j({ ok: true, mensagem: 'Se o e-mail estiver na lista, o link chega em instantes.' });
+        if (/sessao$/.test(u.pathname)) return j(u.search ? { leitura: 'chave-de-leitura' } : sessao);
         if (m === 'POST') { pedido = { pedido: id, ...q.postDataJSON(), quando: await agora(), estado: 'pedido', passos: [], sessao: '' }; return j(pedido); }
         if (m === 'DELETE') { pedido = null; return j({ ok: true }); }
         if (u.searchParams.get('texto')) return j(pronto);
         if (pedido) Object.assign(pedido, { estado: 'pronto', pronto: await agora() });
         return j({ pedidos: pedido ? [pedido] : [] });
       });
+      // a página ouve que o site está fechado, ou aberto quando o teste pede, seja qual for o config do dia
+      await ctx.addInitScript(() => { let p; Object.defineProperty(window, 'PAINEL', { configurable: true, get: () => p, set: v => { p = { ...v, demo: localStorage.getItem('teste:aberto') === 's' }; } }); });
+      await ctx.route('**/api/auth/**', async r => {
+        const q = r.request(), j = x => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(x) });
+        if (/me$/.test(q.url())) return j(eu);
+        if (/logout$/.test(q.url())) { saiu++; eu = { ligado: true }; return j({ ok: true }); }
+        mandados.push(['request', q.postDataJSON()]); return j({ ok: true, mensagem: 'Se este e-mail estiver na lista de acesso, o link chega em instantes.' });
+      });
       const mede = async () => { const x = await pg.evaluate(letraEToque), s = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); return [s, ...(w <= 860 ? [...x.letra, ...x.toque] : [])].filter(Boolean); }, medidas = [];
       const abre = async (r, q) => { await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForSelector(q, { timeout: 15000 }); medidas.push(...await mede()); };
       try {
         await abre('/admin', '#admin .msg'); const des = await pg.evaluate(() => document.querySelector('#admin').innerText);
-        sessao = { ligado: true }; await abre('/admin?erro=expirado', '#adEntra'); const venceu = await pg.evaluate(() => /15 minutos/.test(document.querySelector('#adMsg').textContent) && !location.search);
-        await pg.fill('#adEntra input', 'dona@exemplo.com'); await pg.click('#adEntra button'); await pg.waitForSelector('#adMsg .msg--ok', { timeout: 10000 });
-        confere(/ainda não está ligada/.test(des) && /ADMIN_JWT_SECRET/.test(des) && /ADMIN_EMAILS/.test(des) && venceu && mandados.length === 1 && mandados[0][1].email === 'dona@exemplo.com', `${L} desligada, diz o que falta; ligada, manda o link de entrada e explica o link vencido`, { des: des.slice(0, 200), venceu, mandados });
-        sessao = { ligado: true, email: 'dona@exemplo.com', tarefa: [] }; await abre('/admin', '#adQ');
+        const dizLogin = async (r, re) => { await abre(r, '#loginMsg .msg'); await pg.waitForFunction(x => new RegExp(x).test(document.querySelector('#loginMsg').textContent), re, { timeout: 8000 }); return pg.evaluate(() => { const c = document.querySelector('#loginEmail'); return { form: c.offsetParent !== null, bt: document.querySelector('#loginBt').textContent }; }); };
+        const desl = [await dizLogin('/login', 'está desligado')]; await pg.evaluate(() => localStorage.setItem('teste:aberto', 's')); desl.push(await dizLogin('/login', 'ainda não está ligado'));
+        await pg.click('#loginBt'); await pg.waitForURL(u => u.pathname === '/', { timeout: 10000 }); await pg.evaluate(() => localStorage.removeItem('teste:aberto')); eu = { ligado: true };
+        const erros5 = []; for (const [k, re] of [['vencido', '7 dias'], ['invalido', 'incompleto'], ['lista', 'não conseguiu ler'], ['fora', 'não está mais'], ['entre', 'Entre para continuar']]) erros5.push((await dizLogin('/login?err=' + k, re)).form);
+        await pg.goto(base + '/login?err=entre&next=%2Fmunicipio%3Fid%3D2611606', { waitUntil: 'networkidle' }); await pg.fill('#loginEmail', 'sem arroba'); await pg.click('#loginBt'); const semArroba = await pg.evaluate(() => /e-mail válido/.test(document.querySelector('#loginMsg').textContent) || !document.querySelector('#loginEmail').checkValidity());
+        await pg.fill('#loginEmail', ' dona@exemplo.com '); await pg.click('#loginBt'); await pg.waitForSelector('#loginMsg .msg--ok', { timeout: 10000 }); medidas.push(...await mede());
+        confere(/ainda não está ligada/.test(des) && /GOOGLE_SERVICE_ACCOUNT_KEY/.test(des) && /RESEND_API_KEY/.test(des) && desl[0].form && !desl[1].form && desl[1].bt === 'Abrir o site' && erros5.every(Boolean) && semArroba && mandados.length === 1 && mandados[0][1].email === 'dona@exemplo.com' && mandados[0][1].next === '/municipio?id=2611606', `${L} desligada, diz o que falta; o login explica cada recusa e manda o link com a página que a pessoa queria`, { des: des.slice(0, 200), desl, erros5, semArroba, mandados });
+        // sem sessão, a página admin leva ao login e volta para o mesmo lugar; quem só vê o site lê que não entra aqui; quem saiu da lista sai do site
+        sessao = { ligado: true }; await pg.goto(base + '/admin?x=1', { waitUntil: 'networkidle' }); await pg.waitForURL(/\/login/, { timeout: 10000 }); const volta = new URL(pg.url()).searchParams.get('next');
+        sessao = { ligado: true, outro: 'leitora@exemplo.com' }; eu = { ligado: true, email: 'leitora@exemplo.com', acesso: 'viewer' }; await abre('/admin', '#admin .msg'); const soVe = await pg.evaluate(() => /leitora@exemplo\.com entra no site, mas não nesta página/.test(document.querySelector('#admin').textContent) && !document.querySelector('#adPede'));
+        const cabeca = () => pg.evaluate(() => { const c = [document.querySelector('#conta'), document.querySelector('#contaMenu')].map(x => x.innerHTML); return [/leitora@|dona@/.test(c[0]) && c[0] === c[1], /href="\/admin"/.test(c[0])]; });
+        await pg.waitForFunction(() => document.querySelector('#conta').innerHTML, null, { timeout: 8000 }); const v1 = await cabeca(); const jaEntrou = await dizLogin('/login', 'Você já entrou como leitora@exemplo');
+        eu = { ligado: true, fora: true }; await pg.goto(base + '/sobre', { waitUntil: 'networkidle' }); await pg.waitForURL(/\/login\?err=fora/, { timeout: 10000 });
+        confere(volta === '/admin?x=1' && soVe && v1.join() === 'true,false' && !jaEntrou.form && saiu === 1, `${L} sem sessão, vai ao login e volta; quem não é admin lê isso; quem saiu da lista sai do site`, { volta, soVe, v1, jaEntrou, saiu });
+        sessao = { ligado: true, email: 'dona@exemplo.com', tarefa: [], planilha: 'https://docs.google.com/spreadsheets/d/x/edit' }; eu = { ligado: true, email: 'dona@exemplo.com', acesso: 'admin' }; await abre('/admin', '#adQ'); await pg.waitForFunction(() => document.querySelector('#conta').innerHTML, null, { timeout: 8000 }); const v2 = await cabeca();
+        await ctx.grantPermissions(['clipboard-read', 'clipboard-write']); await pg.click('#adLeitura'); await pg.waitForSelector('#adChave :is(.msg,input)', { timeout: 8000 }); const chave = await pg.evaluate(async () => ({ copiou: await navigator.clipboard.readText().catch(() => ''), campo: (document.querySelector('#adLe') || {}).value || '', tela: document.querySelector('#adChave').textContent })), folhaAcesso = await pg.getAttribute('.ad-q a[target="_blank"]', 'href');
+        confere(v2.join() === 'true,true' && (chave.copiou || chave.campo) === 'chave-de-leitura' && !/chave-de-leitura/.test(chave.tela) && folhaAcesso === sessao.planilha, `${L} o cabeçalho leva o admin à página, que abre a planilha de acesso e copia a chave de leitura`, { v2, chave, folhaAcesso });
         await pg.click('#adVai'); const semAlvo = await pg.evaluate(() => /Escolha primeiro/.test(document.querySelector('#adAviso').textContent));
         await pg.fill('#adQ', 'recife'); await pg.waitForSelector('#adSug [role="option"]', { timeout: 20000 }); const so = await pg.evaluate(() => [...document.querySelectorAll('#adSug .cs__op-tipo')].map(x => x.textContent));
         await pg.press('#adQ', 'Enter'); await pg.waitForSelector('.ad-de'); await pg.fill('#adPede textarea', 'água'); const folha = await pg.getAttribute('#adFolha', 'href');
@@ -2090,9 +2110,9 @@ const letraEToque = () => {
             const h = await (await fetch('/recortes/hoje.json')).json(), l = ((h.quadro || {}).dias || []).filter(x => x[0] >= h.hoje && (x[1] === 'mp' || x[1] === 'sancao')), nota = document.getElementById('semLogin');
             const datas = [...new Set(l.map(x => x[0]))].sort().slice(0, 2).map(d => ({ d, n: l.filter(x => x[0] === d).length })), linhas = [...document.querySelectorAll('.agora > div:first-of-type li')].map(x => x.innerText.replace(/\s+/g, ' '));
             const certa = ({ d, n }) => linhas.some(t => (P.faltam(d) === 0 ? /^Hoje/ : P.faltam(d) === 1 ? /^Amanhã/ : new RegExp(`^${d.slice(8)}/${d.slice(5, 7)}`)).test(t) && (n === 1 || t.includes(` ${n} `) || /medida/.test(t)));
-            return { datas, linhas, faltam: datas.filter(x => !certa(x)), links: [...document.querySelectorAll('.agora a[href^="/congresso?dia="]')].map(a => a.getAttribute('href')), antes: /demonstração/i.test(document.body.innerText), nota: !!nota && nota.offsetParent !== null && /ainda não está ligado/.test(nota.innerText), fechado: !!(window.PAINEL || {}).login };
+            return { datas, linhas, faltam: datas.filter(x => !certa(x)), links: [...document.querySelectorAll('.agora a[href^="/congresso?dia="]')].map(a => a.getAttribute('href')), antes: /demonstração/i.test(document.body.innerText), nota: !!nota && nota.offsetParent !== null && /o site está aberto/.test(nota.innerText), fechado: !(window.PAINEL || {}).demo };
           });
-          confere(!c.faltam.length && !c.antes && (c.nota || c.fechado), `${L} capa: as próximas datas com prazo, com a conta do dia (${c.linhas.slice(0, 2).join(' | ')}), e o aviso do login no rodapé, não no alto`, c);
+          confere(!c.faltam.length && !c.antes && (c.nota || c.fechado), `${L} capa: as próximas datas com prazo, com a conta do dia (${c.linhas.slice(0, 2).join(' | ')}), e o aviso de site aberto no rodapé, não no alto`, c);
           // o quadro do dia: três assuntos com título, sempre os mesmos, cada um com até três linhas ou a frase de que não há nada; a data
           // numa coluna só e o texto, que quebra embaixo do texto, dentro do contorno
           const qd = await pg.evaluate(() => {

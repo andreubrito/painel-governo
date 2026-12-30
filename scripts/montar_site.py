@@ -1,7 +1,7 @@
 """Monta o site estático em publico/: páginas, estilo, scripts, recortes e simuladores.
 
 Uso: python scripts/montar_site.py [--dados dados] [--saida publico]
-O nome, o selo e o endereço vêm de config/site.json. Sem AUTH_JWT_SECRET no ambiente, o site é montado em modo de demonstração.
+O nome, o selo e o endereço vêm de config/site.json. Com login.fechado falso, o site é montado aberto, e o rodapé avisa.
 """
 import argparse
 import glob
@@ -189,8 +189,18 @@ def partidos_com_pagina(recortes):
     return [x[d["campos"].index("sigla")] for x in d["linhas"]]
 
 
-def montar(dados, saida, demo):
+# como se entra no site, em /sobre#acesso: aberto (True) ou fechado pelo login (False)
+ACESSO = {
+    True: ("Aberto por enquanto; visitas contadas sem cookie; a lista de acompanhamento fica só no seu navegador",
+           "O painel foi feito para as pessoas de uma lista de acesso, com entrada por link enviado ao e-mail. Por enquanto o endereço principal está aberto, só com dado público e fora dos buscadores, e o rodapé diz isso."),
+    False: ("Só para quem está na lista de acesso; visitas contadas sem cookie de rastreio; a lista de acompanhamento fica só no seu navegador",
+            "Entra quem está numa lista de acesso, por um link enviado ao e-mail, que vale por 7 dias, como a sessão que ele abre. Um cookie, só deste site, guarda a sessão."),
+}
+
+
+def montar(dados, saida):
     cfg = json.loads(ler(os.path.join(RAIZ, "config", "site.json")))
+    demo = not cfg["login"]["fechado"]
     shutil.rmtree(saida, ignore_errors=True)
     os.makedirs(saida)
     for pasta in ("estilo", "js", "vendor", "bandeiras"):
@@ -215,7 +225,7 @@ def montar(dados, saida, demo):
               "partidos": partidos_com_pagina(os.path.join(dados, "recortes"))}
     mudou = f"<script>\n{ler(os.path.join(SITE, 'parciais', 'endereco.js'))}</script>\n" if cfg["enderecos_antigos"] else ""
     selo_min = cfg["selo"][:1].lower() + cfg["selo"][1:]
-    sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"]).replace("{{SELO_MIN}}", selo_min)
+    sub = lambda t: t.replace("{{NOME}}", cfg["nome"]).replace("{{SELO}}", cfg["selo"]).replace("{{SELO_MIN}}", selo_min).replace("{{ACESSO}}", ACESSO[demo][0]).replace("{{ACESSO_TEXTO}}", ACESSO[demo][1])
     paginas = 0
     for raiz, _, arqs in os.walk(os.path.join(SITE, "paginas")):
         for a in sorted(arqs):
@@ -290,7 +300,7 @@ def montar(dados, saida, demo):
         r = subprocess.run([sys.executable, sim, "--saida", saida], cwd=RAIZ)
         if r.returncode:
             raise SystemExit("falha ao montar os simuladores")
-    print(f"site montado em {saida}: {paginas} páginas, modo {'demonstração' if demo else 'com login'}, recortes {'incluídos' if os.path.isdir(rec) else 'AUSENTES'}, {len(resumos)} resumos, {termos} termos no glossário")
+    print(f"site montado em {saida}: {paginas} páginas, {'aberto' if demo else 'fechado pelo login'}, recortes {'incluídos' if os.path.isdir(rec) else 'AUSENTES'}, {len(resumos)} resumos, {termos} termos no glossário")
 
 
 if __name__ == "__main__":
@@ -299,4 +309,4 @@ if __name__ == "__main__":
     ap.add_argument("--dados", default=os.path.join(RAIZ, "dados"))
     ap.add_argument("--saida", default=os.path.join(RAIZ, "publico"))
     a = ap.parse_args()
-    montar(os.path.abspath(a.dados), os.path.abspath(a.saida), demo=not os.environ.get("AUTH_JWT_SECRET"))
+    montar(os.path.abspath(a.dados), os.path.abspath(a.saida))

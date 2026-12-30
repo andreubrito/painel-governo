@@ -90,7 +90,8 @@ def baixar(url, tentativas=6, espera=2.0, tempo=90, aceita=(200,), cabecalhos=No
         except urllib.error.HTTPError as e:
             ultimo = f"HTTP {e.code}"
             if e.code < 500 and e.code != 429:
-                raise FalhaDeColeta(f"{url}: {ultimo}") from e
+                # o nosso site, quando fechado, só abre para as tarefas com a chave de leitura (CONTEXTO.md, "Login")
+                raise FalhaDeColeta(f"{url}: {ultimo}" + (" (pede entrada; se é o próprio site, falta a chave de leitura no ambiente do Claude)" if e.code == 401 else "")) from e
             if e.code == 429:  # limite de requisições: espera o que o serviço pedir (Retry-After), no mínimo 5 s
                 try:
                     pausa = max(5.0, float(e.headers.get("Retry-After") or 0))

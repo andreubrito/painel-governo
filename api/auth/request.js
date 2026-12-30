@@ -1,113 +1,39 @@
 // ── POST /api/auth/request ──────────────────────────────────────────
-// Recebe { email }. Se o email estiver na allow-list, envia magic link.
-// Resposta SEMPRE 200 genérica (mesmo para emails inválidos / não autorizados)
-// para impedir enumeração de quem tem acesso.
+// { email, next }  manda o link de entrada, se o e-mail estiver na planilha e ativo. next é a página que a pessoa queria abrir.
+// A resposta é a mesma para quem não está na lista, e leva o mesmo tempo: não dá para descobrir daqui quem tem acesso.
 
-const { signMagicToken } = require("../_lib/jwt");
-const { findActiveEntry, normalizeEmail } = require("../_lib/allowlist");
-const { sendMagicLinkEmail } = require("../_lib/email");
-const { checkEmail, checkIp } = require("../_lib/rate-limit");
+const A = require("../_lib/acesso");
+const C = require("../_lib/chave");
+const G = require("../_lib/planilha");
+const { check } = require("../_lib/rate-limit");
+const { mandaLink } = require("../_lib/email");
 
-const GENERIC = {
-  ok: true,
-  message:
-    "Se este email estiver autorizado, você receberá um link de acesso em instantes.",
-};
+const RESPOSTA = "Se este e-mail estiver na lista de acesso, o link chega em instantes. Olhe também a caixa de spam.";
+const PAUSA = 1500;
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "POST") { res.setHeader("Allow", "POST"); return A.responde(res, 405, { erro: "método" }); }
+  if (A.falta().length) return A.responde(res, 503, { erro: "O login por e-mail ainda não está ligado." });
+  if (!A.mesmaOrigem(req)) return A.responde(res, 403, { erro: "Peça o link pela página de entrada do site." });
+  const b = A.corpo(req), email = G.normaliza(b.email);
+  if (!G.formato(email)) return A.responde(res, 400, { erro: "Digite um e-mail válido." });
+  if (!check("ip:" + A.ip(req), 20, A.HORA).ok || !check("email:" + email, 5, A.HORA).ok) return A.responde(res, 429, { erro: "Muitos pedidos em pouco tempo. Tente de novo em uma hora." });
 
-  if (req.method === "OPTIONS") return res.status(204).end();
-  if (!process.env.AUTH_JWT_SECRET) {
-    return res.status(503).json({ ok: false, demo: true, message: "O login por e-mail ainda não está ligado neste ambiente (modo de demonstração)." });
+  const pausa = new Promise((r) => setTimeout(r, PAUSA));
+  let x;
+  try { x = await G.acha(email); } catch (e) {
+    console.error("[login] a planilha não respondeu:", e.message);
+    return A.responde(res, 502, { erro: "O site não conseguiu ler a lista de acesso. Tente de novo em alguns minutos." });
   }
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+  if (x) {
+    try {
+      await mandaLink({ para: x.email, nome: x.nome, link: `${A.base(req)}/api/auth/verify?token=${C.assina(x.email, "link", { n: A.destino(b.next) })}` });
+    } catch (e) {
+      // o motivo pode trazer o e-mail da pessoa, e o registro não precisa dele
+      console.error("[login] o e-mail não saiu:", String(e.message).replace(/[^\s@]+@[^\s@]+/g, "(e-mail)"));
+      return A.responde(res, 502, { erro: "O e-mail não saiu. Tente de novo em alguns minutos." });
+    }
   }
-
-  const body =
-    req.body && typeof req.body === "object" ? req.body : safeJson(req.body);
-  const email = normalizeEmail(body.email);
-
-  // Validação de formato. Resposta genérica se inválido (não diferenciamos).
-  if (!email || !isValidEmail(email)) {
-    return res.status(200).json(GENERIC);
-  }
-
-  // Rate limit por IP (proteção bruta contra abuso)
-  const ip = getIp(req);
-  const ipCheck = checkIp(ip);
-  if (!ipCheck.ok) {
-    return res.status(429).json({
-      ok: false,
-      message: "Muitas tentativas. Tente novamente em uma hora.",
-    });
-  }
-
-  // Rate limit por email — silencioso (resposta genérica) para não revelar nada
-  const emailCheck = checkEmail(email);
-  if (!emailCheck.ok) {
-    return res.status(200).json(GENERIC);
-  }
-
-  // Consulta allow-list
-  let entry;
-  try {
-    entry = await findActiveEntry(email);
-  } catch (err) {
-    console.error("[auth/request] Erro lendo allow-list:", err.message || err);
-    return res.status(500).json({
-      ok: false,
-      message: "Erro interno. Tente novamente em alguns minutos.",
-    });
-  }
-
-  if (!entry) {
-    // Email não está na allow-list (ou está com ativo=FALSE)
-    console.log(`[auth/request] Tentativa de email não autorizado: ${email}`);
-    return res.status(200).json(GENERIC);
-  }
-
-  // Autorizado: gera token e envia email
-  const token = signMagicToken(entry.email);
-  const baseUrl = (
-    process.env.SITE_BASE_URL || `https://${req.headers.host}`
-  ).replace(/\/$/, "");
-  const link = `${baseUrl}/api/auth/verify?token=${encodeURIComponent(token)}`;
-
-  try {
-    await sendMagicLinkEmail({
-      to: entry.email,
-      link,
-      nome: entry.nome,
-    });
-    console.log(`[auth/request] Magic link enviado para ${entry.email}`);
-  } catch (err) {
-    console.error(
-      "[auth/request] Erro enviando email:",
-      err.message || err
-    );
-    // Mesmo assim respondemos genérico — usuário tenta novamente, log fica registrado.
-  }
-
-  return res.status(200).json(GENERIC);
+  await pausa;
+  return A.responde(res, 200, { ok: true, mensagem: RESPOSTA });
 };
-
-function safeJson(body) {
-  if (typeof body !== "string") return {};
-  try {
-    return JSON.parse(body);
-  } catch {
-    return {};
-  }
-}
-
-function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function getIp(req) {
-  const fwd = req.headers["x-forwarded-for"];
-  if (fwd) return String(fwd).split(",")[0].trim();
-  return req.socket?.remoteAddress || "unknown";
-}

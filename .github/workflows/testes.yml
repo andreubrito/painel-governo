@@ -146,9 +146,9 @@ jobs:
       - name: Texto do dossiê (número fora do fato citado reprova o documento)
         if: steps.rede.outputs.trocar != 'sim'
         run: node testes/dossie_texto.js
-      - name: Página admin por dentro (entrada, pedido, entrega e saída, com o e-mail e o Claude de mentira)
+      - name: Login por dentro (entrada por e-mail, site aberto e fechado, página admin, com o Google, o e-mail e o Claude de mentira)
         if: steps.rede.outputs.trocar != 'sim'
-        run: node testes/admin.js
+        run: node testes/login.js
       - name: Nota do dia (os fatos que ela pode usar e o que a reprova, em casos fictícios e nos fatos do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_nota.py --recortes dados/recortes

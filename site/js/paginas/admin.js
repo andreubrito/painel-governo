@@ -1,4 +1,4 @@
-/* Página /admin: entra quem está na lista de e-mails (api/admin) e, por enquanto, a ferramenta é uma, o dossiê de reunião.
+/* Página /admin: só abre para quem é "admin" na planilha de acesso (middleware.js e api/admin). A ferramenta, por enquanto, é uma, o dossiê de reunião.
    O caminho de um dossiê: a página faz o pedido (api/admin/dossie.js); uma tarefa do Claude, na assinatura do dono do site, reúne os fatos,
    lê as notícias, escreve e entrega (ferramentas/dossie/TAREFA.md); aqui o texto é conferido de novo (dossie/texto.js), junta-se à folha
    de dados, que sai da própria página /dossie, e vira um arquivo HTML só. O pronto fica neste navegador; o site guarda o pedido por 7 dias,
@@ -11,26 +11,10 @@
   const msg = (t, tipo) => `<p class="msg${tipo ? ' msg--' + tipo : ''}" role="${tipo === 'erro' ? 'alert' : 'status'}">${t}</p>`;
   const api = async (rota, op = {}) => { const r = await fetch('/api/admin/' + rota, { cache: 'no-store', credentials: 'same-origin', ...op, ...(op.body ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(op.body) } : {}) }); return r; };
 
-  // ---------- entrada ----------
-  const PARA = { ADMIN_JWT_SECRET: 'segredo da sessão, com 32 caracteres ou mais', ADMIN_EMAILS: 'e-mails de quem entra, separados por vírgula', RESEND_API_KEY: 'chave do serviço que manda o e-mail', EMAIL_FROM: 'remetente do e-mail', DOSSIE_TAREFA_URL: 'endereço de disparo da tarefa do Claude', DOSSIE_TAREFA_TOKEN: 'chave de disparo da tarefa do Claude' };
+  // ---------- quem não chega às ferramentas ----------
+  const PARA = { GOOGLE_SERVICE_ACCOUNT_KEY: 'arquivo da chave que lê a planilha de acesso', ALLOWLIST_SHEET_ID: 'código da planilha de acesso', RESEND_API_KEY: 'chave do serviço que manda o e-mail', EMAIL_FROM: 'remetente do e-mail', DOSSIE_TAREFA_URL: 'endereço de disparo da tarefa do Claude', DOSSIE_TAREFA_TOKEN: 'chave de disparo da tarefa do Claude' };
   const lista = l => `<ul class="ad-lista">${l.map(f => `<li><code>${esc(f)}</code>: ${PARA[f] || ''}</li>`).join('')}</ul>`;
-  const ERROS = { expirado: 'O link passou dos 15 minutos. Peça outro.', invalido: 'O link chegou incompleto. Peça outro.', fora: 'Este e-mail não está mais na lista.' };
-  function desligado(falta) {
-    cx.innerHTML = `<div class="login"><h1>Admin</h1>${msg('Esta página ainda não está ligada.')}${falta && falta.length ? `<p style="margin:18px 0 8px">Falta criar na Vercel:</p>${lista(falta)}` : ''}</div>`;
-  }
-  function entrada(aviso) {
-    cx.innerHTML = `<div class="login"><h1>Admin</h1><p class="cab__sub">Acesso restrito. O link de entrada chega no e-mail.</p><div id="adMsg">${aviso || ''}</div>
-      <form id="adEntra" novalidate><label class="campo"><span>E-mail</span><input class="inp" type="email" name="email" autocomplete="email" required></label><button class="bt bt--pri">Receber o link</button></form></div>`;
-    el('adEntra').onsubmit = async ev => {
-      ev.preventDefault();
-      const f = ev.currentTarget, email = f.email.value.trim(), b = f.querySelector('button');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { el('adMsg').innerHTML = msg('Digite um e-mail válido.', 'erro'); f.email.focus(); return; }
-      b.disabled = true; b.textContent = 'Enviando…';
-      try { const r = await api('entrar', { method: 'POST', body: { email } }), j = await r.json().catch(() => ({})); el('adMsg').innerHTML = msg(esc(j.mensagem || j.erro || 'O pedido falhou. Tente de novo.'), r.ok ? 'ok' : 'erro'); }
-      catch (e) { el('adMsg').innerHTML = msg('Sem conexão. Tente de novo.', 'erro'); }
-      b.disabled = false; b.textContent = 'Receber o link';
-    };
-  }
+  const so = corpo => { cx.innerHTML = `<div class="login"><h1>Admin</h1>${corpo}</div>`; };
 
   // ---------- os dossiês feitos neste navegador ----------
   const banco = () => new Promise((ok, erro) => { const q = indexedDB.open('quadro-politico-admin', 1); q.onupgradeneeded = () => q.result.createObjectStore('dossies', { keyPath: 'pedido' }); q.onsuccess = () => ok(q.result); q.onerror = () => erro(q.error); });
@@ -50,11 +34,28 @@
         <div id="adAviso">${falta.length ? msg('O texto ainda não sai por aqui. Falta criar na Vercel:') + lista(falta) : ''}</div></section>
       <section class="ad-q" id="adAndamento" aria-live="polite" hidden></section>
       <section class="ad-q" id="adPronto" hidden></section>
-      <section class="ad-q" id="adTodos" hidden></section>`;
-    el('adSai').onclick = async () => { await api('sessao', { method: 'DELETE' }).catch(() => 0); location.href = '/admin'; };
+      <section class="ad-q" id="adTodos" hidden></section>
+      <section class="ad-q"><h2>Quem tem acesso</h2><p>A lista é uma planilha no Google Drive. Incluir ou tirar alguém vale em até 5 minutos. Na coluna acesso, “viewer” abre o site, e “admin” abre também esta página.</p>
+        <div class="ad-bts" style="margin-top:16px"><a class="bt" href="${esc(s.planilha)}" target="_blank" rel="noopener">Abrir a planilha</a></div></section>
+      <section class="ad-q"><h2>Chave de leitura</h2><p>As tarefas do Claude (resumos, discursos e dossiê) usam esta chave para ler o site quando ele está fechado. Ela não abre esta página.</p>
+        <div class="ad-bts" style="margin-top:16px"><button type="button" class="bt" id="adLeitura">Copiar a chave de leitura</button></div><div id="adChave" aria-live="polite"></div></section>`;
+    el('adSai').onclick = () => fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => { location.href = '/login'; });
+    el('adLeitura').onclick = copiaLeitura;
     el('adPede').onsubmit = ev => { ev.preventDefault(); pede(ev.currentTarget); };
     document.addEventListener('visibilitychange', () => { if (!document.hidden && relogio) atualiza(); });
     procura(); doEndereco(); atualiza(true);
+  }
+  // o Safari só deixa copiar o que chega depois do clique se a cópia já tiver começado: por isso a promessa vai dentro dela
+  async function copiaLeitura() {
+    const vem = api('sessao?leitura=1').then(r => r.json()).then(j => j.leitura || Promise.reject(new Error('sem chave'))), onde = el('adChave');
+    try {
+      if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': vem.then(t => new Blob([t], { type: 'text/plain' })) })]);
+      else await navigator.clipboard.writeText(await vem);
+      onde.innerHTML = msg('Copiada. Cole no ambiente do Claude, em Network secrets, para quadropolitico.com.br.', 'ok');
+    } catch (e) {
+      const t = await vem.catch(() => ''); if (!t) { onde.innerHTML = msg('A chave não chegou. Recarregue a página e tente de novo.', 'erro'); return; }
+      onde.innerHTML = `<label class="campo" style="max-width:640px;margin-top:14px"><span>Copie daqui</span><input class="inp" id="adLe" readonly></label>`; el('adLe').value = t; el('adLe').focus(); el('adLe').select();
+    }
   }
   const cara = it => it.t === 'p' ? (P.fotoPar(it.id) ? `<img src="${P.fotoPar(it.id)}" alt="" width="36" height="36">` : '<span class="cs__sem"></span>') : it.uf ? P.bandeira(it.uf, 'band--fio') : '';
   const linha = it => it.t === 'u' ? (it.desc.split(' · ')[1] || it.desc) : it.t === 'e' ? 'Estado' : it.desc;
@@ -238,9 +239,11 @@
   }
   // ---------- começo ----------
   (async () => {
-    const erro = P.param('erro'), aviso = ERROS[erro] ? msg(ERROS[erro], 'erro') : ''; if (erro) history.replaceState(null, '', '/admin');
     let s; try { const r = await api('sessao'); s = r.status === 404 ? { ligado: false } : r.ok ? await r.json() : null; } catch (e) { s = null; }
-    if (!s) { cx.innerHTML = `<div class="login"><h1>Admin</h1>${msg('A entrada não respondeu. Recarregue a página.', 'erro')}</div>`; return; }
-    if (!s.ligado) desligado(s.falta); else if (!s.email) entrada(aviso); else tela(s);
+    if (!s) { so(msg('A entrada não respondeu. Recarregue a página.', 'erro')); return; }
+    if (!s.ligado) so(msg('Esta página ainda não está ligada.') + (s.falta && s.falta.length ? `<p style="margin:18px 0 8px">Falta criar na Vercel:</p>${lista(s.falta)}` : ''));
+    else if (s.outro) so(msg(`${esc(s.outro)} entra no site, mas não nesta página.`));
+    else if (!s.email) location.replace('/login?err=entre&next=' + encodeURIComponent(location.pathname + location.search));
+    else tela(s);
   })();
 })();

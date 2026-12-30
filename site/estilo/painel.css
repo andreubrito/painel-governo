@@ -108,8 +108,8 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs__op--todos{display:block;color:var(--area)}
 .cs__op--todos:hover,.cs__op--todos[aria-selected="true"]{color:var(--area)}
 .cs__conta{font-size:14px;color:var(--sec);white-space:nowrap}
-.cs__conta:empty{display:none}
-.cs__conta button,.cs-nav__conta button{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cs__conta:empty,.cs__conta .cs__quem{display:none}   /* no computador falta largura para o e-mail; ele aparece no menu do celular e na página admin */
+.cs__conta :is(a,button),.cs-nav__conta :is(a,button){background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .cs__bt{display:none;flex:none;align-items:center;height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--tinta);color:var(--ink);font-size:15px}
 .cs__bt[aria-expanded="true"]{background:var(--ink);color:var(--branco)}
 /* as áreas; no computador, só a linha de cima: as páginas de cada uma ficam nas abas da própria página (.abas) */
@@ -150,6 +150,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs-nav__areas > li.cs-nav__mais{display:block;grid-column:1/-1;padding:8px 0 0;border-top:1px solid var(--line)}
   .cs-nav__mais a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;text-decoration:none}
   .cs-nav li.cs-nav__conta:not([hidden]){display:block;grid-column:1/-1;padding:10px 0;color:var(--sec);font-size:14px}
+  .cs-nav__conta :is(a,button){display:inline-flex;align-items:center;min-height:44px}
 }
 @media screen and (max-width:600px){
   .cs-nav__areas{grid-template-columns:minmax(0,1fr)}

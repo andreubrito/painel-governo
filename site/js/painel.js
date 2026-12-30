@@ -1,7 +1,7 @@
 /* Funções comuns a todas as páginas (sem framework) */
 (function () {
   'use strict';
-  const CFG = window.PAINEL || {};
+  const CFG = window.PAINEL || {}, NO_LOGIN = /^\/login\/?$/.test(location.pathname);
   const cache = {};
   const CASAS = { camara: 'Câmara', senado: 'Senado', congresso: 'Congresso' };
   const FONTES = { camara: 'Câmara dos Deputados', senado: 'Senado Federal', congresso: 'Congresso Nacional', tse: 'TSE', discursos: 'Discursos', emendas: 'Portal da Transparência',
@@ -32,7 +32,7 @@
   async function json(caminho) {
     if (!cache[caminho]) {
       cache[caminho] = fetch('/recortes/' + caminho, { credentials: 'same-origin' }).then(r => {
-        if (r.status === 401) { location.href = '/login?volta=' + encodeURIComponent(location.pathname + location.search); throw new Error('sessão expirada'); }
+        if (r.status === 401) { if (!NO_LOGIN) location.href = '/login?err=entre&next=' + encodeURIComponent(location.pathname + location.search); throw new Error('sessão expirada'); }
         if (!r.ok) throw Object.assign(new Error(r.status === 404 ? 'não encontrado' : 'erro ' + r.status), r.status === 404 ? { ausente: caminho } : {});
         return r.json();
       });
@@ -1030,18 +1030,20 @@
     if (CFG.demo) {
       const f = document.getElementById('semLogin'); if (f) f.hidden = false;
     } else if (document.getElementById('conta')) {
-      fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(u => {
+      const sai = para => fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => { location.href = para; });
+      if (!NO_LOGIN) fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(u => {
+        if (u && u.fora) sai('/login?err=fora');   // saiu da planilha de acesso
         if (!u || !u.email) return;
         ['conta', 'contaMenu'].forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
-          el.innerHTML = `${esc(u.email)} · <button type="button">Sair</button>`;
+          el.innerHTML = `<span class="cs__quem">${esc(u.email)} · </span>${u.acesso === 'admin' ? '<a href="/admin">Admin</a> · ' : ''}<button type="button">Sair</button>`;
           el.hidden = false;
-          el.querySelector('button').onclick = () => fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => { location.href = '/login'; });
+          el.querySelector('button').onclick = () => sai('/login');
         });
       }).catch(() => {});
     }
-    json('meta.json').then(m => {
+    if (!NO_LOGIN) json('meta.json').then(m => {
       const g = document.getElementById('geradoEm');
       if (g && m.gerado_em) g.textContent = `Dados gerados em ${dataHora(m.gerado_em)}.`;
     }).catch(() => {});

@@ -29,8 +29,10 @@ async function acha(p, q) {
 }
 
 // o site às vezes recusa a máquina da nuvem por alguns segundos (403): espera e tenta de novo
-async function insiste(f) { for (let i = 0; ; i++) try { return await f(); } catch (e) { if (i === 3) throw e; await new Promise(r => setTimeout(r, 8000 * (i + 1))); } }
-const abre = (p, rota, sel) => insiste(async () => { await p.goto(SITE + rota, { waitUntil: 'load', timeout: 60000 }); await p.waitForSelector(sel, { timeout: 25000 }); });
+async function insiste(f) { for (let i = 0; ; i++) try { return await f(); } catch (e) { if (i === 3 || e.fechado) throw e; await new Promise(r => setTimeout(r, 8000 * (i + 1))); } }
+const abre = (p, rota, sel) => insiste(async () => { await p.goto(SITE + rota, { waitUntil: 'load', timeout: 60000 });
+  if (new URL(p.url()).pathname === '/login') throw Object.assign(new Error('O site está fechado e pediu entrada: falta a chave de leitura no ambiente do Claude (CONTEXTO.md, "Login").'), { fechado: true });
+  await p.waitForSelector(sel, { timeout: 25000 }); });
 
 (async () => {
   const b = await chromium.launch(), ctx = await b.newContext({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', viewport: { width: 1280, height: 900 }, acceptDownloads: true }), p = await ctx.newPage();

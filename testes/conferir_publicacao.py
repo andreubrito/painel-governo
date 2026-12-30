@@ -5,7 +5,7 @@ Sai com código 1 se alguma regra falhar.
 
 1. As fotos e os mapas só saem do pacote do site quando estão no ar, iguais, no segundo projeto. O que é novo ou mudou fica no pacote, e se
    algo falha fica tudo (scripts/imagens.py).
-2. O programa do login só fica fora do pacote com a certeza de que o login está desligado (scripts/publicar.sh).
+2. O programa do login e o da página admin vão sempre no pacote: sem eles, o site fechado não abriria para ninguém.
 3. O registro da rotina, que qualquer pessoa lê, diz só o resultado, com sucesso e com falha.
 """
 import http.server
@@ -29,15 +29,9 @@ assert e["VERCEL_TOKEN"] in " ".join(a), "sem o token"
 saida = pathlib.Path(".vercel/output")
 if a[0] == "pull":
     pathlib.Path(".vercel").mkdir(exist_ok=True)
-    pathlib.Path(".vercel/.env.production.local").write_text('AUTH_JWT_SECRET=""\n' if e["LOGIN"] == "no arquivo" else 'OUTRA="1"\n')
 elif a[0] == "build":
     shutil.rmtree(saida, ignore_errors=True)
     shutil.copytree(e["MODELO"], saida)
-elif a[:2] == ["env", "ls"]:
-    if e["LOGIN"] == "sem resposta":
-        sys.exit("Error: not authorized")
-    print("Environment Variables found for exemplo" if e["LOGIN"] != "nenhuma" else "No Environment Variables found for exemplo", file=sys.stderr)
-    print("OUTRA  Encrypted  Production" + ("\nAUTH_JWT_SECRET  Encrypted  Production" if e["LOGIN"] == "ligado" else "") if e["LOGIN"] != "nenhuma" else "")
 elif a[0] == "deploy":
     assert {"--prebuilt", "--prod", "--archive=tgz"} <= set(a), a
     das_imagens = e["VERCEL_PROJECT_ID"] == e["PROJETO_IMAGENS"]
@@ -85,33 +79,28 @@ def main():
         servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), lambda *a: Quieto(*a, directory=str(no_ar)))
         threading.Thread(target=servidor.serve_forever, daemon=True).start()
 
-        def publica(login="desligado", falha=""):
+        def publica(falha=""):
             envios.write_text("")
             shutil.rmtree(publicado, ignore_errors=True)
             r = subprocess.run(["bash", "scripts/publicar.sh"], cwd=casa, capture_output=True, text=True, env={
                 **os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "VERCEL_TOKEN": "de-mentira", "VERCEL_ORG_ID": "x", "VERCEL_PROJECT_ID": "site",
                 "PROJETO_IMAGENS": imagens.PROJETO, "PAINEL_IMAGENS": f"http://127.0.0.1:{servidor.server_port}", "MODELO": str(modelo), "NO_AR": str(no_ar),
-                "PUBLICADO": str(publicado), "ENVIOS": str(envios), "LOGIN": login, "FALHA": falha})
+                "PUBLICADO": str(publicado), "ENVIOS": str(envios), "FALHA": falha})
             rec = publicado / "static/recortes"
-            return {"codigo": r.returncode, "registro": r.stdout + r.stderr, "envios": envios.read_text().split(), "login": (publicado / "functions/api/auth").exists(), "admin": (publicado / "functions/api/admin/x.js").exists(),
+            return {"codigo": r.returncode, "registro": r.stdout + r.stderr, "envios": envios.read_text().split(), "programas": all((publicado / f"functions/api/{x}/x.js").exists() for x in ("auth", "admin")),
                     "no_pacote": sorted(f.relative_to(rec).as_posix() for f in rec.rglob("*") if f.is_file()) if rec.exists() else None}
 
         r = publica()
         confere(r["codigo"] == 0 and r["envios"] == ["imagens", "site"] and r["no_pacote"] == ["capa.json"], "na primeira vez, as imagens vão ao segundo projeto e saem do pacote do site", r)
-        confere(not r["login"] and r["admin"], "com o login desligado, o programa dele fica fora do pacote, e o da página admin vai", r)
+        confere(r["programas"], "o programa do login e o da página admin vão no pacote", r)
         confere("publicado" in r["registro"] and "exemplo.com" not in r["registro"] and "de-mentira" not in r["registro"], "o registro diz que publicou, sem endereço e sem o token", r)
         (modelo / "static/recortes/fotos/pref/3.avif").write_bytes(b"prefeito novo")
         (modelo / "static/recortes/fotos/pref/99.avif").write_bytes(b"cidade nova")
-        r = publica(login="nenhuma")
+        r = publica()
         confere(r["envios"] == ["site"] and r["no_pacote"] == ["capa.json", "fotos/pref/3.avif", "fotos/pref/99.avif"], "a foto que mudou e a nova vão no pacote do site, sem publicar as outras de novo", r)
-        confere(not r["login"], "sem variável nenhuma no projeto, o programa do login também fica fora", r)
         (modelo / "static/recortes/carta/8/grande.json").write_bytes(os.urandom(imagens.LIMITE + 1))
-        r = publica(login="ligado")
+        r = publica()
         confere(r["envios"] == ["imagens", "site"] and r["no_pacote"] == ["capa.json"], "quando muda muito, o segundo projeto é publicado de novo", r)
-        confere(r["login"], "com o login ligado, o programa dele vai no pacote", r)
-        r = publica(login="sem resposta")
-        confere(r["codigo"] == 0 and r["login"], "sem a lista de variáveis, o programa do login vai no pacote", r)
-        confere(publica(login="no arquivo")["login"], "variável do login só no arquivo baixado da Vercel: o programa vai")
         tudo = sorted(f.relative_to(modelo / "static/recortes").as_posix() for f in (modelo / "static/recortes").rglob("*") if f.is_file())
         (no_ar / "recortes/fotos/pref/7.avif").write_bytes(b"outra coisa")
         for f in (no_ar / "recortes").rglob("*"):   # a amostra é sorteada: aqui, qualquer uma que saia está trocada

@@ -21,7 +21,7 @@ function pedido(arq) {
 const envia = (p, corpo) => new Promise(ok => {
   const c = execFile('curl', ['-sS', '-m', '60', '-X', 'POST', '-K', '-', '-w', '\n%{http_code}'], (e, s) => { const i = String(s).lastIndexOf('\n'); ok({ cod: +String(s).slice(i + 1) || 0, txt: String(s).slice(0, Math.max(0, i)), erro: e && String(e.message).split('\n').pop() }); });
   const q = t => `"${String(t).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n')}"`;
-  c.stdin.end(`url = ${q(p.entrega)}\nheader = "content-type: application/json"\nheader = ${q('authorization: Bearer ' + p.chave)}\ndata-raw = ${q(JSON.stringify(corpo))}\n`);
+  c.stdin.end(`url = ${q(p.entrega)}\nheader = "content-type: application/json"\nheader = ${q('x-qp-entrega: ' + p.chave)}\ndata-raw = ${q(JSON.stringify(corpo))}\n`);
 });
 // o aviso de andamento não pode atrapalhar a escrita: tenta uma vez e segue. A entrega insiste
 async function passo(p, t) { const r = await envia(p, { e: 'passo', t: t.slice(0, 300) }); if (r.cod === 410) { console.error('O pedido foi apagado na página: pare aqui.'); process.exit(3); } }
