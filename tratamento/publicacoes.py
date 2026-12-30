@@ -22,7 +22,7 @@ TIPOS = {
     "estudo": ("Estudos e pesquisas", r"estudos?|pesquisas?|diagnosticos?|panoramas?|mapeamentos?|atlas|censo|retratos?|levantamentos?|analises?|textos? para discussao|artigos?|indicadores|avaliacao de impacto|study|research"),
     "nota": ("Notas técnicas", r"notas? tecnicas?|notas? informativas?|notas? para discussao|notas? metodologicas?|policy brief"),
     "relatorio": ("Relatórios", r"relatorios?|balancos?|sumarios? executivos?|report|informes? anua(?:l|is)|prestacao de contas"),
-    "guia": ("Cartilhas, guias e manuais", r"cartilhas?|guias?|manua(?:l|is)|cadernos?|orientacoes|protocolos?|passo a passo|perguntas e respostas|folders?|folhetos?|e-?books?|guidelines|guide|handbook|apostilas?|kit"),
+    "guia": ("Cartilhas, guias e manuais", r"cartilhas?|guias?|manua(?:l|is)|cadernos?|orientacoes|protocolos?|passo a passo|perguntas e respostas|folders?|folhetos?|livretos?|e-?books?|guidelines|guide|handbook|apostilas?|kit"),
     "boletim": ("Boletins", r"boletim|boletins|informativos?|informes?|newsletters?|conjuntura|resenhas?|bulletin|carta mensal|monitor"),
     "livro": ("Livros e revistas", r"livros?|coletaneas?|revistas?|anuarios?|almanaques?|catalogos?|colecao|compendio|glossarios?|yearbook"),
     "plano": ("Planos e estratégias", r"planos?|estrategias?|diretrizes|politica nacional|marco referencial|agenda (?:nacional|transversal|estrategica)"),
@@ -42,7 +42,7 @@ _FORA_PASTA = re.compile(
 # o que é da casa, e não do assunto dela: só vale na parte de transparência do site, porque para a Controladoria ouvidoria e integridade são o assunto
 _CASA = re.compile(r"^(?:acesso-a-informacao|canais[-_]d?e?-?atendimento|composicao|institucional)/.*(?:auditoria|ouvidoria|corregedoria|correi[cç]|integridade|lgpd|dados-pessoais|conflito-de-interesse|governanca|gestao-de-riscos?|servidor|sic\b|comissao-de-etica|etica|capacitacao|logistica-sustentavel)")
 _FORA_TITULO = re.compile(
-    r"^(?:\W|\d|_)*(?:(?:\d+[ªºao.]*\s*)?(?:edita(?:l|is)|extratos?|portarias?|atas?|avisos?|resoluc(?:ao|oes)|retificac(?:ao|oes)|erratas?|termos?|contratos?|convenios?|teds?|acts?|anexos?|apendices?|decretos?|leis?|lei n|instruc(?:ao|oes) normativas?|"
+    r"^(?:\W|\d|_)*(?:(?:\d+[ªºao.]*\s*)?(?:edita(?:l|is)|extratos?|portarias?|atas?|avisos?|resoluc(?:ao|oes)|retificac(?:ao|oes)|erratas?|termos?|contratos?|convenios?|teds?|acts?|anexos?|apendices?|decretos?|leis?(?= (?:n|\d|complementar|federal|ordinaria|estadual))|leis?$|instruc(?:ao|oes) normativas?|"
     r"despachos?|oficios?|memorandos?|parecer(?:es)?|pautas?|curriculos?|cv|listas?|listagem|formularios?|modelos?|minutas?|convites?|proposta|cronogramas?|comunicados?|justificativas?|certidao|certidoes|declarac(?:ao|oes)|requerimentos?|processos?|"
     r"sei|dou|publicac(?:ao|oes) (?:do|no|n|dou|d|pncp|jornal|extrato)|apresentac(?:ao|oes)|slides?|nota de empenho|documento de formalizacao|dfd|etp|estudo tecnico preliminar|estudos tecnicos preliminares|projeto basico|mapa de risco|gabarito|"
     r"recibo|comprovante|ordem de servico|plano de trabalho|planilhas?|tabelas?|resultados? (?:preliminar|provis|final|definit|da|do)|homologac|adjudicac|recurso|contrarraz|ato |autorizac|programac|calendario|cartaz|banner|card|post|logo|release|"
@@ -51,7 +51,7 @@ _FORA_TITULO = re.compile(
     r"roteiro de viagem|certificado|nota fiscal|laudo|inventario|orcamento|empenho|carta (?:convite|compromisso)|cartao|mapa d|alvara|licenca|programa (?:do|da) (?:evento|seminario|reuniao)|programacao))\b")
 _FORA_MEIO = re.compile(r"\b(?:sei[ _]\d|pregao|licitacao|chamamento|processo seletivo|extrato d|edital|assinad[oa]|termo de (?:referencia|execucao|adesao)|plano de trabalho|estudo tecnico preliminar|curriculo|pesquisa de precos?|relatorio de viagem|pdtic|plano diretor de tecnologia|"
                         r"ouvid(?:oria|oira)\w*|corregedoria|correicional|e-?sic|plano anual de contratac|rol de responsaveis|cartaz|marca|minuta|intranet|manual do usuario|usuario (?:externo|sei)|resultado preliminar|analise curricular|gestao (?:da etica|correcional)|autoridade de monitoramento|relatorio fotografico|apresentacao (?:a|para a? ?)?imprensa|retificad|anexo [ivx\d]+|protocolo de inte\w*|acordo de (?:cooperacao|resultados)|plano de dados abertos|pda|boletim (?:interno|de pessoal|de servico)|relatorio de auditoria|orientacao consultiva|tomada de contas|certificado de auditoria|parecer|condutas vedadas|"
-                        r"lista de (?:presenca|participantes)|ata d[aeo]|portaria n?|relacao de|integra d[ao]|manual da marca|identidade visual|guia de uso|contrato)\b")
+                        r"lista de (?:presenca|participantes)|ata d[aeo]|portaria n?|relacao de|integra d[ao]|manual da marca|(?:manual|guia) d[aeo] identidade visual|guia de uso|contrato)\b")
 # em outra língua: a versão em inglês ou espanhol do que o ministério já publicou em português. "ES" no fim também é Espírito Santo: só vale com palavra em espanhol
 _LINGUA = re.compile(r"^eng |(?:^|[^a-z])(?:en|eng|ing|ingles|english|esp|espanhol|espanol|spanish|frances|francais|french|english version)\W*$|\b(?:los|las|el|del|informe) .*\bes\W*$|(?:dad|cion|ciones)\b.*\bes\W*$|"
                      r"\bversao em (?:ingles|espanhol|frances)|\b(?:y|los|las|del|derechos?|[a-z]{3,}cion(?:es)?)\b")
@@ -76,15 +76,19 @@ def _palavras(s):
     return re.sub(r"[^a-z0-9.-]+", " ", _plano(_FORMATO.sub(" ", s))).replace("-", " ").strip()
 
 
+def fora(texto):
+    """True se o título diz que não é publicação (edital, ata, contrato, documento da casa), ou que está em outra língua."""
+    t = _plano(texto)
+    sem_fim = re.sub(r"(?:\W|\bv?\d+)+$", "", t)
+    return bool(_FORA_TITULO.search(t) or _FORA_MEIO.search(t) or _LINGUA.search(sem_fim) or len(_INGLES & set(re.findall(r"[a-z]+", sem_fim))) > 1)
+
+
 def tipo(titulo, url):
     """O tipo da publicação, "outro" para o que só a pasta diz ser publicação, ou None para o que não é."""
     c = "/" + sem_acento(caminho(url)).lower()
-    pasta, _, arquivo = c.rpartition("/")
-    pasta += "/"
-    t, a = _plano(_FORMATO.sub("", titulo)), _palavras(arquivo)
-    if _FORA_PASTA.search(pasta) or _CASA.search(pasta[1:]) or _FORA_TITULO.search(t) or _FORA_TITULO.search(a) or _FORA_MEIO.search(t) or _FORA_MEIO.search(a):
-        return None
-    if any(_LINGUA.search(re.sub(r"(?:\W|\bv?\d+)+$", "", x)) or len(_INGLES & set(re.findall(r"[a-z]+", x))) > 1 for x in (t, a)) or "/english" in pasta or "/en/" in pasta:
+    pasta = c.rpartition("/")[0] + "/"
+    t, a = _plano(_JUNTAS.sub(" ", _FORMATO.sub("", titulo))), _palavras(_JUNTAS.sub(" ", caminho(url).rsplit("/", 1)[-1]))       # "CartilhaDoPescador.pdf"
+    if _FORA_PASTA.search(pasta) or _CASA.search(pasta[1:]) or "/english" in pasta or "/en/" in pasta or fora(t) or fora(a):
         return None
     t = re.sub(r"[^a-z0-9]+", " ", t.replace("e-book", "ebook"))
     for texto in (t, a):
@@ -135,6 +139,7 @@ def limpo(titulo):
         antes = t
         n = _SOBRA_ANTES.sub("", _SOBRA_DEPOIS.sub("", t)).strip(" -–.,;:")
         t = n if len(n) > 5 else t
+    t = re.sub(r"(?<=\w{4})[\s,(–-]+(?:em |vers[ãa]o (?:em )?)?portugu[êe]s\)?$", "", t, flags=re.I)     # "Relatório português": as outras línguas já ficam de fora
     return re.sub(r"\b([Ee]) book(?=s?\b)", r"\1-book", t)
 
 
@@ -191,12 +196,13 @@ _MINUSCULAS = set("a o e as os de da do das dos em no na nos nas para por com ao
 
 # título gravado no PDF que é nome de arquivo ou de programa
 _PROGRAMA = re.compile(r"\.(?:indd?|docx?|pptx?|pdf|ai|cdr|xlsx?|odt|psd)\b|microsoft|powerpoint|canva|untitled|sem t[ií]tulo|_|[\x00-\x1f\ue000-\uf8ff\ufffd]", re.I)
+_ORGAO = re.compile(r"(?:minist[ée]rio d[aeo]s? [\w, ]+|governo (?:federal|do brasil)|presid[êe]ncia da rep[úu]blica|secretaria (?:de|da|do|nacional|especial|geral|executiva) [\w, ]+)", re.I)      # a capa só tem o nome da casa
 
 
 class Titulos:
     """O título e a linha de apoio como vão para a tela. O texto é o do portal: sai a sobra de nome de arquivo, o que está inteiro em maiúsculas passa a
     minúsculas, o nome de arquivo sem acento ganha os que faltam (tratamento/acentos.py), e as palavras coladas se separam. Quando o que o portal traz é só
-    um nome de arquivo com as palavras coladas, vale o título escrito na capa. Nenhuma palavra é inventada."""
+    um nome de arquivo com as palavras coladas, vale o texto do link na página do portal ou o título escrito na capa. Nenhuma palavra é inventada."""
 
     def __init__(self, textos, acentos):
         self.voc = dict(acentos.voc)
@@ -331,7 +337,7 @@ class Titulos:
         for origem, x in enumerate(capa or ()):
             x = re.sub(r"\s+", " ", x or "").strip(" -–.,;:")
             palavras = [p for p in _PALAVRA.findall(x) if len(p) > 3]
-            if not 10 < len(x) <= 160 or _PROGRAMA.search(x) or diz_pouco(x) or sum(self._conhecida(p.lower()) for p in palavras) < .7 * len(palavras):
+            if not 10 < len(x) <= 160 or _PROGRAMA.search(x) or _ORGAO.fullmatch(x) or diz_pouco(x) or sum(self._conhecida(p.lower()) for p in palavras) < .7 * len(palavras):
                 continue
             iguais = sum(sem_acento(p).lower() in letras or re.sub(r"[^a-z]", "", p.lower()) in letras for p in palavras)
             x = maiuscula(self._acentua(self._baixa(x) if _gritado(x) else x))
@@ -341,8 +347,10 @@ class Titulos:
                 return "apoio", x
         return None, None
 
-    def par(self, titulo, descricao, pasta=None, capa=None):
+    def par(self, titulo, descricao, pasta=None, capa=None, link=None):
         """(título, linha de apoio). A linha é a descrição do portal, quando diz mais que o título; senão, o que a capa ou a página em que o arquivo está dizem."""
+        if link and arquivo_ou_vago(titulo) and rotulo_serve(link) and len(_uteis(link)) >= .75 * len(_uteis(limpo(titulo))):
+            titulo = re.sub(r"[_]+", " ", link)          # o texto do link na página do portal é o título que o ministério deu
         onde, dito = self.capa(titulo, capa)
         t, r = dito if onde == "título" else self.limpo(titulo), re.sub(r"\s+", " ", html.unescape(descricao or "")).strip()
         novas = {p for p in _uteis(r) if len(p) > 3 and not _de_tipo(p)} - set(_uteis(t))
@@ -354,6 +362,23 @@ class Titulos:
         if diz_pouco(t) and pasta and _plano(pasta) not in _plano(t):
             return t, f"Em “{pasta}”"
         return t, None
+
+
+def arquivo_ou_vago(titulo):
+    """True se o título do portal é nome de arquivo, ou não diz de que o documento trata: vale procurar outro na página em que ele está."""
+    return _de_arquivo(titulo) or diz_pouco(limpo(titulo))
+
+
+def rotulo(texto):
+    """O texto de um link sem o que fala do arquivo e não do documento: "(PDF, 17 MB)", "Acesse"."""
+    t = re.sub(r"\s*[-–]?\s*\(?\b(?:PDF|\d+(?:[.,]\d+)? ?[KMG]B)\b.*$|\W+(?:acesse|acessar|baixe|baixar|clique|saiba mais|download)\b.*$", "", re.sub(r"\s+", " ", texto or ""), flags=re.I)
+    return re.sub(r"^[^\w“\"(]+|[^\w”\")?!]+$", "", t)
+
+
+def rotulo_serve(t):
+    """True se o texto de um link diz qual é o documento: "Clique aqui" e "Baixar PDF (3 MB)" não dizem."""
+    t = (t or "").strip()
+    return 8 < len(t) <= 220 and " " in t and not next(c for c in t + "A" if c.isalnum()).islower() and not _de_arquivo(t) and not diz_pouco(t) and not re.match(r"\W*(?:clique|acesse|acessar|baixe|baixar|leia|veja|confira|download|abrir|aqui|saiba|https?:|www\.)", _plano(t))
 
 
 def _de_arquivo(titulo):

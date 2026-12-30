@@ -38,8 +38,12 @@ def gerar(r, pastas, acentos, gravar):
     for p in pastas.lista:
         s, site = p["slug"], p.get("site")
         meus = []
+        par = lambda x, link: titulos.par(x["t"], x["r"], x.get("pasta"), (x.get("y"), x.get("i")), link)
+        vezes = Counter(par(x, x.get("l"))[0] for x in d["ministerios"].get(s, []))
         for x in d["ministerios"].get(s, []):
-            t, sub = titulos.par(x["t"], x["r"], x.get("pasta"), (x.get("y"), x.get("i")))
+            t, sub = par(x, x.get("l"))
+            if vezes[t] > 1:         # o link dos dois volumes diz a mesma coisa: o nome do arquivo os separa
+                t, sub = par(x, None)
             capa = x.get("c") if x.get("c") and os.path.exists(os.path.join(base, "capas", x["c"])) else None
             if capa:
                 shutil.copy(os.path.join(base, "capas", capa), os.path.join(r.saida, "capas", capa))

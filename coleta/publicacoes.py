@@ -37,7 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image
 
-from tratamento.publicacoes import DESDE, POR_MINISTERIO, anos, diz_pouco, limpo, pasta_com_nome, serie, tipo
+from tratamento.publicacoes import DESDE, POR_MINISTERIO, anos, arquivo_ou_vago, diz_pouco, limpo, fora, pasta_com_nome, rotulo, rotulo_serve, serie, tipo
 
 from .http import FalhaDeColeta, baixar, gravar_json, porque, resta_do_prazo
 from .pdf import LARGURA, em_branco, primeira_pagina
@@ -327,15 +327,27 @@ def funag(e, capas, fim):
     return e
 
 
-# ---------------------------------------------------------------------------------------------------- a coleta
-def _nome_da_pasta(url):
-    """O nome de uma pasta do portal, como está no título da página dela, sem o nome do ministério."""
+# ---------------------------------------------------------------------------------------------------- as páginas em que os arquivos estão
+def _endereco(href, pagina):
+    """O endereço de um arquivo do portal como a busca o dá, a partir de um link de página."""
+    u = urllib.parse.urljoin(pagina + "/", html.unescape(href)).split("#")[0].split("?")[0]
+    return urllib.parse.unquote(re.sub(r"/(?:view|@@.*)?$", "", u))
+
+
+def pagina_da_pasta(url):
+    """(o nome da pasta, {arquivo: o texto do link que leva a ele}). O nome é o título da página, sem o do ministério."""
     h = baixar(url, tentativas=2, tempo=30, cabecalhos=PAGINA).decode("utf-8", "replace")
+    limpa = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
     m = re.search(r'<h1[^>]*class="[^"]*documentFirstHeading[^"]*"[^>]*>(.*?)</h1>', h, re.S) or re.search(r"<title>(.*?)</title>", h, re.S)
-    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m[1]))).strip() if m else ""
-    return re.split(r"\s+[—–|]\s+|\s+- (?=Minist|Secretaria|Gov)", t)[0][:120]
+    links = {}
+    for href, texto in re.findall(r'<a\b[^>]*?\bhref="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
+        u, t = _endereco(href, url), rotulo(limpa(texto))
+        if u.startswith(GOV + "/") and rotulo_serve(t) and len(t) > len(links.get(u, "")):
+            links[u] = t
+    return re.split(r"\s+[—–|]\s+|\s+- (?=Minist|Secretaria|Gov)", limpa(m[1]) if m else "")[0][:120], links
 
 
+# ---------------------------------------------------------------------------------------------------- a coleta
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     capas = os.path.join(destino, "capas")
     os.makedirs(capas, exist_ok=True)
@@ -347,7 +359,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
             d = json.load(f)
         for nome in os.listdir(os.path.join(base_anterior, "capas")):
             shutil.copy(os.path.join(base_anterior, "capas", nome), capas)
-    portais, lidos, nomes, conferidos = d.get("portais", {}), d.get("lidos", {}), d.get("pastas", {}), d.get("conferidos", {})
+    portais, lidos, nomes, rotulos, conferidos = (d.get(k, {}) for k in ("portais", "lidos", "pastas", "rotulos", "conferidos"))
     comeco = time.time()
     fim = comeco + min(SEGUNDOS, max(30, resta_do_prazo(SEGUNDOS + 90) - 60))
     avisos = []
@@ -456,26 +468,37 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
                 lidos[url] = {"x": "saiu do portal"}
                 sumidas += 1
 
-    # 4. o nome da pasta, para o título que não diz nada ("Cartilha")
-    saida, falta_nome = {}, []
+    # 4. a página em que o arquivo está: o texto do link até ele, que costuma ser o título de verdade, e o nome dela, para o título que não diz nada ("Cartilha")
+    saida, faltam = {}, defaultdict(set)
     escolhidas = {slug: escolher(l, lidos)[0] for slug, l in itens.items()}
+    uso |= {c[0] for l in escolhidas.values() for _, c in l}
     for l in escolhidas.values():
         for _, c in l:
-            if diz_pouco(limpo(c[1])) and diz_pouco(c[2]) and (u := pasta_com_nome(c[0])) and u not in nomes:
-                falta_nome.append(u)
+            if c[0] not in rotulos and arquivo_ou_vago(c[1]):
+                faltam[c[0].rsplit("/", 1)[0]].add(c[0])
+                if (u := pasta_com_nome(c[0])) and u not in nomes:
+                    faltam[u].add(c[0])
+    mais = max(30, 0.05 * (fim - comeco))
 
-    def nome(u):
+    def pagina(u):
         try:
-            return u, _nome_da_pasta(u) if time.time() < fim + 30 else None
+            return u, pagina_da_pasta(u) if time.time() < fim + mais else None
         except Exception:  # noqa: BLE001  pasta sem página: o título fica como está
-            return u, ""
+            return u, ("", {})
     with ThreadPoolExecutor(LEITORES) as ex:
-        nomes.update((u, n) for u, n in ex.map(nome, dict.fromkeys(falta_nome)) if n is not None)
+        for u, r in ex.map(pagina, list(faltam)):
+            if r:
+                nomes[u] = r[0]
+                for arq in faltam[u]:
+                    rotulos[arq] = r[1].get(urllib.parse.unquote(arq)) or rotulos.get(arq, "")
+    for u in [u for u, t in rotulos.items() if t and u in uso and fora(t)]:        # "relatorio.pdf" que a página chama de inventário
+        lidos[u] = {"x": "a página do portal diz que não é publicação"}
+    escolhidas = {slug: escolher(l, lidos)[0] for slug, l in itens.items()}
 
     # 5. o que vai para o site
     for slug, l in escolhidas.items():
         saida[slug] = [{"u": c[0], "t": c[1], "r": c[2], "k": c[4], "d": data_do(c, lidos[c[0]]), "n": len(g), **{k: lidos[c[0]][k] for k in ("p", "c", "a", "y", "i") if k in lidos[c[0]]},
-                        "mb": round(lidos[c[0]]["t"] / 1e6, 1), **({"pasta": nomes[u]} if (u := pasta_com_nome(c[0])) and nomes.get(u) else {})} for g, c in l]
+                        "mb": round(lidos[c[0]]["t"] / 1e6, 1), **({"pasta": nomes[u]} if (u := pasta_com_nome(c[0])) and nomes.get(u) else {}), **({"l": rotulos[c[0]]} if rotulos.get(c[0]) else {})} for g, c in l]
     for slug, p in pastas.items():
         if p.get("site") == "funag":
             livros = [v for v in portais["funag"].get("livros", {}).values() if v["ano"] >= int(DESDE[:4])][:POR_MINISTERIO]
@@ -490,7 +513,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     vivos = {c[0] for l in itens.values() for c in l}
     gravar_json(os.path.join(destino, "publicacoes.json"), {
         "em": _hoje(), "portais": portais, "lidos": {u: v for u, v in lidos.items() if u in vivos}, "conferidos": {u: v for u, v in conferidos.items() if u in uso and v},
-        "pastas": nomes, "tentativas": d.get("tentativas", {}), "ministerios": saida})
+        "pastas": nomes, "rotulos": {u: v for u, v in rotulos.items() if u in uso}, "tentativas": d.get("tentativas", {}), "ministerios": saida})
     datas = [x["d"] for l in saida.values() for x in l if len(x["d"]) == 10]
     return {"publicacoes": sum(map(len, saida.values())), "com_publicacao": sum(1 for l in saida.values() if l), "capas": len(em_uso), "por_ministerio": {k: len(v) for k, v in sorted(saida.items())},
             "candidatas": sum(map(len, itens.values())), "acervo_por_ler": sum(1 for s in sites if s != "funag" and not portais[s].get("fim")), "arquivos_abertos": lidas, "sem_resposta": len(erros),

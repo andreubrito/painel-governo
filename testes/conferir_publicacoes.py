@@ -21,7 +21,7 @@ import types
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from coleta import pdf, publicacoes as coleta  # noqa: E402
-from tratamento.publicacoes import POR_MINISTERIO, Titulos, anos, serie, tipo  # noqa: E402
+from tratamento.publicacoes import POR_MINISTERIO, Titulos, anos, fora, rotulo, serie, tipo  # noqa: E402
 
 G = "https://www.gov.br/exemplo/pt-br/"
 ACENTOS = types.SimpleNamespace(voc={"saude": "saúde", "publica": "pública", "acao": "ação"}, texto=lambda s: s)
@@ -76,6 +76,7 @@ def principal(recortes=None):
         ("Boletim de Serviço nº 4", "publicacoes/boletim.pdf", None), ("Estudo Técnico Preliminar", "publicacoes/etp.pdf", None), ("Relatório de auditoria interna", "a/r.pdf", None),
         ("Cartilha do Pescador - inglês", "publicacoes/cartilha-ingles.pdf", None), ("Integrity_Guide_EN_v1.1.pdf", "publicacoes/integrity_guide_en_v1-1.pdf", None), ("Boletim da Safra - ES", "publicacoes/boletim-es.pdf", "boletim"),
         ("The Right to Food and School Meals", "publicacoes/guias/food.pdf", None), ("Derecho a la alimentación y economía solidaria", "publicacoes/guias/derecho.pdf", None), ("Cartilha El Niño 2026", "publicacoes/el-nino.pdf", "guia"),
+        ("Lei Maria da Penha: direitos das mulheres", "publicacoes/maria-da-penha.pdf", "outro"), ("Lei nº 11.340/2006", "publicacoes/lei.pdf", None), ("CartilhaDoPescador.pdf", "assuntos/CartilhaDoPescador.pdf", "guia"),
         ("Resultado Preliminar da Análise Curricular", "publicacoes/estudos/r.pdf", None)]:
         confere(f"tipo de “{titulo}” em {onde}", tipo(titulo, G + onde), esperado)
 
@@ -94,7 +95,12 @@ def principal(recortes=None):
     confere("palavras coladas no nome do arquivo se separam", t.par("RelatoriodegestaodoBrasil2026.pdf", "")[0], "Relatorio de gestão do Brasil 2026")
     confere("nome de arquivo com palavras coladas: vale a capa", t.par("SECGuiaconceitualdaSadeBucal.pdf", "", None, ("GUIA DE SAÚDE BUCAL", "SEC_guia.indd"))[0], "Guia de saúde bucal")
     confere("a capa de outro documento não entra no lugar do nome", t.par("CadernodeCampoXyz.pdf", "", None, (None, "Relatório de gestão do Brasil"))[0], "Cadernode Campo Xyz")
-    confere("título vago: a capa vai na linha de apoio", t.par("Relatório português", "", None, ("RELATÓRIO DE SAÚDE BUCAL DA FAMÍLIA", None)), ("Relatório português", "Relatório de saúde bucal da família"))
+    confere("título vago: a capa vai na linha de apoio", t.par("Relatório português", "", None, ("RELATÓRIO DE SAÚDE BUCAL DA FAMÍLIA", None)), ("Relatório", "Relatório de saúde bucal da família"))
+    confere("nome de arquivo com link na página do portal: vale o texto do link", t.par("DIGITAL_cartilha_vf.pdf", "", None, None, "Cartilha Papo Reto com Homens")[0], "Cartilha Papo Reto com Homens")
+    confere("texto de link que não diz nada não vale", t.par("guia_de_saude_bucal.pdf", "", None, None, "Clique aqui para baixar o documento")[0], "Guia de saúde bucal")
+    confere("texto de link que diz menos que o nome não vale", t.par("guia_de_saude_bucal_no_sus.pdf", "", None, None, "Saúde bucal")[0], "Guia de saúde bucal no SUS")
+    confere("o texto do link perde o tamanho do arquivo e o convite", [rotulo(x) for x in ("Plano Mestre (PDF, 17,2 MB)", "Guia da Pesca - PDF (4 MB)", "➔ Balanço da Pesca Acesse ➔")], ["Plano Mestre", "Guia da Pesca", "Balanço da Pesca"])
+    confere("o portal chama de inventário: não é publicação", [fora("Inventário patrimonial dos bens"), fora("Guia da Pesca Artesanal")], [True, False])
     confere("letra acentuada que virou sublinhado", t.par("Relat__rio_de_gest__o.pdf", "")[0], "Relatório de gestão")
     confere("título que diz do que trata não é trocado pela capa", t.par("Guia de saúde bucal", "", None, ("Boletim da gestão no Brasil", None))[0], "Guia de saúde bucal")
     confere("título vago ganha a pasta", t.par("Cartilha", "", "Pesca artesanal")[1], "Em “Pesca artesanal”")
@@ -112,6 +118,13 @@ def principal(recortes=None):
     itens = [[G + "copia.pdf", "Censo", "", "2026-12-20", "estudo"], [G + "censo.pdf", "Censo da Pesca Artesanal", "", "2026-12-19", "estudo"], [G + "outro.pdf", "Censo da Aquicultura Marinha", "", "2026-12-18", "estudo"]]
     lidos = {G + "copia.pdf": {"p": 90, "d": "2026-11-02", "t": 900}, G + "censo.pdf": {"p": 90, "d": "2026-11-02", "t": 900}, G + "outro.pdf": {"p": 90, "d": "2026-11-02", "t": 901}}
     confere("o mesmo arquivo com dois nomes entra uma vez, com o título mais claro", sorted(c[1] for _, c in coleta.escolher(itens, lidos)[0]), ["Censo da Aquicultura Marinha", "Censo da Pesca Artesanal"])
+
+    baixar, coleta.baixar = coleta.baixar, lambda *a, **k: ('<title>Publicações — Ministério do Exemplo</title><a class="x" href="/exemplo/pt-br/p/guia%20um.pdf/@@display-file/file"><img src="x"></a>'
+                                                           '<p><a href="guia%20um.pdf/view"><b>Guia da Pesca</b> Artesanal (PDF, 3,2 MB)</a> <a href="dois.pdf">Baixar</a></p>').encode()
+    try:
+        confere("nome da pasta e texto do link, com endereço relativo", coleta.pagina_da_pasta(G + "p"), ("Publicações", {G + "p/guia um.pdf": "Guia da Pesca Artesanal"}))
+    finally:
+        coleta.baixar = baixar
 
     # 5. o PDF, sem rede: o pedido é respondido por um arquivo feito aqui, com e sem trecho
     arquivo, pedidos = {}, []
