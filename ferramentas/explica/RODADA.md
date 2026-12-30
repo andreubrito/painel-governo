@@ -31,7 +31,10 @@ só vai ao site o que passou nas duas.
 
 - Os 550 projetos que faltavam, em 43 lotes, com até 23 agentes ao mesmo tempo: 95 agentes e 18,3 milhões de tokens até o limite da
   janela de 5 horas, que cortou outros 12 no meio. Quem estava gravando perde só o próprio lote: cada arquivo vale assim que sai.
-- 482 aprovados. Ficaram pela metade 66, que esperam segunda leitura ou reescrita. O PL 4293/2025 e o PL 2403/2026 ficam sem texto.
+- 482 aprovados. Os 66 que ficaram pela metade foram terminados no mesmo dia, a partir das 18h07, com a palavra do André: 65 aprovados,
+  com 15 agentes e 2,8 milhões de tokens. Os oito reprovados na reescrita foram corrigidos à mão e relidos.
+- Sem texto: PL 4293/2025, PL 2403/2026 e PL 4497/2024 (três versões reprovadas; a etapa do Senado não cabe em 450 caracteres sem
+  deixar de fora algo que pesa).
 - A conferência de uma amostra achou seis projetos comparados com o texto errado: o Senado tinha publicado só as emendas dele, ou o PDF
   tinha texto só na primeira página. `mudancas.py` agora pula os dois casos (`so_emendas` e `pela_metade`).
 
