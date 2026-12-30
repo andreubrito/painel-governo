@@ -532,6 +532,15 @@ Segunda parte da área Governo. Responde a três perguntas: o que o Congresso pe
 - **Conferido em 29/12**, com 3.438 notícias lidas desde julho: 538 parlamentares, 1.509 projetos, 30 ministérios e 29 cidades com ao menos uma. Lidos um a um: os nomes achados só no título, as ligações de cidade e de ministério e uma amostra das de projeto.
 - **Testes.** `testes/conferir_manchetes.py` e o bloco `manchetes` de `testes/navegador.js`. `/dados` avisa a agência que passa quatro dias sem notícia nova, que é o sinal de página que mudou de formato.
 
+## O que mudou no projeto e o que estava em jogo (30/12/2026)
+
+Pedido do André em 30/12/2026, com o passado incluído, em blocos que ele aprova um a um. O bloco 1 (250 itens) está em `textos/`; faltam 863 projetos e 273 votações.
+
+- **O que mudou no projeto** (ficha, `mudou()` em `site/js/paginas/proposicao.js`): uma linha por etapa (na Câmara, no Senado, na volta à Câmara), com o link das duas versões comparadas. `ferramentas/explica/mudancas.py` acha as versões oficiais e compara artigo por artigo; o Sonnet escreve só sobre o que ficou diferente. Os textos ficam em `textos/mudancas/<chave>.json`, e `ler_mudancas()` em `scripts/montar_site.py` os põe nas mesmas fatias dos resumos. `igual` e `redacao` são do programa ou do redator que não achou efeito; `parte` avisa que mudou mais do que coube, e `sem_tabela`, que os valores do anexo não foram comparados.
+- **O que estava em jogo** (página da votação, listas e ficha do parlamentar): `recortes/em_jogo.py` diz, por regra fixa, o que o sim e o não faziam em todas as votações nominais. **O sentido do voto nunca é escrito por IA.** Nos destaques e emendas, o que o trecho fazia vem de `textos/votacoes/<votação>.json`; sem texto aprovado, fica só a regra. `testes/conferir_em_jogo.py` compara o sentido com o resultado oficial de cada destaque e roda em todo pedido de revisão.
+- **Como fazer o próximo bloco**: `ferramentas/explica/RODADA.md`, com o custo do primeiro. Nenhum bloco começa sem o sim do André.
+- **Armadilhas da fonte.** A página do Diário Oficial traz vários atos, e o arquivo da medida provisória pode começar por outro. O carimbo “Autenticado Eletronicamente” é de cada folha, não o fim do texto. Uma linha que começa por “art.” minúsculo é a continuação da anterior. Artigo com letra (359-M-A, 7º-D) não é o artigo sem ela.
+
 ## Notas datadas
 
 - **30/12/2026, IA liberada no site.** O André retirou a regra "sem IA dentro do site nesta fase", que estava no `CLAUDE.md` e em `docs/07`, `docs/08` e `docs/10`, e a frase da página Sobre que dizia não haver inteligência artificial dentro do site. Continua valendo que nenhum número é criado por IA e que todo número aparece com fonte e data. Nenhum recurso novo entrou. Onde este arquivo ou o código dizem "sem IA", é a descrição de como aquela parte foi feita, não uma proibição.

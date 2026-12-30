@@ -146,8 +146,10 @@
   const orientacao = v => { const o = Q.orientou(v); return /^Gov/.test(o) ? o : o[0].toLowerCase() + o.slice(1); };
 
   // o que mudou de uma versão oficial para a outra, em cada Casa: textos/mudancas (ferramentas/explica). Sem mudança, quem diz é a comparação
-  const mudou = m => m && m.length ? q('i', 'O que mudou no projeto', '', `<ol class="mud">${m.map(e => `<li><h3>${esc(P.maiuscula(e.onde))}</h3><div><p>${esc(e.texto || (e.igual ? 'O texto ficou igual.' : 'Só ajustes de redação, sem efeito no que o projeto faz.'))}</p>
-    <p class="fonte">${e.parte ? 'Mudou mais do que cabe aqui. ' : ''}Comparação: ${P.versao(e.de)}, e ${P.versao(e.para)}.</p></div></li>`).join('')}</ol>`) : '';
+  const diz = e => e.texto || (e.igual ? (e.sem_tabela ? 'O texto da lei ficou igual. As tabelas do anexo, com os valores, ficam fora desta comparação.' : 'O texto ficou igual.') : 'Só ajustes de redação, sem efeito no que o projeto faz.');
+  const alcance = e => [e.parte && 'O projeto mudou mais do que cabe aqui.', e.sem_tabela && !e.igual && 'As tabelas do anexo ficam fora da comparação.'].filter(Boolean).map(t => t + ' ').join('');
+  const mudou = m => m && m.length ? q('i', 'O que mudou no projeto', '', `<ol class="versoes">${m.map(e => `<li><h3>${esc(P.maiuscula(e.onde))}</h3><div><p>${esc(diz(e))}</p>
+    <p class="fonte">${alcance(e)}Compara o ${P.versao(e.de)}, com o ${P.versao(e.para)}.</p></div></li>`).join('')}</ol>`) : '';
 
   async function iniciar() {
     let k = P.param('id');

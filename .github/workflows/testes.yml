@@ -137,6 +137,9 @@ jobs:
       - name: Manchetes das agências oficiais (a quem cada notícia se liga e as três de cada ficha, em casos fictícios e nas fichas do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_manchetes.py --recortes dados/recortes
+      - name: O que estava em jogo (o sentido do sim e do não em cada votação, em casos reais e contra o resultado oficial)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_em_jogo.py --recortes dados/recortes
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py

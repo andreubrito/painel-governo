@@ -79,6 +79,28 @@ def _requerimento(objeto, prop):
     return {"titulo": None, "sim": "aprovava o requerimento", "nao": "rejeitava o requerimento"}
 
 
+# As siglas dos documentos, por extenso: nomes oficiais em /referencias/proposicoes/siglaTipo da Câmara, conferidos em 30/12/2026
+_DOCS = {"EMP": "emenda de Plenário", "EMA": "emenda aglutinativa", "EMC": "emenda na comissão", "EMR": "emenda do relator", "ERD": "emenda de redação",
+         "SBT": "substitutivo", "SSP": "subemenda substitutiva de Plenário", "PPP": "parecer de Plenário", "PPR": "parecer reformulado", "PEP": "parecer às emendas de Plenário",
+         "PRLP": "parecer preliminar de Plenário", "PRLE": "parecer preliminar às emendas de Plenário", "PAR": "parecer de comissão", "PLV": "projeto de lei de conversão"}
+
+
+def nome_do_documento(d):
+    """"EMP 4" vira "emenda de Plenário nº 4"; "P.S 189/2024 - PLEN", "parecer de Plenário nº 189/2024"."""
+    m = re.fullmatch(r"([A-Z]{3,4}) (\d+)", d)
+    if m and m[1] == "EMS":       # o número é o do projeto
+        return "texto vindo do Senado"
+    if m and m[1] in _DOCS:
+        return f"{_DOCS[m[1]]} nº {m[2]}"
+    m = re.match(r"EMENDA (\d+)( PLEN)?\b", d)
+    if m:
+        return f"emenda {'de Plenário ' if m[2] else ''}nº {m[1]}"
+    m = re.match(r"P\.S (\d+/\d{4}) - (\w+)", d)
+    if m:
+        return f"parecer {'de Plenário' if m[2] == 'PLEN' else 'da ' + m[2]} nº {m[1]}"
+    return "relatório da comissão" if d.startswith("Relatório Legislativo") else d
+
+
 def em_jogo(tipo, casa, prop, desc, frase=None, objeto=None, ia=None):
     """{sim, nao, titulo, texto, fonte}: sim e nao completam "Votar sim ..." e "Votar não ..."; titulo é a forma curta, para as listas, e
     só existe onde a descrição oficial não diz do que se trata; texto explica o que o trecho faz; fonte, [versão, data, link], é o texto
@@ -105,7 +127,7 @@ def em_jogo(tipo, casa, prop, desc, frase=None, objeto=None, ia=None):
             verbo = {"dvs": ("mantinha", "retirava"), "emenda": ("aprovava", "rejeitava")}[e]
             coisa = {"dvs": "o trecho que", "emenda": "a emenda que"}[e]
             r |= {"titulo": ia["titulo"], "texto": ia.get("contexto"), "sim": f"{verbo[0]} {coisa} {ia['trecho'].rstrip('.')}",
-                  "nao": f"{verbo[1]} {'esse trecho' if e == 'dvs' else 'essa emenda'}", "fonte": ia.get("fonte")}
+                  "nao": f"{verbo[1]} {'esse trecho' if e == 'dvs' else 'essa emenda'}", "fonte": [nome_do_documento(ia["fonte"][0])] + ia["fonte"][1:] if ia.get("fonte") else None}
     elif tipo in ("texto", "texto_base"):
         versao = bool(re.search(r"Substitutiv", desc, re.I))
         r |= {"sim": f"aprovava {'a versão do relator para ' + p if versao else p}", "nao": f"rejeitava {'essa versão' if versao else p}"}
