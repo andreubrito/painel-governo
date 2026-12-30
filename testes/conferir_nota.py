@@ -53,7 +53,8 @@ CHEIO = {
                                {"id": "v2", "casa": "camara", "data": "2027-03-09", "prop": "PL-9001-2027", "rot": "PL 9001/2027", "res": "Rejeitado", "k": 5, "s": 90, "n": 300}],
                   "mpvs_novas": [{"chave": "MPV-9002-2027", "data": "2027-03-09", "ementa": "Abre crédito para a defesa civil", "prazo": "2027-05-07"}],
                   "vetos_novos": [{"chave": "VET-3-2027", "data": "2027-03-09", "assunto": "Uso de praças", "materia": "PL-9003-2025", "total": True}],
-                  "mudancas": [], "andamentos": [{"chave": "PL-9004-2027", "nivel": "baixo", "rotulo": "Ofício", "data": "2027-03-09"}],
+                  "mudancas": [], "andamentos": [{"chave": "PL-9004-2027", "nivel": "baixo", "rotulo": "Ofício", "data": "2027-03-09"},
+                                                    {"chave": "PL-9007-2027", "nivel": "alto", "rotulo": "Transformada em norma jurídica", "data": "2027-03-10", "ementa": "Isenta de imposto a obra em praça…"}],
                   "emendas": {"d_pago": 344e6, "d_empenhado": 0, "data_arquivo": "2027-03-10", "data_anterior": "2027-03-08"}, "quadro": {"dias": [], "ate": "2027-04-09"}},
     "prazos.json": {"mpvs": [], "vetos": [{"chave": "VET-3-2027", "sobrestando": False}], "sancao": [{"identificacao": "PL 9005/2024", "chave": "PL-9005-2024", "fim": "2027-03-15", "ementa": "Cria a semana da praça"},
                                                                                                        {"identificacao": "PL 9006/2024", "chave": "PL-9006-2024", "fim": "2027-06-15", "ementa": "Longe"}]}}
@@ -70,6 +71,7 @@ confere("vai ao Senado" in v and "312 votos sim e 101 não" in v and "Marco das 
 confere([f["texto"] for f in c["fatos"] if f["id"].startswith("noticia")] == ["Agência Gov, 09/03/2027, 18h: “Lula sanciona lei das praças”."], "notícias: só a oficial, nova e de peso", [f["texto"] for f in c["fatos"] if f["id"].startswith("noticia")])
 confere("R$ 344 milhões pagos" in F["emendas"]["texto"] and "empenhados" not in F["emendas"]["texto"], "emendas: o valor por extenso, só do que aumentou", F["emendas"]["texto"])
 confere(not any("9006" in f["texto"] or "9004" in f["texto"] for f in c["fatos"]), "prazo distante e andamento sem peso ficam de fora")
+confere(F.get("andamento-PL-9007-2027", {}).get("faz") == "Isenta de imposto a obra em praça…", "projeto do Executivo que virou lei sem resumo leva a ementa", F.get("andamento-PL-9007-2027"))
 confere([f["novo"] for f in c["fatos"]] == sorted((f["novo"] for f in c["fatos"]), reverse=True), "o que é novo vem antes do que está em curso")
 PARADO = {"hoje.json": {"hoje": "2027-01-02", "desde": "2026-12-31", "recesso": {"inicio": "2026-12-23", "fim": "2027-02-01"}}}
 p = fatos("2027-01-02", PARADO)
@@ -107,6 +109,12 @@ troca = lambda fr, a, b, f=None: {"t": fr["t"].replace(a, b), "f": f or fr["f"]}
 for nome, n in (("uma frase", N(A)), ("duas frases", N(A, B)), ("notícia com a data que só o texto dela traz", N(C))):
     e = conferir(n, DOC, TEXTOS)
     confere(not e, f"nota certa passa: {nome}", e)
+# a agência escreve "nesta terça-feira (29)": a data vale se o dia do mês cair naquele dia da semana
+HOJE = {**DOC, "fatos": [{**DOC["fatos"][1], "datas": ["2026-12-30"], "texto": "Agência Gov, 30/12/2026, 10h20: “Sancionada a lei do streaming”."}]}
+O = N({"t": "O presidente sancionou ontem, com vetos, a [lei do streaming](noticia-1), que cobra contribuição das plataformas.", "f": ["noticia-1"]})
+for dia_da_agencia, certo in (("terça-feira (29)", True), ("última terça (29)", True), ("quarta-feira (29)", False), ("segunda-feira (28)", False)):
+    e = conferir(O, HOJE, {"noticia-1": f"O presidente sancionou, nesta {dia_da_agencia}, com vetos, a lei que cobra contribuição das plataformas."})
+    confere(not e if certo else any("'ontem'" in x for x in e), f"ontem, com a agência dizendo {dia_da_agencia}: {'passa' if certo else 'reprova'}", e)
 ERRADAS = [
     ("número que não está no fato", N(troca(B, "três", "4")), "número '4'"),
     ("quantidade contada por quem escreve", N(troca(B, "três", "cinco")), "quantidade 'cinco'"),
