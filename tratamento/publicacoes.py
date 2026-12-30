@@ -34,7 +34,7 @@ _TIPO = {k: re.compile(rf"(?<![a-z])(?:{r})(?![a-z])") for k, (_, r) in TIPOS.it
 
 # pasta que não é de publicação, no endereço do arquivo
 _FORA_PASTA = re.compile(
-    r"licitac|contrat|convenio|\bedita(?:l|is)|chamament|chamada|selec(?:ao|oes)|seletiv|concurso|quem-e-quem|curricul|perfi(?:l|s)-profissiona|/perfis|agenda-d|/atas?\b|-atas?\b|/atas-|reuni(?:ao|oes)|pregao|pregoes|"
+    r"corregedoria|/correg/|comunicacao-?interna|controle-interno|restrito|licitac|contrat|convenio|\bedita(?:l|is)|chamament|chamada|selec(?:ao|oes)|seletiv|concurso|quem-e-quem|curricul|perfi(?:l|s)-profissiona|/perfis|agenda-d|/atas?\b|-atas?\b|/atas-|reuni(?:ao|oes)|pregao|pregoes|"
     r"dispensa|inexigib|concorrencia|/teds?\b|termos?-de|-ted\b|acordos?-|/acts?\b|portarias?|legislac|resoluc|normativ|backup|lixeira|audiencia|consultas?-publica|consulta-publica|sancionador|/processos|autoriza|"
     r"suprimento|remunerac|terceirizad|sigilo|classificad|passagens|diarias|bens-imoveis|desfazimento|manual-d[ae]-marca|marcas?-e|/marcas?/|identidade-visual|logo(?:s|marca|tipo)|campanhas?|acesse-as-pecas|pecas|releases?-|cadastro-de|"
     r"acordos/|vagas?-de-consultoria|consultoria-tecnica|tutoria(?:l|is)|treinamento|referencias-bibliograficas|enunciados?|folha-de-pagamento|bloqueio|plantao|certames?|"
@@ -50,10 +50,10 @@ _FORA_TITULO = re.compile(
     r"enunciados?|relacao d|tutorial|tela |ficha |folha |nota de esclarecimento|perfil d|minicurriculo|mini curriculo|organograma|agenda d|resposta a|solicitacao|relatorio (?:de )?(?:viagem|visita|auditoria)|manual d[oe] (?:usuario|sistema)|relatorio (?:preliminar|final) de auditoria|"
     r"roteiro de viagem|certificado|nota fiscal|laudo|inventario|orcamento|empenho|carta (?:convite|compromisso)|cartao|mapa d|alvara|licenca|programa (?:do|da) (?:evento|seminario|reuniao)|programacao))\b")
 _FORA_MEIO = re.compile(r"\b(?:sei[ _]\d|pregao|licitacao|chamamento|processo seletivo|extrato d|edital|assinad[oa]|termo de (?:referencia|execucao|adesao)|plano de trabalho|estudo tecnico preliminar|curriculo|pesquisa de precos?|relatorio de viagem|pdtic|plano diretor de tecnologia|"
-                        r"ouvid(?:oria|oira)\w*|corregedoria|correicional|e-?sic|plano anual de contratac|rol de responsaveis|cartaz|marca|minuta|intranet|manual do usuario|usuario (?:externo|sei)|resultado preliminar|analise curricular|gestao (?:da etica|correcional)|autoridade de monitoramento|relatorio fotografico|apresentacao (?:a|para a? ?)?imprensa|retificad|anexo [ivx\d]+|protocolo de inte\w*|acordo de (?:cooperacao|resultados)|plano de dados abertos|pda|boletim (?:interno|de pessoal|de servico)|relatorio de auditoria|orientacao consultiva|tomada de contas|certificado de auditoria|parecer|condutas vedadas|"
+                        r"ouvid(?:oria|oira)\w*|agraciad[oa]s?|corregedoria|correicional|e-?sic|plano anual de contratac|rol de responsaveis|cartaz|marca|minuta|intranet|manual do usuario|usuario (?:externo|sei)|resultado preliminar|analise curricular|gestao (?:da etica|correcional)|autoridade de monitoramento|relatorio fotografico|apresentacao (?:a|para a? ?)?imprensa|retificad|anexo [ivx\d]+|protocolo de inte\w*|acordo de (?:cooperacao|resultados)|plano de dados abertos|pda|boletim (?:interno|de pessoal|de servico)|relatorio de auditoria|orientacao consultiva|tomada de contas|certificado de auditoria|parecer|condutas vedadas|"
                         r"lista de (?:presenca|participantes)|ata d[aeo]|portaria n?|relacao de|integra d[ao]|manual da marca|(?:manual|guia) d[aeo] identidade visual|guia de uso|contrato)\b")
 # em outra língua: a versão em inglês ou espanhol do que o ministério já publicou em português. "ES" no fim também é Espírito Santo: só vale com palavra em espanhol
-_LINGUA = re.compile(r"^eng |(?:^|[^a-z])(?:en|eng|ing|ingles|english|esp|espanhol|espanol|spanish|frances|francais|french|english version)\W*$|\b(?:los|las|el|del|informe) .*\bes\W*$|(?:dad|cion|ciones)\b.*\bes\W*$|"
+_LINGUA = re.compile(r"^eng |\d{4} eng\b|(?:^|[^a-z])(?:en|eng|ing|ingles|english|esp|espanhol|espanol|spanish|frances|francais|french|english version)\W*$|\b(?:los|las|el|del|informe) .*\bes\W*$|(?:dad|cion|ciones)\b.*\bes\W*$|"
                      r"\bversao em (?:ingles|espanhol|frances)|\b(?:y|los|las|del|derechos?|[a-z]{3,}cion(?:es)?)\b")
 _INGLES = set("the and of for with through from on by report reports guide guidelines outlook monthly yearly annual december november october september august july june april march february january climate action energy brazil brazilian experiences case study "
               "finance book women children human right rights food policy policies management development countries companies government health".split())
@@ -112,7 +112,7 @@ _UFS = ("acre|alagoas|amapa|amazonas|bahia|ceara|distrito federal|espirito santo
 _SOBRA_ANTES = re.compile(r"^(?:\s*(?:copy\d* of|c[oó]pia de|defeso|web(?=_)|job[ _]\d+(?=[ _])|\d{6,}|[-–_.]+)\s*[-–_]*\s*)+", re.I)
 _SOBRA = (r"compress(?:ed|ado)?|compactad[oa]|comprimid[oa]|c[oó]pia|vers[aã]o (?:final|digital|web|online|defeso|impress(?:a|[aã]o)|atualizada|preliminar|revisada|final)(?: eleitoral)?|vf\d*|final|revisad[oa]|atualizad[oa](?:[ _]\d)?|paginad[oa]|low|impress[aã]o(?:[ _]v\d+)?|durante defeso(?: eleitoral)?|rev\d*|sem sangria|sem logo|defeso(?: eleitoral)?|"
           r"v ?\d+(?:\.\d+)*|\d{1,2}|web|site|diagramad[oa]|online|alta|baixa|a4|pdf|assinad[oa]|acess[ií]vel|otimizad[oa]|publicac[aã]o digital")
-_SOBRA_DEPOIS = re.compile(rf"(?:\s*[-–_(\[]+\s*(?:{_SOBRA}|digital)|\s+(?:compress(?:ed|ado)|compactad[oa]|vf|vers[aã]o (?:final|digital|web|defeso(?: eleitoral)?)|defeso|v\d+(?:\.\d+)*|pdf|web|low))[\])]?\s*$", re.I)
+_SOBRA_DEPOIS = re.compile(rf"(?:\s*[-–_(\[]+\s*(?:{_SOBRA}|digital)|\s+(?:compress(?:ed|ado)|compactad[oa]|vf|vers[aã]o (?:final|digital|web|defeso(?: eleitoral)?)|defeso(?: eleitoral)?(?: 20\d\d)?|v\d+(?:\.\d+)*|pdf|web|low))[\])]?\s*$", re.I)
 _SOBRA_SUBLINHADO = re.compile(rf"_+(?:{_SOBRA.replace("|" + chr(92) + "d{1,2}|", "|")}|digital)\)?$", re.I)
 _RUIDO = set(("de da do das dos e em no na nos nas o a os as para por com ao um uma n no numero vol volume ed edicao versao final digital web copy copy2 copy3 copia of compressed compactado compactada comprimido defeso eleitoral vf rev site online "
               "ano semestre trimestre bimestre quadrimestre mes mensal anual sem trim eng esp en es ingles espanhol english spanish espanol portugues ptbr pt br i ii iii iv v vi vii viii ix x xi xii parte tomo capitulo atualizado atualizada nova novo").split())
@@ -123,6 +123,7 @@ def limpo(titulo):
     """O título sem extensão, sublinhado e sobra de nome de arquivo."""
     t = unicodedata.normalize("NFC", html.unescape(titulo or "")).replace("\u200b", "").strip()
     t = re.sub(r"(?:\.(?:pdf|docx?|pptx?|xlsx?|odt|epub|zip|indd?))+\s*$", "", t, flags=re.I)
+    t = re.sub(r"\.docx?\b.*$|^vers[ãa]o final d[aeo] ", "", t, flags=re.I)
     t = re.sub(r"^\d{1,2}\.\s?(?=[^\W\d])", "", re.sub(r"_{2,}\d{1,2}_?$|\s*\((?:com|sem) logo\)$", "", t))       # "12.Direito", "cartilha__1_"
     if "_" in t:                     # a sobra depois do sublinhado sai antes que ele vire espaço; número solto fica: pode ser o do volume
         antes = None
@@ -359,7 +360,7 @@ class Titulos:
             return t, (r[:170].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…") if len(r) > 180 else r
         if onde == "apoio":
             return t, dito
-        if diz_pouco(t) and pasta and _plano(pasta) not in _plano(t):
+        if diz_pouco(t) and pasta and not re.fullmatch(r"[\w-]*-[\w-]*", pasta) and _plano(pasta) not in _plano(t):
             return t, f"Em “{pasta}”"
         return t, None
 
