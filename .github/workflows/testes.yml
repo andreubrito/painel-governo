@@ -140,6 +140,9 @@ jobs:
       - name: Texto do dossiê (número fora do fato citado reprova o documento)
         if: steps.rede.outputs.trocar != 'sim'
         run: node testes/dossie_texto.js
+      - name: Página admin por dentro (entrada, pedido, entrega e saída, com o e-mail e o Claude de mentira)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: node testes/admin.js
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py
