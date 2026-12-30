@@ -867,6 +867,7 @@ html:has(.jan[open]){overflow:hidden}
 .fch .troca button:hover{color:var(--ink)}
 .troca--r{margin-right:12px}.troca + .sub{margin-top:12px}   /* a divisão do estado (regioes.js); no quadro estreito e no celular, os nomes curtos */
 .troca--r .ct,.q.t .troca--r .lg{display:none}.q.t .troca--r .ct{display:inline}
+@media(max-width:520px){.troca--r .lg{display:none}.troca--r .ct{display:inline}.fch .troca--r button{padding:0 12px}}
 .zona{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}
 .fch .troca button[aria-pressed="true"]{background:var(--branco);color:var(--ink);font-weight:500;box-shadow:0 1px 3px var(--sombra)}
 .traj{margin-top:26px}

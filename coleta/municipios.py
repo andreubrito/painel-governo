@@ -18,6 +18,7 @@ import csv
 import io
 import json
 import os
+import unicodedata
 import zipfile
 
 import duckdb
@@ -53,9 +54,17 @@ def _codigos_tse():
         return {r["CD_MUNICIPIO_IBGE"]: r["CD_MUNICIPIO_TSE"].zfill(5) for r in linhas}
 
 
-def _regiao(nome):
-    """Nove nomes de região vêm com o traço estragado na fonte ("Ilhéus ¿ Itabuna", 30/12/2026)."""
-    return nome.replace("¿", "-")
+_chave = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _regiao(nome, cidades):
+    """O nome da região com a grafia das cidades que ela cita. A fonte erra em alguns (30/12/2026): nove vêm com o traço estragado ("Ilhéus ¿ Itabuna"),
+    cinco sem espaço em volta dele e três com o acento ou a maiúscula trocados ("Juíz de Fora"). `cidades`: {_chave(nome): nome} do estado."""
+    partes = []
+    for p in nome.replace("¿", "-").split(" - "):
+        soltas = p.split("-")
+        partes += soltas if _chave(p) not in cidades and all(_chave(x) in cidades for x in soltas) else [p]
+    return " - ".join(cidades.get(_chave(p), p) for p in partes)
 
 
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
@@ -69,15 +78,17 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     pop_uf, pib_uf = _serie(6579, [9324], "N3"), _serie(5938, [37], "N3")
     area_uf = _serie(4714, [93, 6318], "N3")
     tse = _codigos_tse()
-    linhas, sem_tse = [], []
+    linhas, sem_tse, grafia = [], [], {}
+    for x in loc:
+        grafia.setdefault(x["UF-sigla"], {})[_chave(x["municipio-nome"])] = x["municipio-nome"]
     inteiro = lambda x: None if x is None else int(x)
     for x in loc:
         i = str(x["municipio-id"])
         if i not in tse:
             sem_tse.append(f"{x['municipio-nome']} ({x['UF-sigla']})")
         mil = pib[37]["v"].get(i)
-        linhas.append((i, i[:6], x["municipio-nome"], x["UF-sigla"], x["UF-nome"], x["regiao-nome"], _regiao(x["regiao-imediata-nome"]),
-                       _regiao(x["regiao-intermediaria-nome"]), tse.get(i), inteiro(pop[9324]["v"].get(i)), inteiro(censo[93]["v"].get(i)),
+        linhas.append((i, i[:6], x["municipio-nome"], x["UF-sigla"], x["UF-nome"], x["regiao-nome"], _regiao(x["regiao-imediata-nome"], grafia[x["UF-sigla"]]),
+                       _regiao(x["regiao-intermediaria-nome"], grafia[x["UF-sigla"]]), tse.get(i), inteiro(pop[9324]["v"].get(i)), inteiro(censo[93]["v"].get(i)),
                        censo[6318]["v"].get(i), censo[614]["v"].get(i), None if mil is None else mil * 1000, pib[497]["v"].get(i),
                        str(x["regiao-imediata-id"]), str(x["regiao-intermediaria-id"])))
     con = duckdb.connect()

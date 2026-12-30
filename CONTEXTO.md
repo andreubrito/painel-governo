@@ -532,6 +532,18 @@ Segunda parte da área Governo. Responde a três perguntas: o que o Congresso pe
 - **Conferido em 29/12**, com 3.438 notícias lidas desde julho: 538 parlamentares, 1.509 projetos, 30 ministérios e 29 cidades com ao menos uma. Lidos um a um: os nomes achados só no título, as ligações de cidade e de ministério e uma amostra das de projeto.
 - **Testes.** `testes/conferir_manchetes.py` e o bloco `manchetes` de `testes/navegador.js`. `/dados` avisa a agência que passa quatro dias sem notícia nova, que é o sinal de página que mudou de formato.
 
+## Estado por região do IBGE (30/12/2026)
+
+Pedido do André: na página do estado, ver também por região os dados que saem por município, no mapa e na tabela, com a divisão mais recente do IBGE.
+
+- **Divisão:** regiões geográficas imediatas (510) e intermediárias (133), de 2017, no lugar das micro e mesorregiões. O Quadro Geográfico de Referência de 2025 a dá como vigente e prevê a próxima entre 2027 e 2029. `validacao/regras.py` avisa se a contagem mudar: aí é preciso rever também o texto de `/sobre#regioes`.
+- **Na página:** três botões (Municípios, Regiões imediatas, Regiões intermediárias) nas abas Resumo, Municípios, Emendas, Repasses, Política e Programas. A escolha vale para todas e fica na URL (`?por=imediata`). Clicar numa região abre só as cidades dela (`?imediata=Garanhuns`). O Distrito Federal, com uma cidade só, não tem os botões.
+- **Conta:** `recortes/regioes.py` soma as cidades e grava `regioes/<UF>.json`; a página divide pelos habitantes somados. Nunca é a média das cidades. Renda, idade mediana, votos e IDH têm regra própria, escrita no alto do arquivo e em `/sobre#regioes`.
+- **Contorno:** o serviço de malhas do IBGE não entrega região imediata dentro do estado; `recortes/mapas.py` junta os municípios e apaga as divisas de dentro.
+- **Nomes:** o serviço do IBGE traz erros de grafia em 17 nomes ("Ilhéus ¿ Itabuna", "Juíz de Fora"); `coleta/municipios.py` usa a grafia das cidades.
+- **Peças:** `site/js/paginas/regioes.js` (mapa, lista, tabela, nomes no mapa) e `estado.js` (o que troca em cada aba: `par` guarda como refazer cada quadro).
+- **Testes:** `testes/conferir_regioes.py` (contas num estado fictício e nos recortes do dia) e o bloco `regioes` de `testes/navegador.js`.
+
 ## Notas datadas
 
 - **30/12/2026, IA liberada no site.** O André retirou a regra "sem IA dentro do site nesta fase", que estava no `CLAUDE.md` e em `docs/07`, `docs/08` e `docs/10`, e a frase da página Sobre que dizia não haver inteligência artificial dentro do site. Continua valendo que nenhum número é criado por IA e que todo número aparece com fonte e data. Nenhum recurso novo entrou. Onde este arquivo ou o código dizem "sem IA", é a descrição de como aquela parte foi feita, não uma proibição.

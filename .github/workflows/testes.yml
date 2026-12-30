@@ -137,6 +137,9 @@ jobs:
       - name: Manchetes das agências oficiais (a quem cada notícia se liga e as três de cada ficha, em casos fictícios e nas fichas do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_manchetes.py --recortes dados/recortes
+      - name: Regiões do IBGE em cada estado (soma das cidades, votos, renda, idade e contorno, num estado fictício e nos recortes do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_regioes.py --recortes dados/recortes
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py

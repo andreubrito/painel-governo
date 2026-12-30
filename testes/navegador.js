@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'regioes', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -49,7 +49,7 @@ const ROTAS_PADRAO = [
   '/emendas', '/emendas?casa=senado&ano=todos', '/emendas?aba=autores', '/emendas?aba=partidos&ano=todos', '/emendas?aba=estados', '/emendas?aba=areas', '/emendas?aba=emendas&uf=PI&tipo=ind', '/emendas?aba=novos', '/emendas?aba=municipios&uf=PE',
   '/estados', '/municipios', '/municipios?aba=prefeitos&uf=PE', '/municipios?aba=repasses', '/municipios?aba=programas&uf=PE',
   '/municipio?id=2611606', '/municipio?id=2611606&aba=politica', '/municipio?id=1301209&aba=politica', '/municipio?id=2611606&aba=emendas', '/municipio?id=2611606&aba=repasses', '/municipio?id=2611606&aba=programas', '/municipio?id=2611606&aba=perfil', '/municipio?id=5300108', '/municipio?id=2605459',
-  '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=DF', '/busca?q=recife',
+  '/municipio?id=1100015&aba=politica&cargo=senador', '/estado?uf=PE', '/estado?uf=SP&aba=municipios', '/estado?uf=PE&aba=politica', '/estado?uf=PE&aba=emendas', '/estado?uf=PE&aba=repasses', '/estado?uf=PE&aba=programas', '/estado?uf=PE&aba=perfil', '/estado?uf=PE&por=imediata', '/estado?uf=MG&aba=municipios&por=intermediaria', '/estado?uf=PE&aba=municipios&mapa=repasses&imediata=Garanhuns', '/estado?uf=PE&aba=emendas&por=imediata', '/estado?uf=PE&aba=politica&por=intermediaria', '/estado?uf=PE&aba=programas&por=imediata', '/estado?uf=DF', '/busca?q=recife',
   '/governo', '/governo?ano=2024', '/governo?aba=convocacoes', '/governo?aba=indicacoes', '/governo?aba=requerimentos', '/governo?aba=agenda', '/governo?aba=agenda&ano=2023&partido=PT', '/governo?aba=viagens', '/ministerio?id=saude', '/ministerio?id=saude&aba=orcamento', '/ministerio?id=saude&aba=emendas', '/ministerio?id=saude&aba=convocacoes', '/ministerio?id=saude&aba=requerimentos', '/ministerio?id=saude&aba=agenda', '/ministerio?id=relacoes-exteriores&aba=agenda', '/ministerio?id=saude&aba=congresso',
   '/ministerio?id=casa-civil', '/ministerio?id=relacoes-exteriores&aba=congresso', '/ministerio?id=seguranca-publica', '/busca?q=fazenda',
   '/dossie', '/dossie?estado=PE', '/dossie?estado=SP', '/dossie?municipio=2611606', '/dossie?parlamentar=camara-160541', '/dossie?ministerio=saude',
@@ -1540,6 +1540,57 @@ const letraEToque = () => {
           confere(fi.tem && /^O que quer dizer:/.test(fi.texto) && fi.link, `${L} ficha de ${k}: a situação vem explicada, com o caminho de todas as situações`, fi);
         } else confere(false, `${L} ficha com situação explicada`, { erro: 'nenhuma proposição da carteira com situação no dicionário' });
       } catch (e) { confere(false, `${L} O que se votou e glossário`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // o estado por região do IBGE: a escolha troca o mapa e a tabela, com a soma das cidades dividida pelos habitantes da região; vale para as
+    // outras abas, fica na URL, e clicar numa região mostra só as cidades dela
+    for (const w of so('regioes', [390, 1280])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra, acceptDownloads: true });
+      const pg = await ctx.newPage(), L = `${w === 390 ? ' ' : ''}${w} regiões:`, falhas = [];
+      pg.on('pageerror', e => falhas.push(e.message));
+      const vai = async r => { await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForTimeout(300); };
+      try {
+        await vai('/estado?uf=PE&aba=municipios&mapa=repasses'); await pg.waitForSelector('#mapaE svg a', { timeout: 15000 });
+        await pg.click('#porE [data-por="imediata"]'); await pg.waitForTimeout(500);
+        const lerReg = nv => pg.evaluate(async nv => {
+          const [r, u] = await Promise.all(['regioes/PE', 'uf/PE'].map(async a => (await fetch(`/recortes/${a}.json`)).json())), c = Object.fromEntries(r.campos.map((k, i) => [k, i])), i = u.campos.indexOf('pop');
+          const pop = r[nv].map((_, k) => u.mun.filter(m => r.de[m[0]][nv === 'imediata' ? 0 : 1] === k).reduce((a, m) => a + m[i], 0)), certo = r[nv].map((x, k) => [x[c.nome], Math.round(x[c.rep] / pop[k])]).sort((a, b) => b[1] - a[1]);
+          const num = t => +t.replace(/\D/g, ''), tr = [...document.querySelectorAll('#tCidades tbody tr')].map(t => [t.querySelector('a').textContent, num(t.lastElementChild.textContent)]);
+          return { url: location.search, foco: (document.activeElement.dataset || {}).por, mapa: document.querySelectorAll('#mapaE svg a').length, nomes: document.querySelectorAll('#mapaE .nms text').length, tit: document.getElementById('mapaT').textContent, n: r[nv].length, certo, tr, igual: tr.length === Math.min(certo.length, certo.length > 18 ? 12 : 99) && tr.every((x, k) => x[1] === certo[k][1]) };
+        }, nv);
+        const r1 = await lerReg('imediata');
+        await pg.click('#porE [data-por="intermediaria"]'); await pg.waitForTimeout(500);
+        const r2 = await lerReg('intermediaria');
+        confere([r1, r2].every(x => x.igual && x.mapa === x.n && x.nomes > 0 && /mapa=repasses/.test(x.url)) && /por=imediata/.test(r1.url) && /por=intermediaria/.test(r2.url) && r1.foco === 'imediata' && r1.n > r2.n, `${L} o mapa e a tabela do estado por região: ${r1.n} imediatas e ${r2.n} intermediárias, com a soma dividida pelos habitantes`, { r1, r2 });
+        const outras = {};
+        for (const [ab, sel] of [['resumo', '[data-par="resumo"]'], ['emendas', '[data-par="emendas"]'], ['politica', '[data-par="votos"]'], ['programas', '#por-cidade']]) {
+          await pg.click('#aba-' + ab); await pg.waitForTimeout(400);
+          outras[ab] = await pg.evaluate(s => { const q = document.querySelector(s), larg = document.documentElement.clientWidth; return { liga: q.querySelectorAll('.troca--r [data-por="intermediaria"][aria-pressed="true"]').length, reg: q.querySelectorAll('a[href*="intermediaria="]').length, dentro: [...q.querySelectorAll('.troca--r')].every(t => { const b = t.getBoundingClientRect(); return !b.width || b.right <= larg + 1; }) }; }, sel);
+        }
+        confere(Object.values(outras).every(x => x.liga === 1 && x.reg >= 4 && x.dentro), `${L} a mesma divisão vale nas abas Resumo, Emendas, Política e Programas`, outras);
+        await vai('/estado?uf=PE&aba=municipios&por=imediata'); await pg.waitForSelector('#mapaE svg a');
+        await pg.fill('#qCidade', 'caruaru'); await pg.waitForTimeout(400);
+        const achou = await pg.evaluate(() => [...document.querySelectorAll('#tCidades tbody tr')].map(t => t.textContent));
+        await pg.locator('#tCidades tbody a').first().click(); await pg.waitForSelector('#mapaE .mv--z');
+        const zona = await pg.evaluate(async () => {
+          const [r, u] = await Promise.all(['regioes/PE', 'uf/PE'].map(async a => (await fetch(`/recortes/${a}.json`)).json())), nm = new URLSearchParams(location.search).get('imediata'), k = r.imediata.findIndex(x => x[1] === nm), ids = Object.keys(r.de).filter(i => r.de[i][0] === k);
+          return { nm, n: ids.length, acesas: document.querySelectorAll('#mapaE path.sim').length, tit: document.getElementById('mapaT').textContent, linhas: [...document.querySelectorAll('#tCidades tbody a[href^="/municipio"]')].filter(a => !ids.includes(a.getAttribute('href').split('=')[1])).length, abre: (document.querySelector('#tCidades [data-abre]') || {}).textContent };
+        });
+        await pg.click('#mapaE .zona [data-por="imediata"]'); await pg.waitForTimeout(400);
+        await pg.fill('#qCidade', ''); await pg.waitForTimeout(300);
+        const volta = await pg.evaluate(() => ({ url: location.search, mapa: document.querySelectorAll('#mapaE svg.mv--r a').length }));
+        confere(achou.length >= 1 && /Caruaru/.test(achou[0]) && zona.n > 1 && zona.acesas === zona.n && zona.tit.startsWith(zona.nm) && !zona.linhas && /por=imediata/.test(volta.url) && !/imediata=/.test(volta.url.replace('por=imediata', '')) && volta.mapa > 10, `${L} o filtro acha a região pela cidade, e a região ${zona.nm} mostra só as ${zona.n} cidades dela`, { achou, zona, volta });
+        // a planilha leva todas as regiões, com o código do IBGE e a soma, e não só as da tela
+        const [baixa] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }), pg.click('#tCidades [data-csvq]')]);
+        const csv = fs.readFileSync(await baixa.path(), 'utf8').trim().split(/\r?\n/), linhas = csv.filter(x => /^"?\d{6}"?;/.test(x)).length, quantas = await pg.evaluate(async () => (await (await fetch('/recortes/regioes/PE.json')).json()).imediata.length);
+        confere(/regioes_imediatas/.test(baixa.suggestedFilename()) && linhas === quantas && /Código IBGE/.test(csv[0]) && /Região intermediária/.test(csv[0]), `${L} o CSV traz as ${quantas} regiões imediatas`, { nome: baixa.suggestedFilename(), linhas, topo: csv[0] });
+        // o Distrito Federal é uma cidade só, e o Acre tem duas intermediárias: a página funciona nos dois
+        await vai('/estado?uf=DF&por=imediata');
+        const df = await pg.evaluate(() => document.querySelectorAll('.troca--r').length);
+        await vai('/estado?uf=AC&aba=municipios&por=intermediaria'); await pg.waitForSelector('#mapaE svg a');
+        const ac = await pg.evaluate(() => ({ mapa: document.querySelectorAll('#mapaE svg a').length, tr: document.querySelectorAll('#tCidades tbody tr').length }));
+        confere(!df && ac.mapa === 2 && ac.tr === 2 && !falhas.length, `${L} o Distrito Federal fica sem a escolha, e o Acre mostra as duas intermediárias`, { df, ac, falhas });
+      } catch (e) { confere(false, `${L} o estado por região do IBGE`, { erro: e.message.slice(0, 300), falhas }); }
       await ctx.close();
     }
     // municípios: busca, lista com filtros, ficha, estado, emendas por município e a volta pela ficha do parlamentar
