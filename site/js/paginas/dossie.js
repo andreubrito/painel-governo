@@ -237,7 +237,7 @@
   const iniciais = nome => esc(nome.split(/\s+/).filter(x => x.length > 2).map(x => x[0]).slice(0, 2).join(''));
   const SIT26 = { 1: 'eleito', 2: 'suplente' };
   // uma eleição majoritária na cidade: quem o quadro destaca vem em cor, e os outros, em cinza
-  const urna = (v, foco, quais) => { const mx = Math.max(...quais.map(c => c[2])); return quais.map(c => `<tr><td>${Q.lPar(c[3], c[0])}${sigla(c[1])}</td><td class="d-b"><span><i${c === foco ? '' : ' class="n"'} ${larg(c[2], mx)}></i></span></td>${val(pc(100 * c[2] / v.total))}<td class="d-n d-ap">${n(c[2])}</td></tr>`); };
+  const urna = (v, foco, quais) => quais.map(c => `<tr><td>${Q.lPar(c[3], c[0])}${sigla(c[1])}</td><td class="d-b"><span><i${c === foco ? '' : ' class="n"'} ${larg(c[2], v.total)}></i></span></td>${val(pc(100 * c[2] / v.total))}<td class="d-n d-ap">${n(c[2])}</td></tr>`);
   function presidente(m, e) {
     const v = m.v26 || {}, w = e.v26 || {}, lula = x => x && x.c.find(c => c[1] === 'PT'), pct = x => lula(x) && pc(100 * lula(x)[2] / x.total);
     const turno = (x, t) => { const l = lula(x); return l ? [`<tr ${CASA}><td colspan="4">${t}</td></tr>`, ...urna(x, l, [l, x.c.find(c => c !== l)].filter(Boolean).sort((a, b) => b[2] - a[2]))] : []; };
@@ -284,6 +284,8 @@
           quadros: [
             { t: 'Quem é quem', c: 'd-def', col: 0, l: [def(esc(rot), comPart(esc(nome), partido), frase), vice && def('Vice', vice), pres && def('Câmara Municipal', comPart(esc(pres.nome), pres.partido), 'na presidência'), ver.length && def(pres ? 'Vereadores' : 'Câmara Municipal', `${n(m.vereadores.length)} vereadores`, `${ver.slice(0, cheia(ver, 6)).map(x => `${esc(part(x[0]))} ${n(x[1])}`).join(', ')}${ver.length > 7 ? ` e outros ${n(soma(ver.slice(6), 1))} de ${n(ver.length - 6)} partidos` : ''}`),
               gov && !sem && def('Governo do estado', ...gov), sen.depois ? def(`Senado a partir de ${sen.depois[0]}`, sen.depois[1]) : sen.hoje && def('Senado', sen.hoje)].filter(Boolean) },
+            cauc && { t: cauc.length ? `<b>${P.maiuscula(requisitos(cauc.length))}</b> ${cauc.length === 1 ? 'fiscal' : 'fiscais'} a comprovar no CAUC` : 'Requisitos fiscais: <b>tudo comprovado</b> no CAUC', s: `Situação da prefeitura em ${data(ref.cauc.em)}. No estado, ${n(k.com)} das ${n(k.n)} prefeituras têm ao menos um.`, tom: 'ameixa', col: 0, c: 'd-lis', k: 3, min: 2, l: cauc.map(x => item(esc(T.requisito(ref, x)))), resto: q => item(`Mais ${n(q)}, na ficha`),
+              pe: `Vale para as transferências voluntárias; emenda individual ou de bancada não depende disso.${cauc.length ? T.dispensa65(m.pop) : ''}` },
             presidente(m, e), governo26(m, e), votados.length && { par: votados, l: [1], largo: 2 }, compara(m, u, e, ref),
           ] },
         { ar: 1, titulo: 'Dinheiro federal e programas',
@@ -294,8 +296,6 @@
               : emp > 0 && { t: 'Nada por pagar em emendas à prefeitura', s: `Entre as empenhadas desde ${anos[0]}`, tom: 'ocre', col: 0, l: [], pe: '' },
             autores.length && { t: 'Quem mais mandou emendas', s: `Empenhado de ${anos[0]} a ${anos[anos.length - 1]} e, em tom escuro, já pago`, tom: 'ocre', col: 1, k: 4, min: 3, sai: 4, l: autores.map(a => lin(`${Q.lPar(a.x.pid, a.c)}${sigla(a.x.part)}`, R(a.emp), a.emp, autores[0].emp, a.pago)), resto: (q, i) => outros(`Outros ${n(q)} autores`, R(soma(autores.slice(i), 'emp'))) },
             rep && porTipo([rep], ref, j, { extra: 0, k: 4, min: 3, sai: 7, tom: 'azul', col: 1 }),
-            cauc && { t: cauc.length ? `<b>${P.maiuscula(requisitos(cauc.length))}</b> ${cauc.length === 1 ? 'fiscal' : 'fiscais'} a comprovar no CAUC` : 'Requisitos fiscais: <b>tudo comprovado</b> no CAUC', s: `Situação da prefeitura em ${data(ref.cauc.em)}. No estado, ${n(k.com)} das ${n(k.n)} prefeituras têm ao menos um.`, tom: 'ameixa', col: 0, c: 'd-lis', k: 5, min: 3, l: cauc.map(x => item(esc(T.requisito(ref, x)))), resto: q => item(`Mais ${n(q)}, na ficha`),
-              pe: `Vale para as transferências voluntárias; emenda individual ou de bancada não depende disso.${cauc.length ? T.dispensa65(m.pop) : ''}` },
             pac && propostas.length && { t: `Novo PAC: <b>${plural(pac.n, 'proposta', 'propostas')}</b>, ${R(pac.valor)}`, s: 'Da prefeitura, já selecionadas. É o valor da proposta, não do que foi pago', tom: 'verde', col: 1, c: 'd-lis', k: 3, min: 2, sai: 5, l: propostas.map(x => item(esc(T.nomePac(x[1])), '', R(x[4]))), resto: (q, i) => item(`Outras ${n(q)} propostas`, '', R(soma(propostas.slice(i), 4))) },
             porEntregar.length && { t: `<b>${n(soma(porEntregar, 'falta'))}</b> moradias por entregar`, s: 'Minha Casa, Minha Vida com recursos do orçamento, por empreendimento', tom: 'verde', col: 0, c: 'd-lis', k: 3, min: 2, sai: 6, l: porEntregar.map(x => item(esc(P.nomeProprio(x.nome)), `${x.tipo ? `${esc(P.maiuscula(x.tipo.toLowerCase()))}, ` : ''}${n(x.uh)} contratadas`, n(x.falta))), resto: (q, i) => item(`Outros ${n(q)} empreendimentos`, '', n(soma(porEntregar.slice(i), 'falta'))) },
           ] }],

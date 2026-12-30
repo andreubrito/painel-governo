@@ -30,10 +30,11 @@ if (require.main === module) (async () => {
   console.log(`Conferido: ${nums} números e datas, todos nos fatos citados; ${usados.size} fatos usados${RASCUNHO ? '' : `; ${achados.length} notícias abertas, com o trecho na página`}.`);
   if (RASCUNHO) return;
 
-  const css = fs.readFileSync(path.join(__dirname, '../../site/estilo/dossie-texto.css'), 'utf8'), html = D.monta(secoes, base, { folha: fs.readFileSync(path.join(dir, 'folha.html'), 'utf8'), css, nome: J.nome, marca: CFG.nome, dia: J.dia }), nome = D.arquivo(J.nome, J.dia), sai = path.join(dir, nome);
+  const css = fs.readFileSync(path.join(__dirname, '../../site/estilo/dossie-texto.css'), 'utf8'), folha = fs.readFileSync(path.join(dir, 'folha.html'), 'utf8'), nome = D.arquivo(J.nome, J.dia), sai = path.join(dir, nome);
   const { chromium } = require('playwright'), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 } }), falhas = []; p.on('pageerror', e => falhas.push(e.message));
   try {
-    await p.setContent(html, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    let html;
+    for (const px of D.LETRAS) { html = D.monta(secoes, base, { folha, css, nome: J.nome, marca: CFG.nome, dia: J.dia, px }); await p.setContent(html, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); if (await p.evaluate(`(${D.cabe})(document)`)) { console.log(`Letra do texto: ${px}`); break; } }
     const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true }), pag = (pdf.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
     for (const w of [390, 1280]) { await p.setViewportSize({ width: w, height: 900 }); const s = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (s > 0) falhas.push(`rolagem horizontal de ${s} px em ${w}`); }
     if (falhas.length) throw new Error(falhas.join('; '));

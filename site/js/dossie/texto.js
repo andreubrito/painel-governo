@@ -89,33 +89,42 @@
   const foraDaPagina = (trecho, pagina) => { const p = chato(pagina); return String(trecho).split(/\s*(?:\[…\]|\[\.\.\.\])\s*/).filter(x => x.trim() && !p.includes(chato(x))); };
   const daNoticia = a => ({ t: `${a.t} ${a.tr}`, f: a.v, d: a.d, u: a.u, titulo: a.t, ext: true });
 
+  const LETRAS = [15, 14.5, 14, 13.5, 13, 12.5, 12];   // a letra das páginas de texto: a maior que cabe
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const liga = t => t.replace(/(R\$|US\$) (?=\d)/g, '$1\u00a0').replace(/(\d) (mil|mi|milhão|milhões|bi|bilhões|bilhão)(?![\wà-ú])/g, '$1\u00a0$2').replace(/\b(PLP|PLN|PDL|PEC|PRC|MPV|PLV|PL|RIC|REQ|art\.|nº) (?=\d)/g, '$1\u00a0');
   // cada assunto tem um tom, o mesmo das folhas de dados: emendas em ocre, dinheiro da União em azul, obras e programas em verde, requisitos em ameixa
   const TOM = [[/emenda/i, 'ocre'], [/repasse|dinheiro|or[çc]ament|contas p[úu]blicas/i, 'azul'], [/moradia|habita|obra|vlt|creche|sa[úu]de|escola|[áa]gua|saneamento|programa|cidade em comp/i, 'verde'], [/cauc|fisca|requisit|relatori|projeto/i, 'ameixa']], TONS = ['', 'azul', 'ocre', 'verde', 'ameixa'];
   const tomDe = (t, usados) => { const c = (TOM.find(x => x[0].test(t)) || [])[1], v = c != null && !usados.includes(c) ? c : TONS.find(x => !usados.includes(x)); usados.push(v == null ? '' : v); return v ? ` tom-${v}` : ''; };
   // topo: o alto da folha de dados (foto, nome e cargo), já em HTML. Devolve o artigo do texto e a lista das fontes dele
-  function desenha(secoes, base, { topo, marca, dia, px }) {
+  function desenha(secoes, base, { topo, nome: quem, marca, dia, px }) {
     const ordem = new Map(), dt = d => d ? d.split('-').reverse().join('/') : '', num = c => { const f = base[c], k = `${f.f}|${f.u || ''}`; if (!ordem.has(k)) ordem.set(k, { n: ordem.size + 1, f, cs: [] }); const o = ordem.get(k); if (!o.cs.includes(c)) o.cs.push(c); return o.n; };
     const texto = t => liga(esc(t)).replace(CIT, (_, l) => `<sup>${[...new Set(l.match(/[FE]\d+/g).map(num))].sort((a, b) => a - b).map(n => `<a href="#f${n}">${n}</a>`).join(' ')}</sup>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     const bloco = b => b.k === 'i' ? `<p class="t-i">${texto(b.t)}</p>` : `<p>${texto(b.t)}</p>`, usados = [''];
-    const corpo = secoes.map((s, i) => {
+    const partes = secoes.map((s, i) => {
       if (!s.b.some(b => b.k === 'h')) return i ? `<section class="t-q${tomDe(s.t, usados)}"><h2>${esc(s.t)}</h2><div>${s.b.map(bloco).join('')}</div></section>` : `<section class="t-res"><h2>${esc(s.t)}</h2>${s.b.map(bloco).join('')}</section>`;
       const de = [], l = s.b.reduce((o, b) => { if (b.k === 'h' || !o.length) o.push([]); o[o.length - 1].push(b); return o; }, []);
       return `<section class="t-ass"><h2>${esc(s.t)}</h2><div>${l.map(a => `<section class="t-a${tomDe(a[0].t, de)}">${a.map(b => b.k === 'h' ? `<h3>${texto(b.t)}</h3>` : bloco(b)).join('')}</section>`).join('')}</div></section>`;
-    }).join('\n');
-    const nome = ({ f, cs }) => { if (f.ext) return `${esc(f.f)}, “${esc(f.titulo)}”, ${f.d ? dt(f.d) : 'sem data na página'}`; const proj = cs.length === 1 && (f.t.match(/\b(?:PLP|PLN|PDL|PEC|PRC|MPV|PL|SAP|RIC|REQ) \d+\/\d{4}/) || [])[0]; return `${esc(f.f)}${proj ? `, ${proj}` : ''}${f.d && f.d !== dia ? `, ${dt(f.d)}` : ''}`; };
+    });
+    // a primeira página fica com o resumo e os assuntos; a segunda, com o que se consulta. Sem assuntos, o texto corre
+    const k = secoes.findIndex(s => s.b.some(b => b.k === 'h')) + 1, folhas = k && k < secoes.length ? [partes.slice(0, k), partes.slice(k)] : [partes];
+    const folha = (esq, alto, l) => `<article class="dossie t-texto" style="--px:${px || LETRAS[0]}"><div class="d-topo"><span>${esq}</span><span>${esc(marca)}, ${dt(dia)}</span></div>${alto}\n${l.join('\n')}</article>`;
+    const nome = ({ f, cs }) => { if (f.ext) return `${esc(f.f)}, “${esc(f.titulo)}”, ${f.d ? dt(f.d) : 'sem data na página'}`; const proj = cs.length === 1 && (f.t.match(/\b(?:PLP|PLN|PDL|PEC|PRC|MPV|PL|SAP|RIC|REQ) \d+\/\d{4}/) || [])[0]; return `${esc(f.f)}${proj ? `, ${proj}` : ''}${f.d && f.d !== dia && !f.f.includes(dt(f.d)) ? `, ${dt(f.d)}` : ''}`; };
     const fontes = [...ordem.values()].map(o => `<li id="f${o.n}"><span>${o.n}</span> ${/^https?:\/\//.test(o.f.u || '') ? `<a href="${esc(o.f.u)}">${nome(o)}</a>` : nome(o)}</li>`).join('');
-    return { artigo: `<article class="dossie t-texto" style="--px:${px || 13}"><div class="d-topo"><span>Dossiê de reunião</span><span>${esc(marca)}, ${dt(dia)}</span></div>${topo}\n${corpo}</article>`, fontes: `<ol>${fontes}</ol>`, semData: `Fonte sem data: dado coletado em ${dt(dia)}.` };
+    return { artigo: folhas.map((l, i) => i ? folha(quem || '', '<h1 class="d-tit">Contexto</h1>', l) : folha('Dossiê de reunião', topo, l)).join('\n'), fontes: `<ol>${fontes}</ol>`, semData: `Fonte sem data: dado coletado em ${dt(dia)}.` };
+  }
+  // roda dentro do documento montado: o texto está nas duas páginas A4 dele? Vai como texto para o navegador da linha de comando, e por isso não usa nada de fora
+  function cabe(doc) {
+    const l = [...doc.querySelectorAll('.t-texto')], h = l.map(e => { e.classList.add('d-sonda'); const r = e.getBoundingClientRect(), x = r.height * 718 / r.width; e.classList.remove('d-sonda'); return x; });
+    return l.length > 1 ? h.every(x => x <= 1012) : h[0] <= 2 * 1012 - 70;   // a folga é o que se perde quando um parágrafo não se parte entre as páginas
   }
   // o documento: o texto, as folhas de dados que a página /dossie baixa com &junto=1 e, no pé da última, as fontes das duas partes
   function monta(secoes, base, { folha, css, nome, marca, dia, px }) {
     const id = folha.match(/<!--id-->([\s\S]*?)<!--\/id-->/), pe = folha.match(/<!--fontes-->([\s\S]*?)<!--\/fontes-->/); if (!id || !pe) throw new Error('a folha de dados não veio de /dossie com &junto=1');
-    const t = desenha(secoes, base, { topo: id[1], marca, dia, px });
+    const lado = folha.match(/<div class="d-topo"><span>([^<]+)/), t = desenha(secoes, base, { topo: id[1], nome: lado && lado[1] !== marca ? lado[1] : esc(nome), marca, dia, px });
     return folha.replace(id[0], '').replace('</style>', () => `${css}</style>`).replace(/<title>[^<]*/, () => `<title>Dossiê de reunião: ${esc(nome)} · ${esc(marca)}`)
       .replace(/<div class="d-fontes"><!--fontes-->[\s\S]*?<!--\/fontes--><\/div>/, () => `<section class="d-fontes t-fontes"><h2>Fontes</h2><h3>Do texto</h3>${t.fontes}<h3>Das páginas de dados</h3><p>${pe[1].replace(/^\s*Fontes: /, '')}</p><p>${t.semData}</p></section>`)
       .replace('<article class="dossie', () => `${t.artigo}\n<article class="dossie`);
   }
   const arquivo = (nome, dia) => `Dossie_${nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '')}_${dia}`;
-  return { le, escreve, numeros, confere, poda, foraDaPagina, daNoticia, desenha, monta, arquivo, tamanho, TAMANHO };
+  return { le, escreve, numeros, confere, poda, foraDaPagina, daNoticia, desenha, monta, cabe, arquivo, tamanho, TAMANHO, LETRAS };
 });

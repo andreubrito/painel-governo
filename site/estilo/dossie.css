@@ -120,6 +120,7 @@
   .dossie:not(.d-sonda) .d-nums div:nth-child(odd){padding-left:0;border-left:0}
   .dossie:not(.d-sonda) .d-nums div:nth-child(n+3){border-top:1px solid var(--line)}
   .dossie:not(.d-sonda) .d-nums b{font-size:26px}
+  .dossie.d-ar:not(.d-sonda) .d-nums div:nth-child(n){padding:12px 14px 14px;border:0}
   .dossie:not(.d-sonda) :is(.d-cols,.d-lado,.d-par){grid-template-columns:minmax(0,1fr)}
   .dossie:not(.d-sonda) .d-cols > div + div::before{display:none}
   .dossie:not(.d-sonda) .d-lado table + table thead th{padding:0;border:0;line-height:0;visibility:hidden}   /* sem altura, mas ainda mede as colunas como na primeira tabela */
@@ -130,6 +131,9 @@
   .dossie:not(.d-sonda) td a{display:inline-block;min-height:24px}
 }
 @media screen and (max-width:560px){
+  .dossie:not(.d-sonda) .d-comp :is(td,th){font-size:14px}
+  .dossie:not(.d-sonda) .d-comp td:first-child{width:38%}
+  .dossie:not(.d-sonda) .d-comp :is(td + td,th + th){padding-left:8px}
   .dossie:not(.d-sonda) .d-b{width:5em}
   .dossie:not(.d-sonda) .d-banc td.d-b{width:0;padding:0}
   .dossie:not(.d-sonda) .d-banc .d-b span{display:none}
