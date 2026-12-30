@@ -1,0 +1,22 @@
+{
+ "chave": "PL-1029-2026",
+ "rotulo": "PL 1029/2026",
+ "dica": "Cria o crime de desaparecimento forçado de pessoa, cometido por funcionário público ou por quem age com autorização, apoio ou aquiescência do Estado, e o torna hediondo e imprescritível.",
+ "ficha": "Pune o funcionário público, ou quem age com autorização, apoio ou aquiescência do Estado, que prive alguém de liberdade e oculte ou negue o fato ou não informe a condição, a sorte ou o paradeiro da pessoa. A pena é de reclusão de 10 a 20 anos e multa; passa a 12 a 24 anos se o agente é funcionário público no exercício das funções, se há tortura ou outro meio insidioso ou cruel, ou se resulta aborto ou lesão corporal grave ou gravíssima, e a 20 a 30 anos se resulta morte. O crime passa a ser hediondo, é imprescritível e é permanente enquanto a pessoa não for libertada ou não forem esclarecidos sua sorte, condição e paradeiro, ainda que já tenha falecido.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/589982",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/172968",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092428"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092428",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-03-04",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

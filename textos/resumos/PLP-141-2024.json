@@ -1,0 +1,22 @@
+{
+ "chave": "PLP-141-2024",
+ "rotulo": "PLP 141/2024",
+ "dica": "Tira do limite de gasto com pessoal as subvenções sociais de fomento ao terceiro setor e as contratações de empresas, organizações sociais, cooperativas e outras entidades quando houver prestação de serviços.",
+ "ficha": "Muda a Lei de Responsabilidade Fiscal para que não entrem no cálculo do limite de despesa com pessoal os valores de fomento a atividades do terceiro setor por subvenções sociais. Também ficam fora as contratações de empresas, organizações sociais, organizações da sociedade civil, cooperativas ou consórcios públicos, quando caracterizada a prestação de serviços.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/541855",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/165218",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471905"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471905",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-09-02",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

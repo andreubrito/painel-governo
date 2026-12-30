@@ -1,0 +1,21 @@
+{
+ "chave": "PEC-47-2023",
+ "rotulo": "PEC 47/2023",
+ "dica": "Permite que servidores, policiais e pessoas que trabalharam para os ex-Territórios ou para os estados do Amapá, de Roraima ou de Rondônia, nos períodos fixados, optem por entrar em quadro em extinção da União.",
+ "ficha": "Reescreve as regras da opção por quadro em extinção da administração federal para quem teve vínculo, efetivo ou não, com os ex-Territórios, os estados ou seus municípios, até outubro de 1998 (Amapá e Roraima) ou dezembro de 1991 (Rondônia), conforme as condições de cada caso. Exige ao menos 90 dias de vínculo e veda pagamentos por fatos anteriores ao enquadramento. A União terá no máximo 180 dias para regulamentar.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2388817",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2330257"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2330257",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-09-19",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

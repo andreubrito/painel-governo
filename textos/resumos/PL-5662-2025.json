@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5662-2025",
+ "rotulo": "PL 5662/2025",
+ "dica": "Cria a Política Nacional de Economia Circular, voltada a reduzir resíduos e desperdícios e a manter produtos e materiais em uso, aplicada ao poder público e a empresas da indústria, do comércio e dos serviços.",
+ "ficha": "Institui a Política Nacional de Economia Circular, aplicada às ações do poder público e do setor empresarial industrial, comercial e de serviços. Seus objetivos incluem mapear e rastrear estoques e fluxos de recursos, promover negócios baseados em circularidade, incentivar pesquisa e inovação e minimizar o uso de recursos naturais não renováveis e a geração de resíduos.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/545304",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171477",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037278"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037278",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-04",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

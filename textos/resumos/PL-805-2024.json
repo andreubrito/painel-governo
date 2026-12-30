@@ -1,18 +1,18 @@
 {
  "chave": "PL-805-2024",
  "rotulo": "PL 805/2024",
- "dica": "Muda o Código de Defesa do Consumidor para proibir a obsolescência programada e garantir o direito ao reparo, com acesso a peças, ferramentas e manuais.",
- "ficha": "Proíbe reduzir artificialmente a durabilidade de produtos e recusar reparo só porque houve conserto fora da rede autorizada, salvo dano comprovado e insolúvel à qualidade ou segurança. Fabricantes e importadores devem dar acesso a peças, ferramentas e manuais, com peças e ferramentas ofertadas por ao menos 5 anos, prazo que regulamento pode ampliar até 20. Veda programas de serialização de peças que comprometam o aparelho. Desrespeitar o direito ao reparo gera multa de R$ 10 mil a R$ 50 milhões.",
+ "dica": "Muda o Código de Defesa do Consumidor para coibir a obsolescência programada de produtos e regular o direito ao reparo, com acesso a ferramentas, peças, informações e manuais.",
+ "ficha": "Proíbe programar a obsolescência de produtos pela redução artificial da durabilidade ou do ciclo de vida dos componentes. Proíbe recusar reparo a produto já consertado fora da rede autorizada, salvo se o reparo de oficina independente houver comprometido, comprovadamente e de forma insolúvel, a qualidade ou a segurança. Ferramentas e peças devem ser ofertadas por no mínimo 5 anos, contados da entrada do produto no mercado. Desrespeitar o direito ao reparo gera multa de R$ 10.000,00 a R$ 50.000,00.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2655687",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162652",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6c1cc74-4d8f-41ac-9cf6-5b5152f05877"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221343"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6c1cc74-4d8f-41ac-9cf6-5b5152f05877",
- "fonte_lida_em": "2026-12-23",
- "texto_lido_desc": "texto aprovado pelo Senado",
- "texto_lido_data": "2026-11-16",
- "escrito_em": "2026-12-23",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221343",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-29",
+ "escrito_em": "2026-12-29",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

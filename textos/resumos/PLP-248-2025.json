@@ -1,0 +1,22 @@
+{
+ "chave": "PLP-248-2025",
+ "rotulo": "PLP 248/2025",
+ "dica": "Permite que órgãos federais, estaduais e municipais façam parceria com o Exército, sem licitação, para obras e serviços de engenharia, se comprovada a capacidade e a conveniência.",
+ "ficha": "Dispensa licitação para parcerias de órgãos federais, estaduais e municipais com o Exército em obras e serviços de engenharia, comprovada a capacidade de execução e demonstrada a conveniência. O Exército poderá atuar em obras paralisadas, abandonadas ou atrasadas há mais de 1 ano e em empreendimentos estratégicos de infraestrutura. Também prevê, conforme o orçamento e a viabilidade, conveniência e oportunidade, a criação de um batalhão na bacia do rio São Francisco.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2164336",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/171874",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054143"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054143",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-01",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

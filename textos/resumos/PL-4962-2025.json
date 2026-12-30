@@ -1,0 +1,22 @@
+{
+ "chave": "PL-4962-2025",
+ "rotulo": "PL 4962/2025",
+ "dica": "Inclui na execução indireta em unidades penais serviços como assistência à saúde, jurídica e educacional e apoio ao monitoramento eletrônico de presos, e permite às contratadas empregar monitores.",
+ "ficha": "Na execução indireta de atividades em unidades penais, inclui serviços de assistência material, jurídica, educacional, social, religiosa e à saúde, apoio à movimentação interna dos presos e apoio ao monitoramento e rastreamento eletrônico. Contratadas e parceiros privados poderão contratar monitores, auxiliares e supervisores, que poderão cumprir jornada de 12 horas de trabalho por 36 de descanso.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/1672171",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170765",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3012607"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3012607",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-10-03",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

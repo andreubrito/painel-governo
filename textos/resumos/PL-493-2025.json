@@ -1,0 +1,22 @@
+{
+ "chave": "PL-493-2025",
+ "rotulo": "PL 493/2025",
+ "dica": "Prevê sanções graduais a instituições de ensino que recusem matrícula sem justificativa, como advertência e suspensão temporária de novos alunos, e exige que a recusa seja explicada por escrito.",
+ "ficha": "A recusa injustificada de matrícula em qualquer nível ou modalidade, ou a repetição da prática, conforme regulamento do sistema de ensino, implicará de forma gradativa, entre outras medidas: advertência; suspensão temporária de admissão de novos alunos; e suspensão do ato que autoriza o funcionamento ou o credenciamento. A instituição deverá apresentar por escrito as razões da recusa.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2162802",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/167235",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2879563"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2879563",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2025-02-11",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

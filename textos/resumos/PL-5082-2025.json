@@ -1,0 +1,22 @@
+{
+ "chave": "PL-5082-2025",
+ "rotulo": "PL 5082/2025",
+ "dica": "Restringe a cobrança da Taxa de Controle e Fiscalização Ambiental pelo Ibama a atividades potencialmente poluidoras sujeitas a licenciamento ou autorização ambiental da União.",
+ "ficha": "A taxa passa a ser cobrada pelo Ibama apenas de quem exerce atividades listadas em anexo e sujeitas a licenciamento ou autorização ambiental da União. Quem exerce mais de uma atividade paga por uma só, a de valor mais alto. É possível compensar, até o limite de 60% e no mesmo ano, taxa de fiscalização ambiental paga a estado, município ou Distrito Federal.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2175977",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/170877",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013259"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013259",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-10-07",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

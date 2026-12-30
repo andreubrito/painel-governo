@@ -1,0 +1,22 @@
+{
+ "chave": "PL-1219-2023",
+ "rotulo": "PL 1219/2023",
+ "dica": "Define a composição, o funcionamento e as competências do Conselho Superior da Justiça do Trabalho, que faz a supervisão administrativa, orçamentária, financeira e patrimonial dessa Justiça no primeiro e segundo graus.",
+ "ficha": "O conselho, junto ao Tribunal Superior do Trabalho, terá 12 membros e fará a supervisão administrativa, orçamentária, financeira e patrimonial da Justiça do Trabalho de primeiro e segundo graus, com poderes disciplinares e decisões vinculantes. Poderá controlar a legalidade de atos administrativos de Tribunais Regionais do Trabalho com repercussão além do interesse individual e avocar ou abrir processos disciplinares contra magistrados e servidores.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/557678",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/156347",
+  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4c4d1ab4-b65f-4f50-a962-c330e1549d2b"
+ ],
+ "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4c4d1ab4-b65f-4f50-a962-c330e1549d2b",
+ "fonte_lida_em": "2026-12-29",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2023-03-16",
+ "escrito_em": "2026-12-29",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
