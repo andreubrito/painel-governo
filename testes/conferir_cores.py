@@ -60,6 +60,14 @@ PARES = [
     ("area-lav", "area", "texto de apoio no quadro pintado da Hoje"),
     ("ink", "area-4", "calendário de prazos, dia com até três"),
     ("ink", "area-3", "calendário de prazos, dia com quatro a nove"),
+    ("dos-azul", "fundo", "dossiê, título e número do assunto"),
+    ("dos-azul", "dos-azul-lav", "dossiê, título e número do assunto"),
+    ("dos-ocre", "fundo", "dossiê, título e número do assunto"),
+    ("dos-ocre", "dos-ocre-lav", "dossiê, título e número do assunto"),
+    ("dos-verde", "fundo", "dossiê, título e número do assunto"),
+    ("dos-verde", "dos-verde-lav", "dossiê, título e número do assunto"),
+    ("dos-ameixa", "fundo", "dossiê, título e número do assunto"),
+    ("dos-ameixa", "dos-ameixa-lav", "dossiê, título e número do assunto"),
 ]
 def luminancia(cor):
     cor = cor.lstrip("#")
@@ -112,10 +120,11 @@ def main():
         if nome not in tokens:
             falhas.append(f"o JavaScript pede o token --{nome}, que não existe em painel.css")
 
-    todos = set(re.findall(r"--([a-z0-9-]+):", css))
-    for arq in outras:   # estas folhas também usam medida e letra do painel, além do que elas próprias definem
+    # estas folhas também usam medida e letra do painel e o que uma define para a outra (as duas do dossiê vão juntas no mesmo arquivo)
+    todos = set(re.findall(r"--([a-z0-9-]+):", css + "".join(a.read_text(encoding="utf-8") for a in outras)))
+    for arq in outras:
         txt = arq.read_text(encoding="utf-8")
-        for nome in sorted(set(re.findall(r"var\(--([a-z0-9-]+)", txt)) - todos - set(re.findall(r"--([a-z0-9-]+):", txt)) - {"k", "px"}):
+        for nome in sorted(set(re.findall(r"var\(--([a-z0-9-]+)", txt)) - todos - {"k", "px"}):
             falhas.append(f"{arq.name} pede o token --{nome}, que não existe em painel.css")
 
     # 3. contraste

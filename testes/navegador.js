@@ -19,7 +19,7 @@
    projeto, com o resumo e a frase de resultado, e o CSV com uma linha por votação. O voto por tema é refeito da lista de votações, na aba, nas
    fichas e no CSV. Os ministérios, os pedidos de convocação, os requerimentos de informação, as reuniões, as viagens e as indicações são
    refeitos do recorte, e a troca de ministro é conferida antes e depois da posse. Quando config/site.json tem endereço
-   antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador. No celular, as abas da ficha ficam
+   antigo, quem o abre chega à mesma página no endereço novo, com o que guardou no navegador. A página admin é conferida do pedido ao arquivo, com o servidor de mentira. No celular, as abas da ficha ficam
    logo abaixo do nome, os números numa faixa que desliza e os quadros secundários recolhidos, que abrem no título, pelo índice da
    página e na impressão; em qualquer tela, "Baixar CSV" e o método têm um estilo só, e as réguas da ficha, a mesma escala.
 
@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'nota', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'admin', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'nota', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -1060,26 +1060,26 @@ const letraEToque = () => {
       } catch (e) { confere(false, `${L} notícias das agências oficiais`, { erro: e.message.slice(0, 300) }); }
       await ctx.close();
     }
-    // dossiê de uma folha: sai do botão da ficha, cabe em uma página de verdade, repete os números da ficha e da base e vira um arquivo que
-    // abre sem internet; sem ficha, diz o que falta
+    // dossiê para imprimir: sai do botão da ficha, cabe em uma página de verdade (o do município, em duas), repete os números da ficha e da
+    // base e vira um arquivo que abre sem internet; sem ficha, diz o que falta
     for (const w of so('dossie', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true });
       const pg = await ctx.newPage(), L = `${String(w).padStart(4)} dossiê:`, vai = r => pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }), recorte = a => fetch(`${base}/recortes/${a}.json`, { headers: extra }).then(r => r.json());
       const texto = () => pg.evaluate(() => document.querySelector('main').innerText.replace(/\s+/g, ' '));
       try {
-        for (const [ficha, folha, tipo] of [['/estado?uf=PE', 'estado=PE', 'viagem'], ['/municipio?id=2611606', 'municipio=2611606', 'viagem'], ['/ministerio?id=saude', 'ministerio=saude', 'reunião'], ['/parlamentar?id=camara-160541', 'parlamentar=camara-160541', 'audiência']]) {
+        for (const [ficha, folha, tipo, folhas] of [['/estado?uf=PE', 'estado=PE', 'Dossiê de viagem', 1], ['/municipio?id=2611606', 'municipio=2611606', '', 2], ['/ministerio?id=saude', 'ministerio=saude', 'Dossiê de reunião', 1], ['/parlamentar?id=camara-160541', 'parlamentar=camara-160541', 'Dossiê de audiência', 1]]) {
           await vai(ficha);
           const naFicha = await texto(), bt = pg.locator('#acoes a[href^="/dossie?"]'), cx = await bt.boundingBox();
           await Promise.all([pg.waitForURL(/\/dossie\?/, { timeout: 15000 }), bt.click()]);
           await pg.waitForSelector('.dossie:not(.d-sonda)', { timeout: 20000 });
           const d = await pg.evaluate(async () => {
-            const f = document.querySelector('.dossie:not(.d-sonda)'), liso = e => e.textContent.replace(/\s+/g, ' ').trim(), foto = f.querySelector('img');
+            const fs = [...document.querySelectorAll('.dossie:not(.d-sonda)')], f = fs[0], todos = q => fs.flatMap(x => [...x.querySelectorAll(q)]), liso = e => e.textContent.replace(/\s+/g, ' ').trim(), foto = f.querySelector('img');
             if (foto) await foto.decode().catch(() => {});
-            return { url: location.search.slice(1), tipo: liso(f.querySelector('.d-topo')), h1: liso(f.querySelector('h1')), nums: [...f.querySelectorAll('.d-nums b')].map(liso), quadros: [...f.querySelectorAll('.d-q')].filter(q => q.getBoundingClientRect().height > 20).length, letra: +f.style.getPropertyValue('--px'),
-              sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, foto: !foto || foto.naturalWidth > 0, sondas: document.querySelectorAll('.d-sonda').length, vazio: /undefined|NaN|null|Infinity/.test(liso(f)), fonte: /^Fontes: .+\d\d\/\d\d\/\d{4}/.test(liso(f.querySelector('.d-fontes'))) };
+            return { url: location.search.slice(1), tipo: liso(f.querySelector('.d-topo')), h1: liso(f.querySelector('h1')), folhas: fs.length, nums: todos('.d-nums b').map(liso), quadros: Math.min(...fs.map(x => [...x.querySelectorAll('.d-q')].filter(q => q.getBoundingClientRect().height > 20).length)), letra: Math.min(...fs.map(x => +x.style.getPropertyValue('--px'))),
+              sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, foto: !foto || foto.naturalWidth > 0, sondas: document.querySelectorAll('.d-sonda').length, vazio: fs.some(x => /undefined|NaN|null|Infinity/.test(liso(x))), fontes: fs.map(x => x.querySelectorAll('.d-fontes').length).join(), fonte: /^Fontes: .+\d\d\/\d\d\/\d{4}/.test(liso(fs[fs.length - 1].querySelector('.d-fontes'))) };
           });
           const paginas = ((await pg.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-          confere(cx && cx.x >= 0 && cx.x + cx.width <= w && d.url === folha && d.tipo.startsWith(`Dossiê de ${tipo}`) && d.nums.length >= 1 && d.nums.every(x => naFicha.includes(x)) && d.quadros >= 2 && d.letra >= 10.5 && !d.sobra && d.foto && !d.sondas && !d.vazio && d.fonte && paginas === 1, `${L} o de ${d.h1} abre pelo botão da ficha, com os mesmos números dela (${d.nums.join(', ')}), em uma página A4`, { ...d, fora: d.nums.filter(x => !naFicha.includes(x)), paginas, botao: cx });
+          confere(cx && cx.x >= 0 && cx.x + cx.width <= w && d.url === folha && (tipo ? d.tipo.startsWith(tipo) : !/dossiê/i.test(d.tipo)) && d.folhas === folhas && d.fontes === (folhas > 1 ? '0,1' : '1') && d.nums.length >= 1 && d.nums.every(x => naFicha.includes(x)) && d.quadros >= 2 && d.letra >= 10.5 && !d.sobra && d.foto && !d.sondas && !d.vazio && d.fonte && paginas === folhas, `${L} o de ${d.h1} abre pelo botão da ficha, com os mesmos números dela (${d.nums.join(', ')}), em ${folhas > 1 ? 'duas páginas' : 'uma página'} A4`, { ...d, fora: d.nums.filter(x => !naFicha.includes(x)), paginas, botao: cx });
         }
         // o arquivo: a mesma folha, com a letra e a foto dentro, sem pedir nada à rede
         const naTela = await pg.evaluate(() => document.querySelector('.dossie').textContent.replace(/\s+/g, ' ').trim());
@@ -1112,6 +1112,56 @@ const letraEToque = () => {
         const esc = await pg.evaluate(() => [document.querySelectorAll('a[href^="/dossie?estado="]').length, !!document.querySelector('main a[href="/municipios"]'), !!document.querySelector('main a[href="/congresso/bancadas"]'), !!document.querySelector('main a[href="/governo"]')]);
         confere(casos.every(c => c.every(Boolean)) && df.join() === '?estado=DF,Distrito Federal' && esc.join() === '27,true,true,true', `${L} endereço sem ficha diz onde procurar, Brasília abre a folha do Distrito Federal e a página sem nada oferece os 27 estados`, { casos, df, esc });
       } catch (e) { confere(false, `${L} dossiê`, { erro: e.message.slice(0, 300) }); }
+      await ctx.close();
+    }
+    // admin: desligada, diz o que falta; ligada, manda o link; por dentro, pede, espera, monta o arquivo, corrige o texto e apaga. O servidor é de
+    // mentira: o de verdade é conferido em testes/admin.js
+    for (const w of so('admin', [1280, 390])) {
+      const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true }), pg = await ctx.newPage(), L = `${String(w).padStart(4)} admin:`, erros = [], id = '11111111-1111-4111-8111-111111111111';
+      pg.on('console', m => { if (m.type() === 'error') erros.push(m.text()); }); pg.on('pageerror', e => erros.push(String(e)));
+      let sessao = { ligado: false, falta: ['ADMIN_JWT_SECRET', 'ADMIN_EMAILS'] }, pedido = null; const mandados = [];
+      const texto = '# Em resumo\n\nRecife tem **1.487.526** habitantes [F1].\n\n# Para a conversa\n\n## Água\n\nA obra foi retomada em dezembro de 2026 [E1].\n\n# Quem governa\n\nO prefeito tomou posse em 2025 [F2].\n\n# O que falta saber\n\n- Quem recebe.\n';
+      const pronto = { texto, fora: 0, sub: 'Pernambuco.', dia: '2026-12-30', fatos: { F1: { t: 'População: 1.487.526', f: 'IBGE', d: '2026-12-30', u: 'https://exemplo.com/a' }, F2: { t: 'Posse em 2025', f: 'TSE', d: '2026-12-30', u: 'https://exemplo.com/b' } }, achados: [{ c: 'E1', d: '2026-12-22', v: 'Jornal', t: 'Obra retomada', u: 'https://exemplo.com/c', tr: 'a obra foi retomada em dezembro de 2026' }] };
+      const agora = () => pg.evaluate(() => new Date(Date.now()).toISOString());   // o relógio do navegador, que o teste acerta pelo dia do dado
+      await ctx.route('**/api/admin/**', async r => {
+        const q = r.request(), u = new URL(q.url()), m = q.method(), j = x => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(x) });
+        if (m === 'POST') mandados.push([u.pathname.split('/').pop(), q.postDataJSON()]);
+        if (/sessao$/.test(u.pathname)) return j(sessao);
+        if (/entrar$/.test(u.pathname)) return j({ ok: true, mensagem: 'Se o e-mail estiver na lista, o link chega em instantes.' });
+        if (m === 'POST') { pedido = { pedido: id, ...q.postDataJSON(), quando: await agora(), estado: 'pedido', passos: [], sessao: '' }; return j(pedido); }
+        if (m === 'DELETE') { pedido = null; return j({ ok: true }); }
+        if (u.searchParams.get('texto')) return j(pronto);
+        if (pedido) Object.assign(pedido, { estado: 'pronto', pronto: await agora() });
+        return j({ pedidos: pedido ? [pedido] : [] });
+      });
+      const mede = async () => { const x = await pg.evaluate(letraEToque), s = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); return [s, ...(w <= 860 ? [...x.letra, ...x.toque] : [])].filter(Boolean); }, medidas = [];
+      const abre = async (r, q) => { await pg.goto(base + r, { waitUntil: 'networkidle', timeout: 60000 }); await pg.waitForSelector(q, { timeout: 15000 }); medidas.push(...await mede()); };
+      try {
+        await abre('/admin', '#admin .msg'); const des = await pg.evaluate(() => document.querySelector('#admin').innerText);
+        sessao = { ligado: true }; await abre('/admin?erro=expirado', '#adEntra'); const venceu = await pg.evaluate(() => /15 minutos/.test(document.querySelector('#adMsg').textContent) && !location.search);
+        await pg.fill('#adEntra input', 'dona@exemplo.com'); await pg.click('#adEntra button'); await pg.waitForSelector('#adMsg .msg--ok', { timeout: 10000 });
+        confere(/ainda não está ligada/.test(des) && /ADMIN_JWT_SECRET/.test(des) && /ADMIN_EMAILS/.test(des) && venceu && mandados.length === 1 && mandados[0][1].email === 'dona@exemplo.com', `${L} desligada, diz o que falta; ligada, manda o link de entrada e explica o link vencido`, { des: des.slice(0, 200), venceu, mandados });
+        sessao = { ligado: true, email: 'dona@exemplo.com', tarefa: [] }; await abre('/admin', '#adQ');
+        await pg.click('#adVai'); const semAlvo = await pg.evaluate(() => /Escolha primeiro/.test(document.querySelector('#adAviso').textContent));
+        await pg.fill('#adQ', 'recife'); await pg.waitForSelector('#adSug [role="option"]', { timeout: 20000 }); const so = await pg.evaluate(() => [...document.querySelectorAll('#adSug .cs__op-tipo')].map(x => x.textContent));
+        await pg.press('#adQ', 'Enter'); await pg.waitForSelector('.ad-de'); await pg.fill('#adPede textarea', 'água'); const folha = await pg.getAttribute('#adFolha', 'href');
+        await pg.click('#adVai'); await pg.waitForSelector('.ad-anda li.agora', { timeout: 10000 }); medidas.push(...await mede());
+        const ped = mandados[mandados.length - 1][1];
+        confere(semAlvo && so[0] === 'Município' && so.every(x => /^(Parlamentar|Município|Estado|Ministério)$/.test(x)) && folha === '/dossie?municipio=2611606' && ped.tipo === 'municipio' && ped.id === '2611606' && ped.nome === 'Recife' && ped.assunto === 'água', `${L} a busca só traz o que vira dossiê, e o pedido leva o alvo e o assunto`, { semAlvo, so, folha, ped });
+        await pg.waitForSelector('#adDoc', { timeout: 30000 }); await pg.waitForTimeout(600); medidas.push(...await mede());
+        const [arq] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.click('#adHtml')]), html = fs.readFileSync(await arq.path(), 'utf8');
+        const so1 = await nav.newContext({ viewport: { width: w, height: 844 }, offline: true }), p1 = await so1.newPage(); await p1.setContent(html, { waitUntil: 'load' });
+        const d = await p1.evaluate(() => { const f = [...document.querySelectorAll('.dossie')], t = document.body.textContent; return { folhas: f.length, sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth, fontes: /exemplo\.com\/c/.test(f[f.length - 1].innerHTML) && f.slice(0, -1).every(x => !x.querySelector('.d-fontes')), codigo: /\[[FE]\d/.test(t), ia: /escrito por IA|inteligência artificial|Claude/i.test(t), dados: document.querySelectorAll('.d-nums').length }; });
+        const paginas = ((await p1.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length; await so1.close();
+        confere(/^Dossie_Recife_2026-12-30\.html$/.test(arq.suggestedFilename()) && d.folhas === 4 && paginas === 4 && !d.sobra && d.fontes && !d.codigo && !d.ia && d.dados >= 1, `${L} o dossiê abre sozinho quando fica pronto, em quatro páginas A4, com as fontes na última`, { ...d, paginas, nome: arq.suggestedFilename() });
+        // a correção à mão passa pela mesma conferência; apagar pede confirmação
+        await pg.click('#adEdita'); medidas.push(...await mede()); await pg.fill('#adTxt', texto.replace('1.487.526', '1.500.000')); await pg.click('#adRefaz'); const barrou = await pg.evaluate(() => /1\.500\.000/.test(document.querySelector('#adEdMsg').textContent));
+        await pg.fill('#adTxt', texto.replace('Quem recebe', 'Quem abre a reunião')); await pg.click('#adRefaz'); await pg.waitForFunction(() => { const f = document.querySelector('#adDoc'); return f && /Quem abre a reunião/.test(f.srcdoc); }, null, { timeout: 15000 });
+        await pg.reload({ waitUntil: 'networkidle' }); await pg.click('[data-abre]'); await pg.waitForSelector('#adDoc', { timeout: 15000 }); const guardou = await pg.evaluate(() => /Quem abre a reunião/.test(document.querySelector('#adDoc').srcdoc));
+        await pg.click('[data-apaga]'); const ainda = !!pedido; await pg.click('[data-apaga]'); await pg.waitForFunction(() => document.querySelector('#adTodos').hidden && document.querySelector('#adPronto').hidden, null, { timeout: 10000 });
+        confere(barrou && guardou && ainda && !pedido, `${L} número errado na correção não passa, a certa fica guardada no navegador, e apagar pede confirmação`, { barrou, guardou, ainda, pedido });
+        confere(!erros.length && !medidas.length, `${L} sem erro no console, sem rolagem horizontal e com letra e toque no tamanho`, { erros: erros.slice(0, 4), medidas: medidas.slice(0, 8) });
+      } catch (e) { confere(false, `${L} admin`, { erro: e.message.slice(0, 300), erros: erros.slice(0, 4), tela: await pg.evaluate(() => document.querySelector('#admin').innerText.slice(-600)).catch(() => '') }); }
       await ctx.close();
     }
     // resumo das proposições: no computador, a dica abre com o cursor parado e com o foco do teclado; no celular, o

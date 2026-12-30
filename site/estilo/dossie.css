@@ -1,9 +1,16 @@
-/* Dossiê de uma folha (/dossie). Este arquivo vai inteiro para dentro do HTML que a página baixa: por isso só usa os tokens de painel.css
+/* Dossiê (/dossie). Este arquivo vai inteiro para dentro do HTML que a página baixa: por isso só usa os tokens de painel.css
    e classes próprias (d-), sem contar com nenhuma outra regra. As regras de fora dos @media desenham o papel, em em: --px é a letra
    escolhida por paginas/dossie.js para caber numa página A4, e --e, quanto a tela a amplia. */
 @page{size:A4;margin:11mm 10mm}
 .dossie{--e:1px;box-sizing:content-box;width:calc(718em/var(--px));min-height:calc(1012em/var(--px));display:flex;flex-direction:column;margin:0 auto;background:var(--branco);color:var(--ink);font-family:var(--txt);font-size:calc(var(--px)*var(--e));line-height:1.4;font-weight:400;font-variant-numeric:tabular-nums}
 .dossie *{box-sizing:border-box}
+.dossie + .dossie{break-before:page}
+/* um tom por assunto: --h cheio, --h2 claro, --h0 lavado */
+.dossie{--h:var(--area);--h2:var(--area-3);--h0:var(--area-lav)}
+.tom-azul{--h:var(--dos-azul);--h2:var(--dos-azul-2);--h0:var(--dos-azul-lav)}
+.tom-ocre{--h:var(--dos-ocre);--h2:var(--dos-ocre-2);--h0:var(--dos-ocre-lav)}
+.tom-verde{--h:var(--dos-verde);--h2:var(--dos-verde-2);--h0:var(--dos-verde-lav)}
+.tom-ameixa{--h:var(--dos-ameixa);--h2:var(--dos-ameixa-2);--h0:var(--dos-ameixa-lav)}
 .dossie :is(h1,h2,p,table){margin:0}
 .dossie :is(b,strong){font-weight:500}
 .dossie em{font-style:normal;color:var(--sec)}
@@ -12,19 +19,20 @@
 .dossie a:hover{color:var(--area)}
 .d-topo{display:flex;justify-content:space-between;gap:2em;color:var(--sec)}
 .dossie h1{margin-top:.08em;font-size:3.1em;line-height:1.16;font-weight:400;letter-spacing:-.03em;text-wrap:balance}
+.dossie .d-tit{margin:.35em 0 .1em;font-size:2em;line-height:1.2;letter-spacing:-.02em}
 .d-sub{color:var(--sec);font-size:1.13em;line-height:1.45}
 .d-pes{display:flex;align-items:center;gap:1.5em;margin-top:.5em}
 .d-pes img{flex:none;width:5.2em;height:6.9em;border-radius:.5em;object-fit:cover}
 .d-nums{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));margin:1.05em 0 1.45em;border:solid var(--line);border-width:1px 0;color:var(--sec)}
 .d-nums div{padding:.8em .7em .85em 1.3em;border-left:1px solid var(--line)}
 .d-nums div:first-child{padding-left:0;border-left:0}
-.dossie .d-nums b{display:block;margin:.04em 0;font-size:1.86em;line-height:1.34;font-weight:300;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.dossie .d-nums b{display:block;margin:.04em 0;font-size:1.86em;line-height:1.34;font-weight:300;letter-spacing:-.02em;white-space:nowrap;color:var(--h)}
 .d-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.2em}
 .d-cols > div + div{position:relative}
 .d-cols > div + div::before{content:"";position:absolute;top:0;bottom:1.45em;left:-1.6em;width:1px;background:var(--line)}
 .d-q{padding-bottom:1.45em}
 .dossie h2{font-size:1.42em;line-height:1.3;font-weight:400;letter-spacing:-.01em;text-wrap:balance}
-.dossie h2 b{font-weight:400;color:var(--area)}
+.dossie h2 b{font-weight:400;color:var(--h)}
 .d-q > p{margin-top:.1em;color:var(--sec);line-height:1.36;text-wrap:pretty}
 .dossie .d-pe{margin-top:.45em}
 /* as tabelas: rótulo, barra e valor; a de barras não tem linha entre as linhas, as de texto têm */
@@ -38,8 +46,9 @@
 .d-b{width:9em}
 .dossie td.d-b{vertical-align:middle}
 .d-b span{position:relative;display:block;height:.46em;border-radius:.23em;background:var(--track);overflow:hidden}
-.d-b i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--area)}
-.d-b i.c{background:var(--area-3)}
+.d-b i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--h)}
+.d-b i.c{background:var(--h2)}
+.d-b i.n{background:var(--ponto)}
 .dossie :is(.d-def,.d-lis) :is(td,tbody th){padding-top:.4em;padding-bottom:.4em;border-bottom:1px solid var(--line)}
 .dossie :is(.d-def,.d-lis) tr:last-child > *{border-bottom:0}
 .dossie .d-def th{width:9.4em;color:var(--sec)}
@@ -54,6 +63,28 @@
 .dossie :is(.d-banc--3,.d-banc--4) tbody td{padding-top:.1em;padding-bottom:.1em}
 .dossie :is(.d-banc--3,.d-banc--4) td + td{padding-left:.6em}
 .dossie :is(.d-banc--3,.d-banc--4) tr + .d-casa td{padding-top:.5em}
+/* dois quadros lado a lado, na mesma altura */
+.d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.2em}
+.d-s > p{margin-top:.1em;color:var(--sec);line-height:1.36}
+/* a folha espaçosa: mais ar entre os quadros e entre as linhas, e um fio na cor do assunto sobre o título */
+.d-ar .d-nums{margin:1.3em 0 .4em;border:0;gap:.9em;font-size:.94em}
+.d-ar .d-nums div,.d-ar .d-nums div:first-child{padding:.85em 1em .95em;border:0;border-radius:.5em;background:var(--h0)}
+.d-ar .d-cols{gap:0 3.6em;margin-top:.5em}
+.d-ar .d-cols > div + div::before{display:none}
+.d-ar .d-q{margin-top:1.5em;padding:.75em 0 .4em;border-top:2px solid var(--h2)}
+.d-ar .d-par{gap:0 3.6em;padding:0;border:0}
+.d-ar .d-s{padding:.75em 0 .4em;border-top:2px solid var(--h2)}
+.d-ar :is(td,tbody th){padding-top:.42em;padding-bottom:.42em}
+.d-ar :is(.d-def,.d-lis) :is(td,tbody th){padding-top:.6em;padding-bottom:.6em}
+.d-ar .d-b{width:6.6em}
+.d-ar .d-def th{width:8.4em}
+.dossie .d-urna .d-casa td{padding-bottom:0}
+.dossie .d-urna .d-ap{width:4.6em}
+.dossie .d-comp td + td,.dossie .d-comp th + th{padding-left:.9em}
+.dossie .d-vot td{padding-top:.5em;padding-bottom:.5em;vertical-align:middle}
+.dossie .d-vot td + td{padding-left:.9em}
+.d-ros{width:2.9em}
+.d-ros :is(img,span){display:grid;place-items:center;width:2.9em;height:2.9em;border-radius:50%;object-fit:cover;background:var(--h0);color:var(--h);box-shadow:0 0 0 1px var(--line)}
 .d-fontes{margin-top:auto;padding-top:.75em;border-top:1px solid var(--line);color:var(--sec);font-size:.87em;line-height:1.42}
 .d-fontes b{color:var(--ink)}
 .dossie.d-sonda{position:absolute;top:0;left:-9999px;min-height:0;visibility:hidden}
@@ -67,7 +98,7 @@
   .dossie:not(.d-sonda),.d-barra{--e:min(1.36px,calc((100vw/var(--z) - 2*var(--m) - 24px)/794))}
   .dossie:not(.d-sonda){padding:calc(41.6*var(--e)) calc(37.8*var(--e));border:1px solid var(--line-2)}
   .d-barra{width:calc(793.6*var(--e))}
-  .d-avulso .dossie{margin:24px auto}
+  .d-avulso .dossie,.dossie + .dossie{margin:24px auto}
 }
 /* em tela estreita, a folha vira uma página comum, em uma coluna e com a letra do corpo do site */
 @media screen and (max-width:980px){
@@ -75,7 +106,11 @@
   .d-esc{columns:2}
   .d-esc a{min-height:44px}
   .dossie:not(.d-sonda){width:auto;max-width:640px;min-height:0;font-size:16px}
+  .dossie + .dossie{margin-top:36px;border-top:1px solid var(--line-2);padding-top:26px}
   .dossie:not(.d-sonda) h1{font-size:34px}
+  .dossie:not(.d-sonda) .d-tit{font-size:26px}
+  .d-ar .d-nums{gap:10px}
+  .d-ar .d-q{margin-top:0;padding-top:14px}
   .dossie:not(.d-sonda) h2{font-size:21px}
   .dossie:not(.d-sonda) :is(small,thead th,.d-q > p,.d-topo){font-size:14px}
   .dossie:not(.d-sonda) .d-sub{font-size:16px}
@@ -85,16 +120,21 @@
   .dossie:not(.d-sonda) .d-nums div:nth-child(odd){padding-left:0;border-left:0}
   .dossie:not(.d-sonda) .d-nums div:nth-child(n+3){border-top:1px solid var(--line)}
   .dossie:not(.d-sonda) .d-nums b{font-size:26px}
-  .dossie:not(.d-sonda) :is(.d-cols,.d-lado){grid-template-columns:minmax(0,1fr)}
+  .dossie.d-ar:not(.d-sonda) .d-nums div:nth-child(n){padding:12px 14px 14px;border:0}
+  .dossie:not(.d-sonda) :is(.d-cols,.d-lado,.d-par){grid-template-columns:minmax(0,1fr)}
   .dossie:not(.d-sonda) .d-cols > div + div::before{display:none}
   .dossie:not(.d-sonda) .d-lado table + table thead th{padding:0;border:0;line-height:0;visibility:hidden}   /* sem altura, mas ainda mede as colunas como na primeira tabela */
   .dossie:not(.d-sonda) .d-lado table + table{margin-top:0}
   .dossie:not(.d-sonda) .d-q{padding-bottom:32px}
   .dossie:not(.d-sonda) :is(td,tbody th){padding-top:8px;padding-bottom:8px}
   .dossie:not(.d-sonda) .d-def th{width:7.4em}
+  .dossie:not(.d-sonda) .d-def td{overflow-wrap:anywhere}
   .dossie:not(.d-sonda) td a{display:inline-block;min-height:24px}
 }
 @media screen and (max-width:560px){
+  .dossie:not(.d-sonda) .d-comp :is(td,th){font-size:14px}
+  .dossie:not(.d-sonda) .d-comp td:first-child{width:38%}
+  .dossie:not(.d-sonda) .d-comp :is(td + td,th + th){padding-left:8px}
   .dossie:not(.d-sonda) .d-b{width:5em}
   .dossie:not(.d-sonda) .d-banc td.d-b{width:0;padding:0}
   .dossie:not(.d-sonda) .d-banc .d-b span{display:none}
