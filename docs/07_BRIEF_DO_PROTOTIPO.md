@@ -62,7 +62,7 @@ Identificação, partido, UF e situação; histórico de partidos e de mandatos;
 
 ## O que fica de fora
 
-Orçamento e emendas, Federação, Diário Oficial, agendas de autoridades, notícias, textos gerados por IA no site, e-mail diário, consulta livre no navegador, tema escuro, contatos de qualquer pessoa e todo conteúdo eleitoral. Dentro do Congresso, ficam para depois: requerimentos de informação, indicações de autoridades e frentes parlamentares.
+Orçamento e emendas, Federação, Diário Oficial, agendas de autoridades, notícias, e-mail diário, consulta livre no navegador, tema escuro, contatos de qualquer pessoa e todo conteúdo eleitoral. Dentro do Congresso, ficam para depois: requerimentos de informação, indicações de autoridades e frentes parlamentares.
 
 ## Telas e endereços
 
