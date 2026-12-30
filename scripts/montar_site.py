@@ -34,6 +34,23 @@ def hash_de(c):
     return hashlib.sha1(open(c, "rb").read()).hexdigest()[:10]
 
 
+# o símbolo do site: scripts/gerar_icones.js faz os outros três a partir do SVG
+ICONES = ("favicon.svg", "favicon.ico", "icone-180.png", "icone-512.png")
+
+
+def versao_icones():
+    """O navegador guarda o ícone da aba por semanas: o endereço leva a versão do desenho, e o ícone novo aparece logo."""
+    return hash_de(os.path.join(SITE, "favicon.svg"))
+
+
+def links_icones():
+    """O ícone da aba (o .ico é o do Safari e de quem não lê SVG) e o da tela inicial do celular. Vale também para os simuladores."""
+    v = versao_icones()
+    return (f'<link rel="icon" href="/favicon.ico?v={v}" sizes="32x32">\n'
+            f'<link rel="icon" href="/favicon.svg?v={v}" type="image/svg+xml">\n'
+            f'<link rel="apple-touch-icon" href="/icone-180.png?v={v}">')
+
+
 def cabecalho(topo, busca=True, menu=True):
     """O cabeçalho comum (site/parciais/topo.html). Os trechos entre <!--busca--> e <!--menu--> saem quando a página
     não os usa: a de login não tem menu nem busca, e a de resultados da busca tem a sua própria caixa."""
@@ -207,12 +224,13 @@ def montar(dados, saida):
     os.makedirs(saida)
     for pasta in ("estilo", "js", "vendor", "bandeiras"):
         shutil.copytree(os.path.join(SITE, pasta), os.path.join(saida, pasta))
-    for icone in ("favicon.svg", "icone-180.png", "icone-512.png"):
+    for icone in ICONES:
         shutil.copy(os.path.join(SITE, icone), os.path.join(saida, icone))
     gravar(os.path.join(saida, "robots.txt"), "User-agent: *\nDisallow: /\n")
     versoes = {c: hash_de(os.path.join(saida, c)) for c in ("estilo/painel.css", "js/painel.js")}
     topo = ler(os.path.join(SITE, "parciais", "topo.html"))
     rodape = ler(os.path.join(SITE, "parciais", "rodape.html"))
+    icones, v_icones = links_icones(), versao_icones()
     fatias = 512
     try:
         from recortes.gerar import N_FATIAS
@@ -265,10 +283,9 @@ def montar(dados, saida):
 <meta property="og:site_name" content="{cfg['nome']}">
 <meta property="og:title" content="{meta.get('titulo') or cfg['nome']}">
 <meta property="og:description" content="{sobre}">
-<meta property="og:image" content="{cfg['endereco']}/icone-512.png">
+<meta property="og:image" content="{cfg['endereco']}/icone-512.png?v={v_icones}">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icone-180.png">
+{icones}
 <link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo/painel.css?v={versoes['estilo/painel.css']}">
 {estilos}<script>window.PAINEL={json.dumps(painel, ensure_ascii=False)};if(!("currentCSSZoom" in document.documentElement))document.documentElement.classList.add("sem-zoom")</script>
