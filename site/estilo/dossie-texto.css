@@ -1,5 +1,5 @@
 /* As páginas de texto do dossiê de reunião: entram no mesmo HTML da folha de dados (site/estilo/dossie.css) e usam os tokens dela */
-@page{@bottom-right{content:counter(page) " de " counter(pages);font:400 8pt Geist,sans-serif;color:#666D75}}
+@page{@bottom-right{content:counter(page) " de " counter(pages);font:300 8pt Geist,sans-serif}}
 .t-texto.dossie{display:block;min-height:0;line-height:1.5}
 .t-texto .d-pes{margin-bottom:1.3em}
 .t-texto > .d-sub{margin-bottom:1em}

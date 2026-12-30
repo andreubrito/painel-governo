@@ -1,5 +1,5 @@
-/* Os fatos do dossiê de reunião. Roda dentro da página /dossie do site (reunir.js a abre e injeta este arquivo), com as mesmas funções das
-   fichas (P, Q, T, TM, PP, GV): aqui não se refaz conta que a ficha já faz. Devolve [{ t: grupo, f: fonte, d: data, u: endereço, l: [fato] }];
+/* Os fatos do dossiê de reunião. Roda na página /admin e, pela linha de comando, dentro da /dossie (ferramentas/dossie/reunir.js a abre e
+   injeta este arquivo), com as mesmas funções das fichas (P, Q, T, TM, PP, GV): aqui não se refaz conta que a ficha já faz. Devolve [{ t: grupo, f: fonte, d: data, u: endereço, l: [fato] }];
    fato = texto ou { t: texto, u: endereço próprio, f: fonte própria, d: data própria }. É só destes textos que sai número para o dossiê. */
 window.FATOS = (function () {
   'use strict';

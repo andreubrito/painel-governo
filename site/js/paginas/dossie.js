@@ -370,6 +370,7 @@
     // o nome do arquivo em PDF é o título da página na hora de imprimir
     window.addEventListener('beforeprint', () => { document.title = arq; });
     window.addEventListener('afterprint', () => { document.title = titulo; });
+    P.folha = () => arquivo(titulo);   // a página /admin abre esta fora da vista e leva a folha para o dossiê de reunião
     document.getElementById('dImp').onclick = () => window.print();
     document.getElementById('dHtml').onclick = async ev => {
       const b = ev.currentTarget; b.disabled = true;

@@ -10,8 +10,9 @@
 export const config = {
   // Roda em tudo, exceto login, rotas de autenticação e arquivos sem dado
   // (estilo, scripts, fontes e ícone) que a própria página de login usa.
+  // /api/admin confere o próprio acesso (api/_lib/admin.js) e recebe a entrega do Claude, que não tem a sessão do site.
   matcher: [
-    "/((?!api/auth|login|estilo|vendor|js|favicon\\.svg|icone-|robots\\.txt).*)",
+    "/((?!api/auth|api/admin|login|estilo|vendor|js|favicon\\.svg|icone-|robots\\.txt).*)",
   ],
 };
 

@@ -1,6 +1,6 @@
 /* Confere a conferência do dossiê: node testes/dossie_texto.js. Número fora do fato citado tem de reprovar; o mesmo número escrito de outro jeito, não. */
 'use strict';
-const A = require('assert'), D = require('../ferramentas/dossie/texto.js');
+const A = require('assert'), D = require('../site/js/dossie/texto.js');
 const base = {
   F1: { t: 'Votou como o governo orientou em 89,4% das 284 votações (254 votos iguais)', f: 'Câmara', d: '2026-12-30', u: 'https://exemplo/a' },
   F2: { t: 'De 2023 a 2026: R$ 140 mi empenhados e R$ 4,8 mi ainda por pagar; 10.362 votos', f: 'CGU', d: '2026-12-16', u: 'https://exemplo/b' },

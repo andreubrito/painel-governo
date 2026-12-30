@@ -1,8 +1,8 @@
 /* O texto do dossiê de reunião: lê o texto.md, confere cada número com os fatos citados e desenha as páginas.
-   Só trabalha com texto, sem arquivo nem navegador: serve a montar.js e pode ir igual para uma página do site.
+   Só trabalha com texto, sem arquivo nem navegador: a mesma regra vale na página /admin e na linha de comando (ferramentas/dossie/montar.js).
 
    texto.md:  # Seção  |  ## Assunto  |  parágrafo com a origem no fim da frase [F3 F7 E1]  |  - item  |  > pergunta possível
-   F = fato do site (fatos.json); E = notícia ou documento lido fora dele (achados.json, com o trecho literal). */
+   F = fato do site (fatos.json); E = notícia ou documento lido fora dele (com o trecho literal). */
 (function (raiz, f) { if (typeof module === 'object') module.exports = f(); else raiz.DOSSIE = f(); })(typeof window === 'undefined' ? this : window, function () {
   'use strict';
   const CIT = /\s*\[((?:[FE]\d+[\s,]*)+)\]/g, MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -49,8 +49,11 @@
   // erros impedem o documento de sair; avisos são para quem escreveu olhar
   const PALAVRA = /\b(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|metade|dobro|triplo|maioria|terço|quarto|único|única|primeir[oa]|últim[oa])\b/gi;
   function confere(secoes, base, conhecido) {
-    const erros = [], avisos = [], inicio = t => `“${semCit(t).slice(0, 70)}…”`;
+    const erros = [], avisos = [], ruins = new Set(), inicio = t => `“${semCit(t).slice(0, 70)}…”`;
     secoes.forEach(s => s.b.forEach(b => {
+      const antes = erros.length; trecho(s, b); if (erros.length > antes) ruins.add(b);
+    }));
+    function trecho(s, b) {
       if (/^o que falta/i.test(s.t) && !b.cit.length) { const x = numeros(b.t); if (x.length) erros.push(`${inicio(b.t)}: número sem fonte: ${x.map(y => y.t).join(', ')}`); return; }   // o que não se achou não tem fonte, e por isso não leva número
       const falta = b.cit.filter(c => !base[c]); if (falta.length) erros.push(`${inicio(b.t)}: código sem fato: ${[...new Set(falta)].join(', ')}`);
       const fs = [...new Set(b.cit)].map(c => base[c]).filter(Boolean), txt = fs.map(f => `${f.t} ${f.d ? f.d.split('-').reverse().join('/') : ''}`).join(' \n '), ys = numeros(txt);
@@ -61,23 +64,50 @@
       const pal = [...new Set((semCit(b.t).match(PALAVRA) || []).map(x => x.toLowerCase()))]; if (pal.length) avisos.push(`${inicio(b.t)}: confira ${pal.join(', ')}`);
       const onde = plano(`${txt} ${fs.map(f => f.f).join(' ')} ${conhecido} Câmara Senado Plenário Congresso Nacional Brasil governo`), nomes = [...semCit(b.t).matchAll(/(?<![.!?:“]\s|^)\b[A-ZÀ-Ú][\wà-ú]+(?:\s(?:d[aeo]s?\s|e\s)?[A-ZÀ-Ú][\wà-ú]+)*/g)].flatMap(m => m[0].split(' e ')).filter(x => !onde.includes(plano(x)));
       if (nomes.length) avisos.push(`${inicio(b.t)}: nome fora dos fatos citados: ${[...new Set(nomes)].join(', ')}`);
-    }));
-    return { erros, avisos };
+    }
+    return { erros, avisos, ruins };
   }
+
+  const escreve = secoes => secoes.map(s => `# ${s.t}\n\n${s.b.map(b => ({ h: '## ', q: '> ', i: '- ' }[b.k] || '') + b.t).join('\n\n')}`).join('\n\n') + '\n';
+  // fica só o que passa na conferência. O assunto com título reprovado, ou que ficou sem texto, sai inteiro: a pergunta não anda sozinha
+  function poda(secoes, base, conhecido) {
+    let fora = 0;
+    for (let s = secoes; ; s = le(escreve(s))) {
+      const { ruins } = confere(s, base, conhecido); if (!ruins.size) return { secoes: s, fora };
+      fora += ruins.size;
+      s = s.map(x => {
+        const assuntos = x.b.reduce((l, b) => { if (b.k === 'h' || !l.length) l.push([]); l[l.length - 1].push(b); return l; }, []);
+        return { t: x.t, b: assuntos.filter(a => !(a[0].k === 'h' && ruins.has(a[0]))).map(a => a.filter(b => !ruins.has(b))).filter(a => a.some(b => b.k === 'p' || b.k === 'i')).flat() };
+      }).filter(x => x.b.length);
+    }
+  }
+
+  // o trecho citado tem de estar na página da notícia, palavra por palavra; aspas, travessões e espaços não contam. […] separa pedaços
+  const chato = t => String(t).normalize('NFKC').replace(/[“”«»]/g, '"').replace(/[‘’]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ').replace(/ ([,.;:!?)])/g, '$1').trim().toLowerCase();
+  const foraDaPagina = (trecho, pagina) => { const p = chato(pagina); return String(trecho).split(/\s*(?:\[…\]|\[\.\.\.\])\s*/).filter(x => x.trim() && !p.includes(chato(x))); };
+  const daNoticia = a => ({ t: `${a.t} ${a.tr}`, f: a.v, d: a.d, u: a.u, titulo: a.t, ext: true });
 
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const liga = t => t.replace(/(R\$|US\$) (?=\d)/g, '$1\u00a0').replace(/(\d) (mil|mi|milhão|milhões|bi|bilhões|bilhão)(?![\wà-ú])/g, '$1\u00a0$2').replace(/\b(PLP|PLN|PDL|PEC|PRC|MPV|PLV|PL|RIC|REQ|art\.|nº) (?=\d)/g, '$1\u00a0');
   /* topo: o alto da folha de dados (foto, nome e cargo), já em HTML; devolve só o artigo do texto */
-  function desenha(secoes, base, { topo, marca, dia, folha }) {
+  function desenha(secoes, base, { topo, marca, dia, folha, px }) {
     const ordem = new Map(), dt = d => d ? d.split('-').reverse().join('/') : '', num = c => { const f = base[c], k = `${f.f}|${f.u || ''}`; if (!ordem.has(k)) ordem.set(k, { n: ordem.size + 1, f, cs: [] }); const o = ordem.get(k); if (!o.cs.includes(c)) o.cs.push(c); return o.n; };
     const texto = t => liga(esc(t)).replace(CIT, (_, l) => `<sup>${[...new Set(l.match(/[FE]\d+/g).map(num))].sort((a, b) => a - b).map(n => `<a href="#f${n}">${n}</a>`).join(' ')}</sup>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     const TAG = { h: t => `<h3>${t}</h3>`, p: t => `<p>${t}</p>`, i: t => `<p class="t-i">${t}</p>`, q: t => `<p class="t-p"><span>Pergunta possível</span>${t}</p>` };
     const corpo = secoes.map(s => `<section class="t-q"><h2>${esc(s.t)}</h2><div>${s.b.map(b => TAG[b.k](texto(b.t))).join('')}</div></section>`).join('\n');
-    const nome = ({ f, cs }) => { if (f.ext) return `${esc(f.f)}, “${esc(f.titulo)}”, ${dt(f.d)}`; const proj = cs.length === 1 && (f.t.match(/\b(?:PLP|PLN|PDL|PEC|PRC|MPV|PL|SAP|RIC|REQ) \d+\/\d{4}/) || [])[0]; return `${esc(f.f)}${proj ? `, ${proj}` : ''}${f.d && f.d !== dia ? `, ${dt(f.d)}` : ''}`; };
-    const fontes = [...ordem.values()].map(o => `<li id="f${o.n}"><span>${o.n}</span> ${o.f.u ? `<a href="${esc(o.f.u)}">${nome(o)}</a>` : nome(o)}</li>`).join('');
-    return `<article class="dossie t-texto" style="--px:13"><div class="d-topo"><span>Dossiê de reunião</span><span>${esc(marca)}, ${dt(dia)}</span></div>${topo}
+    const nome = ({ f, cs }) => { if (f.ext) return `${esc(f.f)}, “${esc(f.titulo)}”, ${f.d ? dt(f.d) : 'sem data na página'}`; const proj = cs.length === 1 && (f.t.match(/\b(?:PLP|PLN|PDL|PEC|PRC|MPV|PL|SAP|RIC|REQ) \d+\/\d{4}/) || [])[0]; return `${esc(f.f)}${proj ? `, ${proj}` : ''}${f.d && f.d !== dia ? `, ${dt(f.d)}` : ''}`; };
+    const fontes = [...ordem.values()].map(o => `<li id="f${o.n}"><span>${o.n}</span> ${/^https?:\/\//.test(o.f.u || '') ? `<a href="${esc(o.f.u)}">${nome(o)}</a>` : nome(o)}</li>`).join('');
+    return `<article class="dossie t-texto" style="--px:${px || 13}"><div class="d-topo"><span>Dossiê de reunião</span><span>${esc(marca)}, ${dt(dia)}</span></div>${topo}
 ${corpo}
 <section class="t-q t-fontes"><h2>Fontes</h2><div><ol>${fontes}</ol><p>Só dado público. Texto escrito com inteligência artificial a partir destas fontes; cada número foi conferido, por programa, com a fonte indicada ao lado dele. Fonte sem data: dado coletado em ${dt(dia)}.${folha ? ' A página seguinte é a folha de dados do site.' : ''}</p></div></section></article>`;
   }
-  return { le, numeros, confere, desenha };
+  // o documento: o texto antes da folha de dados, no mesmo arquivo HTML que a página /dossie baixa
+  function monta(secoes, base, { folha, css, nome, marca, dia, px }) {
+    const topo = (folha.match(/<div class="d-pes">[\s\S]*?<\/h1>[\s\S]*?<\/div><\/div>/) || folha.match(/<h1>[\s\S]*?<\/h1>\s*(?:<p class="d-sub">[\s\S]*?<\/p>)?/) || [''])[0];
+    if (!topo) throw new Error('não achei o alto da folha de dados');
+    const art = desenha(secoes, base, { topo, marca, dia, folha: true, px });
+    return folha.replace('</style>', () => `${css}</style>`).replace(/<title>[^<]*/, () => `<title>Dossiê de reunião: ${esc(nome)} · ${esc(marca)}`).replace('<article class="dossie"', () => `${art}\n<article class="dossie"`);
+  }
+  const arquivo = (nome, dia) => `Dossie_${nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '')}_${dia}`;
+  return { le, escreve, numeros, confere, poda, foraDaPagina, daNoticia, desenha, monta, arquivo };
 });
