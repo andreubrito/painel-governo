@@ -143,6 +143,8 @@ class Municipios:
         self.con.execute("set threads=4")
         cols = ["ibge", "ibge6", "nome", "uf", "uf_nome", "regiao", "imediata", "intermediaria", "tse", "pop", "censo", "area", "densidade", "pib", "pib_part_uf"]
         arq = os.path.join(base, "municipios", "municipios.parquet")
+        tem = {c[0] for c in self.con.execute(f"describe select * from read_parquet('{arq}')").fetchall()}
+        cols += [c for c in ("imediata_id", "intermediaria_id") if c in tem]      # o dado anterior pode não ter os códigos das regiões
         self.lista = {r[0]: dict(zip(cols, r)) for r in self.con.execute(f"select {', '.join(cols)} from read_parquet('{arq}') order by ibge").fetchall()}
         with open(os.path.join(base, "municipios", "ufs.json"), encoding="utf-8") as f:
             self.ufs = json.load(f)

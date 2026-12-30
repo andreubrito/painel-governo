@@ -1,11 +1,15 @@
 """Coletor dos dados gerais dos 5.571 municípios: IBGE e a tabela de códigos do TSE.
 
 Serviços (testados em 22/12/2026):
-  servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado          nomes, UF e regiões
+  servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado          nomes, UF e regiões, com os códigos (30/12/2026)
   servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/-1/variaveis/9324     população estimada, ano mais recente
   servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/-1/variaveis/93|6318|614   Censo 2022, área e densidade
   servicodados.ibge.gov.br/api/v3/agregados/5938/periodos/-1/variaveis/37|497    PIB e participação no PIB do estado
   cdn.tse.jus.br/.../municipio_tse_ibge.zip                                      código do TSE e código do IBGE
+
+As regiões dentro de cada estado são as geográficas imediatas (510) e intermediárias (133): a divisão de 2017, que tomou o lugar das micro e
+das mesorregiões. O Quadro Geográfico de Referência do IBGE de 2025 a dá como a vigente e prevê a próxima entre 2027 e 2029 (lido em 30/12/2026:
+ibge.gov.br/apps/quadrogeografico/pdf/qg_2025_110_120_reggeog.pdf).
 
 Boa Esperança do Norte (MT), instalado em 2025, não tem Censo nem PIB: esses campos ficam nulos, sem valor inventado.
 O IBGE troca essas tabelas uma vez por ano, então o dado anterior vale por uma semana (`DIAS_VALIDADE`).
@@ -49,10 +53,15 @@ def _codigos_tse():
         return {r["CD_MUNICIPIO_IBGE"]: r["CD_MUNICIPIO_TSE"].zfill(5) for r in linhas}
 
 
+def _regiao(nome):
+    """Nove nomes de região vêm com o traço estragado na fonte ("Ilhéus ¿ Itabuna", 30/12/2026)."""
+    return nome.replace("¿", "-")
+
+
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     ant = resumo_anterior(base_anterior)
-    if ant.get("municipios") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino):
+    if ant.get("municipios") and ant.get("imediatas") and dias_desde(ant.get("consultado_em"), hoje) < DIAS_VALIDADE and copiar_anterior(base_anterior, destino):
         log(f"  municípios: IBGE consultado em {ant['consultado_em']}; o dado vale por {DIAS_VALIDADE} dias")
         return ant | {"sem_mudanca": True}
     loc = json_de(f"{IBGE}/v1/localidades/municipios?view=nivelado")
@@ -67,13 +76,15 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         if i not in tse:
             sem_tse.append(f"{x['municipio-nome']} ({x['UF-sigla']})")
         mil = pib[37]["v"].get(i)
-        linhas.append((i, i[:6], x["municipio-nome"], x["UF-sigla"], x["UF-nome"], x["regiao-nome"], x["regiao-imediata-nome"],
-                       x["regiao-intermediaria-nome"], tse.get(i), inteiro(pop[9324]["v"].get(i)), inteiro(censo[93]["v"].get(i)),
-                       censo[6318]["v"].get(i), censo[614]["v"].get(i), None if mil is None else mil * 1000, pib[497]["v"].get(i)))
+        linhas.append((i, i[:6], x["municipio-nome"], x["UF-sigla"], x["UF-nome"], x["regiao-nome"], _regiao(x["regiao-imediata-nome"]),
+                       _regiao(x["regiao-intermediaria-nome"]), tse.get(i), inteiro(pop[9324]["v"].get(i)), inteiro(censo[93]["v"].get(i)),
+                       censo[6318]["v"].get(i), censo[614]["v"].get(i), None if mil is None else mil * 1000, pib[497]["v"].get(i),
+                       str(x["regiao-imediata-id"]), str(x["regiao-intermediaria-id"])))
     con = duckdb.connect()
     con.execute("""create table m(ibge varchar, ibge6 varchar, nome varchar, uf varchar, uf_nome varchar, regiao varchar, imediata varchar,
-                   intermediaria varchar, tse varchar, pop bigint, censo bigint, area double, densidade double, pib double, pib_part_uf double)""")
-    con.executemany(f"insert into m values ({','.join('?' * 15)})", linhas)
+                   intermediaria varchar, tse varchar, pop bigint, censo bigint, area double, densidade double, pib double, pib_part_uf double,
+                   imediata_id varchar, intermediaria_id varchar)""")
+    con.executemany(f"insert into m values ({','.join('?' * 17)})", linhas)
     con.execute(f"copy (select * from m order by ibge) to '{destino}/municipios.parquet' (format parquet, compression zstd)")
     ufs = {}
     for x in loc:
@@ -83,7 +94,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
                               "area": area_uf[6318]["v"].get(c)}
     with open(os.path.join(destino, "ufs.json"), "w", encoding="utf-8") as f:
         json.dump(ufs, f, ensure_ascii=False)
-    resumo = {"municipios": len(linhas), "ufs": len(ufs), "ano_populacao": pop[9324]["ano"], "ano_censo": censo[93]["ano"], "ano_pib": pib[37]["ano"],
+    resumo = {"municipios": len(linhas), "ufs": len(ufs), "imediatas": len({x[15] for x in linhas}), "intermediarias": len({x[16] for x in linhas}),
+              "ano_populacao": pop[9324]["ano"], "ano_censo": censo[93]["ano"], "ano_pib": pib[37]["ano"],
               "populacao": sum(x[9] or 0 for x in linhas), "sem_pib": sum(1 for x in linhas if x[13] is None),
               "sem_codigo_tse": sem_tse, "consultado_em": hoje.isoformat() if hoje else None, "avisos": []}
     log(f"  municípios: {len(linhas)} municípios; população de {resumo['ano_populacao']}, PIB de {resumo['ano_pib']} "

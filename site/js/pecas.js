@@ -182,9 +182,9 @@ window.Q = (function () {
     const mx = Math.max(...c), dica = (q, i) => { const a = lo + i * passo; return `${i === k - 1 ? `${t(a)} ou mais` : int ? t(a) : `De ${t(a)} a ${t(a + passo)}`}<br>${plural(q, ...nome)}`; };
     return `<div class="hst" role="img" aria-label="${esc(`${n(s.length)} ${nome[1]}, de ${t(lo)} a ${t(s[s.length - 1])}; a do meio, ${t(md)}`)}"><div>${c.map((q, i) => `<span data-d="${esc(dica(q, i))}"><i class="m${1 + tom(lo + (i + (int ? 0 : .5)) * passo)}" style="height:${(100 * q / mx).toFixed(1)}%"></i></span>`).join('')}<b style="left:${(100 * (md - lo + (int ? .5 : 0)) / (k * passo)).toFixed(1)}%"></b></div><p><span>${t(lo)}</span><span>${t(lo + (k - 1) * passo)} ou mais</span></p></div>`;
   }
-  // as cidades de um estado: g = recortes/mapa/<UF>.json; tom(id) → 0 a 4, 'x' (sem o dado) ou 'f' (fora do filtro), com o que mais
+  // as cidades de um estado: g = recortes/mapa/<UF>.json, com v = o pedaço do desenho a mostrar, se não for todo; tom(id) → 0 a 4, 'x' (sem o dado) ou 'f' (fora do filtro), com o que mais
   // a classe levar; dica(id, nome) → HTML. Cada contorno abre a ficha
-  const cidades = (g, { tom, dica, alt, cls = '' }) => `<svg class="mv${cls}" viewBox="0 0 ${g.w} ${g.h}" role="group" aria-label="${esc(alt)}">${g.m.map(([id, d, nome]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><path class="v${tom(id)}" d="${d}" data-d="${esc(dica(id, nome))}"/></a>`).join('')}</svg>`;
+  const cidades = (g, { tom, dica, alt, cls = '' }) => `<svg class="mv${cls}" viewBox="${g.v || `0 0 ${g.w} ${g.h}`}" role="group" aria-label="${esc(alt)}">${g.m.map(([id, d, nome]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><path class="v${tom(id)}" d="${d}" data-d="${esc(dica(id, nome))}"/></a>`).join('')}</svg>`;
   // urna: v = {total, c:[[nome, partido, votos, pid, eleito]]}
   const urna = (v, k, eleito) => bh(v.c.slice(0, k).map(c => [`${lPar(c[3], c[0])} <span class="nada">${esc(part(c[1]))}${eleito && c[4] ? ', venceu' : ''}</span>`, pc(100 * c[2] / v.total), c[2] / v.total, null, c[4] || !eleito ? '' : 'n']), 1);
 
