@@ -1,0 +1,28 @@
+{
+ "chave": "PRS-67-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3330346a-8269-44f5-af08-c14f9b198574"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5aa42e4e-01c8-4011-b785-f4eb061c5f44"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0eae9b658b33",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

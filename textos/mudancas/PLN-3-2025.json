@@ -1,0 +1,26 @@
+{
+ "chave": "PLN-3-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-06-05",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1c8c77ff-a39e-4f39-89ba-7d525d631f8a"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-06-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8fa879e2-b855-4ecb-b4c1-fcfcb07561fb"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "fa59240382ca",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

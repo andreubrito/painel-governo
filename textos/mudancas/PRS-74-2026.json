@@ -1,0 +1,28 @@
+{
+ "chave": "PRS-74-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ae2c14e6-4bee-464a-ab8e-3684e71b5482"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/baddbe3e-c123-4c59-b8c6-3da8e40e6c0b"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "855e2eddf3c8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

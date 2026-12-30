@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5623-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3038852"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3200886"
+   ],
+   "texto": "Trocou o aumento de até 1/6 da pena restante por aumento de 1/6 até metade da pena do crime cometido na execução que evidencie a reiteração, só reconhecido em ação penal própria, com condenação definitiva. Incluiu o reconhecimento de falta grave e permitiu ao juiz da execução, de ofício, aplicá-lo e suspender benefícios, com contraditório e ampla defesa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7899c6ed9656",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

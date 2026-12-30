@@ -1,0 +1,20 @@
+{
+ "id": "camara-2119881-433",
+ "prop": "PEC-26-2026",
+ "titulo": "Regras de transição de contribuições e impostos federais",
+ "trecho": "ajusta a transição tributária: cobra uma nova contribuição federal, extingue a do Programa de Integração Social e outras, zera as alíquotas de um imposto federal, salvo exceções, e prevê outro imposto no lugar dele para bens nocivos",
+ "contexto": "Ficam fora da alíquota zero os produtos com industrialização incentivada na Zona Franca de Manaus e os bens considerados nocivos à saúde ou ao meio ambiente.",
+ "fonte": [
+  "texto enviado à promulgação",
+  "2026-12-11",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b3d9f817-0e78-4e78-9213-2862d6dd6c20"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "83411b6ef3b8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

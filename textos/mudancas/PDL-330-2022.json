@@ -1,0 +1,26 @@
+{
+ "chave": "PDL-330-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2205718"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115141"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "43303bf158bb",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

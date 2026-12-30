@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2374-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268837"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219322"
+   ],
+   "texto": "Deixou de alterar o Programa Dinheiro Direto na Escola; permitiu que escolas comunitárias, confessionais ou filantrópicas sem fins lucrativos e conveniadas recebam a verba da alimentação escolar diretamente ou pelas redes estaduais e municipais; e previu transferência única anual dessa verba às escolas federais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "867eabc00c66",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

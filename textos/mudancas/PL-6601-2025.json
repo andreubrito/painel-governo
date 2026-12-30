@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6601-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070886"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3128513"
+   ],
+   "texto": "Tirou a regulamentação da profissão de trabalhador em refeições coletivas. A aposentadoria especial, antes assegurada a quem atua em condições especiais, passou a poder ser reconhecida, conforme a lei previdenciária. A insalubridade deixou de listar situações como câmaras frias e calor intenso, e o adicional passou a depender da caracterização das condições."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-05-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3128513"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3352446b-e75a-4c48-9c0e-6b19f269e7bb"
+   ],
+   "texto": "Passou a dirigir aos trabalhadores que recebem adicional de insalubridade ou de periculosidade a regra, no trecho sobre esses adicionais, que manda aplicar as normas de saúde, higiene e segurança do trabalho."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f7ea6f579ab4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -221,6 +221,11 @@ def validar_fonte(fonte, d, resumo, resumo_anterior, hoje=None):
             (ok if len(ufs) == 27 else erro)(f"{len(ufs)} estados")
             dif = abs(sum(u["pop"] or 0 for u in ufs.values()) - (pop or 0))
             (ok if dif <= 100 else aviso)(f"diferença entre a soma dos municípios e a dos estados: {dif} habitantes")
+            # a divisão regional do IBGE é de 2017 e só muda na próxima revisão (2027 a 2029): número novo é revisão ou erro, e a página cita os dois
+            im, it, partidas, sem = con.execute(f"""select count(distinct (uf, imediata)), count(distinct (uf, intermediaria)), count(distinct (uf, imediata, intermediaria)) - count(distinct (uf, imediata)),
+                count(*) filter (coalesce(imediata, '') = '' or coalesce(intermediaria, '') = '') from read_parquet('{d}/municipios.parquet')""").fetchone()
+            (ok if partidas == 0 and sem == 0 else erro)(f"cada município numa região imediata, e cada imediata numa só intermediária: {sem} municípios sem região e {partidas} regiões partidas")
+            (ok if (im, it) == (510, 133) else aviso)(f"{im} regiões imediatas e {it} intermediárias (esperado: 510 e 133, a divisão de 2017)")
         elif fonte == "mapas":
             r = resumo or {}
             (ok if 5565 <= r.get("municipios", 0) <= 5600 and r.get("municipios_min") == r.get("municipios") else erro)(f"contorno de {r.get('municipios')} municípios (esperado: 5.570, a malha de 2022)")
@@ -683,6 +688,29 @@ def _conferir_ministros(saida, g, fichas, ok, erro, aviso):
     (ok if not pessoais else erro)(f"textos de agenda e de viagem com e-mail, CPF ou telefone: {len(pessoais)}")
 
 
+def _validar_regioes(saida, ufs, ls, col, ok, erro, aviso):
+    """As regiões do IBGE de cada estado: toda cidade em uma de cada nível, e a soma delas igual à do estado."""
+    faltam = [uf for uf in ufs if not os.path.exists(os.path.join(saida, "regioes", f"{uf}.json"))]
+    (ok if not faltam else erro)(f"regiões do IBGE gravadas: {len(ufs) - len(faltam)} de {len(ufs)} estados")
+    n, soltas, nao_fecham, sem_mapa, em_duas = {"imediata": 0, "intermediaria": 0}, 0, [], [], 0
+    for uf in sorted(set(ufs) - set(faltam)):
+        r, e = _ler(saida, f"regioes/{uf}.json"), _ler(saida, f"estado/{uf}.json")
+        c, cidades = {k: j for j, k in enumerate(r["campos"])}, [x for x in ls if x[col["uf"]] == uf]
+        soltas += len({x[0] for x in cidades} ^ set(r["de"]))
+        em_duas += len({tuple(v) for v in r["de"].values()}) - len(r["imediata"])
+        for nivel in n:
+            n[nivel] += len(r[nivel])
+            soma = lambda k: sum(x[c[k]] or 0 for x in r[nivel])
+            certo = {"n": len(cidades), "pop": sum(x[col["pop"]] or 0 for x in cidades)} | {k: sum(x[col[k]] or 0 for x in cidades) for k in ("rep", "bf", "mcmv", "mm")}
+            certo |= {"emp": e["em_soma"]["*"][0]} if e.get("em_soma") else {}
+            nao_fecham += [f"{uf} {nivel} {k}" for k, v in certo.items() if abs(soma(k) - v) > len(cidades)]
+            if not all(x[0] for x in (r.get("mapa") or {}).get(nivel) or [[""]]):
+                sem_mapa.append(f"{uf} {nivel}")
+    (ok if not soltas and not em_duas else erro)(f"cidades fora das regiões do estado: {soltas}; regiões imediatas em mais de uma intermediária: {em_duas}")
+    (ok if not nao_fecham else erro)("soma das regiões igual à do estado: " + (f"não fecha em {', '.join(nao_fecham[:5])}" if nao_fecham else f"{n['imediata']} imediatas e {n['intermediaria']} intermediárias"))
+    (ok if not sem_mapa else aviso)(f"regiões sem contorno no mapa: {', '.join(sem_mapa[:5]) or 'nenhuma'}")
+
+
 def validar_municipios(saida, ok, erro, aviso):
     """Fichas de município e de estado: todas gravadas, somas que fecham e votos que não passam do total."""
     lista = _ler(saida, "municipios.json")
@@ -724,6 +752,7 @@ def validar_municipios(saida, ok, erro, aviso):
         (ok if fecha else erro)(f"CAUC de {k['em']}: a conta dos estados fecha com a do país ({com} de {k['br']['n']} prefeituras e {k['estados']} estados com requisito a comprovar)")
         soltos = {c for u, e in ufs for c in [*(u.get("cauc") or {}).get("itens", {}), *(e.get("cauc") or [])]} - set(k["itens"])
         (ok if not soltos else erro)(f"requisitos do CAUC sem nome: {', '.join(sorted(soltos)) or 'nenhum'}")
+    _validar_regioes(saida, sorted(est - {"DF"}), ls, col, ok, erro, aviso)
     duvidas = [x for uf in sorted(est) for x in ((_ler(saida, f"estado/{uf}.json").get("prog") or {}).get("pac") or {}).get("a_conferir") or []]
     (ok if len(duvidas) <= 20 else aviso)(f"propostas do Novo PAC com valor a conferir na fonte, fora das somas: {len(duvidas)}")
     c = lista.get("prefeitos")

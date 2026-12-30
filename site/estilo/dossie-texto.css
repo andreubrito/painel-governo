@@ -1,0 +1,46 @@
+/* As páginas de texto do dossiê de reunião: entram no mesmo HTML das folhas de dados (site/estilo/dossie.css) e usam os tokens e os tons delas */
+@page{@bottom-right{content:counter(page) " de " counter(pages);font:300 8pt Geist,sans-serif}}
+.t-texto.dossie{display:block;line-height:1.55}
+.t-texto .d-pes{margin-bottom:1.5em}
+.t-texto > .d-sub{margin-bottom:1.4em}
+.t-texto p{text-wrap:pretty;orphans:3;widows:3}
+.t-texto p + p{margin-top:.55em}
+.t-texto p b{color:var(--h)}
+/* o resumo, sobre o fundo lavado */
+.t-res{padding:1.15em 1.5em 1.3em;border-radius:.6em;background:var(--h0);font-size:1.07em}
+.dossie .t-res h2{margin-bottom:.3em;font-size:1.12em;color:var(--h)}
+/* os assuntos, dois a dois, cada um no seu tom */
+.dossie .t-ass h2{margin:1.7em 0 0;font-size:1.42em}
+.t-ass > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em 3.2em;margin-top:.85em}
+.t-a{padding-top:.75em;border-top:2px solid var(--h2);break-inside:avoid}
+.dossie h3{margin:0;font-weight:500;line-height:1.35;text-wrap:balance;break-after:avoid}
+.t-a h3{margin-bottom:.25em;font-size:1.1em;color:var(--h)}
+/* as outras seções, na segunda página: o nome ao lado do texto */
+.t-q{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:0 2.4em;margin-top:1.9em;padding-top:.85em;border-top:2px solid var(--h2);break-inside:avoid}
+.t-texto .t-q h2{font-size:1.15em;line-height:1.35;color:var(--h)}
+.t-texto .d-tit + .t-q{margin-top:1.3em}
+.t-i{padding-left:.95em;text-indent:-.95em}
+.t-i::before{content:"–";display:inline-block;width:.95em;text-indent:0;color:var(--sec)}
+.t-texto sup{margin-left:.15em;font-size:.68em;line-height:0;vertical-align:.45em;color:var(--sec);white-space:nowrap}
+/* as fontes das duas partes, no pé da última página */
+.t-fontes{break-inside:avoid;padding-top:1em}
+.dossie .t-fontes h2{margin-bottom:.35em;font-size:1.3em;color:var(--ink)}
+.t-fontes h3{color:var(--ink)}
+.t-fontes ol + h3{margin-top:.7em}
+.t-fontes ol{columns:3;column-gap:2em;margin:.2em 0 0;padding:0;list-style:none}
+.t-fontes li{position:relative;padding-left:1.7em;break-inside:avoid}
+.t-fontes li span{position:absolute;left:0;width:1.2em;text-align:right}
+.t-fontes li:target{color:var(--ink)}
+@media screen and (max-width:980px){
+  .t-res{padding:16px 18px 18px;font-size:16px}
+  .dossie.t-texto:not(.d-sonda) .t-res h2{font-size:17px}
+  .t-ass > div{grid-template-columns:minmax(0,1fr);gap:26px}
+  .t-q{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:28px;padding-top:14px}
+  .dossie.t-texto:not(.d-sonda) .t-q h2{font-size:21px}
+  .t-texto h3{font-size:17px}
+  .dossie:not(.d-sonda) .t-fontes h2{font-size:21px}
+  .t-fontes h3{font-size:14px}
+  .t-fontes ol{columns:1}
+  .t-fontes li{padding-top:5px;padding-bottom:5px}
+  .t-texto sup{font-size:12px}
+}

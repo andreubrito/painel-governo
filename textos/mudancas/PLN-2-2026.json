@@ -1,0 +1,30 @@
+{
+ "chave": "PLN-2-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-04-15",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d9a2f9cf-b17e-48cc-98ab-1c87d946ef90"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3832939b-1b6e-484c-891e-4ab153ca24fd"
+   ],
+   "sem_tabela": true,
+   "texto": "Permitiu que o orçamento destine, a critério do Executivo, parte da Cide sobre combustíveis a subsídios de tarifas de transporte. Incluiu projetos de beneficiamento e transformação de minerais críticos entre as prioridades das agências oficiais de fomento e mandou divulgar os impedimentos técnicos a emendas. Passou a prever que o fim do mandato não impede o autor de viabilizar a execução de sua emenda individual.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3f62f5e18684",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

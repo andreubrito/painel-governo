@@ -1,0 +1,28 @@
+{
+ "chave": "PRS-64-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bb81c21a-6899-4af3-b254-7c13c3fd4a49"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/204c20d7-6919-4ac8-aad9-70219ed5fe0a"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "293cefcbcab2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

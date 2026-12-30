@@ -146,6 +146,8 @@
   const COM_PAGINA = new Set(CFG.partidos || []);
   function lPart(s) { return !s ? '' : s === 'S/PARTIDO' ? 'Sem partido' : COM_PAGINA.size && !COM_PAGINA.has(s) ? esc(partido(s)) : `<a href="/partido?sigla=${encodeURIComponent(s)}">${esc(partido(s))}</a>`; }
   function lProp(k, texto) { return k ? `<a href="/proposicao?id=${encodeURIComponent(k)}">${esc(texto || rotProp(k))}</a>` : esc(texto || ''); }
+  // uma versão oficial de um texto: [o que é, data, endereço] vira "texto aprovado pela Câmara, de 28/12/2026", com o link
+  const versao = ([nome, dia, url]) => `${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(nome)}</a>` : esc(nome)}${dia ? `, de ${data(dia)}` : ''}`;
   function lVot(id, texto) { return `<a href="/congresso/votacoes?id=${encodeURIComponent(id)}">${esc(texto)}</a>`; }
   function lMun(ibge, nome) { return ibge ? `<a href="/municipio?id=${encodeURIComponent(ibge)}">${esc(nome || ibge)}</a>` : esc(nome || ''); }
   function lEst(uf, nome) { return uf ? `<a href="/estado?uf=${encodeURIComponent(uf)}">${esc(nome || UFS[uf] || uf)}</a>` : esc(nome || ''); }
@@ -453,8 +455,8 @@
     const b = document.createElement('button');
     b.className = 'bt'; b.type = 'button'; b.innerHTML = '<span class="so-desk">Imprimir ou&nbsp;</span>PDF'; b.setAttribute('aria-label', 'Imprimir ou PDF'); b.title = 'Imprime a aba aberta, ou salva em PDF';
     b.onclick = () => window.print();
-    const d = document.createElement('a');   // o dossiê de uma folha existe para estes quatro
-    if (['estado', 'municipio', 'parlamentar', 'ministerio'].includes(tipo)) { d.className = 'bt'; d.textContent = 'Dossiê'; d.title = 'O principal em uma página A4, para levar à viagem, à audiência ou à reunião'; d.href = `/dossie?${tipo}=${encodeURIComponent(id)}`; }
+    const d = document.createElement('a');   // o dossiê existe para estes quatro
+    if (['estado', 'municipio', 'parlamentar', 'ministerio'].includes(tipo)) { d.className = 'bt'; d.textContent = 'Dossiê'; d.title = `O principal em ${tipo === 'municipio' ? 'duas páginas' : 'uma página'} A4, para levar à viagem, à audiência ou à reunião`; d.href = `/dossie?${tipo}=${encodeURIComponent(id)}`; }
     document.getElementById('acoes').append(...[botaoAcompanhar(tipo, id, rotulo), d.href && d, b].filter(Boolean));
   }
   // o texto do método é o mesmo em várias páginas: fica recolhido, com o caminho para a explicação inteira. No papel ele sai aberto
@@ -689,7 +691,7 @@
     ['/municipios?aba=prefeitos', 'Prefeitos', 'Quem está no cargo e o partido', 'prefeitos|prefeito|prefeita|prefeitas|prefeituras|prefeitura'],
     ['/municipios?aba=repasses', 'Repasses da União', 'O que a União pagou a cada prefeitura', 'repasses da uniao|repasses|repasse|transferencias'],
     ['/municipios?aba=programas', 'Programas federais', 'Bolsa Família, Minha Casa, Mais Médicos e Novo PAC', 'programas federais|programas|bolsa familia|minha casa minha vida|mais medicos|novo pac|pac'],
-    ['/dossie', 'Dossiê de uma folha', 'Estado, cidade, parlamentar ou ministério em uma página A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia|reuniao'],
+    ['/dossie', 'Dossiê', 'Estado, cidade, parlamentar ou ministério em uma ou duas páginas A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia|reuniao'],
     ['/coalizoes', 'Simulador de coalizões', 'Que partidos fazem maioria em 2027', 'coalizoes|coalizao|simulador de coalizoes|simulador|simuladores'],
     ['/comissoes', 'Simulador de comissões e blocos', 'Como as vagas se dividem em 2027', 'comissoes e blocos|simulador de comissoes|simulador|simuladores'],
     ['/dados', 'Saúde dos dados', 'Quando cada fonte foi lida e o que falhou', 'saude dos dados|dados|atualizacao'],
@@ -1351,7 +1353,7 @@
 
   window.P = {
     CFG, VOLTANDO, CASAS, FONTES, VOTOS, esc, semAcento, json, num, pct, reais, reaisCsv, data, dataCurta, dataHora, diaSemana, hojeISO, faltam, noDia, rotProp, chaveDeTexto, outroNumero, frase, orgao, orgaoCurto, orgaoTxt, pares,
-    UFS, partido, lParl, lPart, lProp, lVot, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
+    UFS, partido, lParl, lPart, lProp, lVot, versao, lMun, lEst, tagCasa, fatia, fonte, fonteDe, param, params, tabela, naFolha, baixarCsv, lista, salvarLista, acoes,
     falha, grafico, cor, tons, indiceLeve, procurar, fichaDaProposicao, proposicaoDaBase, destinoBusca, irParaAncora, celular, recolhe, comoCalcula, resumoCompleto, seloResumo, resumosDe, doQueTrata,
     resumos, glossario, termo, termoDoRotulo, explicaSituacao, situacaoHtml, relataAgora, marcarAbas, aoTrocarAba, filtros, abasDaFicha, deUf, maiuscula, zoom, hora, nomeProprio, bandeira, fotoPar, quintos, mapa,
   };

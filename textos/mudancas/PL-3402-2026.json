@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3402-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154929"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209395"
+   ],
+   "texto": "Ampliou de 1,5% para 2,5% do saldo dos recursos do FAT repassados ao BNDES o limite das aprovações, em cada exercício, para financiar inovação e digitalização com remuneração pela TR, e estendeu a regra de 2029 para 2030."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209395"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/211b904d-9160-48d6-84c5-ec74fcbb7e22"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bec898224e90",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

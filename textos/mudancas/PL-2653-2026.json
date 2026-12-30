@@ -1,0 +1,40 @@
+{
+ "chave": "PL-2653-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-05-27",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a58f4d87-ab92-4570-927c-48f7c3af4234"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-05-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e907fdd-a38e-4b9b-b126-3135e7bedc99"
+   ],
+   "igual": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-05-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e907fdd-a38e-4b9b-b126-3135e7bedc99"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216775"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "83ef7ce9a045",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

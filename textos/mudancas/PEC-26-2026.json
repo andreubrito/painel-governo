@@ -1,0 +1,42 @@
+{
+ "chave": "PEC-26-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bb67ec5a-5da8-4d0b-8089-faa7d8b5b24d"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c8ed9576-64a1-4d08-9cf6-58d3e1647671"
+   ],
+   "texto": "Limitou ao IPCA a correção da despesa de pessoal se a dívida bruta crescer, com exceções, e nesse caso elevou de 70% para 90% o limite das emendas parlamentares. Permitiu doações de pessoas físicas e jurídicas a campanhas, as de empresas com teto e só nesse cenário. Tirou a garantia de duas instâncias de revisão administrativa a quem tem benefício negado e o repasse de até 10% da complementação do Fundeb para alimentação e transporte escolar."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c8ed9576-64a1-4d08-9cf6-58d3e1647671"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-12-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216196"
+   ],
+   "texto": "Tirou o teto de 30% para doações de empresas a campanhas e a condição de a dívida bruta crescer. Tirou a regra que, até 2030, limitava ao orçamento as despesas federais com os fundos de participação de Estados e Municípios e com a complementação da União. Em precatórios, tirou a regra que impedia o trânsito em julgado da decisão sobre impugnação ou embargos na execução."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0b62fe02142e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

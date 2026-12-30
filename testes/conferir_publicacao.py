@@ -70,13 +70,14 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         modelo, no_ar, publicado, envios, bin_, casa = (t / x for x in ("modelo", "no_ar", "publicado", "envios", "bin", "casa"))
-        for p in (modelo / "static/recortes/fotos/pref", modelo / "static/recortes/carta/8", modelo / "functions/api/auth", no_ar, bin_, casa):
+        for p in (modelo / "static/recortes/fotos/pref", modelo / "static/recortes/carta/8", modelo / "functions/api/auth", modelo / "functions/api/admin", no_ar, bin_, casa):
             p.mkdir(parents=True)
         for i in range(20):
             (modelo / f"static/recortes/fotos/pref/{i}.avif").write_bytes(os.urandom(300))
             (modelo / f"static/recortes/carta/8/{i}.json").write_text(f'{{"q":{i}}}')
         (modelo / "static/recortes/capa.json").write_text("{}")
         (modelo / "functions/api/auth/x.js").write_text("login")
+        (modelo / "functions/api/admin/x.js").write_text("admin")
         (modelo / "config.json").write_text('{"version":3}')
         (bin_ / "vercel").write_text(VERCEL)
         (bin_ / "vercel").chmod(0o755)
@@ -92,12 +93,12 @@ def main():
                 "PROJETO_IMAGENS": imagens.PROJETO, "PAINEL_IMAGENS": f"http://127.0.0.1:{servidor.server_port}", "MODELO": str(modelo), "NO_AR": str(no_ar),
                 "PUBLICADO": str(publicado), "ENVIOS": str(envios), "LOGIN": login, "FALHA": falha})
             rec = publicado / "static/recortes"
-            return {"codigo": r.returncode, "registro": r.stdout + r.stderr, "envios": envios.read_text().split(), "login": (publicado / "functions/api").exists(),
+            return {"codigo": r.returncode, "registro": r.stdout + r.stderr, "envios": envios.read_text().split(), "login": (publicado / "functions/api/auth").exists(), "admin": (publicado / "functions/api/admin/x.js").exists(),
                     "no_pacote": sorted(f.relative_to(rec).as_posix() for f in rec.rglob("*") if f.is_file()) if rec.exists() else None}
 
         r = publica()
         confere(r["codigo"] == 0 and r["envios"] == ["imagens", "site"] and r["no_pacote"] == ["capa.json"], "na primeira vez, as imagens vão ao segundo projeto e saem do pacote do site", r)
-        confere(not r["login"], "com o login desligado, o programa dele fica fora do pacote", r)
+        confere(not r["login"] and r["admin"], "com o login desligado, o programa dele fica fora do pacote, e o da página admin vai", r)
         confere("publicado" in r["registro"] and "exemplo.com" not in r["registro"] and "de-mentira" not in r["registro"], "o registro diz que publicou, sem endereço e sem o token", r)
         (modelo / "static/recortes/fotos/pref/3.avif").write_bytes(b"prefeito novo")
         (modelo / "static/recortes/fotos/pref/99.avif").write_bytes(b"cidade nova")

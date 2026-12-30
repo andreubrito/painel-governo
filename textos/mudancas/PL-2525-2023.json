@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2525-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271571"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213455"
+   ],
+   "texto": "Trocou a política de convivência com a seca por uma de adaptação climática do Semiárido. Tirou os programas de segurança hídrica, de energia solar (que financiava placas) e de preservação da Caatinga, e a meta de preservar ao menos 17% da Caatinga; passou a remeter programas a regulamento. Exige plano contra a seca dos Estados, não mais dos Municípios, e dá até 20 anos, em vez de 10, para rever o zoneamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d40f0487d013",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

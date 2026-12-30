@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2709-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-11-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2212487"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060075"
+   ],
+   "texto": "Trocou a menção às Secretarias de Educação por regra que inclui no magistério o trabalho predominantemente pedagógico de professores de carreira no órgão gestor da rede de ensino. Definiu que o afastamento para treinamento ou pós-graduação stricto sensu ligados à função não interrompe o exercício."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060075"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b3bb113-801f-44dc-8695-a2eca8352da8"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0afe633f7b22",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

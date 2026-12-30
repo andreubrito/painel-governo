@@ -6,6 +6,7 @@ Grava em dados/base/camara/:
   votacoes.parquet, votos.parquet, orientacoes.parquet, votacoes_proposicoes.parquet
   proposicoes.parquet, autores.parquet, temas.parquet
   eventos.json, tramitacoes.json, orgaos_citados.json, votacoes_recentes.json
+  objetos_votacao.json: o que pedia cada requerimento votado, que o registro da votação não diz
   numeros_anteriores.json: os outros números da proposição, de antes de a Câmara renumerar e o do Senado
   convocacoes.parquet, informacoes.parquet (com os autores de cada um) e informacoes_abertas.json: o que a Câmara cobra dos ministros
 
@@ -255,6 +256,55 @@ def _numeros_anteriores(p, base_anterior, resumo, log):
     log(f"  câmara: outros números de {resumo['renumeradas']} proposições, entre {len(alvos)} que podiam ter mudado")
 
 
+_PLACAR = re.compile(r"Sim:?\s*(\d+)[;,.]?\s*n[ãa]o:?\s*(\d+)", re.I)
+
+
+def objeto_do_requerimento(tramitacoes, sim, nao):
+    """O pedido que o Plenário votou com este placar, pelo andamento da proposição: a votação só diz "Rejeitado o Requerimento.", e o andamento
+    traz, logo antes do resultado, "Votação do Requerimento do Dep. X, que solicita a retirada de pauta deste Projeto de Lei."."""
+    plen = sorted((t for t in tramitacoes if t.get("siglaOrgao") == "PLEN"), key=lambda t: t.get("sequencia") or 0)
+    for i, t in enumerate(plen):
+        m = _PLACAR.search(t.get("despacho") or "")
+        if m and (int(m[1]), int(m[2])) == (sim, nao):
+            for u in reversed(plen[max(0, i - 6):i + 1]):
+                frase = re.sub(r"\b(Deps?|Srs?|Sras?|n)\.", r"\1", u.get("despacho") or "")   # o ponto da abreviação não acaba a frase
+                m = re.search(r"Requerimento[^.]*?\b(?:solicitam?|para que|de retirada|de adiamento)\b[^.]*", frase)
+                if m:
+                    return re.sub(r"\s+", " ", m[0]).strip()
+            return ""
+    return ""
+
+
+def _objetos_votacao(p, hoje, base_anterior, resumo, log):
+    """O que pedia cada requerimento votado no Plenário (/proposicoes/{id}/tramitacoes, testado em 30/12/2026: acha 240 de 242). O passado não muda, e cada
+    votação é lida uma vez; a que ainda não tem o andamento publicado é tentada de novo por dez dias. Uma falha aqui não derruba a coleta."""
+    arq, lidos = os.path.join(base_anterior or "", "objetos_votacao.json"), {}
+    if base_anterior and os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            lidos = json.load(f)
+    alvos = [(i, d, int(s or 0), int(n or 0)) for i, d, s, n in duckdb.connect().execute(f"""select id, data, votosSim, votosNao from read_parquet('{p('votacoes.parquet')}')
+        where siglaOrgao = 'PLEN' and try_cast(votosSim as int) + try_cast(votosNao as int) > 0 and descricao ilike '%requerimento%' and not descricao ilike '%urg_ncia%'
+        and not descricao ilike '%interst_cio%'""").fetchall()]
+    velho = (hoje - dt.timedelta(days=10)).isoformat()
+    saida = {i: lidos[i] for i, d, _s, _n in alvos if lidos.get(i) or (i in lidos and (d or "") < velho)}
+    porprop = {}
+    for x in alvos:
+        if x[0] not in saida:
+            porprop.setdefault(x[0].split("-")[0], []).append(x)
+    falhas = 0
+    for prop, r in em_paralelo(lambda i: json_de(f"{API}/proposicoes/{i}/tramitacoes")["dados"], list(porprop), 8, desiste=8):
+        if r is None or isinstance(r, Exception):
+            falhas += len(porprop[prop])
+            continue
+        for i, _d, s, n in porprop[prop]:
+            saida[i] = objeto_do_requerimento(r, s, n)
+    if falhas:
+        resumo["avisos"].append(f"o pedido de {falhas} de {len(alvos)} requerimentos votados ficou sem resposta: a página deles diz só que era um requerimento")
+    gravar_json(p("objetos_votacao.json"), saida)
+    resumo["requerimentos_votados"] = sum(1 for x in saida.values() if x)
+    log(f"  câmara: o pedido de {resumo['requerimentos_votados']} de {len(alvos)} requerimentos votados")
+
+
 def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     hoje = hoje or dt.date.today()
     leg = cfg["legislatura_atual"]
@@ -381,6 +431,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     log(f"  câmara: tramitação de {len(tram)} proposições do Executivo")
     _orgaos_citados(p, tram, resumo, log)
     _numeros_anteriores(p, base_anterior, resumo, log)
+    _objetos_votacao(p, hoje, base_anterior, resumo, log)
     _informacoes_abertas(p, base_anterior, resumo, log)
 
     # 6 e 7. Eventos e pauta; votações nominais dos últimos dias

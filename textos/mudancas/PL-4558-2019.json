@@ -1,0 +1,56 @@
+{
+ "chave": "PL-4558-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-08-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1792898"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2313465"
+   ],
+   "texto": "Estendeu a assistência integral pelo SUS a vítimas de queimaduras sem exigir sequela grave e previu avaliação das sequelas para definir se há deficiência. Tirou a extensão das isenções fiscais de doenças graves, o transporte público gratuito, a vaga especial de estacionamento e o fornecimento gratuito expresso de órteses e próteses."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2313465"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-05-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/94415d7c-1a5a-4878-8fdb-cf9fbf935c57"
+   ],
+   "texto": "Incluiu a saúde suplementar na assistência integral, garantiu cirurgia plástica reparadora quando houver alterações com perda de função ou estéticas decorrentes dela e tirou a regra que dava a quem tem deficiência por sequela de queimadura os direitos das pessoas com deficiência."
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-05-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/94415d7c-1a5a-4878-8fdb-cf9fbf935c57"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212485"
+   ],
+   "texto": "Tirou a saúde suplementar e a garantia de cirurgia plástica reparadora e voltou a prever que a pessoa com sequela de queimadura em que se constate deficiência terá os mesmos direitos das pessoas com deficiência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "93e36dc8fa51",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

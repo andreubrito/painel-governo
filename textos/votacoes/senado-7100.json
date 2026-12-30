@@ -1,0 +1,20 @@
+{
+ "id": "senado-7100",
+ "prop": "PLP-18-2021",
+ "titulo": "Parte das emendas de comissão para os Corpos de Bombeiros Militares",
+ "trecho": "destina no mínimo 10% das emendas de comissão a ações de proteção e defesa civil executadas pelos Corpos de Bombeiros Militares dos estados e do Distrito Federal",
+ "contexto": "Dessa parcela, ao menos 10% vão para atendimento pré-hospitalar, resgate, busca e salvamento. O dinheiro não pode pagar pessoal nem encargos sociais.",
+ "fonte": [
+  "EMENDA 4 PLEN - PLP 18/2021",
+  "2026-07-14",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c90598f1-cdd5-433f-94ad-d15219057403"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "00db4a9e3305",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

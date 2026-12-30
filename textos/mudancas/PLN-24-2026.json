@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-24-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-08-31",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aef275ba-7e57-4104-b30c-51a987ea0bb0"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/384f3e05-bac6-4f98-ba14-996d8f06829e"
+   ],
+   "sem_tabela": true,
+   "texto": "Aumentou a receita e a despesa da União para 2027 de R$ 7.449.118.549.923,00 para R$ 7.501.582.806.138,00. Reduziu de 30% para 25% o limite de suplementação dos subtítulos sem regra própria. Autorizou créditos, com aumento de até 30%, para o Fundo de Investimentos Estruturantes e para o PixMEI e o Pé-de-Meia Universitário incluídos por créditos especiais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8c95ccf576c2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

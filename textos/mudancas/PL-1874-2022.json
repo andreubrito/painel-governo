@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1874-2022",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-07-01",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/be096f87-0edf-4826-86d1-0ecd4ea97779"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72a7dd5d-5b92-46e3-97a1-f04aa04ddbd6"
+   ],
+   "texto": "Mandou fabricantes priorizarem matérias-primas de produção regenerativa, e importadores e comerciantes, produtos de desenho circular. Trocou por percentuais a definir a reserva de 20% do rendimento anual do Fundo Social e o mínimo de 30% do Programa de Inovação para Competitividade destinados à economia circular. Passou a exigir análise de impacto antes de instrumentos que aumentem custos ou imponham obrigações."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "59a460dd0f94",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

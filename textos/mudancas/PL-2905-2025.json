@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2905-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936246"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162901"
+   ],
+   "texto": "Restringiu o intercâmbio a modalidades olímpicas, paralímpicas e surdolímpicas, sem o futebol, e passou a exigir passagem pela seleção brasileira em competição internacional ou lugar entre os melhores do mundo em ranking. Tornou opcionais os convênios no exterior. Apontou como fonte prioritária recursos do Ministério do Esporte e tirou o prazo de 180 dias para regulamentar a lei."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "328081be56c9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

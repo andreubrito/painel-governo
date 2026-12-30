@@ -8,6 +8,7 @@ Grava em recortes/:
   estado/<UF>.json           a ficha do estado
   estado_emendas/<UF>.json   as emendas do estado, uma a uma
   uf/<UF>.json               o que as fichas do estado dividem: números de cada cidade, candidatos de 2026 e bancada federal
+  regioes/<UF>.json          os mesmos números somados por região imediata e intermediária do IBGE, com o contorno (recortes/regioes.py)
   nomes.json                 nomes das ações, das áreas e dos autores de emenda, citados por posição nas fichas
   comparar.json              números das capitais e dos estados, para as réguas, e os dois turnos para presidente
   emendas/mun-<ano>.json     emendas do ano por município de aplicação, autor, tipo e área
@@ -37,7 +38,7 @@ import statistics
 import unicodedata
 from collections import Counter, defaultdict
 
-from recortes import cauc, fotos_tse, mapas, perfil, prefeitos, regiao
+from recortes import cauc, fotos_tse, mapas, perfil, prefeitos, regiao, regioes
 from recortes.emendas import grupo, nome_proprio
 from tratamento import acoes
 from tratamento.acentos import Acentos, pontuacao, siglas
@@ -154,7 +155,7 @@ class _Gerador:
         self.tem = {k: self.T.tem(k) for k in ("transferencias", "empenhos", "eleicoes", "historico", "bolsa_familia", "mcmv", "mais_medicos", "novo_pac")}
         self.resumo = {k: (metas.get(k) or {}).get("resumo") or {} for k in self.tem}
         self.ano = m.hoje.year
-        self.tem_mapa = False
+        self.tem_mapa, self.malha = False, None
         self.nomes = {"rep": _Nomes(), "acoes": _Nomes(), "areas": _Nomes(), "autores": _Nomes(), "pac": _Nomes()}
         self.uf = {uf: {"uf": uf, "nome": x["nome"], "cand": []} for uf, x in self.T.ufs.items()}
         self.emh = {}                                   # emendas desde EMENDAS_DESDE, por município
@@ -655,9 +656,12 @@ class _Gerador:
             self.pres = {"turno": turno, "cands": [cand[(sq, turno)][:2] for sq in dois], "br": [round(100.0 * brasil[sq] / sum(brasil.values()), 2) for sq in dois]}
             ufs = [parte(sq, "uf") for sq in dois]
             self.pres["uf"] = {uf: [x.get(uf) for x in ufs] for uf in ufs[0]}
+            self.votos_pres = {}                        # "pres" e "pres1" → cidade → (votos do primeiro candidato, votos válidos), para somar por região
             for t in range(1, turno + 1):
+                campo = "pres" if t == turno else f"pres{t}"
                 for i, v in parte(dois[0], "ibge", t).items():
-                    self.lin[i]["pres" if t == turno else f"pres{t}"] = round(v, 1) if v is not None else None
+                    self.lin[i][campo] = round(v, 1) if v is not None else None
+                self.votos_pres[campo] = {i: (int(v or 0), int(total)) for i, v, total in q(f"select ibge, sum(votos) filter (sq = '{dois[0]}'), sum(votos) from v26 where cargo = 1 and turno = {t} group by 1")}
             # o mais votado, turno a turno, no país (com o exterior) e em cada estado: é com isso que a cidade se compara
             self.pres["turnos"] = {}
             for t in range(1, turno + 1):
@@ -820,7 +824,7 @@ class _Gerador:
         malha = mapas.ler(self.base)
         if not malha:
             return
-        self.centro = {}
+        self.centro, self.malha = {}, malha
         for uf in self.uf:
             self.uf[uf]["contorno"], centros = mapas.encarte(malha, uf, [i for i, x in self.T.lista.items() if x["uf"] == uf])
             self.centro.update(centros)
@@ -920,6 +924,21 @@ class _Gerador:
         for uf, e in self.e.items():
             self.gravar(self.saida, f"estado_emendas/{uf}.json", {"uf": uf, "linhas": e.pop("emd", [])})
 
+    def _regioes(self):
+        """Os mesmos números das cidades, somados por região imediata e intermediária do IBGE (pedido do André de 30/12/2026)."""
+        lista, tem = self.T.lista, self.tem
+        campo = lambda k, vale: {i: n.get(k) for i, n in self.lin.items()} if vale else None
+        ult = lambda i, k: next(iter((self.P.v.get(i, {}).get(k) or {}).values()), None)
+        por_tipo = getattr(self, "emh_tipo", {})
+        d = {"pop": {i: x["pop"] for i, x in lista.items()}, "censo": {i: x["censo"] for i, x in lista.items()}, "pib": {i: x["pib"] for i, x in lista.items()}, "pib_hab": self.pib_hab,
+             "emp": {i: v[0] for i, v in por_tipo["*"].items()} if por_tipo else None, "pago": {i: v[1] for i, v in por_tipo["*"].items()} if por_tipo else None,
+             "rep": campo("rep", tem["transferencias"]), "bf": campo("bf", tem["bolsa_familia"]), "mcmv": campo("mcmv", tem["mcmv"]), "mcmv_ent": campo("mcmv_ent", tem["mcmv"]),
+             "pac_v": campo("pac_v", self.pac_ok), "mm": campo("mm", tem["mais_medicos"]), "votos": getattr(self, "votos_pres", {}).get("pres"), "votos1": getattr(self, "votos_pres", {}).get("pres1")}
+        if self.P:
+            d |= {"idh": {i: self.numeros_perfil[i][0] for i in lista}, "renda": {i: ult(i, "renda") for i in lista},
+                  "faixas": {i: [(ult(i, f"h{k:02d}") or 0) + (ult(i, f"m{k:02d}") or 0) for k in range(21)] for i in lista if ult(i, "h00") is not None}}
+        return regioes.gerar(lista, d, por_tipo, self.malha, self.saida, self.gravar)
+
     # ------------------------------------------------------------------ gravação
     def fechar(self):
         m = self.m
@@ -947,6 +966,7 @@ class _Gerador:
             "fontes": fontes, "ano": self.ano, "fonte_bancada": self.fonte("camara", "senado")}
         self.gravar(self.saida, "municipios_ref.json", ref)
         self._dividido()
+        self._regioes()
         for i, f in self.f.items():
             if i in self.manchetes:
                 f["manchetes"] = self.manchetes[i]

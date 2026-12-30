@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5756-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-11-04",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3ffc696d-35bf-4e47-a36f-827e59860499"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/637f23da-c14f-4838-b492-033ccd38b39a"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/637f23da-c14f-4838-b492-033ccd38b39a"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213690"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "767e88b82381",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

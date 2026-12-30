@@ -1,0 +1,28 @@
+{
+ "chave": "PL-907-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091470"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215610"
+   ],
+   "texto": "Trocou as regras de envio mensal de dados ao Sinesp, com prazos, sanções e classificação das informações, por mudanças na lei do Fundo Nacional de Segurança Pública. A integração ao Sinesp, a qualidade dos dados e a governança da informação passam a pesar no rateio de recursos, e Estados e Distrito Federal serão avisados de irregularidades nos dados, com chance de regularizá-las."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "315aa46986c1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

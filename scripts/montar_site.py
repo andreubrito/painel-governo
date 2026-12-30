@@ -67,6 +67,18 @@ def abas(topo, area):
             + "".join(f'<a href="{u}"><span>{t}</span>' + (f"<small>{NOTAS_ABAS[u]}</small>" if notas else "") + "</a>" for u, t in links) + "</nav>")
 
 
+def ler_mudancas():
+    """O que mudou em cada projeto de uma versão oficial para a outra, de textos/mudancas/<chave>.json (ferramentas/explica): entra o que
+    passou no teste automático e na segunda leitura, e o "ficou igual", que é da comparação feita por programa, sem redator."""
+    itens = {}
+    for a in sorted(glob.glob(os.path.join(RAIZ, "textos", "mudancas", "*-*-*.json"))):
+        r = json.loads(ler(a))
+        c = r.get("conferencia") or {}
+        if c.get("comparacao") or (c.get("teste_automatico") == "aprovado" and c.get("segunda_leitura") == "aprovado" and c.get("leitura_humana") != "reprovado"):
+            itens[r["chave"]] = r["etapas"]
+    return itens
+
+
 FATIAS_RESUMO = 64   # recortes/resumos/<número % 64>.json: a ficha baixa só a fatia da proposição
 
 
@@ -115,8 +127,10 @@ def gravar_resumos(saida, itens):
             for caminho in glob.glob(os.path.join(saida, "recortes", arq)):
                 citadas |= set(re.findall(r'"([A-Z]+-\d+-\d{4})"', ler(caminho)))
         gravar(os.path.join(pasta, f"{nome}.json"), json.dumps({k: itens[k]["dica"] for k in sorted(citadas & itens.keys())}, ensure_ascii=False, separators=(",", ":")))
-    fatias = {}
+    fatias, mudou = {}, ler_mudancas()
     for k, r in itens.items():
+        if mudou.get(k):
+            r = r | {"mudou": mudou[k]}
         fatias.setdefault(int(k.split("-")[1]) % FATIAS_RESUMO, {})[k] = r
     for n, d in fatias.items():
         gravar(os.path.join(pasta, f"{n}.json"), json.dumps(d, ensure_ascii=False, separators=(",", ":")))

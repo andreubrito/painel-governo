@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1108-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2403320"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145256"
+   ],
+   "texto": "Passou a exigir, na semana, atividades de prevenção, diagnóstico e tratamento das parasitoses intestinais, como campanhas de conscientização, ações em escolas e comunidades, capacitação de profissionais de saúde e distribuição de materiais."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145256"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c5d7a772-4ab1-43fb-b807-285a896c7d41"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5feb59cbb2bd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

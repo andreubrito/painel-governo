@@ -1,0 +1,28 @@
+{
+ "chave": "PL-487-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081953"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194696"
+   ],
+   "texto": "Trocou o dever de decretar prisão preventiva no primeiro descumprimento de medida protetiva, salvo justificativa, pela recomendação dela como medida preferencial; sem prisão, o monitoramento eletrônico é obrigatório. Havendo reiteração, ameaça grave ou histórico de violência grave, e os demais requisitos legais, o juiz deverá decretar a prisão. Tirou a responsabilização do agente público que, por dolo ou culpa grave, deixar de agir."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d731d570eafb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

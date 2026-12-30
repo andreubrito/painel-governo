@@ -13,16 +13,17 @@ O protótipo "Fundação + Congresso" do `docs/07` está na `main` desde 30/11 (
 | Validação | `validacao/regras.py` | Regras por fonte e regras dos recortes; reprovação mantém o dado anterior |
 | Recortes | `recortes/gerar.py` | JSON por página e por entidade, mais o índice de busca |
 | Rotina | `pipeline.py` | Coleta, valida, refaz os recortes, grava histórico e saúde. Com `--rapida`, parte do último dado completo e refaz só agenda, pauta, votações recentes, tramitação do Executivo e prazos (cerca de 1 min 40 s e 90 consultas à Câmara, contra 5 min, 1.600 consultas e 573 MB de arquivos na completa) |
-| Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 23 páginas mais os 2 simuladores |
+| Site | `site/` montado por `scripts/montar_site.py` em `publico/` | 25 páginas mais os 2 simuladores |
 | Simuladores | `ferramentas/montar.py` lê `importados/simuladores_governo_2027/coalizoes/` | `/coalizoes` e `/comissoes`, com os arquivos únicos para baixar |
-| Login | `api/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem; até lá, `api/` fica fora do pacote publicado |
+| Login | `api/auth/`, `middleware.js` (copiados do Panorama) | Modo de demonstração até os segredos existirem; até lá, `api/auth/` fica fora do pacote publicado |
+| Admin | `/admin`, `api/admin/`, `ferramentas/dossie/` | Página de acesso restrito, com link por e-mail e lista própria, sem fechar o resto do site; pede o dossiê de reunião a uma tarefa do Claude. Fechada até as variáveis existirem (seção “Dossiê de reunião e página admin”) |
 | Publicação da produção | `.github/workflows/rotina.yml`, `scripts/publicar.sh`, `scripts/imagens.py` | O GitHub coleta, valida, monta e publica na Vercel: completa às 6h07 todo dia, a cada junção na `main` e à mão; rápida às 13h07 e às 18h07 de segunda a quinta (PRs #3 e #4). A publicação vai num pacote só (`--archive=tgz`, PR #2); conferida em 30/11: rodada à mão, sem dado anterior, 4 fontes em cerca de 5 min (a Câmara respondeu com vários 429, recuperados nas novas tentativas) e envio de cerca de 75 MB em 6 min |
 | Prévias | `vercel.json`, `scripts/build_vercel.sh`, `scripts/fontes_da_previa.py` | A montagem da Vercel, nos ramos, coleta só o que o cache não tem e refaz os recortes; a `main` não é montada pela Vercel |
 | Testes | `.github/workflows/testes.yml`, `testes/` | Rotina, queda simulada de fonte, texto sem marcação da fonte, cores nos tokens, navegador em 4 larguras, em três partes ao mesmo tempo (sem tabela cortada; letra e toque medidos no celular) e interações de voltar, de teclado, de Hoje e da Pauta, de navegação, de busca e de acabamento |
 
 ### Rotas
 
-`/` (capa), `/congresso` (Hoje), `/busca`, `/parlamentar?id=`, `/partido?sigla=`, `/proposicao?id=`, `/congresso/bancadas`, `/congresso/votacoes` (e `?id=` para uma votação), `/congresso/semana` (o que se votou), `/congresso/proposicoes`, `/congresso/pauta`, `/congresso/prazos`, `/emendas`, `/estados`, `/municipios`, `/municipio?id=` (código do IBGE), `/estado?uf=`, `/governo` (ministérios, `?aba=convocacoes` e `?aba=indicacoes`), `/ministerio?id=`, `/dossie` (`?estado=`, `?municipio=`, `?parlamentar=` ou `?ministerio=`; sem nada, a escolha), `/coalizoes`, `/comissoes`, `/dados` (saúde dos dados), `/sobre` (fontes, método, glossário e situações), `/login`.
+`/` (capa), `/congresso` (Hoje), `/busca`, `/parlamentar?id=`, `/partido?sigla=`, `/proposicao?id=`, `/congresso/bancadas`, `/congresso/votacoes` (e `?id=` para uma votação), `/congresso/semana` (o que se votou), `/congresso/proposicoes`, `/congresso/pauta`, `/congresso/prazos`, `/emendas`, `/estados`, `/municipios`, `/municipio?id=` (código do IBGE), `/estado?uf=`, `/governo` (ministérios, `?aba=convocacoes` e `?aba=indicacoes`), `/ministerio?id=`, `/dossie` (`?estado=`, `?municipio=`, `?parlamentar=` ou `?ministerio=`; sem nada, a escolha), `/coalizoes`, `/comissoes`, `/dados` (saúde dos dados), `/sobre` (fontes, método, glossário e situações), `/login`, `/admin` (acesso restrito, fora do menu e da busca).
 
 ### Decisões tomadas nesta frente (provisórias, para o André confirmar)
 
@@ -78,6 +79,7 @@ O teste de navegador precisa do pacote `playwright` do Node (`npm install --no-s
 2. Login de verdade: criar e colar na Vercel `AUTH_JWT_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `ALLOWLIST_SHEET_ID`, `ALLOWLIST_SHEET_TAB`, `ACCESS_LOG_TAB`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `SITE_BASE_URL`. Pode reaproveitar a planilha de acesso do Panorama ou criar outra. Depois de criar as variáveis, rodar a rotina: é ela que põe o programa do login de volta no pacote (só mandar publicar de novo pela Vercel deixaria a página de entrada sem ter quem a atenda).
 3. Publicação da produção: token da Vercel no segredo `VERCEL_TOKEN` do repositório no GitHub. Feito em 30/11.
 4. Confirmar ou trocar as decisões provisórias acima.
+5. Ligar a página `/admin`: criar a tarefa do Claude que escreve os dossiês e as seis variáveis da seção “Dossiê de reunião e página admin”.
 
 **Técnicas:**
 - O arquivo de proposições da Câmara de 2026 traz um registro de teste com a mesma chave de um projeto do Executivo ("PL 1/2026", id 2652463, ementa "Teste de Comissão"). Qual dos dois fica no painel varia de uma execução para outra, e a carteira do Executivo oscila entre 512 e 513 itens. Falta escolher a regra (descartar o registro de teste ou preferir o mais antigo).
@@ -375,6 +377,18 @@ Terceira parte do pedido de 24/12. Era a mais magra das seis abas. Os números v
 - **Nome do prefeito.** A aba Política mostra o nome de urna e, embaixo, o nome completo como o TSE registrou, que quase sempre vem sem acento.
 - **Contas das prefeituras (aba Repasses).** Entrou a receita ano a ano, com a parte das transferências. O que a prefeitura declara ao Tesouro também tem engano: Varginha (MG) consta com R$ 12,6 bilhões em 2022, contra R$ 664 milhões em 2021 e R$ 1,2 bilhão em 2025. `Perfil._receita` (`recortes/perfil.py`) tira o ano que passa de duas vezes e meia, para cima ou para baixo, do que indicam os outros anos da mesma cidade, já descontado o quanto a receita cresceu no país. Com os que não fecham com as próprias partes, são 278 anos em 254 cidades, e em 8 delas o último (`rec_fora`; a ficha diz quais). Cidade que enriqueceu com petróleo ou minério não perde nenhum: `testes/conferir_validacao.py` guarda seis casos reais.
 
+## Estado por região do IBGE (30/12/2026)
+
+Pedido do André: na página do estado, ver também por região os dados que saem por município, no mapa e na tabela, com a divisão mais recente do IBGE.
+
+- **Divisão:** regiões geográficas imediatas (510) e intermediárias (133), de 2017, no lugar das micro e mesorregiões. O Quadro Geográfico de Referência de 2025 a dá como vigente e prevê a próxima entre 2027 e 2029. `validacao/regras.py` avisa se a contagem mudar: aí é preciso rever também o texto de `/sobre#regioes`.
+- **Na página:** três botões (Municípios, Regiões imediatas, Regiões intermediárias) nas abas Resumo, Municípios, Emendas, Repasses, Política e Programas. A escolha vale para todas e fica na URL (`?por=imediata`). Clicar numa região abre só as cidades dela (`?imediata=Garanhuns`). O Distrito Federal, com uma cidade só, não tem os botões.
+- **Conta:** `recortes/regioes.py` soma as cidades e grava `regioes/<UF>.json`; a página divide pelos habitantes somados. Nunca é a média das cidades. Renda, idade mediana, votos e IDH têm regra própria, escrita no alto do arquivo e em `/sobre#regioes`.
+- **Contorno:** o serviço de malhas do IBGE não entrega região imediata dentro do estado; `recortes/mapas.py` junta os municípios e apaga as divisas de dentro.
+- **Nomes:** o serviço do IBGE traz erros de grafia em 18 nomes ("Ilhéus ¿ Itabuna", "Juíz de Fora"); `coleta/municipios.py` usa a grafia das cidades.
+- **Peças:** `site/js/paginas/regioes.js` (mapa, lista, tabela, nomes no mapa) e `estado.js` (o que troca em cada aba: `par` guarda como refazer cada quadro).
+- **Testes:** `testes/conferir_regioes.py` (contas num estado fictício e nos recortes do dia) e, em `testes/navegador.js`, as rotas com `por=` e o trecho "regiões" do bloco `municipios`.
+
 ## Prefeitos desde 2004 e PT no 2º turno desde 2002 (26/12/2026)
 
 Pedido do André em 26/12, 11h06: na página dos municípios, na aba Política, "quem foi o prefeito e o partido na cidade desde 2004" e "a votação do PT pra presidente nesse município no segundo turno desde 2002". São os dois quadros de `#historico`, logo abaixo de quem está na prefeitura.
@@ -466,6 +480,15 @@ O André achou o Hoje da capa "pouco estruturado", pediu "um contorno melhor" e 
 - **Teste corrigido.** "Capa depois da meia-noite" procurava "Até hoje", texto que saiu em 27/12: reprovaria na véspera de qualquer prazo (a primeira seria 05/01/2027). Agora procura a linha marcada como vencendo hoje.
 - **Testes:** bloco `apresentar` de `testes/navegador.js`.
 
+## O que mudou no projeto e o que estava em jogo (30/12/2026)
+
+Pedido do André em 30/12/2026, com o passado incluído, em blocos que ele aprova um a um. O bloco 1 (250 itens) está em `textos/`; faltam 863 projetos e 273 votações.
+
+- **O que mudou no projeto** (ficha, `mudou()` em `site/js/paginas/proposicao.js`): uma linha por etapa (na Câmara, no Senado, na volta à Câmara), com o link das duas versões comparadas. `ferramentas/explica/mudancas.py` acha as versões oficiais e compara artigo por artigo; o Sonnet escreve só sobre o que ficou diferente. Os textos ficam em `textos/mudancas/<chave>.json`, e `ler_mudancas()` em `scripts/montar_site.py` os põe nas mesmas fatias dos resumos. `igual` e `redacao` são do programa ou do redator que não achou efeito; `parte` avisa que mudou mais do que coube, e `sem_tabela`, que os valores do anexo não foram comparados.
+- **O que estava em jogo** (página da votação, listas e ficha do parlamentar): `recortes/em_jogo.py` diz, por regra fixa, o que o sim e o não faziam em todas as votações nominais. **O sentido do voto nunca é escrito por IA.** Nos destaques e emendas, o que o trecho fazia vem de `textos/votacoes/<votação>.json`; sem texto aprovado, fica só a regra. `testes/conferir_em_jogo.py` compara o sentido com o resultado oficial de cada destaque e roda em todo pedido de revisão.
+- **Como fazer o próximo bloco**: `ferramentas/explica/RODADA.md`, com o custo do primeiro. Nenhum bloco começa sem o sim do André.
+- **Armadilhas da fonte.** A página do Diário Oficial traz vários atos, e o arquivo da medida provisória pode começar por outro. O carimbo “Autenticado Eletronicamente” é de cada folha, não o fim do texto. Uma linha que começa por “art.” minúsculo é a continuação da anterior. Artigo com letra (359-M-A, 7º-D) não é o artigo sem ela.
+
 ## Voto por tema (29/12/2026)
 
 Primeiro dos quatro acréscimos que o André aprovou em 29/12/2026 (voto por tema, dossiê de uma folha, área Governo e manchetes oficiais). A regra que vale para os quatro: menu e capa fechados, no máximo um item novo no menu (Governo); página cheia só recebe bloco novo dentro de aba ou em troca de outro; cada bloco responde a uma pergunta.
@@ -480,17 +503,30 @@ Primeiro dos quatro acréscimos que o André aprovou em 29/12/2026 (voto por tem
 - **Estados.** O voto dos deputados com o governo entrou na comparação entre os estados e na aba Política da ficha.
 - **Testes.** Bloco `temas` de `testes/navegador.js`: refaz a tabela, o CSV e os quadros das fichas a partir da lista de votações, e confere os mínimos escritos em `/sobre#temas`.
 
-## Dossiê de uma folha e requisitos fiscais do CAUC (29/12/2026)
+## Dossiê para imprimir e requisitos fiscais do CAUC (29/12/2026)
 
 Segundo dos quatro acréscimos aprovados pelo André em 29/12/2026.
 
-- **O que é.** `/dossie?estado=PE`, `?municipio=2611606`, `?parlamentar=camara-123` ou `?ministerio=saude`: uma página A4 com o principal da ficha, para imprimir, guardar em PDF, baixar como um arquivo HTML só ou, no celular, enviar direto. O botão “Dossiê” fica nas quatro fichas, ao lado de “Imprimir ou PDF” (`acoes`, em `site/js/painel.js`). Brasília abre a folha do Distrito Federal.
+- **O que é.** `/dossie?estado=PE`, `?municipio=2611606`, `?parlamentar=camara-123` ou `?ministerio=saude`: uma página A4 com o principal da ficha (duas, no município, desde 30/12/2026), para imprimir, guardar em PDF, baixar como um arquivo HTML só ou, no celular, enviar direto. O botão “Dossiê” fica nas quatro fichas, ao lado de “Imprimir ou PDF” (`acoes`, em `site/js/painel.js`). Brasília abre a folha do Distrito Federal.
 - **Uma conta só.** A folha (`site/js/paginas/dossie.js`) não calcula nada que a ficha não calcule: lê os mesmos recortes e usa as funções delas, em `fichas.js` (`window.T`), `temas.js` (`window.TM`) e `pessoa.js` (`window.PP`, novo: cargo, mandato em 2027, falta pagar e votos do parlamentar, que saíram de `parlamentar.js`). Mudou uma conta da ficha, a folha muda junto.
-- **Como cabe** (`ajusta`). Cada quadro diz com quantas linhas começa (`k`), a quantas pode chegar (`min`), em que ordem sai (`sai`), se é extra (`extra`) e se vai de lado a lado (`largo`). A folha é medida fora da tela, em pixels de papel, e fica com a maior letra em que cabe (12 a 10,5 px); depois saem quadros inteiros; por fim, o espaço que sobra volta para as listas e para os extras. Quadro novo: some ao vetor `quadros` com esses campos e confira com muitos estados e cidades (em 29/12, 352 folhas, todas em uma página).
+- **Como cabe** (`ajusta`). Cada quadro diz com quantas linhas começa (`k`), a quantas pode chegar (`min`), em que ordem sai (`sai`), se é extra (`extra`) e se vai de lado a lado (`largo`). A folha é medida fora da tela, em pixels de papel, e fica com a maior letra em que cabe (12 a 10,5 px); depois saem quadros inteiros; por fim, o espaço que sobra volta para as listas e para os extras. Quadro novo: some ao vetor `quadros` com esses campos e confira com muitos estados e cidades (em 29/12, 352 folhas, todas em uma página; em 30/12, com o modelo novo, 136, todas no número certo de páginas). O município tem duas folhas mais arejadas, sem a linha “Dossiê de viagem”: a segunda traz os votos da cidade em 2026 para presidente, nos dois turnos, e para governador, e os três deputados federais e estaduais mais votados.
 - **O arquivo HTML** leva `site/estilo/dossie.css`, os tokens que ela usa, a letra Geist e a foto. Por isso essa folha de estilo só usa classes próprias (`d-`) e tokens de `painel.css`, e entra na página pelo campo `css` do cabeçalho (`"css": ["dossie.css"]`, em `montar_site.py`).
 - **O que ficou de fora.** O tom dos discursos. A folha do ministério mostra os requerimentos à espera, as reuniões com parlamentares e as viagens do ministro.
 - **CAUC** (`coleta/cauc.py`, `recortes/cauc.py`). O arquivo aberto do Tesouro Nacional traz, todo dia, o que falta comprovar de cada estado e município para receber transferência voluntária. Aparece na aba Repasses da cidade e do estado e nas folhas, sempre com “a comprovar”, que é a palavra do extrato, nunca “inadimplente”. Vale o CNPJ principal; requisito fora do ar no serviço não conta para ninguém; emenda individual e de bancada não depende disso (Constituição, art. 166, § 16). Desde 23/12/2026, cidade com até 65 mil habitantes está dispensada de parte dos itens (Lei Complementar 237/2026, art. 3º): `T.dispensa65` escreve o aviso enquanto o arquivo do Tesouro trouxer esses itens. Fonte e data do teste no cabeçalho do coletor.
-- **Testes.** Bloco `dossie` de `testes/navegador.js`: os três botões, os números da folha iguais aos da ficha, uma página no PDF, o arquivo aberto sem internet, a bancada e o CAUC refeitos da base e os endereços sem ficha. `conferir_previa.mjs` confere a prévia do link, e `conferir_cores.py`, as cores de `dossie.css`.
+- **Testes.** Bloco `dossie` de `testes/navegador.js`: os três botões, os números da folha iguais aos da ficha, uma página no PDF (duas no município), o arquivo aberto sem internet, a bancada e o CAUC refeitos da base e os endereços sem ficha. `conferir_previa.mjs` confere a prévia do link, e `conferir_cores.py`, as cores de `dossie.css`.
+
+## Dossiê de reunião e página admin (30/12/2026)
+
+Pedido do André em 30/12/2026: um dossiê sob demanda, sobre um parlamentar, uma cidade, um estado ou um ministério, emitido no próprio site, numa página de acesso mais restrito. São quatro páginas A4, duas de texto e duas de dados, com todas as fontes no fim e sem perguntas sugeridas.
+
+- **Quem escreve** é uma tarefa do Claude, na assinatura do André, sem chave de API e sem gasto (escolha dele). A página faz o pedido (`api/admin/dossie.js`), que aciona a tarefa pelo endereço dela; a tarefa segue `ferramentas/dossie/TAREFA.md`, com as regras de texto do `ROTEIRO.md`, e entrega em `api/admin/entrega.js`. O acionamento por endereço é experimental (cabeçalho `experimental-cc-routine-2026-04-01`, documentação lida em 30/12/2026): se mudar, é ali que se corrige.
+- **Nenhum número sem fonte.** `site/js/dossie/texto.js` compara cada número e data com o fato ou o trecho de notícia citado na frase, e o que não bate não sai. A conferência roda três vezes: na tarefa, antes da entrega; no navegador, antes de montar; e de novo quando se corrige o texto à mão.
+- **Acesso.** `ADMIN_EMAILS` é a lista de quem entra, `ADMIN_JWT_SECRET` assina o link de 15 minutos e a sessão. Não use `AUTH_JWT_SECRET` para isso: ele fecha o site inteiro. Quem não está na lista recebe a mesma resposta e nenhum e-mail. Tirar o e-mail da lista corta o acesso depois da publicação seguinte.
+- **A chave da entrega** vale para um pedido só, por 3 horas, e vai no próprio pedido. Apagar o pedido corta a entrega.
+- **Onde fica.** O site guarda cada pedido por 7 dias no Runtime Cache da Vercel, que é gratuito e pode soltar um item antes do prazo; o dossiê aberto fica no navegador de quem pediu. Nenhum dossiê entra no repositório.
+- **Variáveis**, todas da Vercel: `ADMIN_JWT_SECRET`, `ADMIN_EMAILS`, `RESEND_API_KEY`, `EMAIL_FROM`, `DOSSIE_TAREFA_URL` e `DOSSIE_TAREFA_TOKEN`. Enquanto faltar alguma, `/admin` diz qual. Só valem depois de uma publicação nova.
+- **Publicação.** `scripts/publicar.sh` tira do pacote só `api/auth`; `api/admin` vai sempre.
+- **Testes.** `testes/dossie_texto.js` (a conferência dos números), `testes/admin.js` (as funções, com o e-mail e o Claude de mentira) e o bloco `admin` de `testes/navegador.js` (a página, do pedido ao arquivo). O acionamento de verdade só se confere com as variáveis criadas.
 
 ## Área Governo (29/12/2026)
 
@@ -561,6 +597,7 @@ Pedido do André em 30/12/2026 ("Nota do dia vamos fazer logo"). Um parágrafo d
 
 ## Notas datadas
 
+- **30/12/2026, dossiê de reunião e página `/admin`.** Pedido do André às 10h35 e às 10h42; às 11h06 ele escolheu que o texto saia de uma tarefa do Claude, e não da API. O modelo foi acertado por ele às 11h12: menos texto, sem perguntas, mais cor, fontes no fim, município em duas páginas de dados.
 - **30/12/2026, IA liberada no site.** O André retirou a regra "sem IA dentro do site nesta fase", que estava no `CLAUDE.md` e em `docs/07`, `docs/08` e `docs/10`, e a frase da página Sobre que dizia não haver inteligência artificial dentro do site. Continua valendo que nenhum número é criado por IA e que todo número aparece com fonte e data. Nenhum recurso novo entrou. Onde este arquivo ou o código dizem "sem IA", é a descrição de como aquela parte foi feita, não uma proibição.
 - **28/12/2026, o site passa a se chamar Quadro Político.** Nome e endereço escolhidos pelo André em 27/12/2026. O registro de `quadropolitico.com.br` está no Registro.br, feito por ele em 28/12/2026 e válido até 28/12/2027, e o DNS fica na Vercel (`ns1.vercel-dns.com` e `ns2.vercel-dns.com`), ligado ao projeto `painel-governo`: é lá que se cria um subdomínio. `www` leva ao endereço sem www. `painel-governo.vercel.app` continua no ar: as páginas levam ao endereço novo, com o que a pessoa guardou no navegador, e `/recortes` responde como antes. O repositório, o projeto na Vercel e o pacote de `docs/` ficam com o nome antigo. Quando o login for ligado, `SITE_BASE_URL` é o endereço novo.
 - **27/12/2026, nome e endereço num arquivo só.** O nome, o selo e o endereço do site saem só de `config/site.json`: páginas, simuladores, CSV, e-mail do login e as ferramentas que leem o site publicado (`ferramentas/prefeitos`, `resumos` e `tom`). Quando o endereço mudar, o que sai de uso entra em `enderecos_antigos`: quem o abre chega à mesma página no novo, com os itens acompanhados, os cenários e o desenho de blocos que guardou no navegador (`site/parciais/endereco.js`), porque o navegador separa por endereço o que guarda. Não troque isso por um desvio no `vercel.json`: as listas se perderiam, e `/recortes`, que as rotinas leem no endereço antigo, sairia do ar.

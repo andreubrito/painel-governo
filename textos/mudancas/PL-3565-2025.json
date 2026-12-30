@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3565-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960868"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189542"
+   ],
+   "texto": "Trocou a criação do Polo Nacional de Economia Criativa de Roraima por uma estratégia cultural de estimular polos territoriais de economia criativa em rede, com prioridade para a Amazônia Legal, as capitais do Norte e territórios com baixo acesso à cultura."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "12d04a4fb4de",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2616-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-06-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443437"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219357"
+   ],
+   "texto": "Passou a obrigar o juiz, em caso de falta grave, a revogar todo o tempo de pena remido, em vez de permitir a revogação de parte ou de todo. Incluiu prazo de 30 dias para o juiz declarar a remição, ouvidos o Ministério Público e a defesa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "07259b82c883",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

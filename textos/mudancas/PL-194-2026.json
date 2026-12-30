@@ -1,0 +1,28 @@
+{
+ "chave": "PL-194-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077912"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212660"
+   ],
+   "texto": "Tirou a jornada máxima de 30 horas semanais, o adicional noturno de 20%, o adicional de insalubridade de 20% devido na falta de laudo pericial e a multa por dobra de plantão. Proibiu reter taxas que deixem a remuneração abaixo do piso salarial. A lei, que valeria na publicação, passa a valer 180 dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3a7a4684e53b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

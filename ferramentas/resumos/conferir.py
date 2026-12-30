@@ -86,11 +86,12 @@ def frases(t):
     return [f for f in re.split(r"(?<=[.;:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", t.strip()) if f]
 
 
-def conferir_texto(campo, texto, fonte, digitos, valores):
+def conferir_texto(campo, texto, fonte, digitos, valores, limite=None):
+    """Erros do texto contra a fonte. limite = (frases, caracteres); sem ele, o do campo em LIMITES."""
     erros = []
     if texto is None:
         return erros
-    maxf, maxc = LIMITES[campo]
+    maxf, maxc = limite or LIMITES[campo]
     if len(texto) > maxc:
         erros.append(f"{campo}: {len(texto)} caracteres (máximo {maxc})")
     if len(frases(texto)) > maxf:
@@ -117,7 +118,7 @@ def conferir_texto(campo, texto, fonte, digitos, valores):
                 base = w[:-1] if w.endswith("s") and w[:-1].isupper() else w
                 if base not in SIGLAS_LIVRES and base not in fonte_siglas and sem_acento(base) not in fonte_sa:
                     erros.append(f"{campo}: sigla '{w}' não está na fonte")
-            elif i > 0 and w[0].isupper() and len(w) >= 3 and sem_acento(w) not in LIVRES:
+            elif i > 0 and w[0].isupper() and len(w) >= 3 and w.lower() not in LIVRES:
                 if sem_acento(w) not in fonte_sa:
                     erros.append(f"{campo}: nome '{w}' não está na fonte")
     return erros

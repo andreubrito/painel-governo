@@ -1,0 +1,26 @@
+{
+ "chave": "PRN-1-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-12-02",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/579b84fa-1506-4231-bd88-bdf7c1ba8a76"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3f2ee7da-aa29-403d-9565-36ece5a1766f"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "04d59b9a6269",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

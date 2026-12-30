@@ -1,0 +1,20 @@
+{
+ "id": "camara-2610975-23",
+ "prop": "MPV-1343-2026",
+ "titulo": "Transporte multimodal fora das regras do piso do frete",
+ "trecho": "acrescenta artigo que deixa o transporte multimodal de cargas fora das regras de piso mínimo de frete, penalidades, suspensão de registro e código da operação (CIOT)",
+ "contexto": "Vale para operações feitas por Operador de Transporte Multimodal habilitado e acobertadas pelo conhecimento de transporte eletrônico multimodal.",
+ "fonte": [
+  "EMC 102",
+  "2026-03-25",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149074"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "eb7953bf806e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

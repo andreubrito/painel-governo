@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6821-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072337"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204758"
+   ],
+   "texto": "Trocou a criação da Política Nacional de Promoção do Turismo Religioso, com campanhas anuais e feiras, pela inclusão da promoção e do apoio a esse turismo entre os objetivos da Política Nacional de Turismo. A lei passa a valer na publicação, e não mais cento e oitenta dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "23da12254dd6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

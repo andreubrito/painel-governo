@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1893-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218452"
+   ],
+   "texto": "Excluiu da lei magistrados, membros do Ministério Público e de Tribunais de Contas, defensores e advogados públicos. Tornou obrigatória a paridade na negociação, antes preferencial. Assegurou a participação de associações de carreira; ao lado de sindicato, elas precisam ter ao menos 10 anos quando a lei entrar em vigor e associar ao menos 25% dos integrantes da carreira, cargo ou órgão."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "27627ea12c99",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

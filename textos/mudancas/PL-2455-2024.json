@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2455-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-06-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439054"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214063"
+   ],
+   "texto": "Restringiu a isenção do Imposto sobre Produtos Industrializados a veículos de transporte coletivo com capacidade de nove a vinte passageiros, sem contar o condutor, e peso bruto total de até cinco toneladas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "04da248e85e2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

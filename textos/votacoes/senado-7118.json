@@ -1,0 +1,20 @@
+{
+ "id": "senado-7118",
+ "prop": "PLP-299-2026",
+ "titulo": "Teto anual para uma despesa entre 2027 e 2030",
+ "trecho": "limita a R$ 3 bilhões por ano, entre 2027 e 2030, com correção anual, uma despesa prevista em lei de 1999",
+ "contexto": "A correção segue o crescimento anual do limite de despesa do arcabouço da Lei Complementar nº 200, de 2023.",
+ "fonte": [
+  "P.S 224/2026 - PLEN",
+  "2026-11-18",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/33500687-96ba-4158-9e3c-9b050ec5e479"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fa8801645069",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

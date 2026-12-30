@@ -1,0 +1,20 @@
+{
+ "id": "camara-2655570-53",
+ "prop": "PLP-299-2026",
+ "titulo": "Redução da compensação de tributos federais",
+ "trecho": "autoriza o Executivo federal a reduzir o uso de créditos de um tributo para quitar débitos de outro na Receita Federal, até um limite e se adotadas medidas previstas na lei",
+ "contexto": "Um ato do Executivo define os percentuais. A redução não vale para usar créditos de PIS/Pasep e Cofins no pagamento de débitos da CBS.",
+ "fonte": [
+  "texto aprovado pelo Senado",
+  "2026-11-19",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fbcb6261-9de0-468f-bb86-0d68883ae790"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "729319c12b26",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5430-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3031186"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219256"
+   ],
+   "texto": "Incluiu o Dia Nacional de Conscientização e Combate ao Câncer Infantojuvenil, em 22 de setembro, e a obrigação de fazer campanhas nacionais e regionais, com foco em sinais e sintomas e na formação continuada de profissionais de saúde. Passou a revogar a Lei nº 11.650, de 2008, e um artigo da Lei nº 14.308, de 2022."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c64aba73bd0c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

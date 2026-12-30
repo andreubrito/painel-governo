@@ -1,0 +1,29 @@
+{
+ "chave": "PL-657-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2860488"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218635"
+   ],
+   "texto": "Instituiu uma política de educação especial inclusiva que proíbe recusar matrícula pela condição do estudante ou por falta de laudo e veda às escolas privadas cobrar a mais pela inclusão. Passou a exigir estudo de caso e planos individualizados e proibiu isolamento compulsório e contenção mecânica para controlar comportamento. Previu assistência técnica e financeira da União a estados, Distrito Federal e municípios.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "07ded373c968",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

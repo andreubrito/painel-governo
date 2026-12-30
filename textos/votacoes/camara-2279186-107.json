@@ -1,0 +1,20 @@
+{
+ "id": "camara-2279186-107",
+ "prop": "PL-458-2021",
+ "titulo": "Correção pela inflação do valor de compra de imóveis",
+ "trecho": "permite corrigir pela inflação oficial o custo de compra de imóveis adquiridos a partir de janeiro de 1989 ao calcular o valor tributado na venda",
+ "contexto": null,
+ "fonte": [
+  "EMP 1",
+  "2025-05-27",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2919621"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4413a36b2182",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

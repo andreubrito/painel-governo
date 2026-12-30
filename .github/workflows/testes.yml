@@ -123,9 +123,15 @@ jobs:
       - name: Regras de leitura de Hoje e da Pauta (cancelamento, prazo resolvido, andamento com destaque)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_leitura.py
+      - name: O que estava em jogo (o sentido do sim e do não em cada votação, em casos reais e contra o resultado oficial)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_em_jogo.py --recortes dados/recortes
       - name: Validação separa caso real de falha da fonte (vetos deliberados em sessão conjunta, proposição sem ementa)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_validacao.py
+      - name: Regiões do IBGE em cada estado (soma das cidades, votos, renda, idade e contorno, num estado fictício e nos recortes do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_regioes.py --recortes dados/recortes
       - name: Quem está no cargo de prefeito (nomes, manchetes, assinaturas e a decisão em casos fictícios)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_prefeitos.py
@@ -141,6 +147,12 @@ jobs:
       - name: Publicações dos ministérios (o que entra, a série, o título, a data e a capa, em casos fictícios e nas fichas do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_publicacoes.py --recortes dados/recortes
+      - name: Texto do dossiê (número fora do fato citado reprova o documento)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: node testes/dossie_texto.js
+      - name: Página admin por dentro (entrada, pedido, entrega e saída, com o e-mail e o Claude de mentira)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: node testes/admin.js
       - name: Nota do dia (os fatos que ela pode usar e o que a reprova, em casos fictícios e nos fatos do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_nota.py --recortes dados/recortes

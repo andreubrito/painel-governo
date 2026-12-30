@@ -1,0 +1,28 @@
+{
+ "chave": "PL-751-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2394803"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159752"
+   ],
+   "texto": "Definiu que o uso das vagas reservadas depende da Credencial de Estacionamento da Pessoa Idosa, válida no país todo, física ou digital, utilizável em qualquer veículo em que o idoso dirija ou seja passageiro. Tirou o uso de documento de identidade até a padronização. Locadoras, em vez de fornecer cartão, deverão orientar o uso e imprimir sem custo a credencial digital apresentada."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "afdf6d503168",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

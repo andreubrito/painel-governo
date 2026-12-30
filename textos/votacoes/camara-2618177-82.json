@@ -1,0 +1,20 @@
+{
+ "id": "camara-2618177-82",
+ "prop": "PLP-114-2026",
+ "titulo": "Corte de gastos para compensar renúncia com receita extra",
+ "trecho": "só admite usar o aumento extraordinário de receita para compensar renúncia de tributos se houver, no mesmo ano, corte de despesa discricionária de pelo menos metade do valor compensado",
+ "contexto": "O corte deve ser demonstrado em relatório bimestral, recair sobre despesas não obrigatórias do Executivo federal e não pode ser apenas bloqueio temporário.",
+ "fonte": [
+  "EMP 1",
+  "2026-05-19",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132647"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f950a9b8f6f8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "chave": "PDL-478-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2371583"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2874314"
+   ],
+   "igual": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2874314"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-08-07",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3b37d989-73af-4a23-8bb7-60a4d5f61db5"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "ef5edb6ee925",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

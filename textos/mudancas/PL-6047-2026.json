@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6047-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-12-01",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/35215a7c-98a9-459c-a30b-604d04911585"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/70815983-27da-4183-af54-910cb8f5f403"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f3efc0e38a8c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

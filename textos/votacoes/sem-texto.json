@@ -1,0 +1,26 @@
+{
+ "camara-2119881-457": {
+  "situacao": "sem base",
+  "motivo": "A fonte não transcreve o inciso VIII votado em separado; o texto lido vai só até o inciso VII.",
+  "assinatura": "62326a0f83e2",
+  "em": "2026-12-30"
+ },
+ "camara-2279186-99": {
+  "situacao": "sem base",
+  "motivo": "A emenda só manda suprimir os §§ 4º, 5º e 6º do art. 5º da Lei nº 10.779, de 2003, na redação do substitutivo, e a fonte não transcreve esses parágrafos.",
+  "assinatura": "a978845bab72",
+  "em": "2026-12-30"
+ },
+ "camara-2579832-95": {
+  "situacao": "sem base",
+  "motivo": "A emenda só manda suprimir os §§ 8º e 10 do art. 10 e o inciso IV do art. 11 do substitutivo, e a fonte não transcreve esses dispositivos.",
+  "assinatura": "c95794735d7c",
+  "em": "2026-12-30"
+ },
+ "senado-7117": {
+  "situacao": "reprovado na segunda leitura",
+  "motivo": "O trecho omite uma das mudanças que mais saltam na emenda: ela suprime o art. 6º-F proposto para a Lei Complementar nº 200 e os arts. 2º, 7º, 14 e 15 do projeto (além dos incisos I e II do parágrafo único do art. 12). 'Dá nova redação às medidas de contenção' não informa que a emenda tira partes do projeto. Além disso, 'conter despesas até, no mínimo, o centro da meta fiscal' é confuso (a fonte manda conter o necessário para obter resultado primário igual ou superior ao centro do intervalo) e 'crescimento real da regra' não diz o que a fonte limita (o crescimento real de que trata o § 1º do art. 5º).",
+  "assinatura": "b158902dc6e2",
+  "em": "2026-12-30"
+ }
+}

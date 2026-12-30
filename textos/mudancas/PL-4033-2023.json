@@ -1,0 +1,26 @@
+{
+ "chave": "PL-4033-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2315454"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067675"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "9a72a8b68165",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

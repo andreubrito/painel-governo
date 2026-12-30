@@ -1,0 +1,28 @@
+{
+ "chave": "PL-781-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-03-30",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7c3b0400-cf95-4dcb-8de5-a9cb231c4119"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b61e8b39-bcc1-4901-a8f6-6a2a726b60b2"
+   ],
+   "texto": "Incluiu que o atendimento individualizado na educação especial não depende de diagnóstico, laudo ou documento de profissional de saúde e que o aluno será avaliado por estudo de caso. Passou a exigir um Plano de Atendimento Educacional Especializado e previu apoio técnico e financeiro da União a estados, Distrito Federal e municípios."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "685961fc45b4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

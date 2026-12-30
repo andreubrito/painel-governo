@@ -1,0 +1,20 @@
+{
+ "id": "senado-7111",
+ "prop": "PEC-18-2025",
+ "titulo": "Uso do Fundo de Segurança Pública pelas Forças Armadas",
+ "trecho": "permite destinar recursos do Fundo Nacional de Segurança Pública às Forças Armadas em ações de defesa civil, contra crimes de fronteira e ambientais na fronteira terrestre, no mar e nos rios e na garantia da lei e da ordem",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 85 PLEN - PEC 18/2025",
+  "2026-10-14",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0f3d23b0-2415-4b78-9ff9-d5ff7ae627fd"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5b61f841bceb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

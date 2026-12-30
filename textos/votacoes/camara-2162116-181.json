@@ -1,0 +1,20 @@
+{
+ "id": "camara-2162116-181",
+ "prop": "PEC-7-2026",
+ "titulo": "Redação da regra de repasse dos recursos da assistência social",
+ "trecho": "leva a garantia de repasse dos recursos da União a estados, Distrito Federal e municípios para dentro das regras do gasto mínimo e da transição, no lugar de parágrafos separados, e reescreve a regra das ações cobertas",
+ "contexto": "A emenda mantém o mínimo de 1% da receita corrente líquida para a União e, além do que recebem dela, para estados, Distrito Federal e municípios.",
+ "fonte": [
+  "ERD 4",
+  "2026-04-28",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119735"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "07e1d7c24607",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

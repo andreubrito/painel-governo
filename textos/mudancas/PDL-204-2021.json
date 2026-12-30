@@ -1,0 +1,40 @@
+{
+ "chave": "PDL-204-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-05-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2012392"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2884965"
+   ],
+   "igual": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-04-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2884965"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-10-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/300d8cfd-2fd0-4a9e-a338-649c132561e8"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "1f2918a0084e",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

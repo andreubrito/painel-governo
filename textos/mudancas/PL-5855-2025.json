@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5855-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046390"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189314"
+   ],
+   "texto": "Passou a destinar os bens perdidos por crime ao ente responsável pela persecução penal, salvo destinação específica em lei, com partilha proporcional na atuação conjunta. Exigiu transparência e controle nos fundos estaduais que os recebem; sem fundo que atenda aos requisitos, vão para o federal. Deixou de alterar o Código de Processo Penal e regras sobre tráfico de drogas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a9eb395735df",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-98-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2888077"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215557"
+   ],
+   "texto": "Tirou o mínimo de 40% do fundo para capacitação, saúde e despesas de servidores em missão. Incluiu verbas do orçamento e de concessões entre as fontes e permitiu pagar diárias e, se instituída em lei, retribuição por atividade extraordinária. Proibiu criar ou aumentar parcelas salariais ou indenizatórias com o fundo e condicionou os gastos à previsão no orçamento anual."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "922e6ad52510",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

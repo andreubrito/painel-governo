@@ -1,0 +1,28 @@
+{
+ "chave": "PRS-56-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-11-04",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e503e56e-cf1d-4d15-8acd-6aa9705e55cf"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fed232b3-d073-4465-9254-3c71e5ca6c05"
+   ],
+   "texto": "Passou a exigir que o relatório anual seja aprovado por maioria de votos antes de publicado e registre os votos divergentes. Passou do Comitê Consultivo para o próprio Observatório a adoção de indicadores de referência quando faltarem os definidos no planejamento do governo federal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "221c7ae86966",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

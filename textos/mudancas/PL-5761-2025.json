@@ -1,0 +1,26 @@
+{
+ "chave": "PL-5761-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-11-10",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5e241743-108d-4964-882a-a052ef6ad308"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2026-03-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/26062459-5fe5-409b-a890-a00a878ea16d"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "bd25d7d0b550",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2392-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129571"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209445"
+   ],
+   "texto": "Tirou o prazo de 180 dias para os órgãos de segurança criarem procedimentos e a previsão de reclamações às ouvidorias. Trocou a vedação, com ressalvas, à força como primeira resposta pela proibição de usá-la só por comportamentos ligados ao autismo, sem impedir a ação diante de risco concreto. Incluiu o dever de União, estados, Distrito Federal e municípios de dar condições para cumprir a lei."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dacbc7aea965",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

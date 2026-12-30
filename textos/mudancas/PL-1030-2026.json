@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1030-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2018-07-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1675731"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092165"
+   ],
+   "texto": "Criou regras de rótulo e venda para similares a lácteos e carnes, reservou à carne nomes como bife e hambúrguer, restringiu o uso da palavra mel e vetou a produtos vegetais nomes de produtos animais, salvo os consagrados que não induzam a erro. Previu sanções do Código de Defesa do Consumidor e perda ou restrição de incentivos fiscais federais, e passou o prazo para a lei valer de 90 para 180 dias."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092165"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fa662874-7078-4106-a39f-4d09d502e9c0"
+   ],
+   "texto": "Tirou as regras sobre carnes e mel, deixando as de produtos similares aos lácteos. Incluiu \"leite\" entre as palavras reservadas aos lácteos e estendeu a reserva às traduções e aos termos equivalentes em línguas estrangeiras."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bac05ec73683",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

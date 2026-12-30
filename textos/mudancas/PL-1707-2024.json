@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1707-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2420850"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988843"
+   ],
+   "texto": "Criou o PROSAFs, de agroflorestas, e o Programa Nacional de Florestas Produtivas. Autorizou o crédito rural para usinas de energia renovável de cooperativas do Pronaf, se toda a energia for para a produção agropecuária dos associados. Nas garantias do FGO, trocou as cooperativas solares, com limite de 3 MW, pelas de micro, pequeno e médio porte, exceto as de crédito, e incluiu R$ 400 milhões em garantias para usinas solares, por até 18 meses."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988843"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/28558921-47ad-4842-8482-5060b1da9fec"
+   ],
+   "texto": "Restringiu à fonte solar fotovoltaica o crédito rural que valia para usinas de fontes renováveis. No FGO, trocou o critério de porte das cooperativas pela atuação em geração distribuída, tornou opcional a reserva de garantias e fez dos R$ 400 milhões um teto. Tirou a diretriz de reduzir ou isentar o ITR de agricultores familiares com agroflorestas e incluiu que a lei não cria, por si só, direito a crédito ou benefício."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b76ce12c7a12",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

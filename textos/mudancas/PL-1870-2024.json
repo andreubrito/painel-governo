@@ -1,0 +1,40 @@
+{
+ "chave": "PL-1870-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424629"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013592"
+   ],
+   "igual": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013592"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6c992e94-0baf-41a2-901e-41700eb884d7"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "95c211006c49",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

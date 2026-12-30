@@ -1,0 +1,26 @@
+{
+ "chave": "PEC-18-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-05-15",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/aed2531d-e040-4f72-84d8-98a302c76532"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-03-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/593a77c1-7a69-4e30-89b2-7821c651d30d"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "regra: a comparação não achou diferença",
+ "assinatura": "52e34260c6ac",
+ "conferencia": {
+  "comparacao": "por programa, sem IA"
+ }
+}

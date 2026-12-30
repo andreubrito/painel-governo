@@ -1,0 +1,28 @@
+{
+ "chave": "PL-555-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-02-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5c927cef-fa0e-4224-a2e1-b4966bb4a56a"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/47e9c58f-33d1-44a9-826e-64cde0710896"
+   ],
+   "texto": "Incluiu a pessoa maior de 60 anos, ao lado de criança e adolescente, na proteção agravada: a pena do homicídio doloso e a da lesão corporal nas hipóteses previstas passam a ser aumentadas de um terço a dois terços quando a vítima é uma delas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "110ae9ae07cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

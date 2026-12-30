@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3721-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2966257"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206459"
+   ],
+   "texto": "Tirou a obrigação de os trens interestaduais de passageiros reservarem espaço para ao menos 10 bicicletas, com prazo para adaptação e punições a quem descumprisse. No lugar, incluiu na lei a adaptação de vagões dos sistemas urbanos de metrô e trem para o transporte seguro de bicicletas, observadas condições de segurança, acessibilidade e capacidade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "de40b02593d0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

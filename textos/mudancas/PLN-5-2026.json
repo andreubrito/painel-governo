@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-5-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-04-24",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/da3f39ba-7f3d-47b8-9553-acda4372e0a8"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ddf4a3b4-1b76-46e0-a471-8781ff6bb74d"
+   ],
+   "sem_tabela": true,
+   "texto": "Reduziu de R$ 33.629.314,00 para R$ 3.154.928,00 o valor do crédito suplementar em favor do Ministério da Integração e do Desenvolvimento Regional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4b962a3d88f8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

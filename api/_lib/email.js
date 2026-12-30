@@ -5,7 +5,8 @@
 const SITE = require("../../config/site.json").nome;
 const FROM_DEFAULT = null; // o remetente vem só de EMAIL_FROM (domínio verificado no Resend)
 
-async function sendMagicLinkEmail({ to, link, nome }) {
+// validade: por extenso ("15 minutos"), para o link que não é de uso único (o do /admin)
+async function sendMagicLinkEmail({ to, link, nome, validade }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error("RESEND_API_KEY não configurado");
 
@@ -19,8 +20,9 @@ async function sendMagicLinkEmail({ to, link, nome }) {
   const greeting = firstName ? `Olá, ${firstName}` : "Olá";
 
   const subject = `Seu acesso: ${SITE}`;
-  const html = renderHtml({ greeting, link });
-  const text = renderText({ greeting, link });
+  const regra = validade ? `Ele é válido por ${validade}.` : "Ele é válido por 7 dias e funciona uma única vez.";
+  const html = renderHtml({ greeting, link, regra });
+  const text = renderText({ greeting, link, regra });
 
   const result = await resend.emails.send({
     from,
@@ -32,7 +34,7 @@ async function sendMagicLinkEmail({ to, link, nome }) {
   return result;
 }
 
-function renderHtml({ greeting, link }) {
+function renderHtml({ greeting, link, regra }) {
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -47,7 +49,7 @@ function renderHtml({ greeting, link }) {
         <table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="max-width:480px;background:#ffffff;border-radius:12px;padding:40px 36px;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
           <tr><td>
             <p style="margin:0 0 16px 0;font-size:16px;line-height:1.5;color:#1a2734;">${escapeHtml(greeting)},</p>
-            <p style="margin:0 0 28px 0;font-size:15px;line-height:1.6;color:#3d5468;">Use o link abaixo para entrar no site. Ele é válido por 7 dias e funciona uma única vez.</p>
+            <p style="margin:0 0 28px 0;font-size:15px;line-height:1.6;color:#3d5468;">Use o link abaixo para entrar no site. ${escapeHtml(regra)}</p>
             <p style="margin:0 0 28px 0;">
               <a href="${escapeAttr(link)}" style="display:inline-block;padding:13px 26px;background:#0E3A46;color:#ffffff;text-decoration:none;border-radius:0;font-size:15px;font-weight:600;">Acessar ${escapeHtml(SITE)}</a>
             </p>
@@ -63,10 +65,10 @@ function renderHtml({ greeting, link }) {
 </html>`;
 }
 
-function renderText({ greeting, link }) {
+function renderText({ greeting, link, regra }) {
   return `${greeting},
 
-Use o link abaixo para entrar no site. Ele é válido por 7 dias e funciona uma única vez.
+Use o link abaixo para entrar no site. ${regra}
 
 ${link}
 
