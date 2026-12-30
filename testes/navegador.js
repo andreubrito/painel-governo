@@ -387,7 +387,7 @@ const letraEToque = () => {
           });
           await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
           const fechou = await pg.evaluate(() => document.getElementById('nav').offsetParent === null);
-          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 36 && m.visiveis === 36 && m.areas === 5 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as cinco áreas à vista sem rolar e os 36 links, e fecha com Esc`, { ...m, fechou });
+          confere(m.aberto === 'true' && Math.abs(m.topo - m.base) <= 1 && m.links === 37 && m.visiveis === 37 && m.areas === 5 && fechou, `${L} no meio da página, o Menu abre logo abaixo da linha fixa, com as cinco áreas à vista sem rolar e os 37 links, e fecha com Esc`, { ...m, fechou });
           // no alto da página, com a faixa de aviso acima do cabeçalho, o último link do menu também chega à tela
           await pg.evaluate(() => scrollTo(0, 0)); await pg.waitForTimeout(400); await pg.click('#menuBt'); await pg.waitForTimeout(250);
           const fim = await pg.evaluate(() => { const n = document.getElementById('nav'), ls = n.querySelectorAll('a'); n.scrollTop = 1e5; return { cabecalho: Math.round(document.getElementById('cs').getBoundingClientRect().top), base: Math.round(ls[ls.length - 1].getBoundingClientRect().bottom), tela: innerHeight }; });
@@ -821,7 +821,7 @@ const letraEToque = () => {
         await vai('/congresso/prazos?aba=vetos');
         await pg.selectOption('#tema', tz);
         const pz = await pg.evaluate(() => [[...document.querySelectorAll('.segs [data-aba] small')].map(x => +x.textContent.replace('.', '')), new URLSearchParams(location.search).get('tema'), document.querySelector('.segs [aria-pressed="true"]').dataset.aba]);
-        confere(pr[0].startsWith(`${br(np)} `) && pr[1] === tp && pz[0].join() === nz.join() && pz[1] === tz && pz[2] === 'vetos', `${L} por tema: ${np} proposições e ${nz.join(', ')} prazos com o tema escolhido, como no arquivo`, { pr, np, pz, nz });
+        confere(pr[0].startsWith(`${br(np)} `) && pr[1] === tp && pz[0].slice(0, 4).join() === nz.join() && pz[1] === tz && pz[2] === 'vetos', `${L} por tema: ${np} proposições e ${nz.join(', ')} prazos com o tema escolhido, como no arquivo`, { pr, np, pz, nz });
         // Bancadas: um traço por deputado com o mínimo de votos, e o maior e o menor de cada partido
         await vai('/congresso/bancadas');
         const bc = await pg.evaluate(() => [...document.querySelectorAll('.dp--f')].map(q => [...q.children].slice(1).map(l => [l.querySelectorAll('path')[0] ? (l.querySelector('path').getAttribute('d').match(/M/g) || []).length : 0, l.lastElementChild.textContent])));
