@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-10-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-05-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/580f2b05-8126-4243-a8b6-c6b55ed1efec"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4450ce01-5fc2-4ca7-848d-cc82e4aaf81e"
+   ],
+   "sem_tabela": true,
+   "texto": "Reduziu o crédito especial de R$ 24.905.608,00 para R$ 11.528.608,00 e a anulação de dotações de R$ 15.010.400,00 para R$ 1.633.400,00. Tirou a Advocacia-Geral da União e incluiu os ministérios do Desenvolvimento, Indústria, Comércio e Serviços e do Planejamento e Orçamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d94181c6395b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

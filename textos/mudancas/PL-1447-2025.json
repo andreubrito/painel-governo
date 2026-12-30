@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1447-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2879941"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193905"
+   ],
+   "texto": "Trocou a reação obrigatória a tarifas que violem acordos, com medidas como alta do Imposto de Importação na mesma proporção, por mudanças na lei de reciprocidade comercial. Passou a exigir que a escolha das contramedidas se baseie em avaliação dos efeitos econômicos, previu avaliação preliminar em até quinze dias, prorrogável uma vez, se houver risco iminente de dano grave, e criou relatório anual ao Congresso."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "641e77d1b8e1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

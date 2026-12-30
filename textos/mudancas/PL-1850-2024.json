@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1850-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424280"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205859"
+   ],
+   "texto": "Trocou a obrigação de as televisões exibirem campanha diária sobre plataformas em Libras pela de incluir recursos de acessibilidade na programação, inclusive janela de Libras opcional, quando a tecnologia permitir. O poder público passa a pagar os custos adicionais das emissoras."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3fa22ace39e9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

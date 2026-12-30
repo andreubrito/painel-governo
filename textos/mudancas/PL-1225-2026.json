@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1225-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099156"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198987"
+   ],
+   "texto": "Trocou regras detalhadas sobre reconhecimento facial nas escolas por normas mais curtas sobre dados biométricos: exige consentimento de um dos pais ou responsável, alternativa sem biometria e relatório enviado à ANPD, sem depender de aprovação. Saíram auditorias periódicas, prazo de guarda dos dados e multa própria; valem as sanções da LGPD. A lei passa a valer cento e oitenta dias após publicada."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c25161268953",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

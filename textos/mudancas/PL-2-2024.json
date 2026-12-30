@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-01-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382927"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2397656"
+   ],
+   "texto": "Mudou o período de compra das máquinas com depreciação acelerada, que era o ano de 2024, para da publicação da lei até 31 de dezembro de 2025. Estendeu à CSLL ajustes da regra e permitiu compensar integralmente com prejuízos acumulados o valor depois adicionado ao lucro. Incluiu avaliação da política pelo Tribunal de Contas da União."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6a7d1171781b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

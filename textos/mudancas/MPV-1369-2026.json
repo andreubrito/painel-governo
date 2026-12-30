@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1369-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157737"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-09-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22e4e1fa-f976-47d5-b534-0f49f98e8b6d"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cb87b6cdec50",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

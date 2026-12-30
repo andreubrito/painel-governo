@@ -1,0 +1,28 @@
+{
+ "chave": "PL-576-2021",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2021-02-24",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1dc2fdcb-56d2-4429-ad55-7e7798ea40da"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2022-08-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/204de41b-e1f5-4a3d-804f-6f565ab62b93"
+   ],
+   "texto": "Incluiu a concessão por leilão, além da autorização. Trocou a cobrança de 5% sobre a energia gerada por um mínimo de 1,5% e tirou o pagamento pela ocupação de área. Na divisão do dinheiro, elevou a parte da União de 30% para 50%, baixou as de Estados e Municípios de 25% para 12,5% cada e destinou 5% a projetos para comunidades impactadas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "19b1ac729607",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

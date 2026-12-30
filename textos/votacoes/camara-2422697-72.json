@@ -1,0 +1,20 @@
+{
+ "id": "camara-2422697-72",
+ "prop": "PL-914-2024",
+ "titulo": "Redução de IPI para bicicletas",
+ "trecho": "reduz o IPI de fabricantes de bicicletas, com ou sem câmbio, e de bicicletas elétricas que atendam ao Processo Produtivo Básico",
+ "contexto": "A redução depende das etapas de fabricação cumpridas: pode chegar a 100% nas bicicletas com ou sem câmbio e é de 70% nas elétricas.",
+ "fonte": [
+  "EMP 75",
+  "2024-05-28",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430450"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "98e881dde3e7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

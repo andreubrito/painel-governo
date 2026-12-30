@@ -1,0 +1,43 @@
+{
+ "chave": "PLP-125-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-09-16",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/2ec3aad0-178e-4f10-bf41-28f9bed8573f"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-09-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cbd99c15-b7f2-4c01-8443-9f88dfab2be9"
+   ],
+   "texto": "Trocou a definição de devedor contumaz: no lugar da exigência de fraude contra o fisco, entrou a inadimplência substancial, reiterada e injustificada. Vedou a ele a extinção de punibilidade prevista em leis penais e tributárias e criou os programas Confia, Sintonia e OEA. Retirou as normas sobre processo administrativo tributário, arbitragem, mediação e cobrança da dívida ativa.",
+   "parte": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-09-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cbd99c15-b7f2-4c01-8443-9f88dfab2be9"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3065182"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "eb4a7b5bbd57",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-896-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-03-06",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ee03ce24-7cbd-4022-9929-6928f994c5ca"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-03-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d7b939fd-cd84-42fe-97a8-4e36b31229bd"
+   ],
+   "texto": "Incluiu a definição de misoginia como conduta que exteriorize ódio ou aversão às mulheres. Passou a orientar o juiz sobre o que considerar discriminatório na aplicação da lei. Incluiu no Código Penal pena em dobro, em certos casos, para crime cometido contra a mulher no contexto de violência doméstica e familiar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6cfa0c6713ed",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

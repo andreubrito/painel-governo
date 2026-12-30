@@ -1,0 +1,46 @@
+{
+ "chave": "PLP-68-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414157"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-07-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456606"
+   ],
+   "sem_tabela": true,
+   "texto": "Tirou dos contribuintes do IBS e da CBS o consórcio e o nanoempreendedor, pessoa física com receita bruta abaixo de 50% do limite de adesão ao MEI. Incluiu o mútuo e a doação com contraprestação entre as operações onerosas tributadas. Acabou com a possibilidade de o regulamento encurtar a apuração mensal.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-07-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2456606"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847017"
+   ],
+   "sem_tabela": true,
+   "texto": "Mudou o início do prazo de 5 anos para usar créditos: do último dia do período de apuração em que foram apropriados para o primeiro dia do período subsequente. Estendeu aos institutos dos partidos políticos a imunidade do IBS e da CBS.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "342e49ad6e4b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

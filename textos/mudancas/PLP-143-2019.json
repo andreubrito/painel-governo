@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-143-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-05-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1756336"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316328"
+   ],
+   "texto": "Incluiu, entre as despesas que não podem sofrer limitação, as de inovação e desenvolvimento científico e tecnológico custeadas por fundo criado para essa finalidade, além das do Instituto Nacional de Propriedade Industrial (INPI)."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f6db5eb05ffe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

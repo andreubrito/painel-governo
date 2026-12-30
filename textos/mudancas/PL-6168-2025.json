@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6168-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3059211"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142377"
+   ],
+   "texto": "Trocou o programa de apoio ao georreferenciamento por uma política nacional e passou a autorizar o Executivo a conceder a subvenção. Deixou para o regulamento as modalidades de apoio, antes listadas, como pagamento direto, convênios e mutirões. Tirou a lista de fontes de recursos, que incluía emendas parlamentares e fundos, e o prazo de 120 dias para regulamentar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ca1d43a59ac4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

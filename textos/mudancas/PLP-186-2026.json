@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-186-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153934"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-10-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185678"
+   ],
+   "texto": "Incluiu o perdão de dívidas de MEIs com a União até 13 de outubro de 2026, ligadas a uma das contribuições do MEI, com juros e multas, desde que mantidos em dia os pagamentos dos seis meses seguintes. Incluiu também a possibilidade de licitação exclusiva para microempreendedores individuais em compras de menor valor."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2026-10-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185678"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-10-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/49506c16-0172-46b6-b5df-158520caa439"
+   ],
+   "texto": "Passou a incluir na definição de MEI, além do empresário individual, o empreendedor, também nas regras para atividades no âmbito rural."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0040210a9cc1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

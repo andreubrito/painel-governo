@@ -1,0 +1,20 @@
+{
+ "id": "senado-6832",
+ "prop": "PLP-85-2024",
+ "titulo": "Anistia de parcelas da dívida do Rio Grande do Sul",
+ "trecho": "anistia por 36 meses as parcelas da dívida do Rio Grande do Sul e de seus municípios afetados pela calamidade, com o saldo devedor atualizado no período pelos encargos do contrato",
+ "contexto": "Os pagamentos regulares são retomados no mês seguinte ao fim do período.",
+ "fonte": [
+  "EMENDA 1 PLEN - PLP 85/2024",
+  "2024-05-15",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/84f4e329-b5aa-43e6-9ac8-66cb56444db4"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d77d273d7573",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

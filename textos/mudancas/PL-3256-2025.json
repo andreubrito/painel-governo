@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3256-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949274"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-05-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126647"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b6f42b7ac5c7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

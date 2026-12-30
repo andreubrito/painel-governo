@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1293-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-03-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886081"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-07-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3a6c8107-e2e2-4094-90e9-48386b0f10aa"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "01834e586164",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

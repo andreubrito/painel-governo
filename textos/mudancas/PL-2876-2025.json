@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2876-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2004-09-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=241394"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934725"
+   ],
+   "texto": "Fixou pena de 6 a 12 anos quando a posse ou o porte ilegal envolver arma de uso proibido e dobrou a pena do comércio ilegal e do tráfico internacional dessas armas. No disparo, a pena de 3 a 6 anos deixou de alcançar armas de uso restrito, e saiu a previsão de que o crime é inafiançável."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b9d3513f4093",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

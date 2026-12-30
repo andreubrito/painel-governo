@@ -1,0 +1,28 @@
+{
+ "chave": "PL-193-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2232384"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284555"
+   ],
+   "texto": "Trocou o prazo de até 5 dias úteis para o partido desfiliar pela extinção do vínculo 3 dias após o recebimento da comunicação, ou antes, se houver registro eletrônico. Passou a exigir assinatura digital no formulário pela internet. Criou multa de até R$ 10 mil quando o partido não remover o filiado no prazo ou não oferecer desfiliação pela internet, sem justificativa plausível."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "adda435c7e5f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

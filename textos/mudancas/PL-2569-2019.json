@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2569-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-04-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1738036"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067434"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "929395ede04d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

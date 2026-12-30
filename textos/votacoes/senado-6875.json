@@ -1,0 +1,20 @@
+{
+ "id": "senado-6875",
+ "prop": "PL-528-2020",
+ "titulo": "Prazo para minigeradores começarem a injetar energia",
+ "trecho": "dá aos minigeradores distribuídos 30 meses para começar a injetar energia, qualquer que seja a fonte",
+ "contexto": "Para os microgeradores distribuídos, o prazo indicado é de 120 dias, também qualquer que seja a fonte.",
+ "fonte": [
+  "EMENDA 45 PLEN - PL 528/2020",
+  "2024-09-04",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3b31c8ca-87e7-4e1b-ac5d-192ec7ecc8cd"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ccb77550487d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

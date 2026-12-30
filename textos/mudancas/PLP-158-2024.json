@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-158-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2485810"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-11-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032564"
+   ],
+   "texto": "Deu nova redação à regra sobre a estabilidade no emprego: quando a vítima escolher não continuar na empresa, a estabilidade vira indenização por rescisão indireta do contrato, paga em dobro pelo empregador."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b6283e14070e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

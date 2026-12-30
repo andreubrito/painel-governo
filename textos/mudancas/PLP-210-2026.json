@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-210-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-01-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1520485"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158035"
+   ],
+   "texto": "Deixou de criar o cargo de Vice Advogado-Geral da União, definiu como membros da AGU o Advogado-Geral e os integrantes das carreiras jurídicas e exigiu que os chefes dos órgãos de direção superior e de execução sejam membros, salvo o Advogado-Geral. Os dirigentes das procuradorias-gerais passam a ser indicados preferencialmente dentre os membros da respectiva carreira."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3643cedbb534",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

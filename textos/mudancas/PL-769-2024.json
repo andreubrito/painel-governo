@@ -1,0 +1,42 @@
+{
+ "chave": "PL-769-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395488"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2953319"
+   ],
+   "texto": "Incluiu a criação de 40 cargos de Técnico Judiciário, para agentes da polícia judicial, no quadro do Supremo Tribunal Federal. Adiou de 2024 para 2025 o ano a partir do qual serão criadas as funções."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-07-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2953319"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-10-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4ab67eef-5930-49c8-9ee4-8237c9b764da"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3afe03987b85",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

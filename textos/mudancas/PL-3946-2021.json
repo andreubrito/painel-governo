@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3946-2021",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-11-09",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d2eee4b4-939d-42fd-8ceb-f0551baa4459"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3098077"
+   ],
+   "texto": "Trocou a exigência de curso técnico por curso de qualificação em doulagem, com ao menos 120 horas, reduziu de cinco para 3 anos a experiência exigida de quem já atua, estendeu a presença da doula ao pós-parto imediato e a todos os tipos de parto e proibiu que ela faça procedimentos fisioterápicos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1b13ccc96187",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

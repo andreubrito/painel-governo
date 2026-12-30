@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3332-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470362"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207748"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b242d057a560",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

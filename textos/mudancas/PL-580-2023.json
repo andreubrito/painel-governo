@@ -1,0 +1,28 @@
+{
+ "chave": "PL-580-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235963"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145262"
+   ],
+   "texto": "Deixou expresso que a decisão do Supremo que declare constitucional uma lei tributária só alcança quem tem decisão definitiva em contrário se for acolhida ação rescisória. Incluiu nessa regra decisões que declarem a validade ou a recepção de lei tributária. Fixou que o prazo da rescisória conta da publicação do acórdão do Supremo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "473dd51ccd06",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

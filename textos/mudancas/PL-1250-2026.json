@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1250-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100285"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211402"
+   ],
+   "texto": "Trocou a obrigação de os laboratórios públicos produzirem fitoterápicos pela possibilidade de produzir os estratégicos para o SUS. Também deixaram de ser obrigatórias a entrada desses medicamentos na Farmácia Popular e a compra centralizada pelo Ministério da Saúde, que passam a ser possibilidades."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8bc22eb7b0b0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

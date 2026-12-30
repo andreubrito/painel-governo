@@ -1,0 +1,43 @@
+{
+ "chave": "PL-3278-2021",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2021-09-22",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e17f42d2-ece3-4311-901a-9772bb447f22"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-15",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/117316ad-c483-4df0-9747-ddba71f05e24"
+   ],
+   "texto": "Reescreveu a proposta como marco legal próprio do transporte público coletivo, com regras sobre titularidade, contratação de operadores, qualidade, financiamento e tarifa, e proibiu atribuir aos passageiros o custo de gratuidades e descontos. Deixou de reservar às áreas urbanas ao menos sessenta por cento dos recursos da Cide destinados à infraestrutura de transportes.",
+   "parte": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-12-15",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/117316ad-c483-4df0-9747-ddba71f05e24"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134247"
+   ],
+   "texto": "Tirou o dever do titular do serviço de instituir cobranças como as de estacionamento e congestionamento, limitou a isenção de pedágio dos veículos do transporte coletivo aos contratos firmados a partir da lei e restringiu a cobertura, pela União, de gratuidades e descontos concedidos depois dela aos instituídos por lei federal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "214f150ee93e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

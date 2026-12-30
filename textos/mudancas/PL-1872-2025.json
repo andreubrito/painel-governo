@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1872-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891843"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-07-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959515"
+   ],
+   "texto": "Reduziu de 15% para 10% as fatias de custas, multas cíveis e bens abandonados destinadas ao fundo do Ministério Público da União e tirou as multas penais. Tirou a proteção contra contingenciamento e retenção. Proibiu usar o fundo em verbas indenizatórias, retirou a exceção que permitia certas despesas de pessoal e passou a exigir portal de transparência."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2025-07-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959515"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-08-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/46edcf5b-2288-46cc-8a62-16b0a4706eda"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8de1ee20d83e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

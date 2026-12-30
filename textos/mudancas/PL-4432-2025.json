@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4432-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992837"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208219"
+   ],
+   "texto": "Passou a exigir a participação das comunidades afetadas no plano ligado à adesão dos municípios e previu apoio técnico da União a eles. Condicionou a prioridade dada pelo selo à comprovação de que a certificação continua válida. No Fungetur, incluiu condições diferenciadas de taxa, prazo e garantias a favor de projetos em regiões de menor desenvolvimento turístico."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9de77edd2630",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

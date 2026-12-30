@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4053-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2978129"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153614"
+   ],
+   "texto": "Tirou o selo para empresas que cumprissem a lei. Passou a exigir aviso imediato ao Conselho Tutelar e à polícia diante de indício de violência sexual contra criança ou adolescente e a comunicação ao Conselho de maus-tratos e outras violências. Passou a nomear o Disque 100 e o Ligue 180 como canais a indicar nos avisos afixados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d8a4dfd1dfd9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

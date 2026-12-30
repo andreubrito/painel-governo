@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2825-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-11-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2216654"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841366"
+   ],
+   "texto": "Tirou a consideração de raça e sexualidade como marcadores especiais no acolhimento das vítimas. Deixou de chamar de obrigatório o programa de conscientização e prevenção e trocou a implantação de órgãos, como ouvidorias e grupos interdisciplinares, pela de mecanismos para receber denúncias e acolher as vítimas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6c6ea0438acb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

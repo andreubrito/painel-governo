@@ -1,0 +1,45 @@
+{
+ "chave": "PL-5874-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3047681"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081443"
+   ],
+   "sem_tabela": true,
+   "texto": "Incluiu reajustes de remuneração, o Reconhecimento de Saberes e Competências para técnico-administrativos em educação, a Carreira de Analista Técnico do Poder Executivo Federal e a eleição direta para reitor de universidade federal. Também incluiu um programa de desligamento incentivado para empregados que retornaram ao serviço público e que, entre outros requisitos, tenham 75 anos ou mais.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081443"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9a265907-5c82-42b2-a346-4cf9749a7021"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7df437f63f75",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

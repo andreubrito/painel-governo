@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6045-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376568"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998112"
+   ],
+   "texto": "Ampliou o objetivo da campanha de maio, antes voltado a crianças, para pessoas com alergias alimentares, embora parte das ações continue a citar crianças. As campanhas de orientação do órgão federal do SUS deixaram de ser obrigatórias: ele poderá promovê-las."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0b85bb5438f5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

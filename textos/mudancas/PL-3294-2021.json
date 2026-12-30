@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3294-2021",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2021-09-23",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d656a14e-7b65-4048-aa91-efb82dc5337f"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-11-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/762f4b23-8392-49b0-86c4-29061f12b404"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2023-11-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/762f4b23-8392-49b0-86c4-29061f12b404"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045770"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cdfb4614447a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

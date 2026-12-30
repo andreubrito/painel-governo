@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1089-2021",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2021-12-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479750"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2022-05-30",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/79276863-f200-46d8-8a75-f25107096690"
+   ],
+   "texto": "Proibiu cobrar taxa por um volume de bagagem de até 23 kg em voos nacionais e 30 kg em internacionais. Permitiu à empresa aérea deixar de vender passagem, por até 12 meses, a quem cometer indisciplina gravíssima. Acabou, a partir de 2023, com contribuições das concessionárias de aeroportos ao Fundo Nacional de Aviação Civil, com dedução correspondente nas tarifas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1b164b4fd1f0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

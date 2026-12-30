@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3503-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-09-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2474776"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189819"
+   ],
+   "texto": "Trocou a criação de um programa de agricultura urbana e comunitária por mudanças na Política Nacional de Agricultura Urbana e Periurbana. Tirou os subsídios para insumos e equipamentos e a isenção de impostos. Incluiu o auxílio técnico e financeiro às prefeituras para assistência aos agricultores e linhas especiais de crédito para agricultores urbanos e periurbanos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7c8f50a5b46d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

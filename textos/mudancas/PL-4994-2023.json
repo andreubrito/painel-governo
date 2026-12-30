@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4994-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2344825"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2380269"
+   ],
+   "texto": "Tirou a dispensa de licença ambiental específica para as obras de garantia da trafegabilidade da BR-319 que já tivessem a viabilidade ambiental atestada pelo órgão ambiental."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "26a90c4a2940",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

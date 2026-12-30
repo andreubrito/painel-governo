@@ -1,0 +1,20 @@
+{
+ "id": "camara-2430143-76",
+ "prop": "PLP-68-2024",
+ "titulo": "Redução de imposto nas operações com imóveis",
+ "trecho": "reduz em 60% as alíquotas do IBS e da CBS nas operações com imóveis",
+ "contexto": null,
+ "fonte": [
+  "EMP 747",
+  "2024-07-10",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453425"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3fa13adea668",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6366-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1844466"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2918979"
+   ],
+   "texto": "Deu à data o nome de Dia Marielle Franco e incluiu ações que entidades públicas e privadas poderão promover, como debates, divulgação de mecanismos de proteção e incentivo à participação de mulheres, pessoas negras e povos indígenas em espaços de decisão e de defesa de direitos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c8d458c3f829",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

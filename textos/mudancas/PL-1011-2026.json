@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1011-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094002"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207954"
+   ],
+   "texto": "Passou a mirar a segurança de mulheres e reduziu os sinais de risco a desvio de rota, mudança brusca de destino e parada prolongada. A gravação de áudio, antes opcional para as plataformas, virou direito da usuária, o botão de emergência passou a ligar ao 190 e saíram as punições próprias, como multa e suspensão. Micro e pequenas empresas e startups ganharam 540 dias para cumprir, em vez de 180."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5d6a0848db6c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

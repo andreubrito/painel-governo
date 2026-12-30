@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3444-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957941"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211596"
+   ],
+   "texto": "Trocou a criação de um programa de água e saneamento para comunidades insulares da Amazônia por mudanças na lei de recursos hídricos: prioriza soluções descentralizadas para comunidades vulneráveis e tradicionais, exige que planos de bacias da Amazônia Legal tenham programa de acesso à água potável, com metas e financiamento, e cria painel público de dados. A lei passa a valer 180 dias após publicada."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "aa5e8da0ed0f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

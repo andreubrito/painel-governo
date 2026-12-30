@@ -1,0 +1,28 @@
+{
+ "chave": "PDL-997-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176397"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-09-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176885"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0b0d33e4e0f7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

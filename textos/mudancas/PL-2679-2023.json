@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2679-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2275058"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2024-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413187"
+   ],
+   "texto": "Passou a prever metas, indicadores de desempenho e estimativa de custo para o Maio Amarelo, a cargo do Sistema Nacional de Trânsito. Incluiu as multas de trânsito como fonte de recursos. As campanhas passam a dar atenção especial a pedestres, motociclistas, veículos de propulsão humana e animal e efeitos do álcool e de substâncias que causam dependência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a176ef8317c4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1218-2024",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2024-05-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2422251"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-08-30",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2209f497-dc5f-461e-85ff-b73cbd713263"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "771654b87dce",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

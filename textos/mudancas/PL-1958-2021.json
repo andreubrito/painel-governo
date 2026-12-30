@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1958-2021",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-05-26",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1e7d542a-bc49-4e12-94bf-eac9d8f48ded"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-11-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825060"
+   ],
+   "texto": "Ampliou a cota de 20% para negros para 30% para pretos e pardos, indígenas e quilombolas, estendida a seleções de temporários. A reserva passou a valer a partir de 2 vagas, em vez de 3, e saiu o prazo de vigência de 10 anos, com previsão de revisão em 5 anos."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-11-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825060"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-05-08",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7a8d64dd-5ae7-4c7d-9328-0a2f60dd7f86"
+   ],
+   "texto": "Passou a exigir procedimento de confirmação da autodeclaração de candidatos pretos e pardos, com direito a recurso, e ampliou o prazo de revisão das cotas de 5 para 10 anos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e998523fa63a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

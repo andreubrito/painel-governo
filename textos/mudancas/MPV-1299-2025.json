@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1299-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-05-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2940745"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-09-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6aa32fe1-ea23-4077-aebb-467977476614"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4e3ded6dd17d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

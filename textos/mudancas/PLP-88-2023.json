@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-88-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2257675"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188187"
+   ],
+   "texto": "Trocou a autorização para Estados e Distrito Federal regularem o credenciamento de despachantes de trânsito pela permissão de representação por despachante documentalista credenciado em procedimentos de trânsito que dispensem comparecimento pessoal, nos termos de regulamento do Contran."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "33af4406bc16",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

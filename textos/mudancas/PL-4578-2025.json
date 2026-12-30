@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4578-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3000322"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3175757"
+   ],
+   "texto": "Incluiu, entre os requisitos da Lei Geral do Esporte ligados à formação de atletas, manter equipe feminina de futebol, regra que vale 180 dias após a publicação, prazo prorrogável. Ampliou o apoio a competições de base, antes do sub-12 ao sub-20, para todas as idades. Incluiu diretrizes como o incentivo à igualdade salarial e a mais mulheres na gestão e na arbitragem."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3175757"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f107516d-c6c1-4845-a19f-0d2a730c94a2"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "13d219d744dc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

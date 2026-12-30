@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3408-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2957233"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169643"
+   ],
+   "texto": "Trocou a obrigação de o Sistema Único de Saúde oferecer testes automatizados de rastreamento ocular para detectar o autismo pela de oferecer tecnologias destinadas ao diagnóstico precoce, sem especificar qual."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7879f43de261",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

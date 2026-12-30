@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1134-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2869689"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107893"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107893"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ec250a3b-4acc-4768-96a2-1a2837d684cc"
+   ],
+   "texto": "Trocou a regra de seguir exclusivamente as especificações dos fabricantes pela de tê-las como parâmetro, só quanto às características construtivas e técnicas dos veículos. Passou a preservar as demais normas de segurança e saúde no trabalho dos motoristas profissionais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "886a674c820f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

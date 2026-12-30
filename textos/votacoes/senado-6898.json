@@ -1,0 +1,20 @@
+{
+ "id": "senado-6898",
+ "prop": "PL-576-2021",
+ "titulo": "Coordenação dos leilões de energia gerada no mar",
+ "trecho": "dá a órgão do Poder Executivo a coordenação dos leilões de energia gerada no mar e em outras águas da União e dos leilões de transmissão ligados a ela",
+ "contexto": null,
+ "fonte": [
+  "P.S 227/2024 - PLEN",
+  "2024-12-12",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6ebc8bc9-aa03-442b-bf50-063f64cb6045"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b7cb86420e6c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2530336-50",
+ "prop": "PL-3181-2025",
+ "titulo": "Ano de criação das novas funções no tribunal",
+ "trecho": "fixa que a criação das funções será implementada no exercício de 2025 e seguintes",
+ "contexto": "A criação segue o anexo da lei orçamentária anual e depende de autorização expressa, conforme a lei de diretrizes orçamentárias.",
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2025-08-18",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982392"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "17cabc1a101e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

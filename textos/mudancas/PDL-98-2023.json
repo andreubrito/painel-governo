@@ -1,0 +1,28 @@
+{
+ "chave": "PDL-98-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256180"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2023-05-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267944"
+   ],
+   "texto": "Deixou de suspender por inteiro o decreto sobre a prestação regionalizada do saneamento básico e passou a suspender partes dele, além de trechos de outro decreto de 5 de abril de 2023 que também regulamenta o Marco Legal do Saneamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "03c1dc1c1cd9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

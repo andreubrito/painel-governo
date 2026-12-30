@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1336-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102840"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159153"
+   ],
+   "texto": "Tirou a manutenção em lei do Comitê Interinstitucional do Pacto entre os Três Poderes contra o feminicídio como órgão permanente e deliberativo; a articulação poderá ocorrer em instâncias consultivas. Tirou a proibição de descontinuar programas e recursos na troca de governo e passou a fixar diretrizes para a política, com ações sujeitas à disponibilidade orçamentária."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4693c93919f7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

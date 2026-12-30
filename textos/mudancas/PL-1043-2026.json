@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1043-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094348"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204712"
+   ],
+   "texto": "Passou a responsabilizar os provedores quando, notificados, não tirarem do ar o conteúdo de violência contra animais; antes, respondiam por ele mesmo se publicado por terceiros. Tirou a detecção proativa, a remoção em 24 horas, a multa de até R$ 50 milhões e a responsabilidade civil e solidária dos administradores. Deixou fora da lei o exercício regular do jornalismo, da educação e da ciência, e a denúncia de interesse público."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "31c5445ebf18",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

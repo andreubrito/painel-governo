@@ -1,0 +1,28 @@
+{
+ "chave": "PL-19-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075824"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207542"
+   ],
+   "texto": "Incluiu o direito de pessoas com deficiência usarem óculos inteligentes como tecnologia assistiva e a isenção de IPI na compra para esse uso. Trocou a proibição de dirigir com esses óculos, com multa multiplicada por 5, por infração para dispositivo que obstrua o campo de visão, com multa de três vezes, suspensão do direito de dirigir e exceção para uso assistivo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "84216838e6aa",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

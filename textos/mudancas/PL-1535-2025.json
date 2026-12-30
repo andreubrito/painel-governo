@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1535-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2882212"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172399"
+   ],
+   "texto": "Tirou a inclusão dos crimes contra crianças na lista de hediondos, o regime inicial fechado e as regras mais duras de progressão. Incluiu, em um dos crimes do Estatuto da Criança e do Adolescente, a perda dos bens e valores recebidos com a prática, em favor do fundo da criança do estado."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2d9f7c374391",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

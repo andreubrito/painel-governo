@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1291-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-03-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868074"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/305c1556-e6e3-4465-8f96-4da1e6d529ee"
+   ],
+   "texto": "Incluiu infraestrutura hídrica, segurança alimentar e povos indígenas entre os destinos do Fundo Social. Autorizou a União a leiloar seus direitos em acordos de individualização da produção em áreas do pré-sal não concedidas ou não partilhadas. Previu para educação pública e saúde, com recursos do fundo, o equivalente a 5% do montante anual, por 5 exercícios, nos termos de lei específica."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dc40d397e5fb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2541109-48",
+ "prop": "PLP-163-2025",
+ "titulo": "Gastos temporários de educação e saúde fora do resultado fiscal",
+ "trecho": "deixa as despesas temporárias com educação pública e saúde fora da apuração do resultado fiscal",
+ "contexto": null,
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2025-09-24",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009067"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fe0d40514e3b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

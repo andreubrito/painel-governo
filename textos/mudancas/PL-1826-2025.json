@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1826-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890772"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183447"
+   ],
+   "texto": "Trocou o reconhecimento da Procissão do Senhor Bom Jesus da Lapa, em Iaciara (GO), como patrimônio cultural e imaterial do Brasil pelo reconhecimento como manifestação da cultura nacional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ea5611fd12a4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

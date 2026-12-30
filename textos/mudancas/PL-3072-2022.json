@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3072-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2228123"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2355877"
+   ],
+   "texto": "Passou a exigir que o médico responsável pela mastectomia também informe sobre a possibilidade de cirurgia plástica reparadora da mama pelo SUS, com termo de ciência documentado no prontuário. O descumprimento dessa obrigação também sujeita o infrator a multa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "89c5aa541c6b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

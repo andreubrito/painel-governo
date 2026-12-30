@@ -1,0 +1,28 @@
+{
+ "chave": "PL-7762-2014",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2014-07-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1263631"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2873666"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b67db9404469",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

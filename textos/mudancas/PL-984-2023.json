@@ -1,0 +1,28 @@
+{
+ "chave": "PL-984-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-03-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2240586"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154013"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1ff5eb3c6cdc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

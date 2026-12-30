@@ -1,0 +1,20 @@
+{
+ "id": "senado-6797",
+ "prop": "PL-3626-2023",
+ "titulo": "Apostas de quota fixa em eventos reais",
+ "trecho": "define a modalidade de quota fixa como sistema de apostas relativas a eventos reais",
+ "contexto": "A emenda também suprime outros dispositivos do projeto.",
+ "fonte": [
+  "EMENDA 139 PLEN - PL 3626/2023",
+  "2023-11-22",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8dceebdb-f913-4ee7-b156-313b89eed951"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "535c0b18c5d9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

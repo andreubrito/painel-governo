@@ -1,0 +1,28 @@
+{
+ "chave": "PL-247-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850962"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209015"
+   ],
+   "texto": "Definiu que, quando 5 de outubro cair em fim de semana ou feriado, o Dia Nacional de Combate à Meningite será comemorado no primeiro dia útil seguinte."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2d46c6e191cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

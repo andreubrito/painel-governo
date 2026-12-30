@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-344-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2471632"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917811"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917811"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-11-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/97945cf1-b454-4746-baa8-67445837c5b9"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e1f5dd735403",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

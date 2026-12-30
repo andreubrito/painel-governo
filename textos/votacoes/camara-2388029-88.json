@@ -1,0 +1,20 @@
+{
+ "id": "camara-2388029-88",
+ "prop": "PEC-44-2023",
+ "titulo": "Redação sobre recursos para desastres",
+ "trecho": "ajusta a redação da ementa e do começo do artigo que desvincula recursos, por dez anos, para prevenir desastres e para responder a eles",
+ "contexto": null,
+ "fonte": [
+  "ERD 1",
+  "2024-07-11",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454191"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dd87ae8845b5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

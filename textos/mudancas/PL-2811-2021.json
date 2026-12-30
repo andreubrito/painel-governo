@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2811-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-08-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2056106"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875443"
+   ],
+   "texto": "Trocou a avaliação do palato logo após o nascimento por exames pré-natais de malformações do rosto e do crânio e pela avaliação de lábios e palato no primeiro exame do recém-nascido. Garantiu no Sistema Único de Saúde, a quem tem fissura, encaminhamento a centro de referência e prioridade em cirurgia. Deu prazo de 180 dias para a lei começar a valer."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b2d25b4b9e5e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

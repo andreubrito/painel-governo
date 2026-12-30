@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1188-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-09-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479849"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2388736"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "71e40688cee6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

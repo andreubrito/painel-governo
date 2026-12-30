@@ -1,0 +1,28 @@
+{
+ "chave": "PL-977-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093399"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212517"
+   ],
+   "texto": "Tirou o fundo próprio de financiamento, as Unidades de Transição de Cuidados e o prazo de 48 horas para o plano de reabilitação. Passou a prever a transição de cuidados no SUS em ambiente domiciliar, ambulatorial ou hospitalar, permitiu ao Executivo criar mecanismos de financiamento e condicionou as ações às disponibilidades orçamentárias. Adiou a vigência para 90 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e7717fa8d802",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "chave": "PLP-121-2024",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-09",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e1e43e28-9d36-418a-bce2-4d847a815f39"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2839511"
+   ],
+   "texto": "Ampliou o prazo de adesão de 31 de dezembro de 2024 para 2025 e passou a prever juros reais de 0%, 1% ou 2% ao ano, além do IPCA, conforme o quanto o Estado amortizar, aportar em fundo e investir. Incluiu novas formas de pagar a dívida, como recebíveis da exploração de petróleo, e permitiu amortização por serviços prestados à União.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "75dfa44cf042",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

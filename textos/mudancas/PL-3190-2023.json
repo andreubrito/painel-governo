@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3190-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-06-21",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3a605437-9e4f-4477-a6fb-f1653037a456"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-12-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fe9d2bbb-2ea2-4d23-9bbf-fe0ad61043af"
+   ],
+   "texto": "Trocou o teto de 20% do programa para crédito fora da atividade produtiva por um adicional de até 20% sobre o limite de microcrédito do tomador na mesma entidade. Passou a obrigar o Conselho Monetário Nacional a fixar limites diferenciados de juros. Incluiu o microcrédito nas regras das organizações da sociedade civil de interesse público, sem que operações com instituições financeiras impeçam a qualificação."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-12-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fe9d2bbb-2ea2-4d23-9bbf-fe0ad61043af"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092668"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "35053a049878",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2621-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2273840"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472820"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472820"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1e967636-3dac-40c9-a1e3-c97a3e610ff6"
+   ],
+   "texto": "Colocou o cordão de girassóis no mesmo item que trata da oferta de órteses, próteses, medicamentos e outros insumos, em vez de criar um item próprio, e condicionou a oferta às normas do Ministério da Saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a0ab95da8a5d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1413-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104924"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163546"
+   ],
+   "texto": "Trocou a criação de uma política nacional de reestruturação financeira das famílias por mudanças no Código de Defesa do Consumidor. Bancos e demais instituições autorizadas pelo Banco Central que deem crédito a pessoas físicas terão de manter, na forma do regulamento, políticas e procedimentos para prevenir o superendividamento. Programas públicos da área com operações de crédito deverão preservar o mínimo existencial."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "59738b3734e7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-358-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853226"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008082"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-09-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008082"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-10-08",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/153822cb-78f6-4e07-a7b4-8b59fb6da815"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "364994db0ebc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

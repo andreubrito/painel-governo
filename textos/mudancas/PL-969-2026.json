@@ -1,0 +1,28 @@
+{
+ "chave": "PL-969-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093283"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211394"
+   ],
+   "texto": "Retirou a vacinação obrigatória contra o HPV e o teste molecular como método principal de rastreamento do câncer do colo do útero. No lugar, previu fortalecer a vacinação e adotar aos poucos os métodos de melhor desempenho e custo-efetividade, conforme o Ministério da Saúde. Retirou também o prazo de 180 dias para regulamentar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cc3765a3f990",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

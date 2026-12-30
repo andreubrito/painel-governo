@@ -1,0 +1,20 @@
+{
+ "id": "camara-2430143-95",
+ "prop": "PLP-68-2024",
+ "titulo": "Imposto Seletivo sobre armas e munições",
+ "trecho": "inclui armas e munições entre os bens sujeitos ao Imposto Seletivo, exceto quando destinadas ao Poder Público",
+ "contexto": null,
+ "fonte": [
+  "EMP 104",
+  "2024-07-09",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2451518"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4f62879c7294",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

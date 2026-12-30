@@ -1,0 +1,20 @@
+{
+ "id": "camara-2473389-80",
+ "prop": "PLP-210-2024",
+ "titulo": "Bloqueio de emendas parlamentares e revogação de lei de 2024",
+ "trecho": "permite contingenciar e bloquear até 15% das emendas não impositivas, na mesma proporção das demais despesas discricionárias, e revoga a Lei Complementar nº 207, de 2024",
+ "contexto": "O bloqueio serve só para cumprir o limite de despesas do regime fiscal.",
+ "fonte": [
+  "EMA 1",
+  "2024-12-18",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844838"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "08dddc9b9c52",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

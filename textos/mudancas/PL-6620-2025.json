@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6620-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071500"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194047"
+   ],
+   "texto": "Incluiu as mídias indígenas nas diretrizes, nos objetivos e nas ações do plano, com apoio a meios de comunicação próprios e à formação de comunicadores indígenas. Tirou da lista de princípios o respeito aos direitos autorais coletivos e à propriedade intelectual coletiva."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e3267d472fbf",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

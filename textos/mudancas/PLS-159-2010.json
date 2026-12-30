@@ -1,0 +1,28 @@
+{
+ "chave": "PLS-159-2010",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2010-06-01",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e7e7becd-d662-45ba-ba95-5bdb566ff0fc"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-11-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c6c086f4-1d9c-456c-887e-652f7ba34934"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "37a90bd8aac7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

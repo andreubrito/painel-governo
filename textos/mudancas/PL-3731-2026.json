@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3731-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162936"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198979"
+   ],
+   "texto": "Trocou o apoio facultativo por obrigatório, mantida a dependência de orçamento e metas fiscais. Reservou no mínimo 30% dos recursos a Norte, Nordeste e Centro-Oeste, 20% a paradesporto e surdodesporto e 30% a competições educacionais ou de base, com remanejamento se faltar demanda. Criou abono de faltas escolares e, na categoria de crianças e adolescentes matriculados, só aceita os da rede privada se bolsistas integrais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "46f53e07315e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

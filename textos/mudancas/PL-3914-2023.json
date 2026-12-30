@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3914-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2312084"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2873504"
+   ],
+   "texto": "Tirou a criação do crime contra o patrimônio de criança e adolescente, punido com detenção e multa. No lugar, garantiu proteção contra gestão abusiva dos recursos que eles geram, com prestação de contas ao menos a cada dois anos, e permitiu ao juiz restringir o acesso ao dinheiro, reservar parte dele e determinar auditoria."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "afce756f23e3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

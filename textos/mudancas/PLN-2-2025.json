@@ -1,0 +1,30 @@
+{
+ "chave": "PLN-2-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-04-15",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b8331283-ee92-4fb4-97b5-fba9a7d0c800"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5412fcd2-b792-4fc9-b184-f4760939e047"
+   ],
+   "sem_tabela": true,
+   "texto": "Passou a vedar em 2026 a ampliação de benefícios tributários, salvo exceção prevista em anexo, e a criação de novas despesas obrigatórias. Dispensou da exigência de adimplência as doações federais de bens móveis a municípios e impediu o cancelamento, até 31 de dezembro de 2026, de restos a pagar de 2023 e 2024 de contratos e convênios plurianuais.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1980c47ec0f1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

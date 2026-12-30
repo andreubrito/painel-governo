@@ -1,0 +1,20 @@
+{
+ "id": "camara-2466104-52",
+ "prop": "PLP-175-2024",
+ "titulo": "Valor das emendas parlamentares ao orçamento",
+ "trecho": "fixa para 2025 o limite das emendas não impositivas em R$ 3,45 bilhões e, a partir de 2026, corrige os limites das emendas pelo IPCA",
+ "contexto": "O limite de 2025 soma esse valor ao das emendas previstas nos parágrafos 9º e 12 do art. 166 da Constituição.",
+ "fonte": [
+  "EMP 29",
+  "2024-11-04",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2815974"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3063e7ac8453",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

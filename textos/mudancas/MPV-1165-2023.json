@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1165-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-03-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479826"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-06-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/14c10a6a-c8d9-41e4-a0ef-d2c99e4456b5"
+   ],
+   "texto": "Limitou aos primeiros 4 anos a dispensa de revalidar o diploma do médico intercambista, exigindo a revalidação para prorrogar a participação. Transformou a Adaps na Agência Brasileira de Apoio à Gestão do SUS (AGSUS), que abrange a saúde indígena. Previu Revalida quadrimestral e vagas reservadas a médicos com deficiência e de grupos étnico-raciais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "707038ba9a17",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

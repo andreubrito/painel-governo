@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1172-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-05-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479833"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317585"
+   ],
+   "texto": "Incluiu a política de valorização do salário mínimo a partir de 2024, com reajuste pela inflação (INPC) mais o crescimento do PIB de 2 anos antes, sem ganho real se o PIB cair. Incluiu também nova tabela do Imposto de Renda, com alíquota zero até R$ 2.112,00, e desconto simplificado mensal opcional de 25% do valor máximo dessa faixa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "17eb7f30db1d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PLS-250-2012",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2012-07-11",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/faee0621-e650-4b83-b234-5616a474e5b8"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2014-06-24",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4972a892-5ed4-4a62-b869-f1d62f3af3ea"
+   ],
+   "texto": "Trocou a distribuição periódica de protetor solar pelo SUS, condicionada a cadastro, por uma política nacional para a pessoa com albinismo, com direito a atendimento dermatológico, inclusive protetor solar e medicamentos, e oftalmológico, com lentes especiais. A lei passa a valer na publicação, não mais após 360 dias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3019ef6923d1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

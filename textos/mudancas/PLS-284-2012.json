@@ -1,0 +1,28 @@
+{
+ "chave": "PLS-284-2012",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2012-08-07",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/cc3434cf-9ae0-46c1-bcc9-f413d89e30c0"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2014-05-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9dff7372-354d-42ec-867b-51f3e0cdce17"
+   ],
+   "texto": "Ampliou a residência pedagógica, antes prevista para professores da educação infantil e dos anos iniciais do ensino fundamental, para os habilitados à docência em toda a educação básica, e elevou a duração mínima de 800 para 1.600 horas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d0f197aa1481",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

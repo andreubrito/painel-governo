@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5807-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2007-10-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=518137"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039267"
+   ],
+   "texto": "Restringiu o novo crime hediondo de adulteração de alimentos aos casos de morte ou lesão grave ou gravíssima. Incluiu bebidas e suplementos no crime de falsificação e criou o de posse de artefatos e embalagens para falsificar, com pena de 4 a 8 anos."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039267"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/092527f8-7f9b-491d-9eda-9462f6e9411e"
+   ],
+   "texto": "Tirou a inclusão entre os crimes hediondos e as penas maiores por morte ou lesão grave. Incluiu os produtos de tabaco, deixou de exigir que o alimento fique nocivo ou menos nutritivo, baixou a pena por posse de artefatos de 4 a 8 para 3 a 6 anos e limitou a 5 anos a proibição de atividade do condenado."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b78276ed9e29",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

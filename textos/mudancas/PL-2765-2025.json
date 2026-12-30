@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2765-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2929207"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196761"
+   ],
+   "texto": "Trocou a mudança na regra que abrangia ensino fundamental, médio e licenciaturas por uma exigência voltada à formação de professores: licenciaturas, segunda licenciatura e formação pedagógica de graduados terão de incluir história e cultura afro-brasileira e indígena e educação das relações étnico-raciais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4e5302c14d20",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

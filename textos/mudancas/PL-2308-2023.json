@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2308-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267302"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2368082"
+   ],
+   "texto": "Trocou a inclusão de três definições na lei do petróleo por um marco legal do hidrogênio de baixa emissão de carbono, com política nacional, sistema de certificação voluntária, autorização da ANP para produzir, regime de incentivos fiscais (Rehidro) e um programa que pode subsidiar a venda do produto."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2368082"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-07-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455855"
+   ],
+   "texto": "Ampliou de 4 para 7 kg de CO2 equivalente por kg de hidrogênio o limite inicial de emissão para ser de baixo carbono, criou crédito fiscal de 2028 a 2032, com tetos anuais de R$ 1,7 bilhão a R$ 5 bilhões, limitou a 5 anos os incentivos tributários do Rehidro e tirou a exigência de percentual máximo de exportação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ab0b99bb0ea9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

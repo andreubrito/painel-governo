@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5017-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2015-10-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1403357"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2019-08-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1786071"
+   ],
+   "texto": "Deixou de reescrever a regra que autoriza as distribuidoras de energia a restringir a ampliação do desconto e a vedar o desconto em até dois períodos de ponta do sistema elétrico, de até três horas cada."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "62578dcff7d1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

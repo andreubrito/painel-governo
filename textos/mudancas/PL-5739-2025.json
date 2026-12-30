@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5739-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041436"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3150638"
+   ],
+   "texto": "Trocou a pena de 30 a 40 anos para pai, mãe ou responsável que mate criança ou adolescente com deficiência, por motivo ligado a ela, pela inclusão da morte de qualquer criança ou adolescente como homicídio qualificado. Tirou a qualificadora para morte de pessoa com deficiência em razão dessa condição e incluiu medidas permanentes contra a violência a crianças e adolescentes com deficiência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3ad692a8fba6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5725-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365009"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816737"
+   ],
+   "texto": "Tirou do texto inicial as mudanças que ele propunha em parte dos artigos da Lei nº 12.651, de 2012."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "40f919276a0a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

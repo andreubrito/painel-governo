@@ -1,0 +1,28 @@
+{
+ "chave": "PL-452-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2234727"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196910"
+   ],
+   "texto": "Passou a exigir que políticas e informações sobre autismo se baseiem nas melhores evidências científicas e não violem direitos, e que o conteúdo informativo use linguagem simples. Trocou o cartão de vacinação pelos instrumentos de acompanhamento da saúde do SUS e incluiu os aplicativos oficiais como canal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "449a8834dab5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3505-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959059"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207767"
+   ],
+   "texto": "Trocou a inclusão do cuidador familiar de pessoa com deficiência entre os que têm atendimento prioritário pela regra de que acompanhantes ou atendentes pessoais são atendidos junto com o titular da prioridade, o que deverá constar de forma clara nos informativos e sinalizações."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c07dcdb11b28",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

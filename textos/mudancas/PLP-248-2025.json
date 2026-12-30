@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-248-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-12-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1628747"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054143"
+   ],
+   "texto": "Trocou a preferência do Exército em obras sem licitação, com pisos de R$ 15 milhões e R$ 150 milhões, pela parceria sem licitação quando comprovada a capacidade do Exército e demonstrada a conveniência. Incluiu a criação de um batalhão na bacia do rio São Francisco, conforme o orçamento, e a fiscalização da navegabilidade dos rios pela Marinha."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f7d8327f7c89",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

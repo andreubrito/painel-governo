@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2275-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-08-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07258b61-6bfb-41d9-96d8-daaebf8c4eff"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-09-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/adc432c4-a237-4769-9a57-c2f5fac62ac7"
+   ],
+   "texto": "Tirou a punição como infração sanitária para quem descumprir obrigações da futura lei, entre elas as ações educativas no pré-natal e no parto. Também deixou de exigir que essas ações deem ênfase à obstrução de vias aéreas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e1c8393f293b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

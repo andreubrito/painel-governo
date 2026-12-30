@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2047-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2261141"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998201"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2382af588d01",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

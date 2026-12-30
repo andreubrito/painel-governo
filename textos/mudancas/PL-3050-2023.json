@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3050-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-06-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2288020"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2322043"
+   ],
+   "texto": "Trocou o relatório trimestral que as escolas entregariam aos familiares sobre a evolução do aluno com Transtorno Opositivo Desafiador pelo dever de encaminhar aos pais ou responsáveis informações sobre o desenvolvimento escolar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "181c514e3143",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

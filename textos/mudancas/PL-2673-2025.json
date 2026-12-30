@@ -1,0 +1,29 @@
+{
+ "chave": "PL-2673-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2013-12-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1214143"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2921963"
+   ],
+   "texto": "Tirou a criação do crime de destruir ou danificar manguezais, praias e recifes de corais, com detenção de um a quatro anos e multa. Deu aos municípios costeiros até 4 anos para adequar o plano diretor, sem a pena de perder recursos federais prevista para a transição de 2 anos de quem tinha plano de gerenciamento costeiro. Tirou regras de permissão de pesca, como a cota máxima de exploração por autorização.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "760f6c51feb1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-113-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077451"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180625"
+   ],
+   "texto": "Tirou a obrigação de toda unidade de atenção primária oferecer habilitação e reabilitação e a lista mínima de atividades, como fonoaudiologia e psicologia. Passou a assegurar o acesso no território de residência, inclusive por equipe de apoio ou arranjo entre municípios, e a valer na publicação, não mais após cento e oitenta dias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "28d46dff0428",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

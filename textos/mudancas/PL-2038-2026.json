@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2038-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3119482"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210599"
+   ],
+   "texto": "Definiu que os valores cobrados devem ser razoáveis e fixados conforme o regulamento da organização esportiva nacional da modalidade, que poderá estabelecer valores máximos para as filiadas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9996c34f3d35",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4303-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2817795"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890034"
+   ],
+   "texto": "Limitou a autorização para transformar cargos de Técnico Judiciário que vierem a vagar em cargos de Analista: passaram a ser até 150 cargos e até 31 de dezembro de 2026, antes sem limite de quantidade nem prazo."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-04-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890034"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8fe57ec0-ebb4-45d8-a9fc-12a62b77ecfe"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "37d77f6f81da",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

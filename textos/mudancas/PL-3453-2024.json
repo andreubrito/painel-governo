@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3453-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-09-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472842"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120723"
+   ],
+   "texto": "Ampliou de 3 para 5 anos o prazo para a ação que aplica sanções previstas na lei, contado do fato ou, em infrações permanentes, do fim da permanência."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-04-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120723"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f0ed02f2-43ab-474f-bbd7-529d0f2aeff8"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7f0302a5a3a5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

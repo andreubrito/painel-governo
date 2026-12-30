@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1301-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931755"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-09-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f5b1e213-72e3-4527-8ab7-fb228037a0db"
+   ],
+   "texto": "Incluiu clínicas privadas e operadoras de planos de saúde entre os que fazem atendimentos no programa e permitiu o uso de telemedicina. Autorizou o Grupo Hospitalar Conceição a criar subsidiária. Criou ações para ampliar o acesso à diálise e deu 10% a mais na nota de seleção para residência médica a quem concluiu residência em Medicina de Família e Comunidade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7146c133122f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

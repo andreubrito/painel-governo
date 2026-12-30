@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1067-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094582"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169916"
+   ],
+   "texto": "Passou a definir a violência contra a mulher pela Lei nº 11.340, de 2006, e a citar a presença física ou virtual de criança ou adolescente. Tirou as definições próprias do projeto e a previsão de que a agravante vale mesmo sem relação familiar, afetiva ou doméstica entre agressor e vítima e em ambiente público ou privado."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "00b84b8bf8dd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

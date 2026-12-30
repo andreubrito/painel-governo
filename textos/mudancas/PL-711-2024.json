@@ -1,0 +1,28 @@
+{
+ "chave": "PL-711-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2393745"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190662"
+   ],
+   "texto": "Trocou o canal telefônico exclusivo para idosos, operado por pessoas, por atendimento telefônico prioritário. Passou a permitir inteligência artificial na autenticação, triagem e encaminhamento, assegurada a possibilidade de conclusão por atendimento humano nas demandas de crédito."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0cd01184c06a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

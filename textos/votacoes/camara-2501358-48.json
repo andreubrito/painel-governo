@@ -1,0 +1,20 @@
+{
+ "id": "camara-2501358-48",
+ "prop": "PL-1924-2025",
+ "titulo": "Gestação como parte da primeira infância",
+ "trecho": "define a primeira infância como o período que vai da gestação até os 6 anos completos, ou 72 meses de vida da criança",
+ "contexto": null,
+ "fonte": [
+  "EMP 2",
+  "2025-10-14",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021612"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "19c0c0685739",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

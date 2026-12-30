@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1482-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-03-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1718769"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992581"
+   ],
+   "texto": "Trocou a pena do furto de combustíveis de 3 a 15 para 4 a 10 anos, ampliou os casos que a elevam em 2/3 e agravou o roubo desses produtos. Criou crimes para quem, no comércio ou indústria, compra, transporta ou vende combustível que sabe ser produto de crime (3 a 8 anos) e para quem o compra, recebe ou mantém em instalações ou veículos devendo presumir a origem criminosa (1 a 4 anos)."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992581"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6f41e07e-b8a4-4a15-9829-242b8dee17cc"
+   ],
+   "texto": "Trocou \"combustíveis líquidos\" por \"combustíveis fluidos\", inclusive biocombustíveis, na definição dos produtos alcançados pelos crimes de furto, roubo e contra a ordem econômica."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "90cccc78c54d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

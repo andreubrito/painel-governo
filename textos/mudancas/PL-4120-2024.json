@@ -1,0 +1,29 @@
+{
+ "chave": "PL-4120-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2498992"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846066"
+   ],
+   "texto": "Incluiu o crime de invadir ou bloquear sistema ou rede do governo ou de infraestrutura crítica, com reclusão de 10 a 20 anos e multa. Passou a exigir forças-tarefas especializadas entre os órgãos participantes. Fixou regras para a perícia de aparelhos com vestígios digitais e para o uso, como indício ou prova, de inteligência recebida do exterior.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6f1e591366ac",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

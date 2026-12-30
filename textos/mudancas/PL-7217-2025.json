@@ -1,0 +1,28 @@
+{
+ "chave": "PL-7217-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072767"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168614"
+   ],
+   "texto": "Trocou a obrigação de manter a alimentação escolar no recesso e nas férias, para estudantes em insegurança alimentar, por uma autorização para o Poder Executivo promover ações com esse fim, conforme o orçamento. Tirou o cadastro prévio pelas famílias, o critério de quem se enquadra, as formas de oferta, como kits ou cartões, e o apoio técnico da União."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e75470899c56",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-93-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2260147"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-05-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284827"
+   ],
+   "texto": "Tornou permanente o limite à alta real da despesa, de 70% da alta da receita (50% se a meta for descumprida), entre 0,6% e 2,5% ao ano, antes previsto para 2024 a 2027. Criou vedações de gastos quando a meta é descumprida ou a despesa obrigatória passa de 95% do total. Fixou o piso de investimentos em 0,6% do PIB."
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-05-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2284827"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2316501"
+   ],
+   "texto": "Tirou do limite de despesas as complementações da União ao Fundeb, antes somadas ao limite, e outra despesa prevista na Constituição. Deixou de mudar o cálculo do aporte anual ao FCDF, que a partir de 2025 passaria a ser corrigido pela variação do limite de despesa do Executivo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f8bdcfd072df",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4871-2024",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/500d70cc-aa31-4df4-8048-f8b5dc0b758e"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-10-08",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/92a4c36a-0a4a-49ca-8053-7ea34fd75ac2"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d21a6c1f38cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

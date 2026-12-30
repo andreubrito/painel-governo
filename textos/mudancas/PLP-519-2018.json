@@ -1,0 +1,29 @@
+{
+ "chave": "PLP-519-2018",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2018-06-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1392850"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2473023"
+   ],
+   "texto": "Passou a permitir e regular a proteção mutualista, em que associados rateiam despesas, com administradora autorizada pela Susep, em vez de proibir que associações e clubes ofereçam coberturas como as de seguro. Liberou cooperativas, antes restritas a seguros agrícolas, de saúde e de acidentes do trabalho, para outros ramos, com exceções. Quem atua sem autorização tem 180 dias para se cadastrar ou parar.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cd5c673b28bb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

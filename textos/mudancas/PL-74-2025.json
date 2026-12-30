@@ -1,0 +1,28 @@
+{
+ "chave": "PL-74-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849863"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207754"
+   ],
+   "texto": "Mudou o nome para Dia Nacional do Futebol na Literatura Brasileira, mantido em 11 de dezembro. Trocou a semana própria, na segunda semana completa de dezembro, por celebrações durante a semana em que a data cair."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d236ed3519b0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

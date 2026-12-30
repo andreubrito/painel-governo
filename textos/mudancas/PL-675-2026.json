@@ -1,0 +1,28 @@
+{
+ "chave": "PL-675-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086586"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141350"
+   ],
+   "texto": "Reescreveu o uso de recursos no ensino, proibindo que essas despesas contem para o cumprimento da aplicação mínima prevista na Constituição."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "217aebe56767",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

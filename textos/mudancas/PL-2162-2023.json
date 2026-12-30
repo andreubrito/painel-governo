@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2162-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264284"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3064286"
+   ],
+   "texto": "Trocou a anistia a participantes de manifestações políticas desde 30 de outubro de 2022 por mudanças nas penas: novas frações para a progressão de regime, proibição de somar penas de crimes do mesmo contexto no capítulo alterado do Código Penal e redução de um terço a dois terços para esses crimes cometidos em multidão, se o agente não financiou nem liderou."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3064286"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f7b06666-b6ca-4362-8991-7c9c7a87c2e5"
+   ],
+   "texto": "Estendeu a progressão de regime com 25% da pena, para primários, e 30%, para reincidentes, a crimes com violência ou grave ameaça em geral, e não só aos de dois títulos do Código Penal. Ficaram fora dessas duas frações os crimes do título do Código Penal que recebe as novas regras para crimes do mesmo contexto ou em multidão."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8c276308613b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

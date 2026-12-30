@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4388-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991038"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125074"
+   ],
+   "texto": "Trocou o auxílio de um quarto do salário mínimo, prorrogável uma vez, por R$ 450 mensais, por no máximo seis meses. Passou a exigir residência em local com calamidade ou emergência reconhecida pelo governo federal e trocou \"eventos climáticos extremos\" por \"desastres naturais\". Permitiu acumular o auxílio com outros benefícios e mandou devolver valores obtidos com informação falsa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f0754ae2e813",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-18-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891161"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3093897"
+   ],
+   "texto": "Mandou a lei criar sanções mais duras para integrantes e líderes de facções e milícias, permitiu que Municípios que cumpram requisitos criem polícias municipais e destinou a fundos de segurança e penitenciário, de forma gradual, 30% da arrecadação das apostas de quota fixa, após deduções, e 10% do superávit do Fundo Social. Tirou a nova competência da União de coordenar o sistema único de segurança pública."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "345c79a28690",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

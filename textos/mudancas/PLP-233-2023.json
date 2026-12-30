@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-233-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2354107"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2407567"
+   ],
+   "texto": "Incluiu reembolso de despesas médicas não disponíveis no SUS do município, funeral e reabilitação, passou ao CNSP fixar as indenizações, destinou de 35% a 40% da arrecadação a municípios e estados com transporte coletivo, baixou de 50% para 40% o teto do repasse à Seguridade Social para o SUS e autorizou crédito para ampliar o limite de despesas do Executivo em 2024."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a13f25425560",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

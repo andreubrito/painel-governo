@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3111-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146718"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198274"
+   ],
+   "texto": "Passou a exigir certificação anual para oferecer esportes radicais de risco de execução e limitou a essas modalidades a proibição a crianças e adolescentes. Trocou a multa de R$ 10 mil a R$ 100 mil por criança exposta por multa de R$ 50 mil a R$ 500 mil por infração, que pode chegar a R$ 5 milhões. Ampliou de 90 para 180 dias o prazo para a lei entrar em vigor."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "725dd2a0d1c9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

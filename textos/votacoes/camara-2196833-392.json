@@ -1,0 +1,20 @@
+{
+ "id": "camara-2196833-392",
+ "prop": "PEC-45-2019",
+ "titulo": "Regime específico de imposto para planos de saúde",
+ "trecho": "inclui os planos de assistência à saúde entre os itens com regime específico de tributação no novo imposto sobre bens e serviços",
+ "contexto": "Esse regime pode prever mudanças nas alíquotas, nas regras de crédito e na base de cálculo.",
+ "fonte": [
+  "EMA 1",
+  "2023-07-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2297914"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8d04abd274c7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

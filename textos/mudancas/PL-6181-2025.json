@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6181-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060385"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143086"
+   ],
+   "texto": "Trocou a criação de uma ocupação nacional, a ser incluída na Classificação Brasileira de Ocupações, por um estatuto do extensionista rural. Passou a exigir, além de formação técnica ou superior, capacitação em assistência técnica e extensão rural, incluiu direitos e deveres e retirou o prazo de 180 dias para regulamentar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cb199a847a6e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

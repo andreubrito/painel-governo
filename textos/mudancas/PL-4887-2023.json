@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4887-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2341913"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206831"
+   ],
+   "texto": "Fixou prazos prorrogáveis de 24 horas para comunicar o caso, com acolhimento imediato da vítima, e de 5 dias úteis para relatório e início do apoio psicológico, previsto só para a vítima, não mais para familiares e autores. Incluiu advertência ou multa de 0,1% a 20% do faturamento bruto para escolas privadas em infrações como não proteger a vítima ou não comunicar o caso."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4fbabce198db",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

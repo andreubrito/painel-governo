@@ -1,0 +1,28 @@
+{
+ "chave": "PL-7100-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072636"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188430"
+   ],
+   "texto": "Trocou a criação do Programa Leitura de Fronteira por mudanças na lei nº 13.696, que passa a prever estímulo à leitura e à escrita em territórios de difícil acesso, com ações itinerantes e comunitárias. Tirou as regras do programa, como as áreas prioritárias, os Pontos Comunitários de Leitura e as fontes de financiamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a2de16e9d103",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "chave": "PL-1466-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880102"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917523"
+   ],
+   "sem_tabela": true,
+   "texto": "Incluiu o perdão, sob condições, de valores recebidos de boa-fé por servidores como indenização criada em lei de 2013, a lotação de analistas técnico-administrativos no Ministério da Gestão, deveres de transparência para serviços sociais autônomos e conselhos profissionais e a dependência dos efeitos financeiros em relação ao Orçamento de 2025.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2917523"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-05-29",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/21e7b403-ce27-4596-a0ad-b95e36b9cd31"
+   ],
+   "texto": "Deixou de revogar um item de anexo de uma lei de 2007, que antes o projeto revogava."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0e0dd8ba6463",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-240-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078303"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121335"
+   ],
+   "texto": "Incluiu o dever do poder público de promover assistência técnica e extensão rural para capacitar agricultores familiares, com prioridade para jovens do campo, no uso do sistema informatizado e da inteligência artificial."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0d43750e0a18",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

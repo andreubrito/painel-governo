@@ -1,0 +1,29 @@
+{
+ "chave": "PL-2337-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-06-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2034420"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2021-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2068086"
+   ],
+   "texto": "Livrou da retenção de imposto os dividendos pagos a carteiras de fundos de investimento. Passou a fixar em 8% o IR das empresas, a partir da criação de adicional de 1,5% sobre a exploração de minérios como ferro e ouro, e incluiu cortes na CSLL condicionados ao fim de benefícios. Tirou a tributação, na pessoa física controladora, de lucros de empresas controladas no exterior.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b086833768e8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

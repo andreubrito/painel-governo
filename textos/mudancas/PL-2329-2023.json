@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2329-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267835"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2023-12-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2337572"
+   ],
+   "texto": "Trocou a gratuidade na renovação da CNH para pessoas com deficiência, custeada por multas de uma infração específica, pela inclusão da habilitação dessas pessoas entre os usos da receita das multas de trânsito. Esse uso se limita às taxas cobradas pelos órgãos de trânsito dos Estados e do Distrito Federal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d8f4db89410f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

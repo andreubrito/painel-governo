@@ -1,0 +1,20 @@
+{
+ "id": "camara-2238434-85",
+ "prop": "PL-528-2020",
+ "titulo": "Captura e estocagem de dióxido de carbono no subsolo",
+ "trecho": "tira do texto as regras sobre captura e estocagem geológica de dióxido de carbono",
+ "contexto": null,
+ "fonte": [
+  "EMP 22",
+  "2024-03-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2394893"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9d69f301b8ee",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

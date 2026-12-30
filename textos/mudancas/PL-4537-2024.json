@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4537-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2826987"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2836002"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d846bf13fb57",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "chave": "PL-6070-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-12-01",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a169bba3-7c19-4900-8084-14c074c6b71e"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f08ab349-5e63-4611-a24d-2708bcfff80c"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-12-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f08ab349-5e63-4611-a24d-2708bcfff80c"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078578"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6e60062e4545",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

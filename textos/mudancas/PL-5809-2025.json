@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5809-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2003-03-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=117474"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040834"
+   ],
+   "texto": "Elevou de detenção de seis meses a um ano para reclusão de 2 a 5 anos, e multa, a pena por vender, guardar ou transportar animais silvestres sem autorização, agora também os exóticos, e a do crime que abrange a caça. Fixou 3 a 8 anos para venda e transporte agravados, como por lucro ou morte do animal. Deixou fora do crime de venda e transporte as práticas culturais e o manejo de fauna exótica invasora nociva."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040834"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/aee499a9-2813-4a5b-a8fc-f0a84c5d9d9d"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bf558aaed962",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

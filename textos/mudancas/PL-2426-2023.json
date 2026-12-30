@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2426-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2269918"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378013"
+   ],
+   "texto": "Tirou a regra de que as medidas cautelares decididas pelo juiz são provisórias, podendo virar definitivas ou ser revogadas, e a mudança no Estatuto da Criança e do Adolescente sobre aplicar essas medidas em 24 horas. As sanções por descumprir prazos passam a ser as da legislação pertinente, não as previstas em regulamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7b3f31bc5178",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

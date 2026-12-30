@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6755-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072270"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139763"
+   ],
+   "texto": "Trocou a Política Nacional de incentivos à cidade esponja por uma nova diretriz da política urbana na lei nº 10.257, de promoção da drenagem urbana sustentável. Tirou os incentivos possíveis, como descontos em tributos e prioridade em licenciamento, e as fontes de financiamento. A lei passa a valer na publicação, e não mais após 180 dias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "53ecfa057128",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

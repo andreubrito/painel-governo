@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1874-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-04-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2258561"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934948"
+   ],
+   "texto": "Alterou a regra de atendimento nas delegacias, que deverá ser feito em sala reservada. Nos municípios sem delegacia especializada, a delegacia existente deverá priorizar o atendimento da criança e do adolescente vítima de violência por agente especializado."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7afea065b019",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "senado-6709",
+ "prop": "MPV-1165-2023",
+ "titulo": "Mais Médicos só com diploma brasileiro ou revalidado",
+ "trecho": "restringe o Projeto Mais Médicos para o Brasil a médicos formados no País ou com diploma revalidado e revoga outros dispositivos da lei do programa",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 131 - MPV 1165/2023",
+  "2023-03-23",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e38a5b51-97f6-42db-bfda-7451750d836f"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f5b1123aaf25",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2629-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137531"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197734"
+   ],
+   "texto": "Tirou os limites de duração da proibição de entrar em estádios, que iam de 2 a 10 anos conforme o caso, e a exigência expressa de condenação definitiva. Tirou os deveres e as sanções de organizadores de eventos e administradores de estádios e as regras detalhadas de comunicação da decisão e de uso dos dados. Passou a valer na publicação, e não após 180 dias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9e4dace1f3c5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4416-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-12-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2124526"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-06-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2290836"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-06-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2290836"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363364"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "239b6bbdce70",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2947-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2937956"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040452"
+   ],
+   "texto": "Passou a dar aos serviços de segurança e medicina do trabalho (SESMT) a promoção da educação ambiental para prevenir desastres e agir em emergências, e à Cipa a inclusão do tema em suas atividades. As campanhas passaram a tratar também das mudanças climáticas e de seus efeitos nas relações de trabalho."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9320c6d728aa",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

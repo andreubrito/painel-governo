@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-175-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2319333"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2389003"
+   ],
+   "texto": "Passou a exigir que Estados, Distrito Federal e Municípios informem ao Ministério da Saúde a nova destinação dos saldos e sua execução. Quem não informar perde o benefício da transposição e da transferência. Determinou que o Ministério da Saúde atualize os dados de despesas com saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "62e2f660f7dd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

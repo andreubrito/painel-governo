@@ -1,0 +1,28 @@
+{
+ "chave": "PL-37-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075931"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176845"
+   ],
+   "texto": "Trocou o protocolo para acolhidos com transtorno mental grave ou deficiência pela preparação para a vida adulta de todos os adolescentes acolhidos, a partir dos 14 anos, e não mais dos 16. Tirou a proibição de desligar o jovem aos 18 anos antes da transferência para moradia adequada e o encaminhamento a residências terapêuticas ou inclusivas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "821c132411b2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

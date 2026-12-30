@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3337-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470515"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2842835"
+   ],
+   "texto": "Limitou a transferência ao mesmo ambiente, fase, etapa e macrogrupo e barrou excedentes gerados antes da lei. Permitiu reduzir para até 5% os royalties de contratos da Rodada Zero e prorrogar contratos de partilha se houver vantagem para a União. Permitiu depreciação acelerada para navios-tanque e embarcações de apoio feitos no Brasil."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-12-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2842835"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2024-12-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cb797e06-3003-462c-b3f9-3729131de576"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0179dec0be2a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

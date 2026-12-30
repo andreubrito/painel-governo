@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1246-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-04-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1986139"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2310088"
+   ],
+   "texto": "Tornou facultativa a cota para companhias abertas; subiu de 15% para 30% a parcela das vagas femininas reservada a mulheres negras ou com deficiência e tirou desse grupo lésbicas, bissexuais, transexuais ou intersexuais; trocou prazos em meses por etapas a cada eleição do conselho; e, no lugar de anular eleições irregulares, impede o conselho das estatais infratoras de deliberar."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2310088"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-06-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/37b9ac70-53a7-4e45-a23d-72adf01c2f76"
+   ],
+   "texto": "Incluiu as empresas em que o Distrito Federal tem a maioria do capital votante entre as obrigadas a reservar vagas para mulheres no conselho de administração."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9ca0e27e4b41",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2717-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2446439"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211077"
+   ],
+   "texto": "Deu nova redação ao artigo do projeto que inclui na lei a adrenoleucodistrofia ligada ao cromossomo X (ALD-X) e outras doenças peroxissomais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "372f65743ca8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

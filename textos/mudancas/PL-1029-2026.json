@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1029-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2013-08-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1123680"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092428"
+   ],
+   "texto": "Aumentou a pena do desaparecimento forçado de 6 a 12 anos para 10 a 20 anos, e de 12 a 24 anos se o autor for funcionário público em função. Trocou como autor o agente do Estado ou de grupo armado ou paramilitar por funcionário público ou quem aja com autorização ou apoio do Estado. Incluiu aumentos de pena, como no caso de vítima levada para fora do país."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bff477ebd4f9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1099-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2404234"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-06-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439468"
+   ],
+   "texto": "Tirou do cadastro os crimes de violência patrimonial, invasão de dispositivo informático e estelionato sentimental e os dados sobre a relação entre autor e vítima. Passou a resguardar o sigilo do nome da vítima e a manter os dados disponíveis até o fim do cumprimento da pena, ou por 3 anos se a pena for menor que isso."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-06-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439468"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-04-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c3e532fd-f181-46b0-ae18-158f8a891fae"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f5fb736f5160",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

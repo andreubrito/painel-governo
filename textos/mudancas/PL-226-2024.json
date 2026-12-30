@@ -1,0 +1,56 @@
+{
+ "chave": "PL-226-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-02-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fba56161-4830-4103-a4d0-5dee9dd6eec6"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-08-29",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3a326305-9396-42cf-9d2a-7451f872652f"
+   ],
+   "texto": "Incluiu circunstâncias que recomendam converter o flagrante em prisão preventiva, como prática reiterada, violência ou grave ameaça e liberação anterior em audiência de custódia; obrigou o juiz a examiná-las; e passou a exigir pedido de coleta de material para perfil genético em flagrantes por crime violento ou sexual ou de suspeito de integrar organização criminosa armada."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-08-29",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3a326305-9396-42cf-9d2a-7451f872652f"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3030576"
+   ],
+   "texto": "Estendeu o pedido de coleta genética a presos a quem se impute crime hediondo; restringiu o receio de reiteração ligado a outros inquéritos e ações aos de crime hediondo ou organização criminosa armada; excluiu da soltura anterior que pesa para a preventiva a prisão considerada ilegal; e tirou a obrigação de o juiz examinar essas circunstâncias."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3030576"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-10-29",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/89e3b683-57ee-47be-ae20-2dae4b939d97"
+   ],
+   "texto": "Voltou a obrigar o juiz a examinar as circunstâncias e os critérios de periculosidade; retirou a ressalva da prisão considerada ilegal; deixou de limitar a crimes hediondos e organização criminosa os inquéritos e ações que indicam receio de reiteração; e voltou a atribuir a coleta genética a agente público treinado, em vez de perito oficial ou pessoa idônea."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "03497f357f76",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

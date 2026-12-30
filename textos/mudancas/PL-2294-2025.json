@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2294-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2906061"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149933"
+   ],
+   "texto": "Tirou o cadastro obrigatório com biometria em imagem e vídeo, o bloqueio ou rastreamento de linhas requisitado pela polícia e a multa de R$ 100 mil a R$ 100 milhões. Passou a exigir verificação segura de identidade na contratação, que pode usar dados biométricos, salvo oposição do titular, e proibiu requisição genérica ou em massa de dados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9911b74ace04",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

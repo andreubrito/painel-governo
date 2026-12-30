@@ -1,0 +1,28 @@
+{
+ "chave": "PL-935-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-03-04",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9d4d5e3a-c65f-45ed-806f-6d35dc69d2f7"
+   ],
+   "para": [
+    "texto aprovado em comissão do Senado",
+    "2026-12-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a316af49-b7aa-433a-b668-2a87afc7ff2a"
+   ],
+   "texto": "Reduziu a pena para o uso irregular de PMMA de 5 a 10 anos para 4 a 8 anos de reclusão, e multa. Reduziu o aumento da pena em caso de morte de até o dobro para um terço. Tirou a referência a dolo eventual."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9395a9801e7b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

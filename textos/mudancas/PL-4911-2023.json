@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4911-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342448"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854639"
+   ],
+   "texto": "Trocou a profissão de alpinismo industrial pela de Técnico de Acesso por Cordas e deixou de limitar a atividade aos setores de petróleo, xisto e petroquímica. Passou a exigir das empresas certificação, inspeção periódica dos equipamentos e seguro com cobertura mínima de 20 salários mínimos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b5eddd446463",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1740-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111406"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196744"
+   ],
+   "texto": "Ampliou o público da campanha de inclusão das pessoas com deficiência, antes voltada à educação básica, para toda a sociedade, com participação da comunidade escolar e das famílias. Passou a garantir que pessoas com deficiência e suas organizações participem do planejamento, da execução e da avaliação de campanhas sobre seus direitos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b18fbd5352c8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

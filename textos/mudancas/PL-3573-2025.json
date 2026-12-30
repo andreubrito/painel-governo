@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3573-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2960895"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-10-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3014249"
+   ],
+   "texto": "Passou a prever que o roteiro será implementado em articulação entre os entes federados envolvidos, comunidades indígenas, instituições de educação superior e centros de pesquisa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0fbcd1d72b56",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

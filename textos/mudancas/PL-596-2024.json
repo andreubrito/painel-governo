@@ -1,0 +1,28 @@
+{
+ "chave": "PL-596-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391967"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3133418"
+   ],
+   "texto": "Tirou da política as ações fiscais e tributárias e, entre os instrumentos, a cobrança pelo uso dos recursos hídricos, os planos de recursos hídricos e de saneamento e os comitês de bacia. Tirou a preferência em repasses federais para quem aderisse. Deixou para regulamento as ações de uso de fontes alternativas, como água de chuva."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "20189293531c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

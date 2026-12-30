@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2836-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141568"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197125"
+   ],
+   "texto": "Reescreveu o artigo principal: instituições de educação superior e de educação profissional e tecnológica promoverão ações para ampliar o ingresso e a permanência de pessoas idosas, respeitadas a autonomia institucional e as condições legais de acesso. As ações poderão incluir mecanismos específicos de ingresso, apoio e inclusão digital."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b4a84d699f72",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

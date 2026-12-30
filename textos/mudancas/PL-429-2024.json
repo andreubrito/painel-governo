@@ -1,0 +1,58 @@
+{
+ "chave": "PL-429-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2013-06-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1103080"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2389380"
+   ],
+   "sem_tabela": true,
+   "texto": "Criou o Fundo Especial da Justiça Federal (Fejufe), abastecido por custas, multas e outras receitas, sem uso em pessoal salvo capacitação. Passou a corrigir os valores das custas pelo IPCA a cada 2 anos, e não todo ano, e livrou de custas os embargos à execução, antes pagas ao final pelo vencido."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-02-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2389380"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-08-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6d9656b8-a897-45ff-8365-fa29a8e13410"
+   ],
+   "sem_tabela": true,
+   "texto": "Passou a alterar a lei de custas, em vez de revogá-la. Corrige os valores todo ano, não a cada 2 anos, cria fundo também para o STJ, destina parte das custas e multas ao Ministério Público da União (9%), ao Conselho Nacional de Justiça (6%) e à Defensoria (5%) e presume, salvo prova em contrário, sem recursos para as custas quem tem renda na faixa de redução máxima do imposto de renda."
+  },
+  {
+   "onde": "na volta à Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-08-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6d9656b8-a897-45ff-8365-fa29a8e13410"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-08-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172655"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6e41fd967905",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

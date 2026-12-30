@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-114-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117630"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-08-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173002"
+   ],
+   "texto": "Incluiu subvenção de até R$ 1.200.000.000,00 a produtores de etanol hidratado, uso de créditos de PIS/Cofins pelo setor e crédito fiscal de até 20% para produzir fertilizantes. Passou a exigir que cortes em combustíveis fósseis preservem a vantagem do biocombustível e incluiu o querosene de aviação nas renúncias. Deu prazo de 30 dias para pagar subvenções a combustíveis e limitou o crescimento de certas despesas se houver projeção de déficit."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2026-08-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173002"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-08-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ada6a643-b9ef-4b58-acb4-c97afd154753"
+   ],
+   "texto": "Trocou, entre os que podem obter o crédito fiscal para produzir fertilizantes, “empresas ou consórcios de empresas” por “pessoas jurídicas” vencedoras da concorrência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "642f7d83ad0e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

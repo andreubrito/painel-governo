@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2849-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141811"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194529"
+   ],
+   "texto": "Tirou a exigência de atendimento telefônico vinte e quatro horas por dia e as penalidades aos operadores do canal. Passou a exigir que o atendimento gratuito seja humano e que a legendagem ou transcrição nos atendimentos por voz e vídeo seja em tempo real. Passou a valer 180 dias após a publicação, e não mais na data dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "316a6f9c6032",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

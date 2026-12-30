@@ -1,0 +1,43 @@
+{
+ "chave": "PLP-235-2019",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-10-10",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9643c2bd-be6a-4b9a-b8ed-03fa8db3bc68"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2993488"
+   ],
+   "texto": "Criou comissões em que União, Estados e Municípios pactuam a política educacional e fixou o Custo Aluno Qualidade como referência de investimento por aluno da educação básica. Instituiu o CPF como identificador nacional obrigatório do estudante e deu até 2 anos para os governos adequarem suas normas.",
+   "parte": true
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2993488"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-10-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f75678b9-a24a-4743-bc79-8a35bf228e2c"
+   ],
+   "texto": "Passou a obrigar Estados, Distrito Federal e Municípios a instituir fóruns de educação, antes facultativos, e deu autonomia administrativa e financeira aos conselhos de educação. Incluiu a ampliação progressiva para o tempo integral entre os padrões de qualidade e prioridade a redes com desempenho crítico na ajuda técnica e financeira."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bf580959d0a6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

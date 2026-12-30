@@ -1,0 +1,20 @@
+{
+ "id": "senado-6902",
+ "prop": "PLP-68-2024",
+ "titulo": "Imposto sobre voos internacionais de passageiros",
+ "trecho": "passa a considerar exportação o serviço de transporte aéreo internacional de passageiros",
+ "contexto": "A emenda também fixa o início do transporte como momento do fornecimento no serviço de passageiros.",
+ "fonte": [
+  "EMENDA 2223 PLEN - PLP 68/2024",
+  "2024-12-12",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d971d444-c89d-45aa-9923-5b162fbc9660"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3502efe7d71d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

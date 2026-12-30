@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-72-2023",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-22",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/479a95cc-52a6-4c58-b12e-c1ffce272701"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058191"
+   ],
+   "texto": "Estendeu a caminhonetes e veículos mistos a regra constitucional prevista para veículos terrestres de passageiros com 20 anos ou mais de fabricação. Deixou de fora micro-ônibus, ônibus, reboques e semirreboques."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c3e244cbee37",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

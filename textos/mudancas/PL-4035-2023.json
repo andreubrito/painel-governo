@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4035-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2315472"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942869"
+   ],
+   "texto": "Trocou o nome do mês de agosto, de mês de combate às desigualdades para Mês Nacional de Combate à Desigualdade Social e de Enfrentamento à Pobreza, e passou a prever sua inclusão no calendário oficial da União."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-06-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942869"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e6ec5e1f-2c7c-4ec7-8353-36fbc19c6bd1"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3e9c95127729",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2530336-53",
+ "prop": "PL-3181-2025",
+ "titulo": "Data em que a lei passa a valer",
+ "trecho": "faz a lei entrar em vigor na data de sua publicação",
+ "contexto": null,
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2025-08-18",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2982392"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a37aad14b379",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

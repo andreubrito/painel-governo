@@ -1,0 +1,44 @@
+{
+ "chave": "PL-3626-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-07-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302409"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-09-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2329095"
+   ],
+   "texto": "Incluiu regras para as apostas de quota fixa: autorização do Ministério da Fazenda, com outorga de até R$ 30 milhões, proibição de apostar para menores de 18 anos e outros grupos, restrições à publicidade, direitos dos apostadores e multas que, para empresas, chegam a R$ 2 bilhões por infração.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-09-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2329095"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382539"
+   ],
+   "sem_tabela": true,
+   "texto": "Fixou em 15% o Imposto de Renda sobre prêmios líquidos acima da primeira faixa da tabela anual, elevou de no máximo 82% para 88% a parcela para custeio dos operadores, mudou o prazo da autorização de até 3 para 5 anos, passou a exigir sócio brasileiro com ao menos 20% do capital e reconhecimento facial do apostador e incluiu regras para loterias dos Estados e do Distrito Federal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "26ba4d43a11a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

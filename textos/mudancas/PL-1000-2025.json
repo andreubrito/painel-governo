@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1000-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2867135"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011555"
+   ],
+   "texto": "Trocou a criação imediata das Zonas de Desenvolvimento Azul na Baía de Guanabara por uma autorização para criá-las. Estendeu a multa de até R$ 50 milhões e as demais sanções ao descumprimento da lei em geral, e não apenas das normas ambientais dessas zonas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0a7ec7aa33fb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

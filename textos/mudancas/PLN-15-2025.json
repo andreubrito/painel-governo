@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-15-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-08-29",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/88f81aba-b1ef-42c9-be87-466dde8b7702"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6f6b4900-42e9-488e-bba6-090030819829"
+   ],
+   "sem_tabela": true,
+   "texto": "Elevou a receita e a despesa totais de R$ 6.530.011.778.873,00 para R$ 6.542.612.741.768,00. Reduziu de R$ 313.487.700.808,00 para R$ 288.095.342.537,00 as despesas que dependem de crédito a ser aprovado por maioria absoluta do Congresso. Incluiu a possibilidade de remanejar emendas RP 8 para outras programações de interesse nacional ou regional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "705dc432902a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

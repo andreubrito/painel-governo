@@ -1,0 +1,20 @@
+{
+ "id": "senado-6837",
+ "prop": "PL-2597-2024",
+ "titulo": "Regras do contrato de resseguro",
+ "trecho": "regula o contrato de resseguro, pelo qual a resseguradora garante a seguradora contra os riscos decorrentes dos contratos de seguro",
+ "contexto": "Em regra, a resseguradora não responde perante o segurado. Créditos do segurado têm preferência sobre o que ela deve a uma seguradora em liquidação, intervenção ou direção fiscal.",
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2017-03-31",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1540988"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "247b581daf2c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

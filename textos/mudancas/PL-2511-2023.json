@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2511-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2271480"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3151204"
+   ],
+   "texto": "Trocou o piso de no mínimo 90% do maior salário pago por um Estado por R$ 4.000,00 para 36 horas semanais, reajustado pelo IPCA, com 70% no primeiro ano após a publicação e o total no segundo. A ajuda da União, que os Estados podiam pedir nos primeiros quatro anos, passou a ser temporária, conforme o orçamento, a Estados, Distrito Federal e Municípios sem recursos. Incluiu regras de capacitação e segurança."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "343bea39c529",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5420-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029832"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-04-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102828"
+   ],
+   "texto": "Tirou a previsão de pelo menos dois exames de ultrassonografia na assistência às gestantes da rede pública. Passou a determinar que os exames de pré-natal sigam diretrizes clínicas e protocolos das autoridades competentes e sejam indicados conforme avaliação clínica da gestante."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e5b6f76ada4a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

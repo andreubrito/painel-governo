@@ -1,0 +1,20 @@
+{
+ "id": "senado-6758",
+ "prop": "PL-2903-2023",
+ "titulo": "Contato com indígenas isolados",
+ "trecho": "manda evitar ao máximo o contato com indígenas isolados, salvo para auxílio médico ou ação estatal de utilidade pública, com intermediação da Funai",
+ "contexto": "Entidades particulares só podem atuar se contratadas pelo Estado para esses fins, com intermediação obrigatória da Funai.",
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2023-05-30",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2285554"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "399712524773",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2234-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-06-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433747"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071155"
+   ],
+   "texto": "Incluiu mudanças para alcançar toda a educação básica: os dirigentes desses estabelecimentos devem comunicar casos ao Conselho Tutelar, e o poder público deve estimular pesquisas e propostas para inserir crianças e adolescentes excluídos dessa etapa."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071155"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bfd64b0d-dc73-4507-84d6-6c7ddcfef098"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "75d141cc8513",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

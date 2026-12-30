@@ -1,0 +1,20 @@
+{
+ "id": "camara-2196833-390",
+ "prop": "PEC-45-2019",
+ "titulo": "Atualização da base de cálculo de imposto pelo Executivo",
+ "trecho": "permite que o Poder Executivo atualize a base de cálculo do imposto, conforme critérios definidos em lei municipal",
+ "contexto": null,
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2023-07-07",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305786"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dfce6e9d9278",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

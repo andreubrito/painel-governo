@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1924-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893649"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023537"
+   ],
+   "texto": "Trocou a Estratégia de Desenvolvimento Infantil, de 10 anos e voltada a crianças de 0 a 5, pela Política Nacional Integrada da Primeira Infância, até os 6 anos, coordenada pela União, com plano de ação quadrienal e integração de dados. Tirou a previsão de apoio financeiro da União a Estados e municípios, o termo de adesão e o selo de boas práticas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "02e301470a23",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

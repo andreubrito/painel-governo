@@ -1,0 +1,32 @@
+{
+ "PL-1315-2026": {
+  "situacao": "reprovado na segunda leitura",
+  "motivo": "A frase 'Passou a exigir, para o prêmio às jogadoras, o bronze de 1988 e a participação na Copa de 1991' apresenta o bronze como exigência nova. Na fonte, o ERA do art. 40 já exigia a medalha de bronze de 1988; a única condição que entrou foi ter participado da Copa do Mundo Feminina FIFA 1991.",
+  "assinatura": "6263790dd80d",
+  "em": "2026-12-30"
+ },
+ "PL-2159-2021": {
+  "situacao": "reprovado no teste",
+  "motivo": "etapa 1, texto: 4 frases (máximo 3); etapa 1, texto: não use 'o texto'",
+  "assinatura": "d9904e4210ca",
+  "em": "2026-12-30"
+ },
+ "PL-2403-2026": {
+  "situacao": "reprovado na segunda leitura",
+  "motivo": "A frase 'Manteve o aviso das escolas às autoridades de educação e saúde' conta como mantido o que mudou de alcance. Na versão anterior, esse aviso valia para os casos de alunos com 18 anos ou mais (os menores iam ao Conselho Tutelar). No texto novo, a condição 'nos casos que envolverem alunos com 18 anos ou mais' saiu, e o aviso passa a abranger todos os alunos.",
+  "assinatura": "796440d5124f",
+  "em": "2026-12-30"
+ },
+ "PL-4293-2025": {
+  "situacao": "reprovado na segunda leitura",
+  "motivo": "As frases 'Incluiu a proibição...', 'Limitou as diárias...' e 'incluiu a restituição' não têm apoio seguro. A versão inicial da fonte está truncada e misturada com emendas (o ERA do § 4º termina em '(...)' seguido de 'EMENDA Nº 2 ... dê-lhe a seguinte redação') e já remete ao inciso II do § 2º, que aparece como ENTROU. Não dá para saber o que já estava no texto inicial.",
+  "assinatura": "20e37ad45544",
+  "em": "2026-12-30"
+ },
+ "PL-892-2025": {
+  "situacao": "reprovado no teste",
+  "motivo": "etapa 1, texto: nome 'Centro-Oeste' não está na fonte",
+  "assinatura": "d3c80e992374",
+  "em": "2026-12-30"
+ }
+}

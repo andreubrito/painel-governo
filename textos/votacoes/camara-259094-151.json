@@ -1,0 +1,20 @@
+{
+ "id": "camara-259094-151",
+ "prop": "PEC-45-2019",
+ "titulo": "Divisão da arrecadação do novo imposto entre Estados e Municípios",
+ "trecho": "cria uma transição, de 2029 a 2078, em que parte da arrecadação do novo imposto é retida e distribuída a Estados, Distrito Federal e Municípios conforme a receita média de cada um entre 2024 e 2028",
+ "contexto": "A parcela retida corresponde a 90% de 2029 a 2034 e depois diminui a cada ano. O restante é distribuído pelos critérios de lei complementar.",
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2023-07-07",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2305786"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fced37f44288",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

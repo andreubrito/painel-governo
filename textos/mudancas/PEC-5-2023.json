@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-5-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-03-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244245"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140089"
+   ],
+   "texto": "Passou a nomear os alcançados pela imunidade nas compras, como templos, creches, comunidades terapêuticas, seminários e atividades sem fins lucrativos. Limitou-a a bens e serviços para implantação, manutenção e funcionamento, no lugar de formação de patrimônio, geração de renda e prestação de serviços, e exigiu critérios fixados em lei complementar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "77d22d4998f6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

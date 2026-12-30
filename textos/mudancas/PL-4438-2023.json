@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4438-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327007"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-09-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2330064"
+   ],
+   "texto": "Passou a proibir a candidatura coletiva nas eleições proporcionais, que antes era admitida, e incluiu as pessoas negras na divisão do tempo de propaganda, com multa de até R$ 100.000,00 por descumprimento. Passou a exigir no transporte gratuito do dia da eleição o serviço oferecido nos dias úteis. Deixou de prever apenas multa como alternativa à cassação por gasto ilícito de campanha."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3334bc8a85b7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

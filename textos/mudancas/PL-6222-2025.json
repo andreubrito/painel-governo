@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6222-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3062687"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100118"
+   ],
+   "texto": "Incluiu o racismo no nome e no foco da mobilização e a reparação entre os objetivos das ações. Tirou a previsão de participação de organismos internacionais e deixou de atribuir ao órgão federal de políticas para as mulheres a definição do tema e a coordenação, agora tratadas como matéria da política federal e de regulamento."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100118"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c3cd10c1-c9ac-49b3-bc38-6902795125e7"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "892ffad67ca4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

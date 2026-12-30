@@ -1,0 +1,28 @@
+{
+ "chave": "PL-544-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3083123"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162137"
+   ],
+   "texto": "Deu nova redação à regra segundo a qual, quando a infração for comprovada por equipamento audiovisual, o registro da imagem deve integrar as notificações de autuação e de penalidade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9f65fe3778b6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1376-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163739"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72206845-b994-4081-a12c-90a2802a9f2b"
+   ],
+   "texto": "Estendeu a renegociação a atrasos desde 2021, não mais 2024, que seguiam em 31 de outubro de 2026, e incluiu CPR de produtor com liquidação financeira. Nas áreas da Sudam, Sudene e Sudeco, reduziu a perda mínima de renda exigida de 30% para 25% e de 40% para 35%. Deixou de mudar regras do FNDCT sobre empréstimo à Finep e de financiamento de veículos seminovos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "519c9c101bf8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

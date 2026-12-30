@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1187-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-09-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479848"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377921"
+   ],
+   "texto": "Ampliou as competências do novo ministério, com apoio em casos de calamidade, inclusão de empreendedores informais e programas de regularização de débitos. Passou a prever que o Sebrae apoie a implementação e a avaliação das políticas. Permitiu ao ministério requisitar servidores, militares e empregados até 30 de junho de 2024."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "862a311a72ef",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-356-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853205"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923638"
+   ],
+   "texto": "Trocou a autorização para produzir, vender, importar e exportar produtos e serviços HALAL pela sujeição dessas atividades aos critérios da lei. Passou a incluir os serviços, além dos produtos, nos relatórios periódicos de conformidade da fiscalização."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f39e6058c67d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

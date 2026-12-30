@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3118-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-06-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2289775"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044654"
+   ],
+   "texto": "Tirou a previsão de que a lei entraria em vigor na data da publicação. Passou as atividades de arquitetos e urbanistas para um artigo próprio, ainda consideradas essenciais e exclusivas de Estado."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "649604bd3b36",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

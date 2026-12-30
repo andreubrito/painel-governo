@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1604-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-06-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4a4bd3ff-e6e2-4fdb-af24-899255d60bef"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2022-12-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b245e3c5-6438-4045-8a4a-804effbf210c"
+   ],
+   "texto": "Passou a prever que as medidas protetivas de urgência sejam concedidas a partir do depoimento da ofendida perante a autoridade policial ou da apresentação de suas alegações escritas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "937df0cc825a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

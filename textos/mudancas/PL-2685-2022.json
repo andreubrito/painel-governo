@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2685-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2212050"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-09-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2325861"
+   ],
+   "texto": "Trocou o ReFamília, para famílias com renda de até R$ 5.000, pelo Desenrola Brasil, para inscritos em cadastros de inadimplentes, com juros de até 1,99% ao mês na Faixa 1. No cartão, trocou o teto de juros fixado pelo CMN por limites propostos pelos emissores; se não aprovados em 90 dias, juros e encargos não passam do valor original da dívida. Criou a portabilidade da dívida do cartão."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "96d2de32eec6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

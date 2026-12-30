@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2809-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854629"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041460"
+   ],
+   "texto": "Ampliou o foco, da reação a desastres climáticos para a prevenção, o preparo, a resposta e a recuperação de desastres. Passou a exigir que os projetos dessa área no Fundo Nacional do Meio Ambiente observem os planos de contingência da Defesa Civil e sejam executados por entidades educacionais, em parceria com a defesa civil e a sociedade. Tirou o trecho sobre sistemas de alerta de desastres."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "34242e2f5cea",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-493-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-11-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1624451"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-02-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2879563"
+   ],
+   "texto": "Trocou a suspensão do credenciamento da escola que não aceita matrícula por medidas graduais contra a recusa injustificada: advertência, suspensão de novos alunos e suspensão da autorização ou do credenciamento, entre outras. Passou a exigir as razões da recusa por escrito e tirou a menção a alunos com deficiência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1fc3584c1669",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

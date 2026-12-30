@@ -1,0 +1,20 @@
+{
+ "id": "camara-2233324-100",
+ "prop": "PL-6366-2019",
+ "titulo": "Nome de Marielle Franco na data comemorativa",
+ "trecho": "dá o nome de Dia Marielle Franco ao Dia Nacional das Defensoras e Defensores de Direitos Humanos",
+ "contexto": "A data é 14 de março, em todo o território nacional.",
+ "fonte": [
+  "PEP 1",
+  "2025-05-05",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898004"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ef1672964c61",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

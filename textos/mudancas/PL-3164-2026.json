@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3164-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148439"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211015"
+   ],
+   "texto": "Trocou a exigência de que a sequela estética decorresse de perda de função, para garantir cirurgia plástica reparadora, pela de que afete a saúde física ou mental ou a participação social, observados os protocolos clínicos. Ampliou o prazo para a lei entrar em vigor de 30 para 90 dias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0de3ea9bc34a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

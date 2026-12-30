@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4952-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-08-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169587"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-09-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3177443"
+   ],
+   "texto": "Definiu as duas novas universidades como autarquias vinculadas ao Ministério da Educação, com sedes em Belo Horizonte e no Rio de Janeiro. Incluiu regras para a nomeação de reitores e vice-reitores e para quem pode se candidatar aos cargos, além de acrescentar unidades à lista de escolas técnicas vinculadas a universidades federais."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-09-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3177443"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/68c97c2d-5b5f-497f-bebc-f210d622a716"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "96584207eff0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "senado-6828",
+ "prop": "PLP-233-2023",
+ "titulo": "Ampliação do limite de gastos de 2024",
+ "trecho": "permite ao Executivo ampliar por ato próprio o limite de gastos de 2024, após a primeira avaliação bimestral, conforme a alta estimada da receita",
+ "contexto": "Se o valor ampliado superar o calculado com 70% do crescimento real da receita efetivamente realizada, a diferença é descontada do limite de 2025.",
+ "fonte": [
+  "P.S 41/2024 - PLEN",
+  "2024-05-08",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1cded851-43c2-48ae-9355-a8eaa8c7664a"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7e2fa163e38f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

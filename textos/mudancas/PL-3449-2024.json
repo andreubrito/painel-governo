@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3449-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-09-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472711"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-11-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2817632"
+   ],
+   "texto": "Passou a obrigar empresas de comércio eletrônico a informar a Receita antes de a remessa internacional chegar ao País e a repassar os tributos cobrados do destinatário. Previu a devolução do imposto de importação em caso de desistência da compra e nas hipóteses do Código de Defesa do Consumidor. Criou o Conselho Diretor do FNDIT."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bd1b6e187078",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2274-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126321"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212512"
+   ],
+   "texto": "Tirou das finalidades da identificação a prioridade de atendimento e definiu que o documento, sozinho, não dá direito a benefícios, prioridades ou isenções não previstos em lei. Passou a lei a valer 120 dias após a publicação, em vez de imediatamente, e tirou o prazo de 180 dias para regulamentar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "eeeed92c0a6d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

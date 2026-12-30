@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5020-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3015217"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140581"
+   ],
+   "texto": "Tirou do projeto a vedação de regularizar por ele imóveis na Amazônia Legal, áreas em unidades de conservação de proteção integral, terras indígenas ou quilombolas e imóveis embargados ou em litígio. Tirou requisitos como cinco anos de posse. Trocou o procedimento no Incra, com 180 dias para decidir, por prioridade e simplificação na análise, para agricultores e empreendedores familiares rurais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0353d98f7480",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

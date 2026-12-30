@@ -1,0 +1,20 @@
+{
+ "id": "senado-6911",
+ "prop": "PLP-210-2024",
+ "titulo": "Registro de fundos privados com dinheiro da União nas contas fiscais",
+ "trecho": "manda registrar nas estatísticas da dívida e do resultado fiscal a participação da União em fundos privados, exceto os que garantem operações de crédito",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 14 PLEN - PLP 210/2024",
+  "2024-12-19",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/53e558f3-eb47-45b1-a440-e05162a02e08"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f1104e83bd0a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

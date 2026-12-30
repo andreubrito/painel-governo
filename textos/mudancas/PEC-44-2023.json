@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-44-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328792"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-07-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2454833"
+   ],
+   "texto": "Estendeu às emendas de bancada a destinação de 5% a ações contra desastres, além das individuais, e tirou a volta do dinheiro aos parlamentares no quarto ano sem ocorrências. Incluiu repasse direto a estados e municípios, sem convênio e mesmo com inadimplência, e a desvinculação, por 10 anos, de parte de fundos e receitas: até 10% ao ano para prevenção e até 5% para resposta."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5e85dae2487d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

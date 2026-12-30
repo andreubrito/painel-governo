@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3099-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1751589"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965692"
+   ],
+   "texto": "Criou a Política Nacional de Autocuidado, a ser regulada pela gestão do SUS, e incluiu o estímulo ao autocuidado responsável na Lei Orgânica da Saúde. Passou a prever, no dia 24 de julho, palestras, campanhas e treinamentos para profissionais de saúde e o público."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-08-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2965692"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-08-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5a4021ac-c942-47db-905a-6eed2ffb5298"
+   ],
+   "texto": "Tirou a Política Nacional de Autocuidado e as tarefas que ela dava à gestão do SUS. Incluiu a definição de autocuidado e previu que o regulamento institua diretrizes nacionais para promover o autocuidado responsável."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f993411daaaa",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

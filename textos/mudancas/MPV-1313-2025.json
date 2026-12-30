@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1313-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-09-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055033"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-02-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ff406696-22c5-4cf2-8732-32f481d54c53"
+   ],
+   "texto": "Incluiu a instalação de biodigestores e outros sistemas de cozimento de baixa emissão e deu prioridade à gratuidade após a organização do programa. Passou a punir revendas que cobrem dos beneficiários pelo botijão, com multa de R$ 5.000,00 a R$ 50.000,00 em caso de reincidência ou infração média. Ampliou as prioridades, com atingidos por desastres, povos tradicionais, famílias maiores e de menor renda."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "69ad4a00b921",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

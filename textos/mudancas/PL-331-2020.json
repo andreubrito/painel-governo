@@ -1,0 +1,42 @@
+{
+ "chave": "PL-331-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-02-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1858696"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054065"
+   ],
+   "texto": "Incluiu a doação de 2 aeronaves da Marinha do Brasil à Armada Nacional do Uruguai, com as despesas pagas pela Armada uruguaia. Tirou a regra que deixava ao país que recebe a doação os procedimentos para a entrada e a regularização das aeronaves."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054065"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5386a2e9-2e51-483d-b2f3-7f9884d86add"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bfcf8ac3f03b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

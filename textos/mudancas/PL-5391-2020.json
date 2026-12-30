@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5391-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara, no Senado e na volta à Câmara",
+   "de": [
+    "texto inicial",
+    "2020-12-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1947064"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-04-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116136"
+   ],
+   "texto": "Trocou a inclusão obrigatória em presídio federal por recolhimento preferencial, no caso de uma modalidade específica de homicídio qualificado. Incluiu no regime disciplinar diferenciado quem cometeu esse crime ou reiterou crimes com violência ou grave ameaça, hediondos ou equiparados. Proibiu progressão de regime e livramento condicional durante o cumprimento da pena nesse regime."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5daa9b93facf",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

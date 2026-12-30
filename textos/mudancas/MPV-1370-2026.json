@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1370-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157736"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-10-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bc1fc353-ea15-406f-9c9d-433a95e88904"
+   ],
+   "texto": "Passou o Enamed de duas para três etapas, com uma ao fim do quarto semestre, e levou a exigência de proficiência para exercer a Medicina da segunda etapa para o resultado final. Criou inscrição restrita, sem atos médicos nem atendimento a pacientes, para o formado sem proficiência. Limitou a 2% do faturamento líquido do curso a contrapartida pelo uso da rede do SUS."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "125194466a5d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

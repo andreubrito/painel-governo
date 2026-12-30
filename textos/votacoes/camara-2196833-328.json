@@ -1,0 +1,20 @@
+{
+ "id": "camara-2196833-328",
+ "prop": "PEC-45-2019",
+ "titulo": "Reforma do sistema tributário",
+ "trecho": "muda o sistema tributário, com novo imposto sobre bens e serviços e imposto sobre produtos e serviços nocivos à saúde ou ao meio ambiente",
+ "contexto": null,
+ "fonte": [
+  "EMA 1",
+  "2023-07-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2297914"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e0b15d8f50b3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

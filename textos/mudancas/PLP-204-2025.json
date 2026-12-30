@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-204-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-09-29",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0fa74b2d-fd80-460e-a31c-eabac7bbd3f6"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-10-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/15fff6d9-2c9d-42a1-8c6a-cb622e9ea5dd"
+   ],
+   "texto": "Permitiu descontar da meta fiscal já em 2025 até 60% de R$ 5 bilhões em projetos de defesa. Passou a exigir que os valores descontados sejam despesas de capital, no lugar do mínimo de 40% em investimentos. Tirou o conteúdo nacional mínimo de 35% e a regra que livrava esses projetos de bloqueio de verbas."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-10-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/15fff6d9-2c9d-42a1-8c6a-cb622e9ea5dd"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040186"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ac3134f1332c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4930-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3011932"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107163"
+   ],
+   "texto": "Passou a exigir, para emitir a cota sobre toda a Reserva Legal, inscrição ativa no Cadastro Ambiental Rural, mesmo pendente de análise, e proibiu usar a mesma área em créditos de carbono ou outra compensação. Deixou expresso que a medida não reduz a Reserva Legal nem autoriza desmatamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b2bf4fff0c16",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

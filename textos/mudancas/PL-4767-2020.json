@@ -1,0 +1,56 @@
+{
+ "chave": "PL-4767-2020",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2020-09-30",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9f92537e-4a38-4c04-9f40-26467606b0ce"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-06-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a56b9519-d823-4bc1-aa12-2a9512255e82"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-06-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a56b9519-d823-4bc1-aa12-2a9512255e82"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060405"
+   ],
+   "texto": "Passou a considerar as pessoas com síndrome de Tourette pessoas com deficiência só se atenderem aos critérios de avaliação da Convenção sobre os Direitos das Pessoas com Deficiência e do Estatuto da Pessoa com Deficiência, e não mais até que sejam criados os instrumentos de avaliação."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3060405"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/0b07b713-4d34-439a-8f43-406610065683"
+   ],
+   "texto": "Voltou a considerar as pessoas com síndrome de Tourette pessoas com deficiência para todos os fins legais até que sejam criados os instrumentos previstos no Estatuto da Pessoa com Deficiência, sem exigir que atendam aos critérios de avaliação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "014e0fc1f688",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

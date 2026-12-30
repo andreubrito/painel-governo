@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4870-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841821"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844844"
+   ],
+   "texto": "Elevou para 50% o limite da área dos parques que pode ter restrição permanente à visitação, que era de trinta por cento. Incluiu a participação de povos e comunidades tradicionais no turismo comunitário, o monitoramento dos impactos da visitação e exigências de governança e transparência para o fundo."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844844"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-06-30",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/53d1cccc-7c88-43a9-a551-8e6bd791ed41"
+   ],
+   "texto": "Proibiu usar receitas do fundo em custeio administrativo geral, restringindo-as a ações ligadas à visitação. Condicionou a visitação aos planos de manejo e aos objetivos de cada unidade e passou a citar a preservação dos ecossistemas como objetivo básico dos parques."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e5d5213a9573",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

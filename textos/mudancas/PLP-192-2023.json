@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-192-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327008"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-09-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2330065"
+   ],
+   "texto": "Incluiu o limite de 12 anos quando a inelegibilidade se acumula com condenações posteriores e o pedido para o pré-candidato ter sua elegibilidade declarada. Fatos até a diplomação passaram a poder afastar a inelegibilidade. Estendeu a processos em curso e já encerrados a regra que desconta dos 8 anos o tempo entre a decisão colegiada e o trânsito em julgado."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-09-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2330065"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-09-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/59214501-3b72-4d60-8f17-f5918e2b37db"
+   ],
+   "texto": "Passou a manter inelegível, nos crimes contra a administração pública e em outros da lista, o condenado até 8 anos após o cumprimento da pena. Restringiu o teto de 12 anos aos casos de improbidade administrativa e deixou expresso que a inelegibilidade por abuso de poder vale para eleitos ou não."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a328b520048f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

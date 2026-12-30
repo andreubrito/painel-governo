@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1256-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100365"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140079"
+   ],
+   "texto": "Tirou a reserva de parte do Fundo Social para o programa, que passa a correr pelas dotações dos órgãos executores, as regras sobre desmatamento na Amazônia e no Pampa e a revisão do Plano Nacional de Segurança Hídrica a cada dez anos. Incluiu os pequenos e médios produtores rurais de áreas com insegurança hídrica entre os prioritários."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "92df9de74f60",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

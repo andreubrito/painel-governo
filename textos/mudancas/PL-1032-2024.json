@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1032-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2401805"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-10-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025274"
+   ],
+   "texto": "Deixou de fazer a mudança em outra lei que tiraria de uma base de cálculo as vagas em atividades perigosas, insalubres ou penosas e as de safra."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5010624ac37d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3149-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-06-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1901367"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-11-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2817636"
+   ],
+   "texto": "Trocou a participação do produtor, proporcional à matéria-prima entregue, na receita dos créditos de descarbonização: na cana, ao menos 60%, mais 85% da receita adicional se fornecer dados próprios; nas outras biomassas, o valor é pactuado. Tornou crime ambiental o distribuidor descumprir a meta, com multa de R$ 100 mil a R$ 500 milhões, e proibiu vender combustível a quem entrar na lista de sanções."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3d44447115c7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

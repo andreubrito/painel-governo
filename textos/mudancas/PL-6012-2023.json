@@ -1,0 +1,56 @@
+{
+ "chave": "PL-6012-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-12-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9f87bda0-52ba-492b-a09f-66a495917ee3"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-11-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/20db6c93-b1c5-4ecb-be14-cf6f0d7492d2"
+   ],
+   "texto": "Permitiu usar no incentivo a estudantes do ensino médio público o valor não usado como garantia no Pronampe, mantido ao menos 50% para o programa. Determinou que o fundo garantidor aplique R$ 4 bilhões em cotas para o Pé-de-Meia, com recursos ainda não vinculados, e autorizou a União a reforçar o fundo com emendas parlamentares."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-11-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/20db6c93-b1c5-4ecb-be14-cf6f0d7492d2"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844793"
+   ],
+   "texto": "Passou a obrigar seguradoras, entidades abertas de previdência complementar, sociedades de capitalização e resseguradores locais a aplicar ao menos 0,5% ao ano das reservas técnicas e provisões em créditos de carbono ou em cotas de fundos de ativos ambientais."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844793"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2024-12-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/95f219b8-ec3e-4a19-9342-29699a32f005"
+   ],
+   "texto": "Levou para a própria lei sobre créditos de carbono a obrigação de seguradoras e entidades afins e trocou a referência a créditos de carbono pelos ativos ambientais previstos nessa lei, mantido o mínimo de 0,5% ao ano."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7bf638449858",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

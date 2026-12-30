@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1665-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2885915"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-10-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3006849"
+   ],
+   "texto": "Tornou obrigatório o repasse às Polícias Militares do dinheiro das multas de trânsito aplicadas por seus integrantes, antes facultativo e de no mínimo 10%, agora entre 10% e 50%. Incluiu armamentos e munições entre as compras permitidas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7ac485d05e8a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "senado-6817",
+ "prop": "MPV-1185-2023",
+ "titulo": "Crédito fiscal de subvenção para investimento",
+ "trecho": "prevê o crédito fiscal de subvenção para empresa do lucro real que receber o ato de concessão depois da publicação da lei e afasta regras tributárias anteriores de quem apurar esse crédito",
+ "contexto": "A subvenção é a concedida pela União, por Estados, Distrito Federal ou Municípios para implantar ou expandir empreendimento econômico.",
+ "fonte": [
+  "EMENDA 48 - MPV 1185/2023",
+  "2023-09-06",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/02509949-f0e8-4331-92a2-cb66a9c386a3"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "28573649ba41",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

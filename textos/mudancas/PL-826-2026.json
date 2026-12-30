@@ -1,0 +1,28 @@
+{
+ "chave": "PL-826-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089873"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188165"
+   ],
+   "texto": "Tirou a exigência de espécies naturais da região e de processamento do mel em estabelecimento com inspeção sanitária, mantendo as normas sanitárias. Passou a exigir mecanismos de rastreabilidade para conceder o selo, com procedimento simplificado para agricultores familiares, microempreendedores, pequenas empresas e comunidades tradicionais. Adiou a vigência para cento e oitenta dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "274940914b76",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1707-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887411"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2927854"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-06-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2927854"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d28b12af-c8cf-4ecb-b359-e427662b3b87"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "443b955b08ba",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

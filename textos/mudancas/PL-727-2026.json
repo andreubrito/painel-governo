@@ -1,0 +1,42 @@
+{
+ "chave": "PL-727-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087302"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099686"
+   ],
+   "texto": "Passou a prever porte irrestrito para quem tem a posse legal do spray e reservou frascos acima de 50 ml a forças de segurança e órgãos do Estado. Exigiu registro dos dados do comprador em banco do Executivo e ocorrência policial, em 72 horas, por perda, furto ou roubo. Criou programa de capacitação em defesa pessoal para mulheres e tirou a regra que permitia considerar agravante o uso do spray em crime."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099686"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e899daf0-fe24-48aa-96f8-3831f19600c8"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bb765069d1c7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

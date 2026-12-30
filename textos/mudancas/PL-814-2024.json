@@ -1,0 +1,28 @@
+{
+ "chave": "PL-814-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396282"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120953"
+   ],
+   "texto": "Passou a admitir em veículo de coleção motor a diesel, pintura camuflada e volante à direita, quando originais. Mandou o Contran criar placas diferenciadas para originais e modificados. Fixou regras para importar veículo de coleção a restaurar, com declaração provisória de originalidade, e incluiu a certidão de usucapião no registro de veículo com mais de trinta anos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "71297e7be28b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

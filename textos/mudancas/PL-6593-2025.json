@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6593-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070871"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3134301"
+   ],
+   "texto": "Trocou a criação de um sistema nacional de transparência e de uma plataforma nacional de dados da assistência social por um portal de transparência dos recursos do Suas, detalhado em regulamento. Deixou de exigir relatório anual de gestão e de fixar prazos de 1 a 3 anos para implantar os portais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "42fdb294ce29",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

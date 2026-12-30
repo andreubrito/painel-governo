@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1452-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2879986"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-03-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944636"
+   ],
+   "texto": "Incluiu a restrição a carro automático para quem fizer o exame prático nesse veículo, retirada só com curso e novo exame. Na formação, além das autoescolas, admitiu o Senat nas categorias C, D e E e o ensino a distância nos cursos teóricos. A lei, que valeria na publicação, passa a valer trezentos e sessenta dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "713ee61c02b6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

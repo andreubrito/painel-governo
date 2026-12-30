@@ -1,0 +1,20 @@
+{
+ "id": "camara-2384692-43",
+ "prop": "MPV-1185-2023",
+ "titulo": "Tributação de créditos presumidos de ICMS",
+ "trecho": "deixa os créditos presumidos de ICMS fora das novas regras e livres de Imposto de Renda das empresas, CSLL e PIS/Cofins",
+ "contexto": null,
+ "fonte": [
+  "EMC 40",
+  "2023-09-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377384"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "50ee7102d366",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

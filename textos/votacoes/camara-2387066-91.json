@@ -1,0 +1,20 @@
+{
+ "id": "camara-2387066-91",
+ "prop": "PL-4438-2023",
+ "titulo": "Candidatura coletiva em eleições proporcionais",
+ "trecho": "admite candidatura coletiva nas eleições proporcionais, representada por um único candidato oficial, se regulada pelo partido e autorizada em convenção",
+ "contexto": "O candidato deve indicar o nome do grupo, que é acrescido ao seu nome no registro se não gerar dúvida sobre a identidade. Não se pode registrar só o nome do grupo.",
+ "fonte": [
+  "PEP 1",
+  "2023-09-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328265"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0ed27856ddbf",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

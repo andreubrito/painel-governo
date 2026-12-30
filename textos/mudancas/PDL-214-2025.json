@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-214-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916620"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-06-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944500"
+   ],
+   "texto": "Ampliou a sustação: além do Decreto nº 12.466, passou a sustar os Decretos nºs 12.467 e 12.499 e a restabelecer a redação do Decreto nº 6.306 em vigor antes das alterações."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2025-06-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2944500"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-06-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/31057408-3d99-4690-8d35-6bff66307cd9"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9bb65b34a822",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

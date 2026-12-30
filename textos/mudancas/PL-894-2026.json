@@ -1,0 +1,28 @@
+{
+ "chave": "PL-894-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091385"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169228"
+   ],
+   "texto": "Passou a tratar como anuais os limites de R$ 400 mil para investimento e de R$ 150 mil para comercialização. Aplicou o bônus de 15% sobre as parcelas pagas até o vencimento, e não sobre o saldo devedor. Tirou a lista de garantias aceitas, a proibição de exigir garantia real no custeio abaixo de R$ 30 mil e o artigo que definia quais agricultores podiam acessar a linha."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7d1c99f33136",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1345-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-03-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106422"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c8390440-f3d2-4c46-ae5e-4090120fe8f3"
+   ],
+   "texto": "Incluiu entre os que podem ser financiados os exportadores de produtos da agropecuária, das florestas plantadas, da pesca, da aquicultura e de minerais, e seus fornecedores, além de cooperativas e associações dessas atividades. Entre as adaptações de produtos e processos, incluiu as feitas para cumprir exigências sanitárias, ambientais e de rastreabilidade do comércio internacional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "aae3f9f67106",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

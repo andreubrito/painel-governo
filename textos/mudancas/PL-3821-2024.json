@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3821-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482757"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-02-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2859165"
+   ],
+   "texto": "Tirou a exigência de finalidade de humilhação, vingança ou intimidação para haver o crime e ampliou o aumento de pena a vítimas crianças, adolescentes, idosas ou com deficiência. Levou o crime eleitoral ao Código Eleitoral, sem exigir o objetivo de influenciar a eleição, e elevou a pena máxima dele de 6 para 8 anos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5cd9afe82248",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

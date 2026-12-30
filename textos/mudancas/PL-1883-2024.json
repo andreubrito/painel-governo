@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1883-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424922"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-09-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942266"
+   ],
+   "texto": "Criou um protocolo de saúde mental para atingidos por desastres, com comitê gestor federal e adesão de estados e municípios. Limitou a até 5 dias consecutivos a ausência ao trabalho do desabrigado, antes pelo tempo necessário, e tirou a folga de voluntários em resgates. Ampliou o foco para todo tipo de desastre e tirou a ampliação dos serviços residenciais terapêuticos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "55d8b2521213",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

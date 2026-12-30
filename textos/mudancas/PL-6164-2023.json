@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6164-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2381524"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-10-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3020066"
+   ],
+   "texto": "Deixou ao Ministério da Saúde o monitoramento e a avaliação dos métodos alternativos ao uso de animais em pesquisas, com participação consultiva da Fiocruz. Definiu que as ações e incentivos previstos poderão ser adotados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7590cc6899c5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

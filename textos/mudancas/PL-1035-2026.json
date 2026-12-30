@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1035-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094236"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197763"
+   ],
+   "texto": "Incluiu o protocolo de baixa estimulação em áreas públicas e eventos de grande porte e medidas de acessibilidade sensorial no transporte coletivo. Os espaços de acomodação sensorial passaram a ser implantados quando tecnicamente indicados, conforme o porte e o fluxo, e saiu a mudança no Estatuto da Cidade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5c62a33c4f7e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

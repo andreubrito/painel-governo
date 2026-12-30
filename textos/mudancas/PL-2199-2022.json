@@ -1,0 +1,43 @@
+{
+ "chave": "PL-2199-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-05-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1564962"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2021-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1989734"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2021-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1989734"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149602"
+   ],
+   "texto": "Passou do Conselho Nacional de Trânsito (Contran) para o Poder Executivo a tarefa de regular a troca das placas de sinalização e tirou o prazo de até 3 anos para essa substituição."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1804a0cc5557",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

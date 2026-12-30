@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5868-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-11-14",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/87d80440-d121-4244-9a06-d9db7aecfe67"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d1bad51d-c523-4049-9e49-69fd6bfbdec7"
+   ],
+   "texto": "Passou a condicionar a concessão de benefícios financeiros à pessoa com diabetes tipo 1 a uma avaliação biopsicossocial específica para incapacidade laboral ou vulnerabilidade socioeconômica."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d1bad51d-c523-4049-9e49-69fd6bfbdec7"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147499"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "64a341f1648b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2383287-53",
+ "prop": "PL-4173-2023",
+ "titulo": "Imposto de renda sobre ganhos de fundos com participação pública",
+ "trecho": "inclui no benefício do imposto de renda os rendimentos distribuídos a pessoas jurídicas por fundos de investimento com pelo menos 50% do patrimônio em cotas da administração pública direta ou indireta",
+ "contexto": "Ficam de fora as sociedades de economia mista com mais de 50% de participação privada.",
+ "fonte": [
+  "EMP 19",
+  "2023-10-17",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2345181"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a617c15e942b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

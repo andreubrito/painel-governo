@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4017-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2975385"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-04-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058649"
+   ],
+   "texto": "Tirou o programa de empreendedorismo jovem com microcrédito e mentorias, o Conselho Nacional de Desenvolvimento da Juventude e as parcerias federais com o setor privado para cursos gratuitos. Incluiu, na lei que já trata da juventude, a ampliação da oferta de educação profissional e tecnológica."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3b0027e52ae4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

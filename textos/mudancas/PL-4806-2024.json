@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4806-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2838195"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-08-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2932196"
+   ],
+   "texto": "Incluiu que no mínimo 15% dos recursos empenhados do Fundo Nacional de Segurança Pública vão para o enfrentamento da violência contra a mulher, como viaturas, policiais mulheres e delegacias especializadas. Acrescentou recursos do Fundo Social ao fundo de segurança."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "054f66e06419",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

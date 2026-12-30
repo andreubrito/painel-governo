@@ -1,0 +1,20 @@
+{
+ "id": "senado-6769",
+ "prop": "PL-4426-2023",
+ "titulo": "Transformação de cargos vagos no Executivo federal",
+ "trecho": "transforma 13.375 cargos efetivos vagos em 6.692 cargos efetivos vagos e 2.243 cargos em comissão e funções de confiança no Executivo federal",
+ "contexto": null,
+ "fonte": [
+  "texto aprovado pela Câmara",
+  "2023-10-09",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2342253"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e214a90dd882",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

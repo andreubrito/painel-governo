@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1162-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-02-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479823"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-06-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/06155a01-e07a-4c80-9739-d2af2c10220b"
+   ],
+   "texto": "Tirou o seguro de manutenção pós-entrega das garantias que podem ser exigidas do construtor e tornou anual a atualização dos limites de renda. Incluiu mudanças nas regras de desapropriação, com juros compensatórios de até 6% ao ano, e a afetação do patrimônio em loteamentos. Obrigou distribuidoras a comprar o excedente de energia de unidades do programa que optem por vendê-lo.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b14eaae171c0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

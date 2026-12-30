@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4606-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara e no Senado",
+   "de": [
+    "texto inicial",
+    "2019-08-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1848582"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/64563353-2f0e-49b1-a79e-1b8b65ccda31"
+   ],
+   "texto": "Estendeu a proibição de mexer no texto da Bíblia também à adaptação e à supressão. Garantiu a liberdade de tradução a partir de manuscritos reconhecidos pelas igrejas cristãs, a liberdade de interpretação e a de produzir e publicar versões comentadas, infantis, acadêmicas ou artísticas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a5c53654621c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

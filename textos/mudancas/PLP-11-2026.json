@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-11-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-02-04",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6ff3ae10-1685-4903-a574-6dfb342dec63"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-05-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/84d9eabe-907c-4861-915f-4e8c1925af37"
+   ],
+   "texto": "Incluiu entre as exceções à redução linear de benefícios fiscais os incentivos a doações e patrocínios dedutíveis do imposto de renda e a compra de automóveis por pessoa com deficiência, e delimitou a exceção das entidades sem fins lucrativos. Permitiu em 2026 gasto adicional em projetos estratégicos de defesa fora da meta fiscal, descontado do limite de 2027."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "96ba7fa0d678",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

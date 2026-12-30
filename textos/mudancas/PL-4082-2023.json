@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4082-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2317092"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2024-12-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2815320"
+   ],
+   "texto": "Restringiu aos casos em que o Ministério Público é o autor a condenação em custas e honorários quando a ação é improcedente, mesmo sem má-fé. Na ação civil pública, abriu exceção para quando ele for provocado ou houver litisconsórcio. Permitiu condená-lo a pagar custas e honorários também no arquivamento dos autos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "899bee6a145c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

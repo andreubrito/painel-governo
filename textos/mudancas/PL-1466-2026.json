@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1466-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106433"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180141"
+   ],
+   "texto": "Trocou o mínimo de duas aulas por série por duas horas semanais para cada disciplina e passou a exigir professores com licenciatura plena em Filosofia ou em Ciências Sociais/Sociologia. Proibiu substituir as duas por outras disciplinas e aplicou a regra aos currículos a partir do ano letivo seguinte à publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1a75d5236160",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

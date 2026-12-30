@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5821-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2368349"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3033747"
+   ],
+   "texto": "Tirou a obrigação de a União fornecer ao menos um mamógrafo a entes federados com 180 mil habitantes ou mais. Passou a prever que um regulamento fixará diretrizes para distribuir e instalar os equipamentos, considerando a densidade populacional e as necessidades epidemiológicas locais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c90ebfc28fdb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

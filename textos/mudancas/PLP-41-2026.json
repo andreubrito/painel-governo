@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-41-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091429"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162766"
+   ],
+   "texto": "Tirou a autorização para a União repassar a estados e municípios até R$ 5 bilhões em ações emergenciais e valores anuais de 2026 a 2028. Passou a exigir que estados no Propag, programa de pagamento de dívidas, apliquem no mínimo 10% dos investimentos previstos nele em ações contra a violência a meninas e mulheres; sem comprovação, perdem os juros menores e pagam juros reais de 4% ao ano."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "98d522e64e76",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

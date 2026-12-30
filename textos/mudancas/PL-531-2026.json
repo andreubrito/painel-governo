@@ -1,0 +1,28 @@
+{
+ "chave": "PL-531-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3082684"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192414"
+   ],
+   "texto": "Passou a prever a coordenação pela assistência social (SUAS), em articulação com o SUS e o conselho da pessoa idosa, e tirou os centros intergeracionais comunitários. O cadastro de idosos isolados passa a integrar dados de saúde, assistência e segurança pública. Ficam fora do programa de visitas os condenados, ou com denúncia recebida, por crime contra a pessoa, o patrimônio ou a dignidade sexual."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5edcbf864801",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3232-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467092"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3189463"
+   ],
+   "texto": "Restringiu o uso, por veículos de ajuda humanitária ou de resgate de animais, da prerrogativa de parada e estacionamento dos veículos de utilidade pública: passou a valer em emergência, calamidade pública ou outra situação excepcional definida em regulamento, com requisitos e condições do Contran."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9837bec1a1ce",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

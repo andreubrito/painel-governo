@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5900-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049494"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136249"
+   ],
+   "texto": "Tirou o caráter vinculante da manifestação do órgão da agricultura e a nulidade do ato editado sem ela. A manifestação prévia passou a caber ao órgão responsável por agricultura, pecuária, pesca, aquicultura ou florestas plantadas, conforme regulamento. A lei, que valeria na publicação, passa a valer 90 dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "296507bd0374",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

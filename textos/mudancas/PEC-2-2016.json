@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-2-2016",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2016-02-16",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7b6c163e-d9f3-49b4-b781-2a75250e3d28"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9abe1bc5-008d-47ca-a09e-a4fd5c6a6e7a"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a96ad456a7d4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

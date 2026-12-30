@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3085-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-06-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8472ecf5-8dc2-4ef5-ab3d-fea0992b2c41"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/977a8ad8-5e72-420e-883f-e08f354d3797"
+   ],
+   "texto": "Tirou a multa de 20% do valor da causa para reclamação inadmissível. A suspensão de processos sobre questão com relevância reconhecida passou a exigir justificativa, pode ser total ou parcial e dura 6 meses, prorrogáveis uma vez por mais 6 se houver necessidade de audiência pública ou participação de terceiros."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/977a8ad8-5e72-420e-883f-e08f354d3797"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162717"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e0cb16454420",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

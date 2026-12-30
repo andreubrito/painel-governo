@@ -1,0 +1,28 @@
+{
+ "chave": "PL-824-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2396526"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023990"
+   ],
+   "texto": "Levou a prioridade na homologação de sentença estrangeira para outra lei e a limitou expressamente à sentença penal. No caso de pessoa idosa, trocou crime por violência contra ela e, em lugar do tipo penal de estupro, passou a citar crime equivalente a estupro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "841b0eb484e3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

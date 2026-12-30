@@ -1,0 +1,20 @@
+{
+ "id": "camara-2383287-61",
+ "prop": "PL-4173-2023",
+ "titulo": "Tabela mensal do Imposto de Renda",
+ "trecho": "fixa nova tabela mensal do Imposto de Renda a partir de maio de 2023, com isenção para base de cálculo de até R$ 2.640,00",
+ "contexto": "A emenda também limita uma dedução da base de cálculo a rendimentos do trabalho de empregados ou administradores e a aposentadorias e pensões com contribuição previdenciária paga pela fonte; nos demais casos, a dedução é anual.",
+ "fonte": [
+  "EMP 8",
+  "2023-10-04",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2339801"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8526c1cee1e2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

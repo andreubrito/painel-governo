@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1270-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100758"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3186492"
+   ],
+   "texto": "Fixou em 12 meses a suspensão do direito de dirigir na nova infração, que no texto inicial não tinha prazo. Tirou o prazo de 6 meses a 2 anos da suspensão aplicada como medida protetiva e o artigo que tratava do descumprimento dessa medida, inclusive ao dirigir durante a suspensão."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ef4376c220cd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

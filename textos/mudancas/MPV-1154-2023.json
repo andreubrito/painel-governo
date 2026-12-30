@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1154-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-01-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479815"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-06-01",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/28e2f6b2-7749-4ba2-ab2c-d9d22a8dccf7"
+   ],
+   "texto": "Tirou do Ministério do Meio Ambiente a política de recursos hídricos e o Cadastro Ambiental Rural, este levado ao da Gestão, e vinculou a Agência Nacional de Águas ao da Integração e do Desenvolvimento Regional. Passou ao das Cidades o sistema de informações sobre saneamento. Retirou do Ministério dos Povos Indígenas o reconhecimento e a demarcação de terras.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1f31932d99c5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

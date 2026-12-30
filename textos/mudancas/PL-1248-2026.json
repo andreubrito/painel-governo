@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1248-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3100138"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-07-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162195"
+   ],
+   "texto": "Estendeu o reconhecimento de atividade de risco aos auditores-fiscais da Receita Federal e do Trabalho e aos técnicos de fiscalização federal agropecuária. Incluiu no porte de arma esses técnicos e os membros das carreiras dos arts. 131 e 132 da Constituição, mesmo fora de serviço. Tirou, do item sobre os auditores agropecuários, a menção expressa a requisitos técnicos e psicológicos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "64cc8d818fe6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

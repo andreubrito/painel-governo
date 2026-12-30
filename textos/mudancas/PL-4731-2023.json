@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4731-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2335604"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2429505"
+   ],
+   "texto": "Incluiu tanquinhos, cadeiras, sofás, mesas e armários na isenção de IPI, antes restrita a fogões, refrigeradores e máquinas de lavar roupa. Estendeu o benefício aos microempreendedores individuais atingidos e limitou o uso a um membro de cada família atingida, uma vez para cada produto, salvo novo desastre."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7d57adab1fa9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

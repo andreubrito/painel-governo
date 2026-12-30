@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3210-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465866"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162550"
+   ],
+   "texto": "Trocou a incorporação ao SUS do exame de sangue PrecivityAD, para detectar o Alzheimer, por diretrizes de diagnóstico precoce: identificação de sinais e sintomas, acesso a avaliação clínica e aos exames indicados nos protocolos e qualificação da rede de saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1131e57e5c34",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

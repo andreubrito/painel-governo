@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6235-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2382606"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-05-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424474"
+   ],
+   "texto": "Tirou o prazo de cinco anos do benefício no Imposto sobre a Renda ligado às LCDs, previu garantia do FGC, a ser disciplinada pelo Conselho Monetário Nacional, e permitiu a estados e municípios com excedentes fiscais criar fundos soberanos. Também autorizou o uso de repasse interfinanceiro de crédito rural na emissão de LCA."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "430976495877",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

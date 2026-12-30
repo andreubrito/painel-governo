@@ -1,0 +1,28 @@
+{
+ "chave": "PL-15-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075807"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193606"
+   ],
+   "texto": "Trocou a criação de um Prontuário Social Único, com portabilidade do acompanhamento entre cidades e prazo de 30 dias para o destino assumi-lo, por uma mudança na lei da assistência social que prevê gestão integrada, acompanhamento continuado e registros em prontuário eletrônico do Suas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ddc3c7ea902a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

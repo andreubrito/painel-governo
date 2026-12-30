@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1305-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-07-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959263"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-10-29",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e1eb9077-5887-4e3e-b6b4-68a9c9678d72"
+   ],
+   "texto": "Passou a admitir a cessão da outorga de táxi, inclusive a familiares em caso de morte do titular. Previu multa, perda da outorga e 3 anos sem obter outra para quem a deixar ociosa por culpa própria. Instituiu o Dia Nacional do Taxista e incluiu taxistas no cadastro de prestadores de serviços turísticos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6c532d63d471",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

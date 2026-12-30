@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-3-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-02-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1966562"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2025-09-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003057"
+   ],
+   "texto": "Passou a exigir licença da Casa, em voto secreto da maioria absoluta, para processar criminalmente deputados e senadores. Levou ao Supremo os presidentes de partidos com representação no Congresso. Tirou a proibição de afastamento judicial cautelar de parlamentar e a extensão das regras aos deputados estaduais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6b112bdaef58",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

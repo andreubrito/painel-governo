@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3995-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2017-11-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1625308"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2463709"
+   ],
+   "texto": "Tirou os demais entes federativos do alcance da lei e passou a aplicá-la a Legislativo, Judiciário, Tribunal de Contas, Ministério Público e Defensoria Pública da União sem a ressalva de norma própria. Tirou a exigência de auditoria interna e independente no serviço social autônomo e passou a permitir auditoria independente na administração pública federal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a95c4ebd9c9e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

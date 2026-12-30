@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1252-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2407551"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-11-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036727"
+   ],
+   "texto": "Tirou a regra que afastava o vínculo de emprego na contratação no Brasil, por agência de recrutamento, para cruzeiros em águas internacionais. Passou a prever que os contratos dos tripulantes de cruzeiros em águas nacionais e internacionais são regulados pela Convenção sobre Trabalho Marítimo, da Organização Internacional do Trabalho."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3b3230a3a658",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

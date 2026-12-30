@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4956-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844622"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-10-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145373"
+   ],
+   "texto": "Tirou o reconhecimento do Congo Capixaba como patrimônio imaterial, mantendo-o como manifestação da cultura nacional. Incluiu que o poder público adotará políticas culturais para promovê-lo e que os meios de comunicação oficiais deverão divulgá-lo na programação educativa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "292775f54036",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

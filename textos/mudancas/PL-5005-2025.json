@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5005-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3014749"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3198873"
+   ],
+   "texto": "Estendeu a proibição de imitação digital realista sem consentimento à criação e ao uso comercial. Passou a exigir identificação de que a imitação é artificial e a responsabilizar de forma subsidiária o provedor que não retirar o conteúdo após notificação. A liberdade para paródia e sátira, antes barrada por desinformação dolosa com grave prejuízo, passa a ter como limite qualquer ilícito civil ou penal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e30df13b7282",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

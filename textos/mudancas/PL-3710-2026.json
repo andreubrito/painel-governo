@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3710-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3162697"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-10-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179486"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "96e9465bf735",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

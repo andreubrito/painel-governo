@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4968-2020",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-10-20",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/82cf70f6-6ca1-48b8-a37f-124408da9e7b"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357313"
+   ],
+   "texto": "Trocou a obrigação de boletim sobre câncer de próstata e de mama por regra na CLT: o Poder Executivo fornece a empresas com mais de 50 empregados informações sobre vacinação, HPV e câncer de mama, colo do útero e próstata, para repasse aos empregados. Passou a exigir que o empregador informe sobre a possibilidade de faltar para fazer exames preventivos."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-11-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357313"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5cc56655-7732-4889-9154-499565272d4e"
+   ],
+   "texto": "Retirou o corte de mais de 50 empregados e o fornecimento das informações pelo Poder Executivo: passou a obrigar as empresas a disponibilizá-las, a promover conscientização, antes opcional, e a orientar sobre o acesso a diagnóstico. Deixou expresso que a falta para exames preventivos não reduz o salário."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9cc74e19697a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

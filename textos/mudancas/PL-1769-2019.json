@@ -1,0 +1,56 @@
+{
+ "chave": "PL-1769-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-03-26",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c645ae2f-245c-4f93-8706-838b6548a10f"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2f4eb4c4-c54b-427c-90c0-a7d6ce5562f0"
+   ],
+   "texto": "Tornou opcional informar o percentual de cacau no rótulo, tirou os avisos de que o produto não é chocolate e de que contém outras gorduras vegetais, retirou o mínimo de 40% de chocolate no bombom e ampliou de trezentos e sessenta e cinco para 1.080 dias o prazo para a lei entrar em vigor."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2f4eb4c4-c54b-427c-90c0-a7d6ce5562f0"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106863"
+   ],
+   "texto": "Passou a obrigar o rótulo a informar o percentual de cacau, no painel principal e em ao menos 15% da área frontal, limitou a 5% outras gorduras vegetais no chocolate, exigiu mínimo de 15% de sólidos ou de manteiga de cacau em achocolatados e compostos e reduziu de 1.080 para 360 dias o prazo para a lei entrar em vigor."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-04-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106863"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-04-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7041af97-6911-4df6-8f79-e05740398a1d"
+   ],
+   "texto": "Tirou da autoridade reguladora o poder de atualizar a definição de sólidos totais de cacau e de fixar padrões dos produtos, e passou a remeter a ato do Poder Executivo a informação do percentual de cacau no rótulo e os limites técnicos para cascas e outros subprodutos da amêndoa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b0973de7ca92",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3878-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309682"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-08-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2924766"
+   ],
+   "texto": "Trocou o dever de o condutor encaminhar o usuário vulnerável a atendimento ou local seguro por um protocolo para transporte coletivo, táxis e aplicativos, com assistência imediata e, se preciso, encaminhamento à saúde ou à assistência social. Passou a exigir capacitação de operadores e motoristas e tirou as campanhas educativas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ddd5e7f82321",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

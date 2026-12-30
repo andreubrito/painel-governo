@@ -1,0 +1,28 @@
+{
+ "chave": "PL-488-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707910"
+   ],
+   "para": [
+    "texto do substitutivo aprovado pelo Plenário da Câmara",
+    "2026-05-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127723"
+   ],
+   "texto": "Trocou a proibição de chegar a até duzentos metros de escolas e de frequentar parques e praças infantis por um perímetro de exclusão fixado pelo juiz, que abrange também a vítima e sua família. Alcançou mais crimes sexuais e incluiu restrições como a proibição de atividade voltada a menores de 14 anos e de adotar menor de 18 anos durante a pena."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "72c17bcec8cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

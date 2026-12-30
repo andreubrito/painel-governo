@@ -1,0 +1,20 @@
+{
+ "id": "camara-2387066-89",
+ "prop": "PL-4438-2023",
+ "titulo": "Número de candidatos que cada partido pode registrar",
+ "trecho": "permite a cada partido registrar, para deputado e vereador, candidatos em número de até 100% das vagas mais 6",
+ "contexto": null,
+ "fonte": [
+  "EMP 13",
+  "2023-09-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327692"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f6bb273ecd7a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

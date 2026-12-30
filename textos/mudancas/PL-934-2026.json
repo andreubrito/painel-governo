@@ -1,0 +1,28 @@
+{
+ "chave": "PL-934-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092448"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-10-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3156603"
+   ],
+   "texto": "Restringiu o regime escolar especial por deficiência aos casos em que ela, associada a tratamento ou condição de saúde, inviabilize o acesso à escola, e tratou a medida como excepcional, com avaliação individual. Deixou de mudar as regras da lei sobre relação de alunos faltosos e controle de frequência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8ab3a6bc19ef",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

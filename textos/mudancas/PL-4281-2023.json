@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4281-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-09-01",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1441e792-b2f0-4d60-8a6d-65dc6a200302"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-10-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/99896aa0-bfc7-4091-ac0c-d75f78692cfe"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "75f7489f20d7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

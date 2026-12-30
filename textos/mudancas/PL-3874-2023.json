@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3874-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2309585"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816754"
+   ],
+   "texto": "Trocou a proibição de armas para quem tem registro de agressão contra mulheres pela suspensão da aquisição, posse e porte para quem tiver medida protetiva, até a revogação dela, o arquivamento do inquérito ou o fim do processo criminal, o que ocorrer por último. Tirou a previsão de multas e apreensão por descumprimento, as campanhas de conscientização e o canal de denúncia anônima."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e49b81c114e8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "chave": "PL-3879-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484078"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092948"
+   ],
+   "sem_tabela": true,
+   "texto": "Passou a prever reajuste de 8% em 1º de julho de 2026, de 2027 e de 2028 nos vencimentos básicos dos cargos efetivos, dos cargos em comissão e das funções comissionadas dos servidores do Ministério Público da União e do Conselho Nacional do Ministério Público."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-03-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092948"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-03-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e3bec99f-21e0-4a34-89cb-9e83d99f5015"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9c9d64cfa224",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

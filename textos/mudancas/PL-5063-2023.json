@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5063-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2347365"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992842"
+   ],
+   "texto": "Trocou a garantia de consultas gratuitas de saúde mental no SUS pela promoção da saúde mental de gestantes e mães, e a garantia de creche e escola em período integral pelo estímulo à educação infantil integral. Incluiu a depressão pós-parto entre os focos. Deu ao Poder Executivo a regulamentação e a implementação, antes a cargo do Ministério das Mulheres."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8a1eb77732f5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

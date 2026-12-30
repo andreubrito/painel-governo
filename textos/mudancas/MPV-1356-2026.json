@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1356-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124367"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-08-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/abf3fc89-5598-4b20-8ff3-64b2d1ae78c3"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6ef6f5d8ce02",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

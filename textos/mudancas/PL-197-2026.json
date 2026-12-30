@@ -1,0 +1,28 @@
+{
+ "chave": "PL-197-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077974"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203150"
+   ],
+   "texto": "Trocou a classificação das instituições por grau de dependência dos residentes por níveis de complexidade conforme estrutura, pessoal e serviços, com certificação. Tirou os padrões mínimos de funcionamento, a obrigação de ter responsável técnico e enfermagem, o cofinanciamento pela União, as sanções, como multa e interdição, e o prazo de 180 dias para adequação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "866bcbf1adf2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

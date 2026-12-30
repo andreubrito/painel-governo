@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1341-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3097147"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155902"
+   ],
+   "texto": "Permitiu prorrogar uma única vez, por igual período, o prazo máximo de 6 meses do drawback do cacau e tirou a possibilidade de o ministério alterar esse prazo por ato justificado. Incluiu sanções para quem descumprir a lei, como suspensão do regime, pagamento dos tributos e multa. Passou a exigir que o Executivo divulgue a cada 3 meses volume e valor dos produtos exportados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1c00e3a7fd4d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

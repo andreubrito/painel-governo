@@ -1,0 +1,20 @@
+{
+ "id": "camara-2357053-70",
+ "prop": "PLP-93-2023",
+ "titulo": "Uso do aumento da carga tributária para pagar a dívida",
+ "trecho": "obriga a destinar ao pagamento da dívida pública o valor equivalente ao aumento da carga tributária do Governo Geral a partir de 2023, tendo como referência a carga de 2022",
+ "contexto": null,
+ "fonte": [
+  "EMP 85",
+  "2023-05-23",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2277251"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2b1a89e08eab",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

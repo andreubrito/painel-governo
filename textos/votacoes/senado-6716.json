@@ -1,0 +1,20 @@
+{
+ "id": "senado-6716",
+ "prop": "PLP-93-2023",
+ "titulo": "Limite de despesas conforme o tamanho da dívida pública",
+ "trecho": "ajusta o crescimento real do limite de despesas à relação entre a dívida bruta e o PIB, com faixas menores a partir de 70% e suspensão do crescimento acima de 80%",
+ "contexto": "Abaixo de 70%, o crescimento real ficaria entre 0,6% e 2,5% ao ano.",
+ "fonte": [
+  "EMENDA 89 PLEN - PLP 93/2023",
+  "2023-06-21",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/efee6d55-55f8-4cd1-bf25-da63138c0efd"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c1ace86f4743",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

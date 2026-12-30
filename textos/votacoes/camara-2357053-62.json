@@ -1,0 +1,20 @@
+{
+ "id": "camara-2357053-62",
+ "prop": "PLP-93-2023",
+ "titulo": "Correção do fundo do Distrito Federal",
+ "trecho": "passa a corrigir o fundo do Distrito Federal (FCDF), a partir de 2025, pela variação do limite de despesa do Poder Executivo da União, partindo do valor de 2024",
+ "contexto": "Entre 2003 e 2024, a correção é pela variação da receita corrente líquida da União.",
+ "fonte": [
+  "SBT 1",
+  "2023-05-23",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2277420"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b44ce74d5bd7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

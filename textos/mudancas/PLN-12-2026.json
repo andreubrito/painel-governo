@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-12-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-05-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/83c2f82d-74cd-4414-b7d8-778c307839cb"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/054ee64e-a989-44db-8854-2b801d15b3ff"
+   ],
+   "sem_tabela": true,
+   "texto": "Reduziu o crédito extra no Orçamento de R$ 563.492.379,00 para R$ 168.145.850,00. Baixou o corte de outras despesas usado para bancá-lo de R$ 407.301.391,00 para R$ 32.301.391,00 e tirou o uso de R$ 20.346.529,00 de acordos de reparação de desastre."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c59de1951e2e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

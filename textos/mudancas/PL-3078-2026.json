@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3078-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3146365"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196727"
+   ],
+   "texto": "Tirou do projeto a expressão “de até 18 (dezoito) anos incompletos”."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d79d08ec7abe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

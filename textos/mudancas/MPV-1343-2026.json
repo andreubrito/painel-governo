@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1343-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-03-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102087"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d4986b73-2806-4568-939e-3e99d4aeaccf"
+   ],
+   "texto": "Converteu em advertência as infrações ao piso do frete praticadas até a publicação da lei, salvo casos como fraude ou dolo, e anulou multas a transportadores e motoristas ligadas a manifestações de 2022. Trocou a multa agravada a quem repete a infração, de R$ 1 milhão a R$ 10 milhões, por multa de até R$ 1 milhão. Para suspender o registro por prática reiterada, passou a exigir mais de 4 autuações em 6 meses, e não mais de três.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "969b7162dff8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

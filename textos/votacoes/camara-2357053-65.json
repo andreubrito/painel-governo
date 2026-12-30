@@ -1,0 +1,20 @@
+{
+ "id": "camara-2357053-65",
+ "prop": "PLP-93-2023",
+ "titulo": "Ampliação do limite de despesas do Executivo em 2024",
+ "trecho": "permite ampliar em 2024 o limite de despesas do Executivo por crédito suplementar, após a segunda avaliação bimestral, conforme o crescimento estimado da receita",
+ "contexto": "Se o valor ampliado superar o calculado com 70% do crescimento real da receita efetivamente realizada, a diferença é descontada do limite de 2025.",
+ "fonte": [
+  "SBT 1",
+  "2023-05-23",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2277420"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "49a53a6b57db",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

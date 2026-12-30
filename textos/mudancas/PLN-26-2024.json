@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-26-2024",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2024-08-30",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8311a144-1bfc-4f2d-b016-d56370edca3b"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-03-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9a8ed143-717a-423b-8de8-786b8bc8fd8a"
+   ],
+   "sem_tabela": true,
+   "texto": "Elevou receita e despesa totais de R$ 5.866.467.075.494,00 para R$ 5.888.958.698.709,00. Reduziu de 30% para 25% o limite de suplementação dos demais subtítulos e de 15% para 10% o de anulação para recompor dotações. Incluiu, entre as condições para cortar emendas individuais e coletivas, impedimento técnico ou legal e pedido ou concordância do autor."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b12c41cf0ad2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

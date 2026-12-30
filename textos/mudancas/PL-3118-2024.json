@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3118-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-08-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c38d59ab-6403-44a6-9361-3fdeaa6598f3"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-10-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a3bb57c-8942-4717-bb6d-15cb46b3bf2a"
+   ],
+   "texto": "Ampliou o destino dos recursos da assistência estudantil, antes voltado à política nacional (PNAES), para políticas da União, Estados, Distrito Federal e Municípios, aplicando essas receitas em ações afirmativas com reserva de vagas. Passou para a lei da PNAES a permissão de usar o dinheiro no atendimento de cotistas da rede federal."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-10-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a3bb57c-8942-4717-bb6d-15cb46b3bf2a"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-06-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942438"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "88636df117bf",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

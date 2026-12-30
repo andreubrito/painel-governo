@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-242-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2919995"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023477"
+   ],
+   "texto": "Trocou a condição de que o termo \"gênero\" fosse interpretado como sexo biológico, masculino e feminino, pelo entendimento de que \"igualdade de gênero\" e \"equidade de gênero\", no convênio, significam \"igualdade entre homens e mulheres\" e \"equidade entre homens e mulheres\"."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023477"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-12-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b27d3645-af32-49da-a255-e21bd0f9429c"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a0e79d5c38fe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

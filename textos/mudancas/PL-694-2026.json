@@ -1,0 +1,28 @@
+{
+ "chave": "PL-694-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3086878"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203934"
+   ],
+   "texto": "Trocou a vinculação do fundo ao Ministério da Ciência, Tecnologia e Inovação por gestão no Executivo federal, conforme regulamento. Trocou outras fontes a definir em regulamento pelos rendimentos das aplicações do próprio fundo. Tirou o prazo de 120 dias para regulamentar a lei."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0ae9de558234",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

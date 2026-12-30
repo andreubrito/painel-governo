@@ -1,0 +1,28 @@
+{
+ "chave": "PL-842-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864621"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203774"
+   ],
+   "texto": "Deu nova redação ao artigo que institui o Dia Nacional do Padroeiro do Budismo no Brasil – Mestre Ibaragui Nissui Shounin, a ser comemorado anualmente em 18 de junho."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1678d7ba969d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3456-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472868"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-04-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841906"
+   ],
+   "texto": "Condicionou a ampliação do acolhimento à necessidade fundada, sem prejuízo da prioridade ao convívio familiar e comunitário; permitiu que instituições de longa permanência públicas ou sem fins lucrativos recebam recursos da saúde; e tirou as atribuições do órgão coordenador, como o apoio técnico e financeiro aos entes federativos para manter as instituições."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b41d3c9d585f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

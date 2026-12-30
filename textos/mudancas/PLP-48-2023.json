@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-48-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-03-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/172fa5b0-5cb1-446b-8a00-fcd78ada0222"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b37748ea-44a9-4d82-90d4-69391a9a0024"
+   ],
+   "texto": "Passou a exigir que os saldos de programas de educação inativos, ao serem redirecionados, fiquem em ações de manutenção e desenvolvimento do ensino e que haja antes repactuação com o Fundo Nacional de Desenvolvimento da Educação (FNDE)."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f3dea6aab87c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

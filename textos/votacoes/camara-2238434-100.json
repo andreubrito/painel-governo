@@ -1,0 +1,20 @@
+{
+ "id": "camara-2238434-100",
+ "prop": "PL-528-2020",
+ "titulo": "Tipo de biodiesel que conta na mistura obrigatória ao diesel",
+ "trecho": "restringe as metas de mistura obrigatória ao diesel ao biodiesel produzido por processos exclusivamente dedicados para tal fim",
+ "contexto": "As metas vão de 15% em março de 2025 a 20% em março de 2030.",
+ "fonte": [
+  "PEP 1",
+  "2024-03-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395253"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "abdfa8f9f539",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

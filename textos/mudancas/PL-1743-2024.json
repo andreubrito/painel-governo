@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1743-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421784"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-02-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3082711"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-02-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3082711"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4a3498e4-1ca6-496f-8905-773ca2cce43b"
+   ],
+   "texto": "Passou a exigir que os Conselhos Seccionais sigam o Regulamento Geral ao criar diretorias temporárias de caráter temático."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bee1516e070e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2114-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430534"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3121543"
+   ],
+   "texto": "Reduziu a pena de reclusão, de dois a quatro anos para um a dois anos, mais multa, e deixou de punir quem deveria saber que a publicidade podia induzir o consumidor a um comportamento nocivo ou perigoso: passou a alcançar só quem sabe."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4ffc729c2080",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

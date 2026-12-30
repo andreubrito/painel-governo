@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-615-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2980213"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2980827"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-08-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2980827"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-09-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6a6b2b2e-7c6f-4814-ae89-29a7b69cb3d8"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6a3b428387c9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

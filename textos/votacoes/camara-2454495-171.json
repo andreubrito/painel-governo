@@ -1,0 +1,20 @@
+{
+ "id": "camara-2454495-171",
+ "prop": "PEC-66-2023",
+ "titulo": "Precatórios no limite de gastos e na meta fiscal",
+ "trecho": "tira os precatórios do limite de gastos do Executivo a partir de 2026 e os inclui aos poucos na meta de resultado primário a partir de 2027",
+ "contexto": "A inclusão na meta é cumulativa, de no mínimo 10% do montante previsto a cada ano. A regra alcança também as requisições de pequeno valor.",
+ "fonte": [
+  "SBT 2",
+  "2025-07-15",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2956635"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "68dcd69dd714",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

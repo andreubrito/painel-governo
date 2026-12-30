@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4272-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2117148"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2873320"
+   ],
+   "texto": "Trocou a criação de um sistema nacional de acompanhamento de pacientes por novas regras no Programa Nacional de Navegação da Pessoa com Diagnóstico de Câncer: a navegação começa logo após o diagnóstico ou a identificação de alta suspeita, com busca ativa e treinamento de profissionais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4dc1d6d399cd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

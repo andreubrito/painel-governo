@@ -1,0 +1,42 @@
+{
+ "chave": "PL-4186-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-11-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2112494"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2373057"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-12-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2373057"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a29419a-f8fb-4910-8411-df77d1a0e963"
+   ],
+   "texto": "Passou a citar expressamente os crimes previstos no Estatuto da Criança e do Adolescente entre os que têm prazo de 20 anos para pedir reparação civil, contado dos 18 anos da vítima."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f76ff28617b3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

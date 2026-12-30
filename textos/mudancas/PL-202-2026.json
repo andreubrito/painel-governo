@@ -1,0 +1,28 @@
+{
+ "chave": "PL-202-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078039"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203161"
+   ],
+   "texto": "Elevou a pena por descumprir medida protetiva de detenção de 3 meses a 2 anos para reclusão de 2 a 5 anos, e multa. Tirou o pedido da medida por familiares, polícia ou Defensoria e a concessão de ofício. Em risco à vida ou à integridade, permitiu que o delegado afaste o agressor do lar em município que não é sede de comarca, ou o policial, se não houver delegado."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3ea77ff741f4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

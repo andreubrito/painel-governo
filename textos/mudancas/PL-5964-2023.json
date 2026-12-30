@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5964-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-12-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2374011"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211261"
+   ],
+   "texto": "Previu que a liberação de veículo de competição ou equipamento de uso restrito depende somente de pagar ou depositar a multa e eventuais despesas de remoção e estada. Numa infração específica com equipamento de uso restrito, deixou ao órgão competente decidir entre removê-lo ou conceder licença especial com a anuência do proprietário."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "792fa08672c5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

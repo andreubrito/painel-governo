@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5542-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-10-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183470"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206253"
+   ],
+   "texto": "Tirou o mecanismo de contenção física remota, que com decisão judicial poderia impedir a aproximação do agressor, e o alerta preventivo antes da violação da área de exclusão. Definiu a resposta ao alerta automático, com contato com a vítima, ida da polícia conforme o caso e aviso ao juiz e ao Ministério Público em até 24 horas. Passou a exigir divulgação, ao menos semestral, de dados sobre alertas e tempo de resposta."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "455af52f1f12",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

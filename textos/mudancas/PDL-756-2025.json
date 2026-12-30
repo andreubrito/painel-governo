@@ -1,0 +1,28 @@
+{
+ "chave": "PDL-756-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3008880"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199065"
+   ],
+   "texto": "Incluiu que a expressão \"gênero\", usada no tratado, deve ser interpretada, para os fins do decreto legislativo, como alusiva às relações entre homens e mulheres."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bb71359c6d19",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

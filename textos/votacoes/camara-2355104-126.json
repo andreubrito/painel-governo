@@ -1,0 +1,20 @@
+{
+ "id": "camara-2355104-126",
+ "prop": "PL-1663-2023",
+ "titulo": "Cancelamento da contribuição sindical por meio digital",
+ "trecho": "permite pedir o cancelamento da contribuição sindical por meio digital e dá ao sindicato até 10 dias úteis para confirmar, sob pena de cancelamento automático",
+ "contexto": "O pedido poderia ser feito em plataformas do governo federal, do sindicato ou de empresas autorizadas, ou por e-mail.",
+ "fonte": [
+  "EMP 1",
+  "2025-02-12",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2855000"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "235e89fc5873",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

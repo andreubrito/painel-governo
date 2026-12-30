@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4357-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324747"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041115"
+   ],
+   "texto": "Trocou a proibição de desapropriar terra produtiva que não cumpra a função social pela regra de que, nela, o descumprimento exige falhar em todos os requisitos ao mesmo tempo. Nos requisitos ambiental e trabalhista, passou a exigir decisão judicial definitiva: por crime ambiental punido com desapropriação ou condenando o proprietário por crime contra as relações de trabalho."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b5ff2e5e24b4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

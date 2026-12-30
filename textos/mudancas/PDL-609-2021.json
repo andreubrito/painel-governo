@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-609-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-09-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2068644"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923739"
+   ],
+   "texto": "Incluiu o entendimento de que, pelo acordo, cada país permitirá que os recursos de um investidor do outro ligados a investimento em seu território sejam transferidos livremente e sem discriminação, conforme os procedimentos internos aplicáveis."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-05-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2923739"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2025-09-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ec9d36bb-efd9-405a-85ea-e2c474e3e0fd"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9c7053cedc74",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

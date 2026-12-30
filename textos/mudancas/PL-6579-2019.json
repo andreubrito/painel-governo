@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6579-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-12-18",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5f6fc46c-dd42-46de-bce0-a5f1e5e318b0"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2021-12-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/62b22e8d-1f95-465b-9fa1-e1100bc9a2f4"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2021-12-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/62b22e8d-1f95-465b-9fa1-e1100bc9a2f4"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3033752"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "04da523e3c08",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

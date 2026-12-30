@@ -1,0 +1,20 @@
+{
+ "id": "senado-6849",
+ "prop": "PL-2308-2023",
+ "titulo": "Licença prévia para usinas no mar destinadas a hidrogênio verde",
+ "trecho": "permite licença prévia a usinas em águas da União com ao menos 70% da energia destinada a hidrogênio verde, para os primeiros 6.000 MW, sem contrato de cessão da área",
+ "contexto": "O uso da área e a licença de instalação continuam dependendo da cessão. A destinação da energia exige termo de compromisso com o potencial comprador.",
+ "fonte": [
+  "EMENDA 26 PLEN - PL 2308/2023",
+  "2024-06-13",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7da40bb5-c810-4b02-a160-8318cbd4dc7a"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "db647bf97ed1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-188-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3077853"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193610"
+   ],
+   "texto": "Trocou uma lei própria de diretrizes contra a sexualização precoce por um parágrafo no Estatuto da Criança e do Adolescente, que inclui essa proteção no direito ao respeito. Saíram as campanhas educativas, a capacitação de profissionais e as demais diretrizes."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fe130cf230e9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

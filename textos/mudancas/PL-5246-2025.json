@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5246-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023940"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212020"
+   ],
+   "texto": "Ampliou a reserva de 10% das vagas de enfermagem para o primeiro emprego, antes restrita aos contratos de gestão das organizações sociais de saúde, a contratos e parcerias do poder público para serviços de saúde. A lei passou a valer cento e oitenta dias após a publicação, e não mais de imediato."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dc8124659771",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

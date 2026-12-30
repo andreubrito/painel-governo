@@ -1,0 +1,20 @@
+{
+ "id": "camara-2454704-58",
+ "prop": "PL-1847-2024",
+ "titulo": "Multas pela declaração de benefícios fiscais",
+ "trecho": "cobra de quem não entregar ou atrasar a declaração de benefícios fiscais multa mensal de 0,2% a 1,5% do benefício usado, conforme a receita bruta e o tempo de atraso, limitada a 30% dos benefícios",
+ "contexto": "Também há multa de 1%, não inferior a R$ 200,00, sobre valor omitido, inexato ou incorreto.",
+ "fonte": [
+  "EMP 18",
+  "2024-09-11",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475864"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "926b065600ad",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

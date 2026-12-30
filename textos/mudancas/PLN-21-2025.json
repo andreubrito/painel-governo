@@ -1,0 +1,28 @@
+{
+ "chave": "PLN-21-2025",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2025-10-13",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a0da6da8-2901-42c9-9ae0-fdb9b3f38e25"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-12-22",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72636332-190a-4392-a737-551d1958347b"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "85c5b8f100ee",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

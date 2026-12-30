@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3674-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303761"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2491301"
+   ],
+   "texto": "Passou a concentrar no Estatuto das Guardas Municipais as regras de abordagem e de provas, sem mudar o Código de Processo Penal, e a exigir fundada suspeita também para abordar e revistar pessoas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b3338bb9d826",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

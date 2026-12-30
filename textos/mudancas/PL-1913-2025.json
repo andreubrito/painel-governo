@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1913-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893551"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-10-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004180"
+   ],
+   "texto": "Passou a permitir acumular a aposentadoria parlamentar com a de servidor público civil ou com proventos de militar inativo, respeitado o teto. Permitiu também que quem está em mandato eletivo federal opte por receber a aposentadoria, renunciando à remuneração do cargo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "86c30049c5db",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2541109-45",
+ "prop": "PLP-163-2025",
+ "titulo": "Gastos com empréstimos internacionais fora do limite",
+ "trecho": "deixa fora do limite de gastos as despesas financiadas com empréstimos internacionais e suas contrapartidas",
+ "contexto": null,
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2025-09-24",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009067"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0b5eea6ea24b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-136-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2295128"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-09-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2351103"
+   ],
+   "texto": "Criou transferências da União em 2023 a Municípios, Estados e DF pela queda dos fundos de participação (FPM e FPE) e antecipou para 2023 compensações previstas para 2024. Se o Estado que compensou por liminar não repassar a parte dos municípios e das áreas vinculadas, a União o fará e somará o valor à dívida dele. Reduziu as revogações no Código Tributário Nacional e deixou de revogar o primeiro artigo da Lei Complementar nº 194, de 2022."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "397794c31380",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

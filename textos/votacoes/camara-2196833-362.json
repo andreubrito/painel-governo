@@ -1,0 +1,20 @@
+{
+ "id": "camara-2196833-362",
+ "prop": "PEC-45-2019",
+ "titulo": "Redução de benefícios fiscais na transição",
+ "trecho": "reduz, na mesma proporção das alíquotas, os benefícios fiscais ou financeiros dos impostos em transição que não sejam alcançados pelas outras regras de redução",
+ "contexto": "De 2029 a 2032, as alíquotas desses impostos ficam entre 9/10 e 6/10 das fixadas nas leis.",
+ "fonte": [
+  "EMA 1",
+  "2023-07-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2297914"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f934c401819f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

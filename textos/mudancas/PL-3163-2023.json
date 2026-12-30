@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3163-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-06-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2291253"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-08-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2975013"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b584002be270",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

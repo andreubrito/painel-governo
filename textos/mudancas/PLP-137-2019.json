@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-137-2019",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-05-21",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/21138483-5c5a-408d-b33e-10d4e40bf11c"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2024-07-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413433"
+   ],
+   "texto": "Trocou a cédula de crédito para micro e pequenas empresas não pagas pelo poder público pela permissão de ceder o crédito a terceiros sem concordância do devedor, se não pago em 30 dias da nota fiscal. Limitou a 30 dias o prazo de pagamento a essas empresas nos contratos públicos e previu multa de 2% mais Selic por atraso."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "40d2de42bebe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "chave": "PL-11247-2018",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2018-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1702597"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2373555"
+   ],
+   "texto": "Trocou as regras para usinas eólicas e solares por um marco da geração no mar e em águas interiores da União, por autorização ou concessão, com bônus de assinatura, taxa de ocupação e participação sobre a energia gerada. Incluiu contratação de usinas a carvão mineral nacional até 2050, regras sobre térmicas a gás na desestatização da Eletrobras e mais prazo de descontos a novas usinas hidrelétricas e a biomassa de até 30 MW.",
+   "parte": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "24e265103a8d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

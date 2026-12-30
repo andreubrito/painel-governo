@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4340-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989723"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-05-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3124378"
+   ],
+   "texto": "Trocou as regras de fixação de móveis e vistoria de ambientes, com penalidades para as instituições, pela inclusão da prevenção de acidentes na capacitação em primeiros socorros de professores e funcionários de escolas de educação básica e de recreação infantil."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "761c42b2ac7c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

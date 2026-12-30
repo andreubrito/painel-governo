@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2158-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-04-26",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/239ed03b-27d0-4571-b15d-172f6ae83649"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-09-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2885bce2-cdc1-4652-8b1e-8b15ea46b520"
+   ],
+   "texto": "Trocou a venda de medicamentos sem prescrição por supermercados, com farmacêutico presencial ou virtual, pela instalação de farmácia ou drogaria na área de venda, em ambiente separado e exclusivo, com farmacêutico em todo o horário de funcionamento. Proibiu oferecer medicamentos fora desse espaço e permitiu contratar canais digitais para entrega."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-09-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2885bce2-cdc1-4652-8b1e-8b15ea46b520"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3090969"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "23aa0855baa5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

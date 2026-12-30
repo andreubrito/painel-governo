@@ -1,0 +1,28 @@
+{
+ "chave": "PL-949-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399375"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024040"
+   ],
+   "texto": "Trocou a lista de obrigações de União, Estados e Municípios pelo dever de gestores estaduais, distrital e municipais estruturarem a rede e o fluxo de atendimento, conforme regulamento do Ministério da Saúde. O financiamento, antes a cargo da União, passou a ser pactuado na Comissão Intergestores Tripartite. Tirou a previsão de ações do plano em todas as unidades de atenção básica do SUS."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d3358727a9f1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

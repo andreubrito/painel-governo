@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2816-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-05-26",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b4525d61-15b8-4088-907b-71e069b64453"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-12-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a3394de7-7d47-4c75-9faa-1719248a2381"
+   ],
+   "texto": "Incluiu a mudança na ementa da lei do salário mínimo de engenheiros, químicos, arquitetos, agrônomos e veterinários, que passa a citar também a Zootecnia. O salário mínimo dos zootecnistas já estava no texto inicial."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-12-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a3394de7-7d47-4c75-9faa-1719248a2381"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154010"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "103f59a7897e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2632-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3137744"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210353"
+   ],
+   "texto": "Tirou a previsão de que o Sebrae implemente e custeie o Incentivo de Transição Autônoma, de até R$ 3.242,00: o regulamento passa a definir a implementação e metas anuais de concessão, consideradas no orçamento. Nos relatórios de crédito dos bancos, trocou “gênero” por “sexo”."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "41b0ca545336",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

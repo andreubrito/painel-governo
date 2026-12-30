@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5782-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2367105"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024923"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3024923"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/23c8b600-d83c-4fe9-a7a9-9dbf8986a3e6"
+   ],
+   "texto": "Incluiu entre os objetivos da campanha favorecer o diagnóstico oportuno e reduzir a necessidade de tratamentos mais agressivos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3d7315f3a017",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

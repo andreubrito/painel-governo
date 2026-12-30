@@ -1,0 +1,20 @@
+{
+ "id": "senado-6952",
+ "prop": "PLP-177-2023",
+ "titulo": "Número de deputados federais mantido em 513",
+ "trecho": "fixa em 513 o número de deputados federais e mantém, nas eleições de 2026 e 2030, a distribuição atual de vagas entre os Estados e o Distrito Federal",
+ "contexto": "A emenda também prevê que o Tribunal Superior Eleitoral faça e divulgue os ajustes na distribuição até um ano antes das eleições.",
+ "fonte": [
+  "EMENDA 3 PLEN - PLP 177/2023",
+  "2025-06-25",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/da8c91c8-efc8-4ddd-a171-5452863e9ca6"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0165166718f0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

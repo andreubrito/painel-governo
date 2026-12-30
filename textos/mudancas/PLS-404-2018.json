@@ -1,0 +1,28 @@
+{
+ "chave": "PLS-404-2018",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2018-10-09",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/59fe9e40-3750-40a0-8d74-0f97b25bb191"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-05-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6a057dfd-d53d-4bcb-a971-418219f206aa"
+   ],
+   "texto": "Incluiu as plantas ornamentais no prazo de proteção de 25 anos e tirou a aplicação desse prazo às árvores florestais e à cana já protegidas. Limitou uma regra sobre lavouras para processamento industrial a produtores com ao menos 4 módulos fiscais ou 150 hectares, o que for maior, e afastou das flores e plantas ornamentais parte das regras."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e6d3be25ebe2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

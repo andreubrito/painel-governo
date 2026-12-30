@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2379-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268949"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2872561"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2872561"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-06-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/72af718e-f253-48b6-9f74-ccc9ca2937a9"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "376638c3f3b6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

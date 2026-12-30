@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-48-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-09-21",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/4e63eb28-d018-4c40-b0b1-38e4f577f088"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a2ef7fc7-9a63-4a69-bc6c-dd88f1e17272"
+   ],
+   "texto": "Passou a exigir que os requisitos da terra indígena existissem ao mesmo tempo na promulgação da Constituição e vedou ampliar áreas já demarcadas. Sem essa ocupação ou esbulho comprovado, validou títulos e posses de boa-fé de particulares, com indenização prévia pela União se houver desapropriação e não for possível compensar os indígenas com outra área. Assegurou a participação dos interessados na demarcação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "61625ee2125f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

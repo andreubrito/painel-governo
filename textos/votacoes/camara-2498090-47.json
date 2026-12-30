@@ -1,0 +1,20 @@
+{
+ "id": "camara-2498090-47",
+ "prop": "MPV-1296-2025",
+ "titulo": "Valor do pagamento extra a servidores do INSS e da perícia médica",
+ "trecho": "fixa o pagamento extraordinário em R$ 136,00 no INSS e em R$ 150,00 na Perícia Médica Federal, com correção anual pelo IPCA",
+ "contexto": null,
+ "fonte": [
+  "EMC 5",
+  "2025-04-22",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958865"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bf256fb18a01",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

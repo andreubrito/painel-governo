@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-92-2024",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-16",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a8604e56-7518-47d4-9b17-1ca8460bdda5"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-09-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998305"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5500f886d252",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1269-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-05-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2171256"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2023-03-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2248993"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2023-03-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2248993"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-02-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390778"
+   ],
+   "texto": "Trocou o artigo sobre a eficácia dos negócios com imóveis por um item na Lei nº 13.097 que prevê averbar na matrícula, por decisão judicial, qualquer constrição sobre o imóvel ou o patrimônio do dono, inclusive por improbidade ou hipoteca judiciária. Deixou de incluir a regra que impedia opor ao terceiro de boa-fé, para fins de evicção, situações que não constavam da matrícula."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2f7b937c8bcc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-653-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2860441"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-08-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928578"
+   ],
+   "texto": "Trocou o público do equipamento de emergência: de mulher em situação de risco de violência para mulher com medida protetiva de urgência. Deu prioridade na instalação do dispositivo portátil a mulheres pobres ou em regiões sem telefonia ou internet. Passou o acompanhamento às Delegacias de Polícia e exigiu relatório anual sobre o programa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0960d37a64a7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

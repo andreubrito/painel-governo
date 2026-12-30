@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-34-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-09-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2478291"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211338"
+   ],
+   "texto": "Incluiu o dever do Estado de ter políticas e serviços para a primeira infância, com creche e visitação domiciliar. Passou a exigir que essas políticas sejam intersetoriais e tratou o atendimento pleno como objetivo comum de União, Estados, Distrito Federal e Municípios. Ajustou a publicidade dos gastos para citar família, criança, adolescente, jovem, mulher e idoso."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a2020fd5981b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

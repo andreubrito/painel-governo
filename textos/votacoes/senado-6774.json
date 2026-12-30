@@ -1,0 +1,20 @@
+{
+ "id": "senado-6774",
+ "prop": "PEC-45-2019",
+ "titulo": "Teto de 20% para os novos tributos sobre bens e serviços",
+ "trecho": "limita a 20%, a partir de 2033, a soma das alíquotas dos novos tributos sobre bens e serviços e exige referendo popular para ultrapassar o limite",
+ "contexto": "O limite é de 6% para a União, 14% para o Distrito Federal, 12% para os Estados e 2% para os Municípios.",
+ "fonte": [
+  "EMENDA 805 PLEN - PEC 45/2019",
+  "2023-11-08",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b18f2cd3-eda2-4f8d-a103-725f887e81da"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c385f0179884",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

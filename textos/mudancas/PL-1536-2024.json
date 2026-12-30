@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1536-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416442"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2442310"
+   ],
+   "texto": "Trocou a anistia do custeio e a suspensão por 2 anos das parcelas de investimento e comercialização por perdão do custeio e adiamento de 2 anos, para áreas efetivamente atingidas em municípios do Rio Grande do Sul em calamidade ou emergência, com laudo de perdas. Suspendeu as execuções das parcelas adiadas e tirou o seguro com renda mínima para o produtor atingido por catástrofe."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bd55f4eed3ec",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

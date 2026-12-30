@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-175-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2800812"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-11-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2824515"
+   ],
+   "texto": "Passou a permitir até 8 emendas a toda bancada estadual, em vez de 8, 6 ou 4 conforme a população, com até 3 fora desse limite para continuar obras já iniciadas. Ampliou as áreas que podem receber emendas de bancada e tirou a possibilidade de bloqueio das emendas, mantido o contingenciamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "931240fd2d9c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

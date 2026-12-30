@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2269-2026",
+ "etapas": [
+  {
+   "onde": "na volta à Câmara e na volta ao Senado",
+   "de": [
+    "substitutivo da Câmara",
+    "2026-05-07",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5e25f0bc-b41c-4fc6-9bb4-d01b09427faf"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-08",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/50a91907-6fc8-4f34-a1c6-922d1be19c0b"
+   ],
+   "texto": "Incluiu a educação de jovens e adultos ao lado da educação escolar indígena e quilombola. Na avaliação do programa pela Capes, a participação das instituições de ensino superior e das redes de ensino passou a ser admitida, conforme regulamento, em vez de prevista como parte do processo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7aa6ad0e1a77",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

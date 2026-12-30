@@ -1,0 +1,42 @@
+{
+ "chave": "PL-3954-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-08-16",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/f4aafbf8-ff9d-4764-9c35-30725520ef7a"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2023-11-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e20c5ba2-3347-4e5f-ae8a-3abad8877fcd"
+   ],
+   "texto": "Estendeu a disputa fechada obrigatória, acima de R$ 1.500.000,00, à limpeza urbana e a serviços comuns de engenharia com trabalho técnico intelectual. Criou regime simplificado para convênios da União de até R$ 1.500.000,00, limitou a 30 dias, somados, os prazos de liquidação e pagamento em contratos e deixou de mudar a definição de serviço especial de engenharia."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2023-11-21",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e20c5ba2-3347-4e5f-ae8a-3abad8877fcd"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2368497"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1886a862a024",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

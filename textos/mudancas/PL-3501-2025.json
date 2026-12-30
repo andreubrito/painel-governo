@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3501-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959035"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211511"
+   ],
+   "texto": "Incluiu entre as informações a levantar as desigualdades de gênero na divisão do cuidado e o envelhecimento de cuidadores e de quem é cuidado. Passou a prever divulgação em intervalos não superiores a quatro anos e deixou ao Executivo federal definir os órgãos responsáveis."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9b2fd7bbc547",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

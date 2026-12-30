@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6446-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3068047"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193876"
+   ],
+   "texto": "Tirou os estudantes do ensino superior do público do Programa Prato Cheio, além das ações previstas, como restaurantes populares e vales-refeição, e da divisão de tarefas entre União, Estados e Municípios. Passou a mandar priorizar, na distribuição de alimentos, locais de apoio a mulheres vítimas de violência doméstica e a populações vulneráveis."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "400f9580afcb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

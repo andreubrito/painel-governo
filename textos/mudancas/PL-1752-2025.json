@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1752-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2888390"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-09-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2984137"
+   ],
+   "texto": "Estendeu o direito de entrar com alimentos próprios, antes dado a crianças e adolescentes com autismo, alergias ou intolerâncias, a pessoas com deficiência e a consumidores que precisem por saúde, alergia ou intolerância, com laudo ou documento. Tirou a multa de 1 a 10 salários mínimos ao estabelecimento infrator."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7166ecd61c89",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

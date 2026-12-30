@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6666-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3071692"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193681"
+   ],
+   "texto": "Trocou a permissão para criar linhas de apoio pelo dever de adotar ações afirmativas no fomento federal à cultura, que podem incluir editais específicos, cotas e bônus de pontos. Estendeu a exigência de acessibilidade, antes só para espaços culturais públicos, a todos os que recebem verba federal e tirou o prazo de 180 dias para regulamentar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f7910fe881c3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

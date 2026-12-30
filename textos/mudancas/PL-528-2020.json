@@ -1,0 +1,43 @@
+{
+ "chave": "PL-528-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1862689"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398256"
+   ],
+   "texto": "Adiou de 1º de março de 2028 para 1º de março de 2030 a chegada a 20% de biodiesel no diesel. Incluiu programas de combustível sustentável de aviação, diesel verde e biometano, regras para capturar e estocar dióxido de carbono e a mistura obrigatória de 27% de etanol na gasolina, que o governo poderá elevar até 35%, se viável, ou reduzir a 22%.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado e na volta à Câmara",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-03-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398256"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-09-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2477504"
+   ],
+   "texto": "Tirou o fim de vigência, em 31 de dezembro de 2037, das regras sobre combustível sustentável de aviação e diesel verde. Permitiu alterar a meta de biometano também quando cumpri-la onerar excessivamente. Negou certificado ao biometano queimado em flares ou ventilação, estendeu a definição de operador aéreo ao transporte não regular e incluiu o Proconve na integração dos programas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "65659e2c92d3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

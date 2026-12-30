@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3976-2020",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2020-07-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1917229"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-12-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841795"
+   ],
+   "texto": "Incluiu a castração química, com remédios inibidores da libido e observadas as contraindicações médicas, aplicada junto com as penas dos crimes que levam ao cadastro. Também alterou a lista desses crimes no Código Penal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "69e3a19d713a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

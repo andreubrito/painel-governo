@@ -1,0 +1,20 @@
+{
+ "id": "camara-2224999-104",
+ "prop": "PL-5497-2019",
+ "titulo": "Prazo da exibição obrigatória de filmes brasileiros nos cinemas",
+ "trecho": "fixa em 31 de dezembro de 2028 o fim da obrigação de salas comerciais exibirem filmes brasileiros de longa-metragem",
+ "contexto": null,
+ "fonte": [
+  "EMP 4",
+  "2023-10-03",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2339058"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5e28769cd570",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

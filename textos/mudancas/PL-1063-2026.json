@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1063-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3094550"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204621"
+   ],
+   "texto": "Trocou a isenção da cobrança pelo uso de água para produtores rurais com até seis módulos fiscais, que seria estendida aos demais produtores rurais se o consumo fosse só para a produção rural, pela previsão de que se considerem redução ou isenção para agricultores e empreendedores familiares rurais. Tirou a ressalva sobre normas estaduais já vigentes."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3e0eb379acf8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

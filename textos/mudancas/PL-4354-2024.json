@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4354-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2819880"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193765"
+   ],
+   "texto": "Incluiu a lista das expressões da cultura do rock brasileiro, como música, literatura, moda, dança e esportes radicais. Passou a prever que os órgãos competentes, com entidades da sociedade civil, poderão promover ações de valorização, preservação, fomento e difusão do rock."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d96dadf7d083",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1173-2023",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2023-05-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479834"
+   ],
+   "para": [
+    "texto aprovado na comissão mista",
+    "2023-08-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2313033"
+   ],
+   "texto": "Adiou de 1º de maio para 31 de dezembro de 2024 o início da portabilidade gratuita do auxílio-alimentação e permitiu que acordos ou convenções coletivas a proíbam. A interoperabilidade entre os arranjos de pagamento, antes exigida a partir de 1º de maio de 2024, passou a ter essa data como prazo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "07d02c3411c1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

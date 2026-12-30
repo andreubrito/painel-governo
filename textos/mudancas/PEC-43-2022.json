@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-43-2022",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-12-16",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5ca8942e-eebf-454a-a6fc-5ddd2e60ff63"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2023-07-05",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/76a4d3b7-6bbe-4340-bfbc-1ec7487f437d"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e03e33bd3c87",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

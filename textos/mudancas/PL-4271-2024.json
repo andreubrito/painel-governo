@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4271-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816627"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154771"
+   ],
+   "texto": "Manteve o funcionamento ininterrupto dos Conselhos Tutelares e passou a deixar as escalas a cargo de lei municipal ou distrital. Exigiu que o orçamento preveja recursos para o funcionamento e para a remuneração e a formação dos conselheiros. Adiou a vigência, da publicação para dois anos depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "338b3c39b19f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

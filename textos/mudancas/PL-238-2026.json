@@ -1,0 +1,28 @@
+{
+ "chave": "PL-238-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-02-03",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d06facbd-f254-494c-b492-e44158962a84"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/60de91d0-815c-46d8-a145-961d50a851c6"
+   ],
+   "texto": "Levou a exigência do programa de prevenção de erros de medicação para a lei nº 9.431 e passou a obrigar os hospitais a constituir uma comissão para isso. Deixou as definições técnicas e as normas de funcionamento para regulamento e tirou a definição de erro de medicação, os princípios do programa e sua elaboração pelo Núcleo de Segurança do Paciente."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "73d0f5fbdc89",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

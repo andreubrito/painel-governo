@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1169-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-03-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244028"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195500"
+   ],
+   "texto": "Trocou o protocolo detalhado na própria lei pela exigência de que as normas do setor de transporte tragam protocolo contra a violência à mulher, com treinamento obrigatório. Tirou o dever de funcionários acionarem de imediato a segurança pública e o de empresas divulgarem dados dos casos, e passou a prever que o Poder Público informe sobre importunação sexual e canais de denúncia."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ce5576bb025f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

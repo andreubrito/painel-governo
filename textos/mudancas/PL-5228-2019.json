@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5228-2019",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-09-06",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8c6f0973-af0a-4b18-9552-3c24767b6c68"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364711"
+   ],
+   "texto": "Criou o contrato de recolocação para quem tem 50 anos ou mais e está sem emprego há mais de 12 meses. No primeiro emprego, fixou idade de 18 a 29 anos, admitiu quem está fora da escola e volte a estudar, limitou em regra essas vagas a 10% dos empregados e mudou o FGTS de 1% ou 2% para 2% a 6%. A contribuição patronal reduzida passou de 1% ou 2% para 10% e não vale para MEI e Simples."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2023-11-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2364711"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-05-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a4c1fe70-bfe3-455f-87e9-6eec8c7ffc7f"
+   ],
+   "texto": "Tirou o contrato de recolocação profissional, voltado a pessoas com 50 anos ou mais sem emprego há mais de 12 meses, e manteve o contrato de primeiro emprego."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a928cbc94bf4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

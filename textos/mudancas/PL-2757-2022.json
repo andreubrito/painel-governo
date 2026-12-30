@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2757-2022",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-11-09",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/0af0f597-2ea2-410f-a96a-c9a82b4d4c7b"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2023-11-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2357415"
+   ],
+   "texto": "Trocou o fim das condições dos títulos de projetos anteriores a 10 de outubro de 1997 pela extinção das cláusulas resolutivas de títulos emitidos até 25 de junho de 2009, exigindo pagamento, área de até 2.500 ha por pessoa e inscrição no Cadastro Ambiental Rural. Vedou o benefício onde houver trabalho análogo à escravidão e incluiu regras de reforma agrária."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bc4d5fc0ac56",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

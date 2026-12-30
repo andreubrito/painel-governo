@@ -1,0 +1,28 @@
+{
+ "chave": "PEC-137-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-09-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3a7626bd-53f9-45bf-9a44-ee75c8b41321"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-07-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5fdcdd74-7340-4816-8be0-137b244a1fab"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "10693758e1ff",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

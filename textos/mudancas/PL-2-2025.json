@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-01-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847330"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-04-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890141"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-04-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2890141"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-07-15",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3dda6aa0-db71-452e-8eea-f64a76abd59c"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e21449ba82ad",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

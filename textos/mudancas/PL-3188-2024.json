@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3188-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2465315"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148157"
+   ],
+   "texto": "Ampliou a política de enchentes para outros eventos climáticos extremos, pôs o custo da remediação sobre o responsável pela contaminação, mesmo quando uma cheia apenas espalha poluição antiga, criou um cadastro nacional de áreas afetadas e contaminadas e permitiu usar o Fundo Nacional do Meio Ambiente em áreas sem responsável identificado ou capaz de pagar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "20bd2bfc41e0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

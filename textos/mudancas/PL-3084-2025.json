@@ -1,0 +1,43 @@
+{
+ "chave": "PL-3084-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942481"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043868"
+   ],
+   "sem_tabela": true,
+   "texto": "Ajustou a redação e a numeração do adicional de qualificação e passou a revogar expressamente, além de um parágrafo já revogado no texto inicial, um inciso e outro parágrafo da regra atual de cálculo."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3043868"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2025-11-27",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/306097f2-f9d1-4139-ba6f-ea28c0039635"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e2d8c2762109",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

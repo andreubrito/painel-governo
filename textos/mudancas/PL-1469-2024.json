@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1469-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2414934"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2025-08-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950364"
+   ],
+   "texto": "Tirou a exigência de ar-condicionado nos ônibus do transporte público urbano, que teria de alcançar toda a frota em no máximo 5 anos. No lugar, incluiu entre as diretrizes da mobilidade urbana o incentivo a tecnologias que proporcionem conforto aos usuários."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e8abb525ebb4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

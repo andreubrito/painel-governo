@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5894-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049235"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-10-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180176"
+   ],
+   "texto": "Previu que, a partir de 2028, só recebam recursos da Lei nº 14.399, de 2022, os entes que aderirem ao Sistema Nacional de Cultura, e exigiu ao menos 2 conferências nacionais de cultura na vigência do plano. Tirou a interseccionalidade e a expressão “sem censura ou repressão” e trocou a prioridade a grupos vulnerabilizados por igualdade de oportunidades, com atenção a quem enfrenta barreiras."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-10-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180176"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f79e78a1-22e9-4c93-aba1-f1ed8ddec7d4"
+   ],
+   "texto": "Incluiu as culturas cristãs, ao lado das indígenas e afro-brasileiras, entre os elementos que estruturam o plano. Passou a contar os 10 anos de duração a partir da publicação da lei, em vez do período 2026-2036. Mandou observar o Estatuto da Criança e do Adolescente na presença da cultura no ensino."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "47c5d174b2d4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

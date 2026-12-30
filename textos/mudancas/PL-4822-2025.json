@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4822-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009561"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3147396"
+   ],
+   "texto": "Passou a exigir que o suplente esteja filiado ao partido do titular ou à mesma federação para tomar posse, limitou a R$ 30 mil a multa nas prestações de contas, permitiu parcelar débitos em até 180 meses e tornou impenhoráveis os fundos partidário e eleitoral, salvo malversação. Partido resultante de fusão ou incorporação não sofre suspensão do Fundo Partidário por contas antigas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7acf83133c71",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

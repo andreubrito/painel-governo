@@ -1,0 +1,42 @@
+{
+ "chave": "PL-6133-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058416"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-02-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3083733"
+   ],
+   "texto": "Trocou, entre as finalidades da universidade, \"equidade de gênero\" por \"equidade entre homens e mulheres\" e tirou a menção a misoginia e racismo, mantendo o enfrentamento à violência e a quaisquer formas de discriminação."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-02-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3083733"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-06-17",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/dbdd359d-3f7f-43af-94d2-d4501ff6ea1b"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6bbe62131aa1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

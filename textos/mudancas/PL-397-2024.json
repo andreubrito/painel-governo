@@ -1,0 +1,28 @@
+{
+ "chave": "PL-397-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-02-22",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/695d770e-7b05-4d93-855b-d5cb445817c4"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-07-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e43d995a-4f0a-42c2-bcfc-0f1e4d82e7eb"
+   ],
+   "texto": "Estendeu a prorrogação de parcelas do crédito rural aos casos de excesso hídrico. Tirou a anistia total das dívidas de financiamentos rurais dos pequenos produtores que comprovadamente perderam a produção com secas ou estiagens extremas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "474095013776",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

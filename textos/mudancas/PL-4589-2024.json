@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4589-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2828907"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2025-08-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2940753"
+   ],
+   "texto": "Tirou artigos do projeto inicial."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0b180ab5743d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
