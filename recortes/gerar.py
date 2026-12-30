@@ -5,7 +5,8 @@ Lê o Modelo (tratamento/modelo.py) e grava em <saida>/:
   votacoes.json, votacoes_partidos.json, temas.json, votacao/<id>.json, parlamentares.json, parlamentar/<id>.json, parlamentares_dica.json,
   partido/<sigla>.json, partidos.json, proposicoes.json, prop/<n>.json, pauta.json, prazos.json,
   semanas.json, semana/<segunda-feira>.json (o que se votou em cada semana), capa.json,
-  governo.json, governo/*.json (os ministérios; recortes/governo.py)
+  governo.json, governo/*.json (os ministérios; recortes/governo.py),
+  nota/fatos.json (os fatos de que a nota do dia da capa pode falar; recortes/nota.py)
 A saúde dos dados (saude.json) e as fontes (fontes.json) são gravadas pelo pipeline.
 """
 import datetime as dt
@@ -20,6 +21,7 @@ from recortes.leitura import (DELIBERACOES, EM_ANDAMENTO, GRUPOS_VOTACAO, ORDEM_
                               tipo_votacao, ultima_saida, votos_necessarios)
 from recortes import capa
 from recortes import discursos as disc
+from recortes import nota
 from recortes import temas
 from recortes.trajetoria import com_saida
 from tratamento.acentos import UFS, pontuacao
@@ -161,6 +163,7 @@ class Recortes:
         self._hoje()
         self._busca()
         capa.gerar(self.saida, gravar)
+        nota.gerar(self.saida, self.hoje, gravar, self._noticias())
         gravar(self.saida, "meta.json", {"gerado_em": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
                                          "hoje": self.hoje.isoformat(), "fontes": self.fontes_meta, "site": m.cfg,
                                          "contagens": dict(self.cont)})
@@ -262,6 +265,14 @@ class Recortes:
             if os.environ.get("PAINEL_DEBUG"):
                 raise
         self.cont.update({f"manchetes_{k}": len(v) for k, v in self.man.items() if k != "erro"})
+
+    def _noticias(self):
+        """Todas as notícias das agências oficiais que a coleta guardou, com as proposições que cada uma cita."""
+        try:
+            with open(os.path.join(self.m.base, "manchetes", "noticias.json"), encoding="utf-8") as f:
+                return json.load(f)["noticias"]
+        except (OSError, ValueError, KeyError):
+            return []
 
     def _municipios(self):
         """Área Municípios (recortes/municipios.py). Como nas emendas, uma falha aqui não derruba os outros recortes."""

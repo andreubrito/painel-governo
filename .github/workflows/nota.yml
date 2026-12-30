@@ -1,0 +1,74 @@
+# Nota do dia da capa: recebe o texto escrito de manhã na tarefa agendada (ferramentas/nota/RODADA.md), confere outra vez contra os dados da
+# rotina das 6h07 e publica o site com ele. Não coleta nada: usa o dado que a última rotina guardou. Leva de 3 a 4 minutos.
+#
+# Divide a fila com a rotina (mesmo grupo): as duas publicam a produção e não podem rodar juntas. Quem dispara é ferramentas/nota/publicar.py,
+# que espera a fila ficar vazia. Nota reprovada na conferência não publica nada, e a capa segue sem nota.
+name: nota
+
+on:
+  workflow_dispatch:
+    inputs:
+      nota:
+        description: "A nota, no formato de ferramentas/nota/INSTRUCOES.md"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rotina-producao
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_WWT2pJOuJxuCrzuKDUArzpBq
+  VERCEL_PROJECT_ID: prj_7VXGn7oHFfukUI4e42imDkUt3F79
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # os mesmos três caminhos da rotina, na mesma ordem: o GitHub só acha a cópia guardada se a lista for igual
+      - name: Dado da última rotina
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dados/base
+            dados/recortes
+            dados/historico.json
+          key: painel-dados-nota-${{ github.run_id }}
+          restore-keys: painel-dados-
+      - name: Nota anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/nota
+          key: nota-${{ github.run_id }}
+          restore-keys: nota-
+      # o texto entra como variável, e não no meio do comando
+      - name: Confere a nota
+        env:
+          NOTA: ${{ inputs.nota }}
+        run: |
+          python -m pip install --quiet --disable-pip-version-check -r requirements.txt
+          python -m ferramentas.nota.receber
+      # as rotinas das 13h07 e das 18h07 publicam o site de novo e buscam a nota aqui
+      - name: Guarda a nota
+        uses: actions/cache/save@v4
+        with:
+          path: dados/nota
+          key: nota-${{ github.run_id }}
+      - name: Monta e publica na Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npm install --global --no-audit --no-fund vercel@66.6.0
+          bash scripts/publicar.sh
