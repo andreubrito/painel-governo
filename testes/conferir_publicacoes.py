@@ -129,6 +129,37 @@ def principal(recortes=None):
     finally:
         coleta.baixar = baixar
 
+    # o portal que cai no meio da leitura: o que já veio fica, e a vez seguinte não salta nada
+    acervo, cai, lidas = [[G + f"guia-{n}.pdf", f"Guia da Pesca {n}", "", "2026-12-20"] for n in range(70)], {30}, []
+
+    def pagina(site, n):
+        lidas.append(n)
+        if n in cai:
+            raise coleta.FalhaDeColeta("caiu")
+        return acervo[n:n + 15], n + 15 < len(acervo)
+    guardada, coleta.PAGINA_DE["rss"] = coleta.PAGINA_DE["rss"], pagina
+    try:
+        def vez(e):
+            try:
+                coleta.ler_portal("exemplo", e, coleta.time.time() + 60)
+                return "inteira"
+            except coleta.FalhaDeColeta:
+                return "caiu"
+        e = {"versao": "rss"}
+        confere("portal cai na terceira página: as duas primeiras ficam", (vez(e), len(e["itens"]), e["em"]), ("caiu", 30, coleta._hoje()))
+        cai.clear()
+        confere("na vez seguinte, a lista se completa", (vez(e), len(e["itens"]), e["fim"]), ("inteira", 70, True))
+        acervo.insert(0, [G + "guia-novo.pdf", "Guia da Pesca novo", "", "2026-12-30"])
+        lidas.clear()
+        confere("lista completa: só se lê a primeira página, e o novo entra", (vez(e), len(e["itens"]), lidas), ("inteira", 71, [0]))
+        e.update(leitura=1, itens=e["itens"][40:], listados=70)
+        confere("lista feita pela leitura antiga, que saltava páginas: é relida inteira", (vez(e), len(e["itens"])), ("inteira", 71))
+        cai.add(0)
+        e = {"versao": "rss"}
+        confere("portal que não responde nem à primeira página fica sem data", (vez(e), e["itens"], e.get("em")), ("caiu", [], None))
+    finally:
+        coleta.PAGINA_DE["rss"] = guardada
+
     # 5. o PDF, sem rede: o pedido é respondido por um arquivo feito aqui, com e sem trecho
     arquivo, pedidos = {}, []
 
