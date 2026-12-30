@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
 
 const LARGURAS = [390, 768, 1280, 1920];
 // os blocos de interações, do mais demorado para o mais rápido: assim cada parte recebe um pouco de cada tamanho
-const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'achar', 'endereco', 'acabamento'];
+const BLOCOS = ['navegacao', 'municipios', 'semana', 'parlamentar', 'hoje', 'resumo', 'projeto', 'juntas', 'temas', 'governo', 'ministros', 'manchetes', 'dossie', 'discursos', 'voltar', 'cabecalho', 'meio', 'dica', 'atalho', 'abas', 'apresentar', 'nota', 'achar', 'endereco', 'acabamento'];
 const FOTO_OFICIAL = /^https?:\/\/www\.(camara|senado)\.(leg|gov)\.br\/.*\.(jpe?g|png)$/i;
 // selo do resumo: só a fonte e a data, sem aviso de IA nem "em revisão" (pedido do André em 04/12/2026)
 const liso = t => String(t || '').replace(/\s+/g, ' ').trim();   // o valor em reais vem com espaço que não quebra
@@ -1948,6 +1948,33 @@ const letraEToque = () => {
         await cx.close();
       }
       confere(!fora.length, 'as abas da cidade, do estado, do parlamentar e do partido aparecem assim que a página abre, no computador e no celular, e o endereço com uma aba mostra o conteúdo dela', fora);
+    }
+    // nota do dia (30/12/2026): só a de hoje aparece, no alto do quadro Hoje; a de ontem, a que falta, a quebrada e a que demora deixam o
+    // quadro como sempre foi. O texto vai escapado e a ligação só leva ao site ou a agência oficial
+    if (blocos.includes('nota')) {
+      const br = k => new Date(Date.now() - 3 * 36e5 + k * 864e5).toISOString().slice(0, 10), LONGA = 'O Congresso aprovou ontem o projeto de teste que define regras para as praças de todos os municípios, e o texto vai agora à sanção. ';
+      const certa = k => ({ dia: br(k), hora: '07:12', frases: [[LONGA, ['A ligação do site', '/congresso/prazos'], ' abre a página.'], ['A outra leva à ', ['agência oficial', 'https://agenciabrasil.ebc.com.br/politica/x'], '.', LONGA.trim()]] });
+      const CASOS = [['a de hoje', certa(0), true], ['a de ontem', certa(-1), false], ['a de amanhã', certa(1), false], ['vazia', {}, false], ['sem frases', { dia: br(0), hora: '07:12', frases: [] }, false], ['fora do formato', { dia: br(0), hora: '07:12', frases: [[7, null], 'x'] }, false],
+        ['com marcação e endereço de fora', { dia: br(0), hora: '07:12', frases: [['<img src=x onerror=window.furou=1> texto ', ['fora', 'https://exemplo.com/'], ['duplo', '//exemplo.com'], ['script', 'javascript:window.furou=1'], '.']] }, true], ['que não existe', 404, false], ['cortada no meio', '{"dia":"', false], ['que não chega', null, false]];
+      await Promise.all([390, 860, 1280, 1920].map(async w => {
+        for (const [nome, d, aparece] of w === 390 || w === 1280 ? CASOS : CASOS.slice(0, 1)) {
+          const ctx = await nav.newContext({ viewport: { width: w, height: 900 }, extraHTTPHeaders: extra }), pg = await ctx.newPage(), erros = [];
+          pg.on('pageerror', e => erros.push(String(e)));
+          await pg.route('**/recortes/nota.json*', r => d === null ? undefined : d === 404 ? r.fulfill({ status: 404, body: '' }) : r.fulfill({ contentType: 'application/json', body: typeof d === 'string' ? d : JSON.stringify(d) }));
+          try {
+            await pg.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForSelector('#capaHoje h3', { timeout: 20000 });
+            const r = await pg.evaluate(() => {
+              const q = document.getElementById('capaHoje'), n = q.querySelector('.agora__nota'), cx = q.getBoundingClientRect(), c = n && n.getBoundingClientRect(), ps = n ? [...n.querySelectorAll('p')] : [];
+              return { nota: !!n, texto: n ? n.innerText.replace(/\s+/g, ' ') : '', links: n ? [...n.querySelectorAll('a')].map(a => a.getAttribute('href')) : [], assuntos: q.querySelectorAll(':scope > div > h3').length, imgs: n ? n.querySelectorAll('img').length : 0, furou: !!window.furou,
+                dentro: !n || (c.left >= cx.left && c.right <= cx.right && c.height > 60 && ps.every(p => p.scrollWidth <= p.clientWidth + 1)), antes: !n || c.bottom <= q.querySelector('h3').getBoundingClientRect().top + 1,
+                letra: ps.map(p => parseFloat(getComputedStyle(p).fontSize)), rola: document.documentElement.scrollWidth > innerWidth };
+            });
+            const boa = nome === 'a de hoje' ? r.links.join() === '/congresso/prazos,https://agenciabrasil.ebc.com.br/politica/x,/sobre#nota-do-dia' && /Escrita às 7h12\./.test(r.texto) && r.letra[0] >= 16 && r.letra[1] >= 13 : !aparece || (r.links.join() === '/sobre#nota-do-dia' && !r.imgs && !r.furou && r.texto.includes('<img'));
+            confere(r.nota === aparece && r.assuntos === 3 && r.dentro && r.antes && !r.rola && boa && !erros.length, `${String(w).padStart(4)} nota do dia ${nome}: ${aparece ? 'aparece no alto do quadro' : 'não aparece, e o quadro abre igual'}`, { ...r, erros });
+          } catch (e) { confere(false, `${w} nota do dia ${nome}`, { erro: e.message.slice(0, 200) }); }
+          await ctx.close();
+        }
+      }));
     }
     // pronto para apresentar (27/12/2026): a capa diz os próximos prazos, o valor das emendas é o mesmo em todas as telas, a tela grande
     // aumenta tudo sem soltar o desenho do cursor, e o programa que não chega vira aviso com o botão de tentar de novo

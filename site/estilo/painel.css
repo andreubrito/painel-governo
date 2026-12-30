@@ -256,8 +256,8 @@ html:has(.abas--pg){--abas:74px;scroll-padding-top:calc(var(--topo-fixo) + var(-
 .carregando{margin:0;padding:32px 0;color:var(--sec);font-size:16px}
 /* o lugar de cada bloco que chega depois fica guardado, com a altura que ele costuma ter: o que está embaixo não desce quando ele chega */
 .carregando--alto{min-height:100vh}
-.agora:has(> .carregando){min-height:241px}.tres:has(> .carregando){min-height:508px}#achaCidade{min-height:56px}#cortes:has(.carregando) > #cif:empty{min-height:106px}
-@media screen and (max-width:860px){.agora:has(> .carregando){min-height:640px}.tres:has(> .carregando){min-height:1310px}#achaCidade{min-height:126px}#cortes:has(.carregando) > #cif:empty{min-height:190px}}
+.agora:has(> .carregando){min-height:370px}.tres:has(> .carregando){min-height:508px}#achaCidade{min-height:56px}#cortes:has(.carregando) > #cif:empty{min-height:106px}
+@media screen and (max-width:860px){.agora:has(> .carregando){min-height:800px}.tres:has(> .carregando){min-height:1310px}#achaCidade{min-height:126px}#cortes:has(.carregando) > #cif:empty{min-height:190px}}
 
 /* ---------- etiqueta de Casa e cor de estado ---------- */
 .tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:13px;line-height:18px;white-space:nowrap;vertical-align:1px;background:var(--tinta);color:var(--ink)}
@@ -709,6 +709,10 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .agora header p{color:var(--sec)}
 .agora header a{margin-left:auto;color:var(--area);white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .agora > p{grid-column:1/-1;padding-left:28px;padding-right:28px}.agora > .erro{margin:14px}
+/* a nota do dia, entre o cabeçalho e os três assuntos: texto corrido, um pouco maior que as listas; embaixo, a hora e como foi feita */
+.agora__nota{grid-column:1/-1;padding:16px 28px 14px;border-bottom:1px solid var(--line)}
+.agora__nota p{max-width:62em;font-size:17px;line-height:27px;text-wrap:pretty}.agora__nota a{color:var(--area)}
+.agora__nota p + p{margin-top:6px;font-size:13px;line-height:20px;color:var(--sec)}
 .agora > div{position:relative;min-width:0;padding:18px 28px 20px}
 .agora > div + div::before{content:"";position:absolute;left:-10px;top:20px;bottom:22px;border-left:1px solid var(--line)}
 .agora h3{margin-bottom:6px;font-size:15px;line-height:21px}
@@ -1286,7 +1290,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .porta__fig .cols .h{height:180px!important}
   .porta__fig{max-width:440px}
   .porta__fig--mapa{align-items:flex-start}.porta__fig--mapa svg{height:auto;width:100%}
-  .agora{gap:0}.agora > div{padding:16px 20px 18px}.agora > div + div::before{left:0}.agora header{padding:7px 20px}
+  .agora{gap:0}.agora > div{padding:16px 20px 18px}.agora > div + div::before{left:0}.agora header{padding:7px 20px}.agora__nota{padding:14px 20px 12px}
   .abas--area a{padding:0 clamp(6px,1.4vw - 5.4px,12px);font-size:17px}
   .tres{gap:14px}.tres > section{padding:22px 20px 6px}.tres__f strong{font-size:54px;line-height:60px}.tres__f .pal{font-size:36px}
 }
@@ -1361,6 +1365,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .agora header{display:contents}.agora header p{font-size:14px;line-height:20px}
   .agora header a{order:1;margin:0;min-height:46px;border-top:1px solid var(--line)}
   .agora > div{margin-top:12px;padding:10px 0;border-top:1px solid var(--line)}.agora > div + div{margin-top:0}.agora > div + div::before{display:none}
+  .agora__nota{margin-top:8px;padding:0;border:0}.agora__nota p:first-child{font-size:16px;line-height:24px}
   .agora h3{margin-bottom:2px;font-size:16px;line-height:23px}.agora ul{gap:0 10px}.agora li{padding:4px 0}
   .portas > section{border-radius:16px;padding:22px 20px 8px}
   .estados{padding-top:48px}.ests{grid-template-columns:repeat(2,minmax(0,1fr))}

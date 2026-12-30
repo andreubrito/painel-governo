@@ -137,6 +137,9 @@ jobs:
       - name: Manchetes das agências oficiais (a quem cada notícia se liga e as três de cada ficha, em casos fictícios e nas fichas do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_manchetes.py --recortes dados/recortes
+      - name: Nota do dia (os fatos que ela pode usar e o que a reprova, em casos fictícios e nos fatos do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_nota.py --recortes dados/recortes
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py
