@@ -23,6 +23,7 @@ _MES = "|".join(MESES)
 _DIA_MES = re.compile(rf"(?<![\d.,])(\d{{1,2}})º?(?: de ({_MES})|/(\d{{1,2}})(?![\d.]))(?:(?: de |/)(\d{{4}}))?", re.I)
 _SO_MES = re.compile(rf"(?<![\wÀ-ÿ])({_MES})(?![\wÀ-ÿ])(?: de (\d{{4}}))?", re.I)
 _DIA_SEMANA = re.compile(r"(?<![\wÀ-ÿ])(segunda|terça|quarta|quinta|sexta)-feira|(?<![\wÀ-ÿ])(sábado|domingo)(?![\wÀ-ÿ])", re.I)
+_SEMANA_DIA = re.compile(r"(?<![\wÀ-ÿ])(segunda|terça|quarta|quinta|sexta|sábado|domingo)(?:-feira)?,? \((\d{1,2})\)", re.I)
 _RELATIVO = re.compile(r"(?<![\wÀ-ÿ])(hoje|ontem|anteontem|amanhã|depois de amanhã)(?![\wÀ-ÿ])", re.I)
 RELATIVO = {"hoje": 0, "ontem": -1, "anteontem": -2, "amanhã": 1, "depois de amanhã": 2}
 POR_EXTENSO = {x: str(i) for i, x in enumerate("dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove vinte".split(), 2)} | {"duas": "2", "quatorze": "14"}
@@ -51,6 +52,15 @@ def datas_do_texto(texto, dia):
     return out
 
 
+def datas_da_agencia(texto, dia):
+    """As datas no jeito das agências, "nesta terça-feira (29)": o dia do mês mais perto da nota, se cair naquele dia da semana."""
+    base, out = dt.date.fromisoformat(dia), set()
+    for m in _SEMANA_DIA.finditer(texto):
+        perto = [d for n in range(-15, 16) if (d := base + dt.timedelta(days=n)).day == int(m[2]) and SEMANA[d.weekday()] == m[1].lower()]
+        out |= {d.isoformat() for d in perto}
+    return out
+
+
 def visivel(t):
     return LINK.sub(r"\1", t)
 
@@ -63,7 +73,7 @@ def conferir_frase(t, ids, fatos, textos, dia):
     erros, citados = [], [fatos[i] for i in ids]
     fonte = " ".join(fonte_do(f, textos) for f in citados)
     fonte_sa, v = sem_acento(fonte), visivel(t)
-    datas = {d for f in citados for d in f["datas"]} | {d for f in citados for _, d in datas_do_texto(fonte_do(f, textos), dia) if d}
+    datas = {d for f in citados for d in f["datas"]} | {d for f in citados for _, d in datas_do_texto(fonte_do(f, textos), dia) if d} | datas_da_agencia(fonte, dia)
     dias = {d: dt.date.fromisoformat(d) for d in datas}
 
     # datas: cada uma tem de ser a de um dos fatos citados

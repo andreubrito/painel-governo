@@ -176,6 +176,19 @@ jobs:
         run: |
           npm install --global --no-audit --no-fund vercel@66.6.0
           bash scripts/publicar.sh
+      # quem escreve a nota do dia lê os fatos daqui, e não do site, que pode pedir login (ferramentas/nota/preparar.py)
+      - name: Deixa os fatos para a nota do dia
+        if: steps.rede.outputs.trocar != 'sim'
+        continue-on-error: true   # o site já foi publicado: sem isto, o dia só fica sem nota
+        uses: actions/upload-artifact@v4
+        with:
+          name: nota-fatos
+          path: |
+            dados/recortes/nota/fatos.json
+            dados/nota/nota.json
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 14
 
   # os mesmos passos, em outra máquina, só se a anterior não chegou à Câmara ou ao Senado
   segunda_maquina:

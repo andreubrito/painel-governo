@@ -1,4 +1,4 @@
-"""Envia a nota conferida ao GitHub, que confere de novo e publica (.github/workflows/nota.yml), e espera ela aparecer no site.
+"""Envia a nota conferida ao GitHub, que confere de novo e publica (.github/workflows/nota.yml), e espera a publicação terminar.
 
 Uso: python3 -m ferramentas.nota.publicar            (dados/nota/rascunho.json, com a segunda leitura em dados/nota/segunda-leitura.json)
 Não há commit nem pedido de revisão: o texto vai como argumento da rotina. Precisa do programa gh com acesso ao repositório.
@@ -9,9 +9,8 @@ import sys
 import time
 
 from ferramentas.nota import conferir
-from ferramentas.nota.preparar import do_site
+from ferramentas.nota.preparar import REPO, guardado
 
-REPO = "andreubrito/painel-governo"
 ESPERA = 540          # segundos; a publicação leva de 3 a 4 minutos, e a rotina da manhã pode estar no fim
 
 
@@ -51,13 +50,12 @@ def main():
             if nova["conclusion"] != "success":
                 print(f"FALHOU: execução {nova['id']} terminou como {nova['conclusion']}. O motivo está em {nova['html_url']}")
                 return 1
-            for _ in range(6):
-                n = do_site("nota.json")
-                if n.get("dia") == rascunho["dia"]:
-                    print(f"no ar, escrita às {n['hora']}: " + " ".join("".join(p if isinstance(p, str) else p[0] for p in f) for f in n["frases"]))
-                    return 0
-                time.sleep(10)
-            print("FALHOU: a publicação terminou, mas o site ainda não mostra a nota de hoje.")
+            # a execução só guarda a nota depois de publicar o site com ela
+            n = guardado("nota-publicada", nova["id"]).get("nota.json") or {}
+            if n.get("dia") == rascunho["dia"]:
+                print(f"no ar, escrita às {n['hora']}: " + " ".join("".join(p if isinstance(p, str) else p[0] for p in f) for f in n["frases"]))
+                return 0
+            print(f"FALHOU: a execução {nova['id']} terminou sem guardar a nota de hoje.")
             return 1
     print("ESPERE: a publicação ainda não terminou. Confira daqui a pouco com python3 -m ferramentas.nota.preparar.")
     return 3

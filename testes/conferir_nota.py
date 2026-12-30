@@ -8,17 +8,21 @@ Sai com código 1 se alguma regra falhar. Os casos são fictícios; com --recort
    previsão, nota de outro dia, nota que só repete o quadro e nota igual à de ontem.
 3. O endereço que vai ao site sai do fato, e só leva ao site ou a agência oficial.
 4. A rotina e a da nota dividem a fila e a cópia guardada: sem a mesma lista de caminhos, o GitHub não acha o dado.
+5. Quem escreve lê os fatos e a última nota do que a rotina guardou no GitHub, e nunca do site, que pode pedir login.
 """
 import copy
 import datetime as dt
+import io
 import json
 import os
 import re
 import sys
 import tempfile
+import zipfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+from ferramentas.nota import preparar  # noqa: E402
 from ferramentas.nota.conferir import conferir, publicavel  # noqa: E402
 from recortes import nota  # noqa: E402
 
@@ -53,7 +57,8 @@ CHEIO = {
                                {"id": "v2", "casa": "camara", "data": "2027-03-09", "prop": "PL-9001-2027", "rot": "PL 9001/2027", "res": "Rejeitado", "k": 5, "s": 90, "n": 300}],
                   "mpvs_novas": [{"chave": "MPV-9002-2027", "data": "2027-03-09", "ementa": "Abre crédito para a defesa civil", "prazo": "2027-05-07"}],
                   "vetos_novos": [{"chave": "VET-3-2027", "data": "2027-03-09", "assunto": "Uso de praças", "materia": "PL-9003-2025", "total": True}],
-                  "mudancas": [], "andamentos": [{"chave": "PL-9004-2027", "nivel": "baixo", "rotulo": "Ofício", "data": "2027-03-09"}],
+                  "mudancas": [], "andamentos": [{"chave": "PL-9004-2027", "nivel": "baixo", "rotulo": "Ofício", "data": "2027-03-09"},
+                                                    {"chave": "PL-9007-2027", "nivel": "alto", "rotulo": "Transformada em norma jurídica", "data": "2027-03-10", "ementa": "Isenta de imposto a obra em praça…"}],
                   "emendas": {"d_pago": 344e6, "d_empenhado": 0, "data_arquivo": "2027-03-10", "data_anterior": "2027-03-08"}, "quadro": {"dias": [], "ate": "2027-04-09"}},
     "prazos.json": {"mpvs": [], "vetos": [{"chave": "VET-3-2027", "sobrestando": False}], "sancao": [{"identificacao": "PL 9005/2024", "chave": "PL-9005-2024", "fim": "2027-03-15", "ementa": "Cria a semana da praça"},
                                                                                                        {"identificacao": "PL 9006/2024", "chave": "PL-9006-2024", "fim": "2027-06-15", "ementa": "Longe"}]}}
@@ -70,6 +75,7 @@ confere("vai ao Senado" in v and "312 votos sim e 101 não" in v and "Marco das 
 confere([f["texto"] for f in c["fatos"] if f["id"].startswith("noticia")] == ["Agência Gov, 09/03/2027, 18h: “Lula sanciona lei das praças”."], "notícias: só a oficial, nova e de peso", [f["texto"] for f in c["fatos"] if f["id"].startswith("noticia")])
 confere("R$ 344 milhões pagos" in F["emendas"]["texto"] and "empenhados" not in F["emendas"]["texto"], "emendas: o valor por extenso, só do que aumentou", F["emendas"]["texto"])
 confere(not any("9006" in f["texto"] or "9004" in f["texto"] for f in c["fatos"]), "prazo distante e andamento sem peso ficam de fora")
+confere(F.get("andamento-PL-9007-2027", {}).get("faz") == "Isenta de imposto a obra em praça…", "projeto do Executivo que virou lei sem resumo leva a ementa", F.get("andamento-PL-9007-2027"))
 confere([f["novo"] for f in c["fatos"]] == sorted((f["novo"] for f in c["fatos"]), reverse=True), "o que é novo vem antes do que está em curso")
 PARADO = {"hoje.json": {"hoje": "2027-01-02", "desde": "2026-12-31", "recesso": {"inicio": "2026-12-23", "fim": "2027-02-01"}}}
 p = fatos("2027-01-02", PARADO)
@@ -107,6 +113,12 @@ troca = lambda fr, a, b, f=None: {"t": fr["t"].replace(a, b), "f": f or fr["f"]}
 for nome, n in (("uma frase", N(A)), ("duas frases", N(A, B)), ("notícia com a data que só o texto dela traz", N(C))):
     e = conferir(n, DOC, TEXTOS)
     confere(not e, f"nota certa passa: {nome}", e)
+# a agência escreve "nesta terça-feira (29)": a data vale se o dia do mês cair naquele dia da semana
+HOJE = {**DOC, "fatos": [{**DOC["fatos"][1], "datas": ["2026-12-30"], "texto": "Agência Gov, 30/12/2026, 10h20: “Sancionada a lei do streaming”."}]}
+O = N({"t": "O presidente sancionou ontem, com vetos, a [lei do streaming](noticia-1), que cobra contribuição das plataformas.", "f": ["noticia-1"]})
+for dia_da_agencia, certo in (("terça-feira (29)", True), ("última terça (29)", True), ("quarta-feira (29)", False), ("segunda-feira (28)", False)):
+    e = conferir(O, HOJE, {"noticia-1": f"O presidente sancionou, nesta {dia_da_agencia}, com vetos, a lei que cobra contribuição das plataformas."})
+    confere(not e if certo else any("'ontem'" in x for x in e), f"ontem, com a agência dizendo {dia_da_agencia}: {'passa' if certo else 'reprova'}", e)
 ERRADAS = [
     ("número que não está no fato", N(troca(B, "três", "4")), "número '4'"),
     ("quantidade contada por quem escreve", N(troca(B, "três", "cinco")), "quantidade 'cinco'"),
@@ -160,5 +172,29 @@ grupo = lambda t: re.search(r"concurrency:\n  group: (\S+)\n  cancel-in-progress
 confere(grupo(r) == grupo(n) == ("rotina-producao", "false"), "a nota e a rotina dividem a fila da publicação", (grupo(r), grupo(n)))
 confere("restore-keys: nota-" in r and "restore-keys: nota-" in n, "a rotina da tarde traz a nota da manhã")
 confere("${{ inputs.nota }}" in n and not re.search(r"run:[^\n]*\$\{\{ inputs|^\s+(?!NOTA:)\S.*\$\{\{ inputs\.nota", n, re.M), "o texto da nota entra como variável, e não no meio do comando")
+depois = lambda t, nome: 0 < t.find("bash scripts/publicar.sh") < t.find(f"name: {nome}\n")
+confere(depois(r, "nota-fatos") and depois(n, "nota-publicada") and "dados/recortes/nota/fatos.json" in r[r.find("name: nota-fatos"):], "os fatos e a nota ficam guardados no GitHub, e só depois de publicar")
+
+# ---------- 5. a rodada lê o que a rotina guardou, e não o site, que pode pedir login ----------
+def pacote(**arquivos):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        for k, v in arquivos.items():
+            z.writestr(k.replace("__", "/") + ".json", json.dumps(v))
+    return b.getvalue()
+
+
+ARTEFATOS = [{"id": 1, "created_at": "2026-12-30T09:32:00Z", "expired": False, "workflow_run": {"head_branch": "main"}},
+             {"id": 2, "created_at": "2026-12-30T16:43:00Z", "expired": False, "workflow_run": {"head_branch": "main"}},
+             {"id": 3, "created_at": "2026-12-30T17:00:00Z", "expired": False, "workflow_run": {"head_branch": "outro-ramo"}},
+             {"id": 4, "created_at": "2026-12-30T18:00:00Z", "expired": True, "workflow_run": {"head_branch": "main"}}]
+ZIPS = {i: pacote(recortes__nota__fatos={"dia": "2026-12-30", "de": i}, nota__nota={"dia": "2026-12-29", "hora": "07:12"}) for i in (1, 2, 3, 4)}
+preparar.gh = lambda c: ZIPS[int(c.split("/")[-2])] if c.endswith("/zip") else json.dumps({"artifacts": ARTEFATOS if "name=nota-fatos" in c else []}).encode()
+g = preparar.guardado("nota-fatos")
+confere(g.get("fatos.json", {}).get("de") == 2 and g.get("nota.json", {}).get("dia") == "2026-12-29", "vale o pacote mais novo da main que ainda não venceu", g)
+confere(preparar.guardado("nota-publicada") == {}, "sem pacote guardado, a leitura volta vazia")
+confere(preparar.mais_nova({"dia": "2026-12-29", "hora": "07:12"}, None, {}, {"dia": "2026-12-30", "hora": "07:09"})["dia"] == "2026-12-30" and preparar.mais_nova(None, {}) == {}, "a última nota é a de data mais nova")
+fontes = {x: open(os.path.join(RAIZ, "ferramentas", "nota", x), encoding="utf-8").read() for x in ("preparar.py", "publicar.py")}
+confere(not [x for x, t in fontes.items() if re.search(r"endereco|/recortes/|quadropolitico", t)], "nenhum passo da rodada depende de abrir o site")
 print("tudo certo" if not ruim else f"{ruim} falha(s)")
 sys.exit(1 if ruim else 0)

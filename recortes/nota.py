@@ -135,7 +135,7 @@ class Fatos:
     def andamentos(self):
         for a in [a for a in self.h.get("andamentos") or [] if a.get("nivel") == "alto"][:8]:
             self.poe(f"andamento-{a['chave']}", f"{self.nome(a['chave'], ap=a.get('apelido'))}, de autoria do Executivo: {a['rotulo']}, em {br(a['data'])}.", ficha(a["chave"]), "Câmara dos Deputados e Senado Federal",
-                     novo=True, quadro=True, faz=self.faz(a["chave"]), datas=[a["data"]])
+                     novo=True, quadro=True, faz=self.faz(a["chave"]) or a.get("ementa"), datas=[a["data"]])
 
     def agenda(self):
         h, rec = self.h, self.h.get("recesso")
