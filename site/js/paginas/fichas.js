@@ -85,7 +85,8 @@ window.T = (function () {
   /* A tela das emendas, igual na cidade e no estado: um botão por tipo de autor, os gráficos e a lista.
      o = { l: emendas, ref, estado: há cidade em cada linha, cidades e hab: { tipo: [[ibge, nome, emp, pago]] }, soma: { tipo: o resumo delas }, popDe: habitantes por
      cidade, pop: habitantes do lugar, par: o mesmo por habitante na cidade do meio entre as parecidas, por tipo de autor, quais: com
-     quem a cidade se compara, csv: nome do arquivo } */
+     quem a cidade se compara, csv: nome do arquivo, quadro(classe, tipo, título, cidades): quem desenha as cidades que mais receberam, na
+     página do estado, que as troca pelas regiões do IBGE } */
   const DESTINO = { m: 'Prefeitura e fundos municipais', e: 'Governo do estado', o: 'Entidades sem fins lucrativos', f: 'Gasto direto do governo federal' };
   const ORD = { v: ['Valor', (a, b) => b.emp - a.emp], f: ['Falta pagar', (a, b) => b.falta - a.falta], r: ['Mais recente', (a, b) => b.dia.localeCompare(a.dia)], t: ['Tipo de autor', (a, b) => 'dsbcr'.indexOf(a.tipo) - 'dsbcr'.indexOf(b.tipo) || b.emp - a.emp] };
   function abaEmendas(o) {
@@ -111,7 +112,7 @@ window.T = (function () {
       const recebeu = () => Q.bh(grupos(l, x => x.dest, a => [DESTINO[a.n] || esc(a.n), R(a.emp, 1), a.emp, a.pago]));
       // por habitante, cada tipo de autor ao lado da cidade do meio entre as parecidas
       const parecidas = () => { const p = o.par || {}, x = Object.keys(TIPO).map(k => [TIPO[k][0], soma(o.l.filter(y => y.tipo === k), 'emp') / o.pop, p[k]]).filter(y => y[1] > 0 || y[2] > 0); return x.length && o.pop ? Q.q('', 'Por habitante, ao lado das parecidas', `Todas as emendas de ${anos[0]} a ${anos[anos.length - 1]}. O risco marca ${o.quais}.`, H.comRisco(x.map(y => [y[0], `${Q.inteiro(y[1])}${y[2] == null ? '' : `<span class="nada">, a do meio ${Q.inteiro(y[2])}</span>`}`, y[1], y[2]]))) : ''; };
-      const alto = o.estado ? Q.fx(Q.q(so ? '' : 't', 'Por área', t, areas(9)), so ? '' : Q.q('t', 'Quem mandou', t, autores(9)), cid.length ? Q.q(so ? '' : 't', 'Cidades que mais receberam', t, cidadesMais({ t: cid, h: (o.hab || {})[st.t], s: (o.soma || {})[st.t] }, o.popDe)) : '')
+      const alto = o.estado ? Q.fx(Q.q(so ? '' : 't', 'Por área', t, areas(9)), so ? '' : Q.q('t', 'Quem mandou', t, autores(9)), cid.length ? (o.quadro || ((c, _, sub, cidades) => Q.q(c, 'Cidades que mais receberam', sub, cidades())))(so ? '' : 't', st.t, t, () => cidadesMais({ t: cid, h: (o.hab || {})[st.t], s: (o.soma || {})[st.t] }, o.popDe)) : '')
         : Q.fx(Q.q('', 'Por área', t, areas(7)), Q.q('', so ? 'O que a bancada priorizou' : 'Quem mandou', t, so ? acoes(7) : autores(7)))
           + Q.fx(Q.q('', 'Quem recebeu', t, recebeu()), st.t === '*' ? parecidas() : so ? '' : Q.q('', 'Para quê', t, acoes(6)));
       const cada = {}, todas = l.slice().sort(ORD[ord][1]), vis = todas.filter(x => !o.estado || ord !== 't' || (cada[x.tipo] = (cada[x.tipo] || 0) + 1) <= 10);
@@ -283,5 +284,5 @@ window.T = (function () {
     q('p', titulo, `Requisitos fiscais ${em}`, `${governo}<h3>Quantos por prefeitura</h3>${faixasCauc(k)}`));
   }
 
-  return { quemGoverna, quando, governador, noMandato, SEM_PREFEITO, requisito, dispensa65, caucDaCidade, caucDoEstado, NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, nomeRepasse, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, variaBf, csvBf, porAnos, fgts, desfeitas, programasPac, tiposPac, nomePac };
+  return { quemGoverna, quando, governador, noMandato, SEM_PREFEITO, requisito, dispensa65, caucDaCidade, caucDoEstado, NORONHA, BRASILIA: CAPITAIS_BR, UF_DO_CODIGO, linhaObj, csvVal, fontes, mesAno, incompletos, negativo, governa, emendas, porAno, barraPaga, DINHEIRO, cidadesMais, abaEmendas, ligaEmendas, meses, deOnde, nomeRepasse, porTipo, porAcao, porHabitante, quadroAno, turnos, porTurno, notaTurno, presidente, doisTurnos, pcPres, nomePres, csvUrna, deputados, linhaBf, variaBf, csvBf, porAnos, fgts, desfeitas, programasPac, tiposPac, nomePac };
 })();

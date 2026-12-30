@@ -376,6 +376,18 @@ Terceira parte do pedido de 24/12. Era a mais magra das seis abas. Os números v
 - **Nome do prefeito.** A aba Política mostra o nome de urna e, embaixo, o nome completo como o TSE registrou, que quase sempre vem sem acento.
 - **Contas das prefeituras (aba Repasses).** Entrou a receita ano a ano, com a parte das transferências. O que a prefeitura declara ao Tesouro também tem engano: Varginha (MG) consta com R$ 12,6 bilhões em 2022, contra R$ 664 milhões em 2021 e R$ 1,2 bilhão em 2025. `Perfil._receita` (`recortes/perfil.py`) tira o ano que passa de duas vezes e meia, para cima ou para baixo, do que indicam os outros anos da mesma cidade, já descontado o quanto a receita cresceu no país. Com os que não fecham com as próprias partes, são 278 anos em 254 cidades, e em 8 delas o último (`rec_fora`; a ficha diz quais). Cidade que enriqueceu com petróleo ou minério não perde nenhum: `testes/conferir_validacao.py` guarda seis casos reais.
 
+## Estado por região do IBGE (30/12/2026)
+
+Pedido do André: na página do estado, ver também por região os dados que saem por município, no mapa e na tabela, com a divisão mais recente do IBGE.
+
+- **Divisão:** regiões geográficas imediatas (510) e intermediárias (133), de 2017, no lugar das micro e mesorregiões. O Quadro Geográfico de Referência de 2025 a dá como vigente e prevê a próxima entre 2027 e 2029. `validacao/regras.py` avisa se a contagem mudar: aí é preciso rever também o texto de `/sobre#regioes`.
+- **Na página:** três botões (Municípios, Regiões imediatas, Regiões intermediárias) nas abas Resumo, Municípios, Emendas, Repasses, Política e Programas. A escolha vale para todas e fica na URL (`?por=imediata`). Clicar numa região abre só as cidades dela (`?imediata=Garanhuns`). O Distrito Federal, com uma cidade só, não tem os botões.
+- **Conta:** `recortes/regioes.py` soma as cidades e grava `regioes/<UF>.json`; a página divide pelos habitantes somados. Nunca é a média das cidades. Renda, idade mediana, votos e IDH têm regra própria, escrita no alto do arquivo e em `/sobre#regioes`.
+- **Contorno:** o serviço de malhas do IBGE não entrega região imediata dentro do estado; `recortes/mapas.py` junta os municípios e apaga as divisas de dentro.
+- **Nomes:** o serviço do IBGE traz erros de grafia em 18 nomes ("Ilhéus ¿ Itabuna", "Juíz de Fora"); `coleta/municipios.py` usa a grafia das cidades.
+- **Peças:** `site/js/paginas/regioes.js` (mapa, lista, tabela, nomes no mapa) e `estado.js` (o que troca em cada aba: `par` guarda como refazer cada quadro).
+- **Testes:** `testes/conferir_regioes.py` (contas num estado fictício e nos recortes do dia) e, em `testes/navegador.js`, as rotas com `por=` e o trecho "regiões" do bloco `municipios`.
+
 ## Prefeitos desde 2004 e PT no 2º turno desde 2002 (26/12/2026)
 
 Pedido do André em 26/12, 11h06: na página dos municípios, na aba Política, "quem foi o prefeito e o partido na cidade desde 2004" e "a votação do PT pra presidente nesse município no segundo turno desde 2002". São os dois quadros de `#historico`, logo abaixo de quem está na prefeitura.
