@@ -1,0 +1,28 @@
+{
+ "chave": "PL-954-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092908"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169910"
+   ],
+   "texto": "Tirou a margem de lucro mínima de 15% no cálculo do preço mínimo do cacau, o acréscimo de 10% para quem tem o Selo Verde Cacau e a contribuição de 0,5% sobre importações. Trocou a parcela do ICMS dos estados por contrapartidas voluntárias e condicionou as compras e os empréstimos à existência de recursos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cbfe0bacd032",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

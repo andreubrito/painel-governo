@@ -1,0 +1,20 @@
+{
+ "id": "camara-255291-105",
+ "prop": "PL-1019-2025",
+ "titulo": "Definição de deficiência sensorial",
+ "trecho": "define como deficiência sensorial a perda permanente ou temporária do olfato, da audição, da visão, do paladar ou do tato",
+ "contexto": null,
+ "fonte": [
+  "EMP 2",
+  "2025-02-18",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2856869"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8f0f173a64e8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

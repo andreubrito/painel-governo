@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1932-2021",
+ "etapas": [
+  {
+   "onde": "no Senado e na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-05-25",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/87f659ce-f8c1-4aa8-81be-0cbb94c4b38d"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190475"
+   ],
+   "texto": "Trocou a administração centralizada no gestor federal do SUS por administração compartilhada entre as esferas no controle de estoques de medicamentos. Incluiu o dever de informar à população, pela internet, os estoques disponíveis nas farmácias e nos almoxarifados."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "214965eae14e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

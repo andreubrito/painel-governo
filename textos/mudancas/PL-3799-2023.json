@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3799-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307678"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188883"
+   ],
+   "texto": "Trocou os limites de alunos por turma, de 10 na creche e 25 da pré-escola ao ensino médio, por limites por fase: de 5 a 18 na creche, 15 na pré-escola, 20 nos anos iniciais, 25 nos finais e 30 no médio. Ampliou o prazo, de 3 anos, para até o fim do sétimo ano do Plano Nacional de Educação. Exigiu limites ao menos 20% menores em escolas com predomínio de alunos de baixa renda."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c5bf1701a90c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

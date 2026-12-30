@@ -1,0 +1,43 @@
+{
+ "chave": "PL-2780-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2450892"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125599"
+   ],
+   "texto": "Trocou a aplicação mínima de 0,40% da receita bruta, exigida de grandes empresas, por obrigação das empresas do setor sobre a receita operacional bruta menos tributos: por 6 anos, 0,3% em pesquisa e inovação e 0,2% em fundo garantidor; depois, 0,5% em pesquisa e inovação. Autorizou a União a pôr até R$ 2 bilhões nesse fundo e criou crédito fiscal de até 20% do gasto com beneficiamento e transformação.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-05-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125599"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/97ba430a-61f8-4362-81c1-b792d692bfe0"
+   ],
+   "texto": "Reescreveu a definição de minerais críticos, com critérios como dependência de importações e riscos geopolíticos. Na triagem de alienação, cessão ou oneração de títulos minerários, passou a citar os outorgados pela União, e não os pertencentes a ela. Ressalvou a consulta livre, prévia e informada no diálogo com comunidades afetadas e especificou que o fundo garantidor pode ser administrado por instituição financeira federal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ff5a7da7abba",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

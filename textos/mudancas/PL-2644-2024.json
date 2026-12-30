@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2644-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2444432"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208053"
+   ],
+   "texto": "Trocou o programa de pulseiras gratuitas com código para idosos, pessoas com Alzheimer, Parkinson, epilepsia, autismo e vulneráveis por regras de acesso a dados de saúde em urgências no SUS, por código em objeto físico ou no celular, com informações diferentes para a segurança pública, os serviços de saúde e as demais pessoas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f2f07e5c77ea",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3633-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-07-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2302852"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195788"
+   ],
+   "texto": "Passou a exigir pedido para suspender as parcelas e limitou o benefício ao Minha Casa, Minha Vida com recursos do Orçamento da União, nas modalidades FAR, FDS e habitação rural. Tirou a regra que jogava as parcelas suspensas para o fim do contrato. A lei passa a valer na publicação, e não 180 dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "501bbd63cc34",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

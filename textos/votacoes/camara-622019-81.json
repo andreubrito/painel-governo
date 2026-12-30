@@ -1,0 +1,20 @@
+{
+ "id": "camara-622019-81",
+ "prop": "PL-7906-2014",
+ "titulo": "Início de vigência da lei",
+ "trecho": "faz a lei entrar em vigor na data de sua publicação",
+ "contexto": null,
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2025-06-11",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936342"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ae20c3541575",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

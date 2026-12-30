@@ -1,0 +1,28 @@
+{
+ "chave": "PDL-366-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2949443"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3206259"
+   ],
+   "texto": "Incluiu o entendimento de que a expressão \"gênero\", no tratado, deve ser interpretada como referente às relações entre homens e mulheres."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ef0e8688c071",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

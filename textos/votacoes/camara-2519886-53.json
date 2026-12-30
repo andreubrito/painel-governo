@@ -1,0 +1,20 @@
+{
+ "id": "camara-2519886-53",
+ "prop": "MPV-1301-2025",
+ "titulo": "Publicação mensal dos créditos do programa de especialistas",
+ "trecho": "obriga o Ministério da Saúde a publicar todo mês o valor dos créditos tributários usados no programa Agora Tem Especialistas, por estabelecimento",
+ "contexto": "Também seriam publicados nome e CNPJ, localização, especialidades e quantidade de atendimentos, em formato aberto.",
+ "fonte": [
+  "EMC 45",
+  "2025-06-03",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998811"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "24c0bfcd348c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

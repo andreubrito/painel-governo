@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5109-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3020044"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3165915"
+   ],
+   "texto": "Restringiu o dever de comunicar, que alcançava suspeitas e qualquer violência contra criança ou adolescente, a quem souber ou presenciar violência doméstica e familiar, sempre de imediato. Tirou a pena por omissão de porteiros, síndicos e outros profissionais, os deveres dos condomínios e o dia de conscientização. Passou a prever uma campanha anual Vizinho Guardião."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7001972f2f45",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

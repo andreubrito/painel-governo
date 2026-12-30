@@ -1,0 +1,20 @@
+{
+ "id": "senado-6798",
+ "prop": "PL-3626-2023",
+ "titulo": "Regras para loterias e equipamentos de apostas em lojas",
+ "trecho": "mantém as loterias sob a legislação especial, sem aplicar a elas esta lei, e proíbe em estabelecimentos físicos equipamentos destinados a vender apostas de quota fixa em meio virtual",
+ "contexto": "A loteria de apostas de quota fixa é autorizada pelo Ministério da Fazenda, sem limite de autorizações, e pode ser vendida em quaisquer canais comerciais, observadas a lei especial e a regulamentação.",
+ "fonte": [
+  "EMENDA 147 PLEN - PL 3626/2023",
+  "2023-11-28",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fb194c91-82b6-4a92-b2c4-7912bd7b0c90"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9d2f1d3166a6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

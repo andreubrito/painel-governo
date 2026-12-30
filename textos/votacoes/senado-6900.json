@@ -1,0 +1,20 @@
+{
+ "id": "senado-6900",
+ "prop": "PLP-68-2024",
+ "titulo": "Imposto Seletivo sobre armas e munições",
+ "trecho": "põe armas e munições, suas partes e acessórios no Imposto Seletivo, exceto os destinados às Forças Armadas ou aos órgãos de segurança pública",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 2203 PLEN - PLP 68/2024",
+  "2024-12-12",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6585d614-0445-403c-8b45-0f02ea3dc028"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6de06ef52f12",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

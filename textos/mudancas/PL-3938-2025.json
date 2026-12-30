@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3938-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971546"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211000"
+   ],
+   "texto": "Trocou a consulta odontológica obrigatória, exigida para matrícula e sujeita a suspensão de benefício social, pela ampliação progressiva do acesso no SUS, sem condicionar matrícula ou benefício. Passou a mirar famílias inscritas no CadÚnico e crianças e adolescentes em idade escolar. Tirou a Caderneta Odontológica e condicionou a execução, entre outros pontos, à disponibilidade orçamentária."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ce528630d907",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

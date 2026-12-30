@@ -1,0 +1,28 @@
+{
+ "chave": "PL-436-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081015"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3116206"
+   ],
+   "texto": "Tirou a exigência de ao menos 5 anos de residência para o pescador e o prazo de 180 dias para o plano de manejo. Incluiu a possibilidade de autorizar pesca esportiva em unidades de proteção integral em certos territórios de população tradicional, assegurou a pesca nas atividades tradicionais indígenas e previu gestão compartilhada onde unidade de conservação e terra indígena se sobrepõem."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b36f9d7243e6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

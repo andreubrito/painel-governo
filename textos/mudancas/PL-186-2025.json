@@ -1,0 +1,42 @@
+{
+ "chave": "PL-186-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850434"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-02-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087869"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2026-02-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087869"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6cf65c34-dd4a-4bfc-ade6-cbc395eec1ce"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "261b3987cce4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

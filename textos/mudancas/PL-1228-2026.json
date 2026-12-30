@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1228-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3099343"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140688"
+   ],
+   "texto": "Trocou o crime de não exigir documento pelo de hospedar criança ou adolescente desacompanhado ou sem autorização, com detenção de 1 a 3 anos. Incluiu multa em dobro na reincidência e aviso ao Ministério Público. Tirou um aumento de pena ligado a hospedagens e a suspensão do alvará por até 30 dias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3c1d4993f0f3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

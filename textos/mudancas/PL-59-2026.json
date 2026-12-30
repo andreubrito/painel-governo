@@ -1,0 +1,28 @@
+{
+ "chave": "PL-59-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075967"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212490"
+   ],
+   "texto": "Deu nova redação a regras de compra de produtos têxteis estratégicos de defesa: poderá ser exigido conteúdo local têxtil mínimo, com justificativa técnica; a margem de preferência para nacionais depende de demonstrar necessidade estratégica e vantagem; e a licitação poderá, excepcionalmente, ser restrita a empresas que comprovem requisitos como produção no País."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "561ee7b1ab30",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

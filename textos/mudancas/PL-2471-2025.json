@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2471-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916244"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208070"
+   ],
+   "texto": "Definiu que recebe as mesmas penas quem organizar, promover, divulgar ou convocar evento em via pública para a prática coletiva das condutas de risco citadas no projeto, ou que bloqueie a via sem autorização, gerando risco. Também suprimiu um parágrafo que o projeto incluía no Código de Trânsito."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2c67f4efd856",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4909-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-08-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168933"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212874"
+   ],
+   "texto": "Completou o trecho sobre o pedido de extinção do vínculo de filiação, que passou a citar expressamente, além do abandono afetivo grave e da violência doméstica ou familiar, o abuso sexual, a exploração sexual e o tratamento cruel ou degradante."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "23f99c714c6b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

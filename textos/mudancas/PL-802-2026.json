@@ -1,0 +1,28 @@
+{
+ "chave": "PL-802-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-26",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3089179"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3201964"
+   ],
+   "texto": "Tirou a obrigação de plataformas na internet usarem nomes como WebTV ou WebRádio. Passou a vedar a veículos de comunicação termo que sugira atividade sem a outorga exigida, mas permite a instituição de grupo econômico aludir a atividade de outra do grupo. Trocou as penas de advertência, multa e suspensão do nome pelas de concorrência desleal, e a lei passa a valer 120 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c7782a501c4d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

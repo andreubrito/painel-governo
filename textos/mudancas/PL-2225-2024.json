@@ -1,0 +1,43 @@
+{
+ "chave": "PL-2225-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-06-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433587"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-10-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026237"
+   ],
+   "texto": "Trocou a prioridade de acesso a área natural a curta distância caminhável de casa pela busca de viabilizar área próxima. Tirou o financiamento prioritário pela União, a ação popular proposta por crianças e adolescentes, o relatório anual de dados e o prazo de cento e vinte dias para a Política Nacional. Manteve avaliações periódicas, com resultados publicados, mas sem o intervalo máximo de três anos.",
+   "parte": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-10-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3026237"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-08",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/27aa102a-8653-4df2-bd78-20a44e31cc94"
+   ],
+   "texto": "Tirou os Municípios do dever de considerar, nos planos para episódios críticos de poluição do ar, medidas no entorno de escolas, creches, parques e unidades de saúde, e incluiu o Distrito Federal. Tornou prioritário o acesso de crianças e adolescentes à natureza e ao meio ambiente equilibrado que o projeto manda garantir."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4f7b0d3ea8f6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

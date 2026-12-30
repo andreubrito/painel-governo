@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3675-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-09-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2479082"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3158180"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4930a1710dab",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

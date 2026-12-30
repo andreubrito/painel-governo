@@ -1,0 +1,28 @@
+{
+ "chave": "PL-875-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864942"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203652"
+   ],
+   "texto": "Incluiu a definição de climatério: o período de transição entre a fase reprodutiva e a não reprodutiva da vida da mulher, que compreende a transição menopausal, a menopausa e a pós-menopausa."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4e0dd28aecd7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

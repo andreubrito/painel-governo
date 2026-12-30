@@ -1,0 +1,28 @@
+{
+ "chave": "PL-637-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-03-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2392530"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193871"
+   ],
+   "texto": "Trocou a garantia de exames antes do primeiro anticoncepcional, no pré-natal e antes da reposição hormonal por investigação no SUS quando houver indicação clínica, sem rastreamento universal. Deixou de prever o atendimento em unidades privadas credenciadas e de garantir as terapias de tratamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7ebb3380151a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

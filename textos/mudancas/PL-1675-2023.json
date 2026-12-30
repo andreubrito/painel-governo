@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1675-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-04-10",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/1d44a6b0-f56d-4864-a8af-8c970921b123"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-04-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6ca0eb66-7060-46b9-8634-15b5f71c32f9"
+   ],
+   "texto": "Incluiu graduados em fonoaudiologia entre os que podem se especializar para exercer a psicopedagogia, via que passa a valer até 60 meses após a lei. Passou a exigir ao menos 1 ano de prática de quem já atua com outro diploma superior e estágio supervisionado nos cursos. Tirou a inscrição obrigatória em órgão competente, e a lei passa a valer na publicação."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-04-06",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6ca0eb66-7060-46b9-8634-15b5f71c32f9"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-09-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176386"
+   ],
+   "texto": "Tirou, na descrição da intervenção psicopedagógica, a referência aos locais onde ocorrem os processos de aprendizagem."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "be274902e2f4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

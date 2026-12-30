@@ -1,0 +1,20 @@
+{
+ "id": "camara-2349947-42",
+ "prop": "MPV-1164-2023",
+ "titulo": "Revogação de regra da lei do desconto em folha",
+ "trecho": "retira da medida provisória a revogação de um artigo da lei sobre desconto em folha de pagamento, que assim continua em vigor",
+ "contexto": null,
+ "fonte": [
+  "EMC 98",
+  "2023-03-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2275483"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e10fc78554a4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

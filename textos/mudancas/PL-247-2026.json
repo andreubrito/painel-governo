@@ -1,0 +1,28 @@
+{
+ "chave": "PL-247-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078339"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211443"
+   ],
+   "texto": "Levou a regra para o Código Civil e a limitou ao administrador que mora no exterior, sem incluir o acionista. Sem representante no País, o administrador fica impedido de exercer as funções, e deve manter o representante por 3 anos após deixar a gestão. A vigência passou a ser 180 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "adf74438bc7e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

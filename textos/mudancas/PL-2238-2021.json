@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2238-2021",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2021-06-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2030562"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2024-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467809"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2024-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2467809"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2026-12-02",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d65e090c-5763-49e3-8072-f9bbcc078d5e"
+   ],
+   "texto": "Trocou a União, em conjunto com os estados e os municípios, pelo poder público como responsável por divulgar a Semana e promover debates e atividades sobre resíduos eletroeletrônicos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "58c81048b80c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

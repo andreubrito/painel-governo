@@ -1,0 +1,20 @@
+{
+ "id": "senado-6912",
+ "prop": "PLP-210-2024",
+ "titulo": "Limite de gastos ligado à dívida pública e teto de ministérios",
+ "trecho": "limita o crescimento real das despesas conforme o tamanho da dívida pública, até zerá-lo, e, com dívida acima de 80% do PIB, manda o presidente propor ao Congresso o máximo de 23 ministérios",
+ "contexto": "A emenda também exige orçamento compatível com a meta de resultado primário e aplica vedações da Constituição quando o resultado do ano anterior ficar abaixo da meta.",
+ "fonte": [
+  "EMENDA 16 PLEN - PLP 210/2024",
+  "2024-12-19",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a192a124-4be4-4b75-8c5e-284481ce4840"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ddfef1fb10b6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

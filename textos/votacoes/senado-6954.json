@@ -1,0 +1,20 @@
+{
+ "id": "senado-6954",
+ "prop": "MPV-1291-2025",
+ "titulo": "Leilão de direitos da União no pré-sal e isenções do Fundo Social",
+ "trecho": "autoriza a União a leiloar direitos e obrigações de acordos de individualização da produção no pré-sal e em áreas estratégicas e livra de IRPJ, CSLL, PIS/Pasep e Cofins operações com recursos do Fundo Social para operações reembolsáveis",
+ "contexto": "O leilão alcança áreas não concedidas ou não partilhadas e, excepcionalmente, o excedente em óleo da União em contratos de partilha. A renúncia fiscal vale de 1º de janeiro de 2026 a 31 de dezembro de 2030.",
+ "fonte": [
+  "Relatório Legislativo - CD256902899700",
+  "2025-06-24",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8187fd14-9b18-4e8a-983e-df82fba4e868"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8b7dff46406d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

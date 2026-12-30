@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4893-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2842178"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3140926"
+   ],
+   "texto": "Trocou a prioridade para instalar antenas móveis em desastres por regras mais amplas: dispensa licença para instalar redes de telecomunicações em emergência ou calamidade, só nas áreas atingidas e enquanto durar. Exige cooperação entre as empresas e prioridade para restabelecer os serviços, dever estendido a outros serviços essenciais. Atrasos comprovadamente causados pelo desastre contam como força maior."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1cbee834c4de",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

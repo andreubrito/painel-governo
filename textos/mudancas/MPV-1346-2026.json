@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1346-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-03-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106415"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163096"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d771f458ee58",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

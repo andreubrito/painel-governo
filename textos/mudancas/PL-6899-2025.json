@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6899-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072418"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141921"
+   ],
+   "texto": "Obrigou a companhia aérea a oferecer equipamento equivalente logo após o desembarque se a ajuda técnica for avariada ou extraviada, e a justificar quando ela não puder ir na cabine. Tirou as sanções próprias, como multa de até R$ 50 mil por infração, o aviso com 48 horas de antecedência e a responsabilidade solidária do operador do aeroporto. Passou a valer na publicação, e não após 180 dias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4f797d9cdbc7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

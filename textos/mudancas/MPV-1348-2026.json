@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1348-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-04-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117421"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3a697701-2772-4449-89f7-74535ffd0ea3"
+   ],
+   "texto": "Tirou a previsão de limites, fixados em ato do Poder Executivo, para o uso do Funapol na saúde dos servidores da Polícia Federal. Continua a condição de haver disponibilidade orçamentária e financeira."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "aa7b5eadff07",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

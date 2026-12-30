@@ -1,0 +1,20 @@
+{
+ "id": "camara-2422697-69",
+ "prop": "PL-914-2024",
+ "titulo": "Multa para veículo vendido sem registro de compromissos",
+ "trecho": "cobra multa de vinte por cento sobre a receita da venda quando o veículo é importado ou vendido sem o registro dos compromissos do fabricante ou importador",
+ "contexto": "Nos veículos importados, a multa incide na nacionalização.",
+ "fonte": [
+  "PPP 1",
+  "2024-05-28",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2430483"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "939f5bb790b5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

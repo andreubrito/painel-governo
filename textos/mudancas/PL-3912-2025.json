@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3912-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971127"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195495"
+   ],
+   "texto": "Trocou a exigência de dispositivo luminoso intermitente e de placa com a velocidade máxima antes dos radares pela de sinalização ostensiva, visível e legível, na forma regulamentada pelo Contran, como condição para autuar por excesso de velocidade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "79f8def8c6ab",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

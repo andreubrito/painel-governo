@@ -1,0 +1,28 @@
+{
+ "chave": "PL-116-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2384653"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210000"
+   ],
+   "texto": "Passou a exigir de quem se habilita pela experiência na área ao menos 1 ano de atividade e a conclusão, em até 5 anos, de graduação ou especialização em Psicopedagogia. Ampliou de 36 para 60 meses o prazo para quem ainda cursa a especialização, tornou obrigatório o estágio supervisionado em cursos novos e tirou a exigência de inscrição em órgão competente para exercer a atividade."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0bb3ad3b799c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

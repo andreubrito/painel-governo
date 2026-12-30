@@ -1,0 +1,28 @@
+{
+ "chave": "PL-913-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091768"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143007"
+   ],
+   "texto": "Tirou o preço mínimo inicial de R$ 2,50 por litro de leite, incluiu a Conab entre os consultados, tornou o custo médio nacional de produção referência mínima obrigatória e permitiu preços mínimos por região ou estado, nunca abaixo do nacional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "60d4b80d61b9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-264726-157",
+ "prop": "PL-2876-2025",
+ "titulo": "Pena para crimes com arma de fogo de uso proibido",
+ "trecho": "fixa reclusão de 6 a 12 anos quando as condutas que o artigo descreve envolverem arma de fogo de uso proibido",
+ "contexto": "O texto considera de uso proibido, entre outras, as armas assim classificadas em tratados assinados pelo Brasil e as dissimuladas, com aparência de objetos inofensivos.",
+ "fonte": [
+  "PEP 1",
+  "2025-06-11",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934419"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "70d308fba388",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

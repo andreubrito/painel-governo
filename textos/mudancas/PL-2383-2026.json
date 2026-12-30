@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2383-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129024"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185210"
+   ],
+   "texto": "Trocou um regime escolar especial obrigatório, com atividades em casa, abono de faltas e prazos para analisar o pedido, pela permissão de usar o regime especial quando a acessibilidade da escola estiver comprometida de forma excepcional e temporária. Tirou a menção a autismo e doenças crônicas e raras."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f352f527a03f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2430143-144",
+ "prop": "PLP-68-2024",
+ "titulo": "Ajustes de redação nos novos impostos sobre o consumo",
+ "trecho": "dá nova redação a trechos sobre planos de saúde de autogestão, venda de bem dado em garantia, fundos garantidores, auto de infração, gás natural e outros pontos",
+ "contexto": null,
+ "fonte": [
+  "ERD 2",
+  "2024-12-17",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2843701"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3dc422f3858a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

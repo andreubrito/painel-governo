@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2076-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3120675"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183345"
+   ],
+   "texto": "Trocou a instância de ética independente, com membros externos, por instâncias internas. No lugar da certidão criminal de quem atua diretamente com crianças no esporte, passou a exigir certidões atualizadas de todos os colaboradores de estabelecimentos educacionais e esportivos que atendam crianças e adolescentes. Incluiu os estabelecimentos esportivos na lei de proteção de crianças contra a violência."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7598e3f73e87",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2473389-68",
+ "prop": "PLP-210-2024",
+ "titulo": "Corte nos benefícios tributários federais",
+ "trecho": "reduz em no mínimo 10% os benefícios tributários federais entre 2026 e 2031 e só permite criar ou prorrogar benefício com corte igual em outro da mesma natureza",
+ "contexto": "A redução é de no mínimo 2% em 2026 e de no mínimo 1,25% ao ano de 2027 a 2031, sobre os valores apurados em 2025.",
+ "fonte": [
+  "EMP 38",
+  "2024-12-17",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2843833"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fe12ab32b2e0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

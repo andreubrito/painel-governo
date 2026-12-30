@@ -1,0 +1,20 @@
+{
+ "id": "senado-6715",
+ "prop": "PLP-93-2023",
+ "titulo": "Gastos de defesa pagos por fundos próprios fora do limite",
+ "trecho": "deixa fora do limite de gastos as despesas do programa Defesa Nacional pagas, ainda que em parte, com recursos de fundos próprios",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 83 PLEN - PLP 93/2023",
+  "2023-06-21",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bb5bafc4-b70c-4631-859e-cfa29e8856cd"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ef6b08e05e2b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

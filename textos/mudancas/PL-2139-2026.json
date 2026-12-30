@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2139-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122156"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3183346"
+   ],
+   "texto": "Restringiu a regra de transparência sobre prêmios às provas de rodeio, deixando de fora festas do peão e demais competições com inscrição. Tirou as sanções próprias, como multa de 10 a 100 salários mínimos e suspensão de autorização, o enquadramento da falta de informação como publicidade enganosa e as exigências ligadas à concessão de alvará."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "45c75571d671",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

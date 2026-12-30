@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4955-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844621"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-10-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145375"
+   ],
+   "texto": "Tirou o reconhecimento do Ticumbi como patrimônio imaterial do Brasil e passou a reconhecê-lo como manifestação da cultura nacional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ddf783297bdd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3295-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2951340"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188162"
+   ],
+   "texto": "Limitou a exigência geral de sinal sonoro nos semáforos para pedestres aos instalados ou substituídos em Municípios com mais de 50.000 habitantes; nos menores, depende do fluxo e do perigo da via. Manteve a obrigação em vias de grande circulação ou de acesso a reabilitação e antecipou a vigência de 12 meses para a data da publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b4864325923f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

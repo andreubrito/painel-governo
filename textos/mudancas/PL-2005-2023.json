@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2005-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-04-19",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7e8c89ae-819b-49a2-8f45-83136bb1296d"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-03-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4d9ec8b9-6542-4e76-91ef-04ae49b14630"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-03-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4d9ec8b9-6542-4e76-91ef-04ae49b14630"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103287"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3d28bbb67b9f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

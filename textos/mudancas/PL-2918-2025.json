@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2918-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2937261"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204568"
+   ],
+   "texto": "Deu nova redação a trechos do projeto: acordo de qualquer natureza ou valor pode ser homologado, salvo se houver procedimento extrajudicial próprio em lei; o silêncio do citado não importa concordância; e o ato de parte ou participante do processo, homologado ou não, pode ser invalidado, salvo se a homologação resolver o mérito e transitar em julgado, quando cabe ação rescisória."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d509d86d4df6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

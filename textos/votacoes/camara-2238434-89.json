@@ -1,0 +1,20 @@
+{
+ "id": "camara-2238434-89",
+ "prop": "PL-528-2020",
+ "titulo": "Percentual de etanol misturado à gasolina",
+ "trecho": "fixa em 24% a mistura obrigatória de etanol anidro na gasolina, que o Poder Executivo poderá elevar até 29,5%, se tecnicamente viável, ou reduzir a 20%",
+ "contexto": null,
+ "fonte": [
+  "EMP 18",
+  "2024-03-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2394836"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "432cd7b04e70",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

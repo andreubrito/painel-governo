@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4348-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989901"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3148312"
+   ],
+   "texto": "Trocou a obrigação de plataformas exibirem alertas automáticos, com o telefone 188 do CVV, em conversas sobre saúde mental, automutilação ou suicídio por um dever geral de prevenir e mitigar riscos à saúde mental em sistemas de IA conversacional. Autoridades setoriais poderão fixar requisitos de segurança como condição para distribuir ou vender esses sistemas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fd1d494c3152",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

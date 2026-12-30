@@ -1,0 +1,28 @@
+{
+ "chave": "PL-364-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-02-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707353"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193698"
+   ],
+   "texto": "Trocou o regime proposto para os Campos de Altitude por regra que, em imóveis rurais com vegetação nativa não florestal predominante, torna consolidada a área com atividade agrossilvipastoril anterior a 22 de julho de 2008, mesmo sem conversão. Fez as regras de regularização ambiental rural valerem em todo o país, afastando leis conflitantes, até as regionais. Cumpridas as obrigações, a área consolidada pode ter quaisquer atividades."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "318a336796e9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

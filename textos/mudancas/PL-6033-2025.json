@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6033-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3054774"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203797"
+   ],
+   "texto": "Mandou creditar taxas e multas da fiscalização de produtos controlados ao Fundo do Exército ou ao FUNAPOL, conforme quem arrecade, para uso exclusivo na fiscalização e atividades correlatas. Permitiu atualizar os valores pelo IPCA, em intervalos de ao menos um ano, e deu nova redação à tabela de valores."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6643faaba9a6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

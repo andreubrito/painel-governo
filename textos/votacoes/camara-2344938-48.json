@@ -1,0 +1,20 @@
+{
+ "id": "camara-2344938-48",
+ "prop": "MPV-1147-2022",
+ "titulo": "ICMS no cálculo de contribuição e de créditos",
+ "trecho": "tira o ICMS da operação do cálculo da contribuição e dos créditos sobre as compras",
+ "contexto": null,
+ "fonte": [
+  "PLV 9",
+  "2023-04-25",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2263760"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3f36f39a6021",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

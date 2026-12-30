@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5686-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040075"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3175448"
+   ],
+   "texto": "Tirou a proibição de execução extrajudicial da hipoteca de produtor com prejuízo em duas ou mais safras seguidas por clima adverso. Passou a exigir notificação com ao menos trinta dias para propor repactuação. Permitiu suspender por até cento e oitenta dias a tomada de imóvel rural de quem provar perda por clima adverso, com emergência ou calamidade reconhecida pelo governo federal, e pagamentos em dia até o evento, entre outras condições."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "16538ed8466e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

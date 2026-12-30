@@ -1,0 +1,20 @@
+{
+ "id": "camara-2387066-78",
+ "prop": "PL-4438-2023",
+ "titulo": "Divisão das sobras nas eleições proporcionais",
+ "trecho": "distribui as sobras entre partidos com ao menos 80% do quociente eleitoral e candidato com 10% dele e, se não houver mais partido com candidato nessa condição, abre a disputa das vagas restantes a todos os partidos",
+ "contexto": "Vale para deputados e vereadores. Na primeira fase, são eleitos candidatos com ao menos 10% do quociente, de partidos que alcançaram o quociente.",
+ "fonte": [
+  "EMP 21",
+  "2023-09-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327978"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dcfcb9c88e76",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

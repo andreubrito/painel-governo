@@ -1,0 +1,28 @@
+{
+ "chave": "PL-7131-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072671"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145079"
+   ],
+   "texto": "Tirou a criação do Fundo de Conectividade Escolar dentro do Fust e a destinação para banda larga e equipamentos nas escolas públicas. No lugar, permite usar os recursos já previstos em um dos parágrafos da lei para despesas de conectividade, manutenção ou contratação de sistemas de informática usados em atividades pedagógicas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bc4852187972",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

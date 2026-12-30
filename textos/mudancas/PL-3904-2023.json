@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3904-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-08-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2311850"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-10-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180662"
+   ],
+   "texto": "Criou um conselho e uma câmara interministerial para a política, condicionou sua execução à previsão de metas e verbas no plano plurianual e na lei de diretrizes orçamentárias, deu aos agricultores familiares prioridade, não mais exclusividade, no selo de certificação e tirou o apoio à reforma agrária das diretrizes. Incluiu créditos de carbono entre as fontes de recursos e tirou o dinheiro de infrações ambientais."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "30f19f7ba087",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

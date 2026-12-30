@@ -1,0 +1,20 @@
+{
+ "id": "camara-2430143-98",
+ "prop": "PLP-68-2024",
+ "titulo": "Imposto zero para carnes, peixes, queijos e sal",
+ "trecho": "acrescenta carnes, peixes, certos queijos e sal à lista de alimentos com alíquota zero de IBS e CBS e tira itens da lista com redução de 60%",
+ "contexto": "Ficam fora da alíquota zero, entre outros, foie gras, salmonídeos, atuns e bacalhaus.",
+ "fonte": [
+  "EMP 766",
+  "2024-07-10",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2453566"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fb14a05d382e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

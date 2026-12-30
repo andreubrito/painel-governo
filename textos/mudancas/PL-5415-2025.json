@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5415-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029811"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210030"
+   ],
+   "texto": "Passou a prever exigências iguais para instituições autorizadas pelo Banco Central que, a critério dele, tenham produtos equivalentes ou riscos equivalentes. Retirou a proibição de instituições de pagamento usarem a palavra \"banco\" no nome e a previsão de sanções por descumprimento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7d9691f7a8d0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

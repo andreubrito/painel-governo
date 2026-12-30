@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2471-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132515"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176711"
+   ],
+   "texto": "Reescreveu a regra que suspende a inscrição do condenado em conselho profissional: vale do trânsito em julgado até o fim da pena, quando a prisão for de 1 ano ou mais em crimes com abuso ou violação de dever da profissão, ou superior a 4 anos nos demais casos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a3b52c6b9b60",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

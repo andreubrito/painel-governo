@@ -1,0 +1,20 @@
+{
+ "id": "camara-2570007-63",
+ "prop": "PL-5041-2025",
+ "titulo": "Bagagem despachada de até 23 kg sem custo",
+ "trecho": "assegura ao passageiro despachar, sem custo adicional, uma bagagem de até 23 quilos em voos domésticos ou internacionais operados no território nacional",
+ "contexto": "O excesso de peso ou volume poderá ser cobrado proporcionalmente, conforme regulamentação da ANAC.",
+ "fonte": [
+  "EMP 4",
+  "2025-10-21",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025986"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "81c1d95feb01",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

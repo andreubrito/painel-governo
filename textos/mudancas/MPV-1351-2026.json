@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1351-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-04-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122672"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163407"
+   ],
+   "sem_tabela": true,
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "43ba0752567e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

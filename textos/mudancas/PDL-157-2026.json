@@ -1,0 +1,28 @@
+{
+ "chave": "PDL-157-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104914"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220202"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "25c44a0a008d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

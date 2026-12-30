@@ -1,0 +1,28 @@
+{
+ "chave": "PL-623-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-20",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085767"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194089"
+   ],
+   "texto": "Incluiu proteção dos sistemas de abastecimento de água e apoio técnico e financeiro, conforme o orçamento, à água em aldeias e comunidades tradicionais. Passou a prever cooperação entre União, estados e municípios, uso de fundos existentes quando possível, indicadores de resultado e consulta prévia aos povos e comunidades diretamente afetados. Vedou tratar povos indígenas e demais comunidades de modo uniforme."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2758b56f5a4b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4636-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2830759"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203707"
+   ],
+   "texto": "Tirou a proibição, em territórios indígenas, de agrotóxicos não autorizados pela União Europeia, as campanhas educativas e a metodologia para ligar doenças à exposição. Manteve a definição desses territórios como zonas livres de agrotóxicos, incluiu a participação dos povos indígenas na implementação e antecipou a vigência de cento e vinte dias após a publicação para a data da publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b98ec5123147",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

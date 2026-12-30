@@ -1,0 +1,20 @@
+{
+ "id": "camara-2456554-50",
+ "prop": "PL-3449-2024",
+ "titulo": "Limite de valor das remessas internacionais com tributação simplificada",
+ "trecho": "sobe para US$ 5.000,00 o valor máximo das remessas e encomendas internacionais que podem usar o regime de tributação simplificada, também quando destinadas a pessoa jurídica",
+ "contexto": "O valor de US$ 3.000,00 na tabela progressiva passa a US$ 5.000,00. As alíquotas não podem passar de 400% nem ficar abaixo das dessa tabela.",
+ "fonte": [
+  "EMP 8",
+  "2024-10-30",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2672690"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "57a61deab610",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-195-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2850521"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211892"
+   ],
+   "texto": "Trocou a criação de um programa de terapia assistida por animais no SUS, com centros de referência nos municípios conforme a população e financiamento pelo SUS, por diretrizes gerais para a assistência de pessoas com deficiência com apoio de animais, com iniciativas como incentivo à adoção, treinamento e parcerias, que poderão ser promovidas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ac5e3ba4f65c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

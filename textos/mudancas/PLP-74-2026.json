@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-74-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102864"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2026-09-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179537"
+   ],
+   "texto": "Tirou das exceções fiscais bens de capital, renúncias já previstas no Orçamento de 2026 ou compensadas, ressarcimento de tributos e licença-paternidade. Incluiu datacenter, apoio a pessoas com câncer e com deficiência e resseguradoras locais, desde que caibam na meta fiscal e estejam no Orçamento. Dispensou Municípios de até 65.000 habitantes de uma exigência da Lei de Responsabilidade Fiscal."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2026-09-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3179537"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/beab207c-f6a4-45db-ab96-6405d3b5537a"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1ff0f15f7517",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

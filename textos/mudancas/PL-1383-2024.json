@@ -1,0 +1,42 @@
+{
+ "chave": "PL-1383-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-04-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2411579"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107381"
+   ],
+   "texto": "Estendeu a classificação dos motéis como meios de hospedagem ao cadastramento tratado em outros artigos da lei, além do citado no texto inicial."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-04-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107381"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/acd00cd6-f24e-4112-bd1f-e975b12e9170"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d2bcfdfe11f4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

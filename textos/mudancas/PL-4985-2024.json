@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4985-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-12-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845288"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207753"
+   ],
+   "texto": "Trocou o reconhecimento da Romaria dos Homens, da Festa da Penha, como manifestação cultural e patrimônio imaterial do Brasil pelo reconhecimento como manifestação da cultura nacional."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c159de8a7e96",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

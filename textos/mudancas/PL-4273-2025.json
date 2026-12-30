@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4273-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-27",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2987361"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212868"
+   ],
+   "texto": "Tirou os crimes de fraude eleitoral com conteúdo sintético e de falta de rotulagem e o prazo de 2 horas para o provedor retirar conteúdo no período eleitoral. Restringiu o aviso obrigatório, antes para todo conteúdo sintético que altere voz ou imagem, ao que possa induzir a erro, com exceções. Incluiu no Código Eleitoral aumento de pena para o uso fraudulento de voz ou imagem em conteúdo sintético."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "95d701448504",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

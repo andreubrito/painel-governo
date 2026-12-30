@@ -1,0 +1,20 @@
+{
+ "id": "camara-2345368-50",
+ "prop": "MPV-1150-2022",
+ "titulo": "Prazo para aderir à regularização ambiental",
+ "trecho": "dá ao proprietário ou possuidor de imóvel rural 1 ano, contado da convocação pelo órgão competente, para pedir a adesão ao Programa de Regularização Ambiental",
+ "contexto": "A inscrição do imóvel no CAR é condição para aderir.",
+ "fonte": [
+  "EMP 4",
+  "2023-03-29",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2252560"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a212f5aa13a6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

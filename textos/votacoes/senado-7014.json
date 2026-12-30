@@ -1,0 +1,20 @@
+{
+ "id": "senado-7014",
+ "prop": "PLP-108-2024",
+ "titulo": "Teto do Imposto Seletivo sobre veículos",
+ "trecho": "limita a 5% as alíquotas do Imposto Seletivo sobre veículos",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 587 PLEN - PLP 108/2024",
+  "2025-09-23",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/18e55525-8d29-4b85-8196-81246adbe6a3"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2381b820e6ce",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

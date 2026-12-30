@@ -1,0 +1,20 @@
+{
+ "id": "camara-2345493-50",
+ "prop": "MPV-1154-2023",
+ "titulo": "Igualdade entre os sexos no lugar de igualdade de gênero",
+ "trecho": "troca \"igualdade de gênero\" por \"igualdade entre os sexos\" na competência do Ministério das Mulheres sobre ações afirmativas e acordos contra a discriminação",
+ "contexto": null,
+ "fonte": [
+  "EMC 14",
+  "2023-02-02",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2278977"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ecdfc534e873",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

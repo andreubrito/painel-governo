@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-23-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-07-17",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/74a0c6fb-f038-4b2b-9378-3c93ad054d26"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a90bf558-0767-4d70-b09f-72c2f631a17e"
+   ],
+   "sem_tabela": true,
+   "texto": "Reduziu o crédito suplementar de R$ 185.555.629.364,00 para R$ 149.440.254.385,00 e, no mesmo valor, o limite de emissão de títulos do Tesouro autorizado no projeto."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6ee2c75007ba",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2475-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3132526"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197745"
+   ],
+   "texto": "Passou a criar a política com uma mudança em lei que já existe, em vez de em lei própria, e tirou a entrega obrigatória de materiais acessíveis, como livros em braille, ao mesmo tempo que os demais, mantendo a garantia de entrega em prazo compatível. Também saíram o apoio técnico e financeiro opcional da União e a certificação de escolas."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "47060bc1d8cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

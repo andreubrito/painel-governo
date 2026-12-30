@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2244-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2903960"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171763"
+   ],
+   "texto": "Tirou o novo crime de submeter criança ou adolescente à condição de integrante de organização criminosa, com 8 a 15 anos de reclusão, e sua inclusão entre os hediondos. Passou a dobrar as penas do crime já previsto no Estatuto quando a infração cometida ou induzida for hedionda ou envolver associação ou organização criminosa, milícia privada ou grupo paramilitar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "65f742b73bb9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1397-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-10-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3185390"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f2e1ebcc-9cc6-4a52-a0e5-f6b0dd8a7142"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5ad0e3841383",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1676-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886159"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210925"
+   ],
+   "texto": "Reduziu a pena de reclusão proposta para o abandono de pessoa idosa de 2 a 6 anos para 2 a 5 anos. Tirou a proposta de pena de 3 a 8 anos para quem expõe o idoso a condição degradante, humilhante ou de sofrimento. Tirou a declaração de que os crimes são inafiançáveis, mantendo-os entre os hediondos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bb75133d031b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

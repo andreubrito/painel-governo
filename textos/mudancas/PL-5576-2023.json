@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5576-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2361092"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209996"
+   ],
+   "texto": "Ampliou a proteção para proibir multas e outras sanções condominiais por comportamentos diretamente relacionados à deficiência de qualquer pessoa, com adaptação razoável e mediação quando necessárias. No caso do autismo, a proibição passou a citar também o responsável ou cuidador e o comportamento antissocial decorrente do transtorno."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3ade115aa75a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

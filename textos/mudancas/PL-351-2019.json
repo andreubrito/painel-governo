@@ -1,0 +1,42 @@
+{
+ "chave": "PL-351-2019",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2019-02-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707269"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-07-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958511"
+   ],
+   "texto": "Trocou, para voluntários, a exigência de formação na área da saúde por formação profissional adequada à emergência. Dispensou os profissionais de saúde liberados para missões de compensar as horas na instituição empregadora, salvo contrato em contrário. Criou uma equipe de resposta rápida e incluiu os eventos de massa entre as situações de atuação da FN-SUS."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-07-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2958511"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-26",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/1e0298f1-5d7a-4505-a639-c128eada6c1d"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f43d32c9d066",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

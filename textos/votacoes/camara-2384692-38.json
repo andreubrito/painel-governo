@@ -1,0 +1,20 @@
+{
+ "id": "camara-2384692-38",
+ "prop": "MPV-1185-2023",
+ "titulo": "Tributação dos créditos presumidos de ICMS",
+ "trecho": "deixa fora das regras da medida provisória os créditos presumidos de ICMS dados para implantar ou expandir empreendimentos e não os computa no lucro real",
+ "contexto": "A emenda também deixa fora da medida provisória as subvenções para investimento relacionadas ao lucro da exploração.",
+ "fonte": [
+  "EMC 26",
+  "2023-09-06",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2377365"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d35b20b4a4cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

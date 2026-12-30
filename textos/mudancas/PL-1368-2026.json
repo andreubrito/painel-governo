@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1368-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3103529"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3188179"
+   ],
+   "texto": "Estendeu a prioridade, antes só no desembarque, também ao embarque no transporte aéreo, com acessibilidade em posições remotas. Tirou o desembarque por fileiras e as sanções de advertência e multa às companhias, e passou a vigência para 180 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7beb04e77892",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

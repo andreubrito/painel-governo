@@ -1,0 +1,28 @@
+{
+ "chave": "PL-457-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081348"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211017"
+   ],
+   "texto": "Excluiu da regra a participação ocasional de criança ou adolescente em conteúdo estritamente familiar, doméstico, educacional ou recreativo sem finalidade econômica predominante. Passou a valer 60 dias após a publicação, e não na data dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "18e36e7232f2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

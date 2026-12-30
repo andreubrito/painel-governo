@@ -1,0 +1,20 @@
+{
+ "id": "camara-2438459-77",
+ "prop": "PLP-108-2024",
+ "titulo": "Imposto sobre Grandes Fortunas",
+ "trecho": "cria o Imposto sobre Grandes Fortunas, federal, sobre o conjunto de bens e direitos no Brasil e no exterior de valor superior a R$ 10.000.000,00",
+ "contexto": "Ficam fora do imposto alguns bens, como os tombados e os aplicados em projetos considerados, pela lei, prioritários para o desenvolvimento nacional.",
+ "fonte": [
+  "EMP 8",
+  "2024-08-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2463354"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0b53de6e38ef",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

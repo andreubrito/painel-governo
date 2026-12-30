@@ -1,0 +1,29 @@
+{
+ "chave": "PLN-4-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-04-24",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/08f28fdc-7f42-4a22-bcca-7f13470c59a8"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-12",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b67dc502-a4ad-406e-b662-5d2b1ac96820"
+   ],
+   "sem_tabela": true,
+   "texto": "Reduziu de R$ 240.000.000,00 para R$ 34.000.000,00 o crédito suplementar em favor do Ministério da Fazenda."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f23b053b46fa",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

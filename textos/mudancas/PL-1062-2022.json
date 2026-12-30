@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1062-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-04-28",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/333a0ba6-0aa6-411f-9f8c-3f066f15ae90"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3831bd39-3973-478f-a2a5-cf5244c8c013"
+   ],
+   "texto": "Trocou a previsão de creches para filhos e tutelados de estudantes, professores e funcionários por um incentivo a creches e pré-escolas só nas instituições indicadas na lei alterada, com prioridade a filhos de estudantes beneficiários do PAE e conforme o orçamento. Antecipou a vigência de noventa dias após a publicação para a data da publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "78070c3076b2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

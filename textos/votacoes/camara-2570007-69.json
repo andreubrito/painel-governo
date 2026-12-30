@@ -1,0 +1,20 @@
+{
+ "id": "camara-2570007-69",
+ "prop": "PL-5041-2025",
+ "titulo": "Cobrança para marcar assento no avião",
+ "trecho": "proíbe a companhia aérea de cobrar pela marcação de assento padrão em voos domésticos e internacionais operados no território nacional",
+ "contexto": "Assento padrão é o marcado no check-in ou antes, sem serviço especial, como mais espaço para as pernas, saída de emergência ou cabine premium.",
+ "fonte": [
+  "EMP 6",
+  "2025-10-22",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3027873"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e942c0bec1d9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

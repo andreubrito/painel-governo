@@ -1,0 +1,20 @@
+{
+ "id": "camara-2270800-175",
+ "prop": "PEC-3-2021",
+ "titulo": "Voto secreto sobre processo e prisão de parlamentar e foro no Supremo",
+ "trecho": "torna secreto o voto sobre licença para processar e sobre prisão em flagrante de parlamentar e leva ao Supremo as infrações penais comuns de presidentes nacionais de partidos com representação no Congresso",
+ "contexto": "A decisão é por maioria absoluta da Casa. A emenda também revoga um parágrafo do artigo da Constituição sobre os parlamentares.",
+ "fonte": [
+  "EMA 1",
+  "2025-09-17",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001704"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ac497e896d08",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

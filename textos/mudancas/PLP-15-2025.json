@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-15-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-02-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2852254"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3195580"
+   ],
+   "texto": "Tirou o artigo que excluía do teto de gastos os recursos destinados ao Programa Nacional de Alimentação Escolar (PNAE) geridos pelo FNDE; ficou a exclusão das transferências legais do programa previstas na Lei nº 11.947, de 2009."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a84cdeabb43b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

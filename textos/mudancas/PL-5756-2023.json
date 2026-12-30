@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5756-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365821"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2979116"
+   ],
+   "texto": "Trocou a exigência de vestiário para mulheres em empresas com mais de 50 funcionários pela de vestiários em todos os estabelecimentos onde a atividade exija troca de uniforme ou roupa de trabalho no local, ou chuveiros, com instalações separadas para as mulheres."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6a48b745223e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

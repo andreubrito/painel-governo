@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5443-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3032032"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207245"
+   ],
+   "texto": "Deu nova redação à mudança na Lei Maria da Penha: nas provas digitais, passa a exigir tecnologia que garanta a integridade dos dados e o registro da cadeia de custódia. Nas audiovisuais, a autoridade policial deverá buscar, sempre que possível, o arquivo original ou, se não der para obtê-lo, a cópia de geração mais próxima."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "976b68bf5e85",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

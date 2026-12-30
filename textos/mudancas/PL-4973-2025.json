@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4973-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013593"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-08-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3143811"
+   ],
+   "texto": "Passou a citar remédios subcutâneos, além dos orais, e a exigir registro sanitário com indicação em bula, respeito às diretrizes de utilização e inclusão no rol da ANS, além da prescrição médica. Tirou a menção às doenças crônicas de alta complexidade. Adiou a entrada em vigor para 120 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f88008da2738",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

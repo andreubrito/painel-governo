@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4000-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2486713"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169988"
+   ],
+   "texto": "Incluiu a saúde da população e os custos de assistência e vigilância em saúde no valor mínimo de reparação fixado na sentença. Passou a citar a exposição à fumaça e a outros poluentes nos casos de aumento de pena. Previu, quando cabível, aviso prévio à vigilância em saúde nas queimas controladas que ficam fora do crime."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8916f2c13efb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

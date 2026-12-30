@@ -1,0 +1,42 @@
+{
+ "chave": "PDL-274-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3122361"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-10-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187453"
+   ],
+   "texto": "Incluiu a regra de que a expressão \"violência de gênero\", usada no acordo, será interpretada conforme a Constituição e a legislação brasileira de proteção à mulher."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-10-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187453"
+   ],
+   "para": [
+    "texto enviado à promulgação",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a18fc50-7cfb-4929-83fb-3d4526cde6d2"
+   ],
+   "igual": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "620aa191751a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

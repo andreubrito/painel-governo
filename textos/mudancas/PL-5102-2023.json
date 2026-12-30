@@ -1,0 +1,43 @@
+{
+ "chave": "PL-5102-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-10-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2348465"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067820"
+   ],
+   "sem_tabela": true,
+   "texto": "Incluiu a transferência das unidades, cursos e alunos dos atuais centros para as novas universidades, assegurou as funções de reitor e vice-reitor e acrescentou doações e legados ao patrimônio delas. Tirou a transformação de um cargo CD-2 e um CD-4 em um cargo CD-1 para cada reitoria."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-12-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067820"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-07-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4adfc669-15e8-4df3-a933-f39a01833b98"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "db723aca82cc",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

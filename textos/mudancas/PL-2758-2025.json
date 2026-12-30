@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2758-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-06-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2928966"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3127894"
+   ],
+   "texto": "Reduziu a pena proposta para o estupro de vulnerável de 18 a 30 anos para 12 a 20 anos, e multa. Tirou o programa de proteção a crianças e adolescentes, o monitoramento eletrônico de condenados após a pena, o crime de escravidão sexual, os centros de atendimento a vítimas e o aumento de pena para agentes públicos e outras autoridades."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "42f7acdc7b46",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

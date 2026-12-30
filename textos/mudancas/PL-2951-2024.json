@@ -1,0 +1,56 @@
+{
+ "chave": "PL-2951-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-07-17",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/b5276aa7-7c4f-4ca8-b672-3fb87a8c2083"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2025-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bf4db3aa-0785-4ac9-bbfa-c41daa8ce7d3"
+   ],
+   "texto": "Tornou obrigatórias as despesas com a subvenção ao prêmio do seguro rural e as livrou de limitação de empenho. Fixou em contrato até 30 dias, após documentos ou vistoria, para liquidar sinistros e até 15 dias para regular os que não dependam de colheita, corte ou liberação da área. Tirou a autorização para a União aportar até R$ 4.000.000.000 no fundo de cobertura suplementar."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2025-12-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bf4db3aa-0785-4ac9-bbfa-c41daa8ce7d3"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155233"
+   ],
+   "texto": "Limitou as despesas obrigatórias com a subvenção ao valor previsto no projeto de orçamento enviado ao Congresso e permitiu reforçar o orçamento com verbas remanejadas do Proagro. Tornou opcionais os benefícios ao crédito rural com seguro, salvo na prioridade para prorrogar ou renegociar operações. Permitiu exigir, para aceitar o seguro como garantia, que o banco credor seja o primeiro a receber a indenização."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-07-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3155233"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-09",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5f5b98a3-38b1-4072-8906-1655345b9666"
+   ],
+   "texto": "Condicionou as despesas obrigatórias com a subvenção ao seguro rural a medidas de compensação previstas em legislação específica. Tirou a possibilidade de reforçar o orçamento da subvenção com verbas remanejadas do Proagro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e1fc34facd19",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

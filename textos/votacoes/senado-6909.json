@@ -1,0 +1,20 @@
+{
+ "id": "senado-6909",
+ "prop": "PL-4932-2024",
+ "titulo": "Proibição de celular na escola sem o ensino médio",
+ "trecho": "limita a proibição de celulares e outros aparelhos eletrônicos pessoais na aula, no recreio e nos intervalos à educação infantil e ao ensino fundamental",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 1 PLEN - PL 4932/2024",
+  "2024-12-18",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/19bd0b21-7866-4260-9520-5c415ed24931"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c253008cd3a1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

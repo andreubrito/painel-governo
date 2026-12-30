@@ -1,0 +1,20 @@
+{
+ "id": "camara-2387066-94",
+ "prop": "PL-4438-2023",
+ "titulo": "Proibição de candidaturas coletivas",
+ "trecho": "proíbe candidatura coletiva ou de natureza similar nas eleições proporcionais",
+ "contexto": "A emenda também tira os parágrafos do artigo do projeto que trata dessas candidaturas.",
+ "fonte": [
+  "EMP 30",
+  "2023-09-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2328023"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "040eee061314",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

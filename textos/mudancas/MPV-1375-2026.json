@@ -1,0 +1,29 @@
+{
+ "chave": "MPV-1375-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157732"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-10-28",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fe60a061-91f1-430d-ab25-7e009025cb76"
+   ],
+   "sem_tabela": true,
+   "texto": "Estendeu a indenização de fronteira a mais carreiras, como Magistério Federal, Seguro Social e agências reguladoras, e elevou o valor diário de R$ 91,00 para R$ 191,00, com efeito a partir de 1º de janeiro de 2027. Incluiu os Municípios da Amazônia Legal entre os critérios das localidades. Incluiu regras para servidores dos ex-Territórios, como o enquadramento de fiscais e a convalidação de reajustes de vantagem pessoal."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7c594e32c3b7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5733-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2365064"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207736"
+   ],
+   "texto": "Tirou a proibição de o devedor de multas obter autorização, permissão ou contrato com o poder público. Também saíram a volta das infrações ao veículo quando a locadora alugasse a quem devesse multas e o prazo de até 12 meses para o Contran implantar as regras."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a42ac4245edb",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

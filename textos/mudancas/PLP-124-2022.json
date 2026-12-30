@@ -1,0 +1,57 @@
+{
+ "chave": "PLP-124-2022",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2022-09-16",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ca377d14-dd33-40a4-9806-2e05be91206f"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2024-12-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8025e4df-e7d6-4ce5-b4ff-8f3397c66d80"
+   ],
+   "texto": "Trocou o teto da multa, que era o valor do tributo, por 75%, com 100% em fraude, sonegação ou conluio e 150% em reincidência. Ampliou de 30 para 60 dias o prazo para impugnar o auto de infração e de 15 para 30 dias o do recurso especial. Passou a exigir duplo grau de julgamento só dos entes com mais de 100 mil habitantes; antes, valia para todos.",
+   "parte": true
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2024-12-23",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8025e4df-e7d6-4ce5-b4ff-8f3397c66d80"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046060"
+   ],
+   "texto": "Trocou as reduções de multa por atenuantes por descontos de 20% a 50% conforme o pagamento ou parcelamento, maiores em programas de conformidade. Reduziu para 20 dias os prazos de impugnação (antes 60) e dos recursos voluntário e especial (antes 30) e ampliou de 2 para 3 anos o período que caracteriza reincidência. Tirou a multa de 1% por não informar que a cobrança foi levada à Justiça."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2025-11-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3046060"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-08-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a0b533c0-8e07-42b2-9633-6248de5c233e"
+   ],
+   "texto": "Permitiu aumentar os descontos da multa quando houver atenuantes e voltou a revogar o aumento de 25% da multa federal para quem não atende intimação. Tirou a compensação não declarada das exceções que permitem multa isolada e tornou opcional a intimação eletrônica. Trocou o prazo de até 120 dias úteis para enviar o crédito à dívida ativa por 90 dias, até 120 para bons pagadores e 60 para quem pouco recolhe."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "89fe1de55ad5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

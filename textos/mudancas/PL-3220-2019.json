@@ -1,0 +1,56 @@
+{
+ "chave": "PL-3220-2019",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2019-05-29",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c13a6a0e-50d4-4609-a9de-aeb87baca9ab"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-04-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/159f1f97-5d2a-4675-9f37-e78ca7a6af8e"
+   ],
+   "texto": "Trocou as regras gerais de compartilhamento entre energia, telecomunicações e dutos por regras para postes e redes aéreas de energia usados por empresas de telecomunicações. A Aneel passou a fixar o valor máximo do uso, e a ocupação irregular deve ser regularizada em até 5 anos, prorrogáveis. Saiu o limite de um ponto de fixação por poste para cada prestadora ou grupo."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-04-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/159f1f97-5d2a-4675-9f37-e78ca7a6af8e"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190669"
+   ],
+   "texto": "Obrigou a Aneel a mandar ceder a exploração dos postes quando a gestão for ruim e proibiu a distribuidora de explorá-los se o seu grupo tiver empresa de telecomunicações. Até haver novo teto, o preço fica limitado ao de referência atual, corrigido pelo IPCA até 2025, com metade do valor em área rural. Contratos acima do teto têm até 18 meses para se ajustar."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-11-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3190669"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b1d6f2a0-57e0-4d8e-a012-87f43f66ad02"
+   ],
+   "texto": "Retirou a menção à exploração direta na proibição que atinge a distribuidora cujo grupo tem empresa de telecomunicações: passou a citar só a exploração por empresa do mesmo grupo. Separou o início dos 18 meses para ajustar contratos: vigência da lei, no teto provisório, ou publicação do novo teto estrutural."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5591fe43ade5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

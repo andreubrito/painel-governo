@@ -1,0 +1,28 @@
+{
+ "chave": "PL-6268-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3063955"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208064"
+   ],
+   "texto": "Trocou o programa nacional de resiliência climática por mudanças em leis sobre clima e defesa civil. Substituiu o comitê gestor, que aprovava planos de ação dos entes, por um conselho consultivo presidido pelo Ministério do Meio Ambiente. Tornou a vulnerabilidade social e territorial critério de prioridade nos planos de adaptação e no apoio aos Municípios."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "6e5447f284f7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

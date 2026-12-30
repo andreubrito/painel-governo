@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-109-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898282"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-04-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3110804"
+   ],
+   "texto": "Passou a exigir que empresas autorizem o acesso permanente da ANP às notas fiscais eletrônicas para obter concessão ou autorização, inclusive as que já as têm, para mantê-las. Obrigou os órgãos fiscais a garantir o acesso e atribuiu à ANP os custos."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-04-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3110804"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-11",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e5ce05de-9377-43cd-92fa-267deafbf3d8"
+   ],
+   "texto": "Incluiu na lei, entre as atribuições da ANP, solicitar, receber, armazenar e analisar informações fiscais das empresas reguladas, nos termos de lei complementar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "e714ee88ee08",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

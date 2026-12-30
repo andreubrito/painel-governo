@@ -1,0 +1,20 @@
+{
+ "id": "camara-2570007-66",
+ "prop": "PL-5041-2025",
+ "titulo": "Cancelamento da volta de quem perde o voo de ida",
+ "trecho": "proíbe cancelar o trecho de volta de quem não embarca na ida, salvo se o passageiro autorizar expressamente",
+ "contexto": null,
+ "fonte": [
+  "EMP 1",
+  "2025-10-21",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3025842"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "43af4970cef1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

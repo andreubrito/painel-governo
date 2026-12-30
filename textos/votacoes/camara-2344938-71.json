@@ -1,0 +1,20 @@
+{
+ "id": "camara-2344938-71",
+ "prop": "MPV-1147-2022",
+ "titulo": "Proibição de demissões em empresas com o benefício fiscal",
+ "trecho": "proíbe as empresas beneficiadas de demitir sem justa causa e de fazer contrato que reduza salário enquanto durar o benefício fiscal, sob pena de revogação",
+ "contexto": "Para usar o benefício, o empregador precisa manter ou ampliar o número de empregados e não ter remunerações em atraso.",
+ "fonte": [
+  "EMC 9",
+  "2022-12-22",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247984"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fd414e6962a1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

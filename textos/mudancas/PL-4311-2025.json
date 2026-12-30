@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4311-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-08-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988331"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187261"
+   ],
+   "texto": "Tirou o afastamento de 60 dias, ampliável para 180 em certos casos, do estudante bolsista que se tornar pai, adotar ou obtiver guarda para adoção. Tirou a regra que impedia prorrogar a bolsa de mais de um bolsista pelo mesmo processo de adoção. Previu prorrogação de até 180 dias das bolsas de ao menos 12 meses em caso de parto, nascimento de filho, adoção ou guarda para adoção."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8dd2d7e56ed0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-2238434-94",
+ "prop": "PL-528-2020",
+ "titulo": "Limites da mistura de biodiesel no diesel",
+ "trecho": "manda o Conselho Nacional de Política Energética fixar a mistura obrigatória de biodiesel no diesel entre 13% e 25%, conforme a viabilidade técnica",
+ "contexto": "Percentual acima de 15% só pode ser estabelecido se constatada a viabilidade técnica.",
+ "fonte": [
+  "EMP 21",
+  "2024-03-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2394880"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7370f1ea714e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

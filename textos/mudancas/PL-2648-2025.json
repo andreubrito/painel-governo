@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2648-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-05-29",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2922585"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211252"
+   ],
+   "texto": "Estendeu ao gato a punição por manter cão acorrentado de forma contínua, agora só com prejuízo à saúde, segurança ou bem-estar. Tirou o item sobre corrente que impeça a locomoção natural do animal ou cause dor, a multa de R$ 5.000,00 por animal e o aumento de pena por sofrimento prolongado ou lesão."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c90cc0dacb55",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

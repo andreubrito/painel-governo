@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1366-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-06-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157741"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7a596e17-5903-4ae7-bdee-96b58e1ec768"
+   ],
+   "texto": "Incluiu no texto linhas de financiamento de até R$ 30 bilhões para profissionais de transporte privado de passageiros, taxistas e cooperativas de táxi comprarem veículos novos, um por beneficiário ou cooperado. Estendeu ao transporte escolar o financiamento de frota pelo Fundo de Investimento em Infraestrutura Social. Autorizou a categoria B a dirigir veículos elétricos, ou híbridos com tração predominantemente elétrica, de até 4.250 kg."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "126673761083",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

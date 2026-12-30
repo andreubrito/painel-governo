@@ -1,0 +1,42 @@
+{
+ "chave": "PL-750-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-02-25",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/bdd9f205-1767-4a95-a614-d997e959ab75"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-03-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6b22f980-f03e-441b-956f-fb8cd262175c"
+   ],
+   "texto": "Tirou a participação obrigatória do agressor monitorado em programas de reabilitação. Trocou o aplicativo oficial mantido pela União por aplicativo ou dispositivo vestível oferecido pelo poder público sempre que possível, com autorização judicial e consentimento da vítima. Passou a permitir custear o programa também com parcerias público-privadas, doações e patrocínios."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-03-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6b22f980-f03e-441b-956f-fb8cd262175c"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207756"
+   ],
+   "texto": "Passou a exigir auditorias externas nos sistemas de inteligência artificial e a apagar os dados de monitoramento ao fim da medida, salvo obrigação legal ou ordem judicial. Proibiu que alertas, sozinhos, fundamentem restrição de liberdade ou agravamento de medida. Limitou o acesso à localização da vítima a emergências."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "41b564dcaa7e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

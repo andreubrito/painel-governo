@@ -1,0 +1,20 @@
+{
+ "id": "camara-2448974-50",
+ "prop": "PL-397-2024",
+ "titulo": "Prorrogação de parcelas de crédito rural ainda a vencer",
+ "trecho": "inclui as parcelas que ainda vão vencer na prorrogação de dívidas de crédito rural",
+ "contexto": "A prorrogação, de até 48 meses, é para operações contratadas de 2022 a 2024 em locais com calamidade ou emergência por seca, estiagem ou excesso de água.",
+ "fonte": [
+  "texto final do Senado",
+  "2024-07-11",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e43d995a-4f0a-42c2-bcfc-0f1e4d82e7eb"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4bd3e1b5cbff",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

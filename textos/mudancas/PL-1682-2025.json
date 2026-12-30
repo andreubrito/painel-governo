@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1682-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886431"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-10-28",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173559"
+   ],
+   "texto": "Tirou a criação do Programa Nacional de Saúde Bucal na Terceira Idade, a possibilidade de repasses da União a estados e municípios e a multa de 10 a 50 salários mínimos em caso de reincidência. O descumprimento passou a ser punido pelas sanções da legislação sanitária."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1bdf4b7fdca1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

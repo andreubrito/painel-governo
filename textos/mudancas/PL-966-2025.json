@@ -1,0 +1,28 @@
+{
+ "chave": "PL-966-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865916"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192665"
+   ],
+   "texto": "Definiu como devedores atendidos os professores da educação básica pública, ativos ou aposentados, inscritos em cadastros de inadimplentes ou inadimplentes há mais de 90 dias, com renda bruta mensal de até R$ 10.000,00."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "fb8f7fd32565",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

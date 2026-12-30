@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-299-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-11-11",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/38df22dd-1022-46cf-ac9d-d24f038d1d0d"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fbcb6261-9de0-468f-bb86-0d68883ae790"
+   ],
+   "texto": "Tirou a autorização para desvincular até 40% do superávit financeiro de fontes vinculadas, poupou créditos de PIS/Cofins da redução da compensação com a CBS, deixou o Fundo Constitucional do Distrito Federal fora das vedações até 2030, elevou de R$ 1 bilhão para R$ 2 bilhões o valor anual, até 2030, de repasse previsto em lei de 2020 e encurtou de 120 para 60 dias o prazo para o Congresso votar projeto previsto na Constituição."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto aprovado pelo Senado",
+    "2026-11-19",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/fbcb6261-9de0-468f-bb86-0d68883ae790"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-11-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203680"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1df0793f40cf",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2195-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3123712"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209444"
+   ],
+   "texto": "Passou a exigir que as ações de saúde do programa Mãe Coruja Brasil sejam articuladas às redes do SUS, sem sobrepor estruturas. Permitiu que estabelecimentos já existentes de saúde, assistência social e educação, por ato do gestor, adiram ao programa e sejam designados Espaços Mãe Coruja Brasil."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "05300ebe3a8c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

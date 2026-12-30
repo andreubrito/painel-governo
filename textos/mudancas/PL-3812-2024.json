@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3812-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482603"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3177456"
+   ],
+   "texto": "Trocou a obrigação de laboratórios de prática em todos os cursos superiores, públicos e privados, pela inclusão, na avaliação da educação superior, de laboratórios e ambientes de prática previstos nos projetos pedagógicos. A lei passa a valer na publicação, e não mais 180 dias depois."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f5fb14534ab0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

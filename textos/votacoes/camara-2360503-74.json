@@ -1,0 +1,20 @@
+{
+ "id": "camara-2360503-74",
+ "prop": "PL-2384-2023",
+ "titulo": "Autorregularização de tributos federais sem multa",
+ "trecho": "permite confessar e pagar, à vista ou parcelados, tributos federais ainda não constituídos, sem multa de mora nem de ofício, até o último dia útil do quarto mês após a publicação da lei",
+ "contexto": "O pagamento pode ser feito em até 60 parcelas, com redução de juros que varia conforme o número delas. Débitos do Simples Nacional ficam de fora.",
+ "fonte": [
+  "SSP 1",
+  "2023-07-07",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2298432"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ffe406564148",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

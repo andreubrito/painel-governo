@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2582-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-05-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3136234"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3180627"
+   ],
+   "texto": "Ampliou a informação sobre onde há atendimento a pessoas com autismo para toda a rede de saúde, inclusive a atenção primária. Incluiu a integração dos dados aos sistemas digitais do SUS para permitir agendar procedimentos, reservar medicamentos e entrar em fila de espera ou desistir dela, conforme a disponibilidade técnica."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "375204f5c907",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

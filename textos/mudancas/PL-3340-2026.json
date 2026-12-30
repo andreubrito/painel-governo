@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3340-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3154111"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196760"
+   ],
+   "texto": "Passou a exigir a anuência da pessoa assistida maior de 18 anos, salvo se não puder se manifestar, e fixou validade de cinco anos, renovável, sem a opção de prazo indeterminado. Restringiu a carteira a quem é da família ou exerce tutela, guarda ou curatela e cuida sem remuneração. Adiou a vigência da lei para 180 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "1bc5fa53e54c",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

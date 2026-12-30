@@ -1,0 +1,20 @@
+{
+ "id": "camara-2456731-75",
+ "prop": "PL-3469-2024",
+ "titulo": "Natureza privada do fundo previsto no projeto",
+ "trecho": "define como privada a natureza do fundo previsto no projeto",
+ "contexto": "O fundo tem patrimônio próprio, separado do patrimônio dos cotistas e da instituição administradora, e pode ser administrado pela Caixa Econômica Federal.",
+ "fonte": [
+  "texto final aprovado pela Câmara",
+  "2025-04-29",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2899229"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8221a6432af3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

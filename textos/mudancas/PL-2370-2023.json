@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2370-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-05-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268697"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207734"
+   ],
+   "texto": "Incluiu Carlos entre os homenageados e passou a listar João e \"João, o Pequeno\", sem a menção a João Monteiro (João da Viúva). Passou a identificar Elisiário como o \"Caudilho Negro\", sem o sobrenome Rangel."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a932e94d1393",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

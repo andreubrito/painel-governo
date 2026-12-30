@@ -1,0 +1,20 @@
+{
+ "id": "camara-2270800-165",
+ "prop": "PEC-3-2021",
+ "titulo": "Voto secreto para autorizar processo contra parlamentar",
+ "trecho": "torna secreta a votação em que a Câmara ou o Senado decide se dá licença para prender ou processar criminalmente um de seus membros",
+ "contexto": "A licença depende da maioria absoluta dos membros, em até noventa dias.",
+ "fonte": [
+  "PRLP 3",
+  "2025-09-16",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3001045"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dd5733fc2b23",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

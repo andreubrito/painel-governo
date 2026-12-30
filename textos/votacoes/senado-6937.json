@@ -1,0 +1,20 @@
+{
+ "id": "senado-6937",
+ "prop": "PEC-37-2022",
+ "titulo": "Segurança viária nas rodovias federais",
+ "trecho": "inclui a União e os órgãos executivos rodoviários entre os responsáveis pela segurança viária, ao lado dos órgãos de trânsito e seus agentes",
+ "contexto": null,
+ "fonte": [
+  "EMENDA 3 PLEN - PEC 37/2022",
+  "2025-05-07",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8136c76c-f1e0-497f-9334-514d32ecd16f"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "000dcf29bd89",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1969-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-07-11",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2197137"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-01",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204801"
+   ],
+   "texto": "Criou o Dia Nacional das Vítimas de Desaparecimentos Forçados, em 26 de julho. Definiu que a pensão especial aos familiares não gera direito a abono nem a pensão por morte. Tirou a obrigação de União, estados, municípios e órgãos públicos adotarem outras medidas de não repetição e a divulgação anual do reconhecimento pelo Parlamento."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "174e0271a1b8",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "camara-259094-193",
+ "prop": "PEC-45-2019",
+ "titulo": "Extração no imposto ligado à saúde e ao meio ambiente",
+ "trecho": "inclui a extração entre as atividades sujeitas ao imposto que atinge bens e serviços ligados a danos à saúde ou ao meio ambiente",
+ "contexto": "Na extração, o imposto é cobrado qualquer que seja a destinação, com alíquota máxima de 1% do valor de mercado do produto.",
+ "fonte": [
+  "texto enviado à promulgação",
+  "2023-12-20",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f446e0a5-9da2-4dd8-8498-b57b67c69c49"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a790c6dd4c02",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

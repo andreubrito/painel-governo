@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3450-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-07-06",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2297670"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209995"
+   ],
+   "texto": "Trocou o programa que permitia a motoristas de aplicativo embarcar e desembarcar passageiros prioritários em qualquer local seguro, e esperar em áreas de shoppings e hospitais, por uma regra no Código de Trânsito: o transporte privado individual que atende usuário prioritário é considerado serviço de utilidade pública."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5f0528c8632f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

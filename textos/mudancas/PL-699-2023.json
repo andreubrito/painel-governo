@@ -1,0 +1,56 @@
+{
+ "chave": "PL-699-2023",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2023-02-28",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/ce64bcc5-f934-4b1b-ab07-c3f4cb8ff048"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2024-03-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c07bb3de-40ed-4f8c-a30a-fd5b9dc51fcd"
+   ],
+   "texto": "Limitou a vigência da lei a 5 anos, a partir do ano seguinte à publicação, e ligou a esse prazo o uso dos benefícios, que antes era de 5 anos da aprovação do projeto. Estendeu às empresas do Profert um regime de tributação previsto em outra lei e tirou o prazo de 60 dias para regulamentar."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2024-03-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c07bb3de-40ed-4f8c-a30a-fd5b9dc51fcd"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3150220"
+   ],
+   "texto": "Trocou a suspensão de tributos por crédito fiscal de até 20% dos gastos de produção, com teto de R$ 2 bilhões por ano de 2027 a 2031. Criou mistura obrigatória de fertilizante nacional, de 2% em 2027 a 10% até 2037, e autorizou fundo, crédito no BNDES e créditos em 2026 a produtores e importadores que os descontem do preço."
+  },
+  {
+   "onde": "na volta ao Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-06-24",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3150220"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-08-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9a5397b-bbf8-41bc-81ee-42f3e0657fbb"
+   ],
+   "texto": "Tirou o crédito fiscal com teto de R$ 2 bilhões por ano, o fundo de estímulo, os créditos de 2026 para produtores e importadores e o afastamento do adicional de frete marítimo. Fixou a partir de 2038 a faixa de 10% a 30% de mistura obrigatória e passou a fiscalização do Ministério da Agricultura para o Poder Executivo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "4d800f5bdd4a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

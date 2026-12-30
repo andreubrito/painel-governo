@@ -1,0 +1,20 @@
+{
+ "id": "camara-2413257-125",
+ "prop": "PL-6020-2023",
+ "titulo": "Multa diária para quem descumpre medida protetiva",
+ "trecho": "permite ao juiz fixar multa diária, em favor da vítima, pelo descumprimento de medidas protetivas, conforme a gravidade do descumprimento",
+ "contexto": "A multa é cumulativa.",
+ "fonte": [
+  "EMP 1",
+  "2025-02-18",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2857063"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7019047b38a4",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

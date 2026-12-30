@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3286-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-08-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468587"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197002"
+   ],
+   "texto": "Trocou a reserva mínima de 5% das unidades habitacionais para pessoas com deficiência por 3%, mantendo 5% nos programas integralmente subsidiados. Tirou o acesso sem catraca para pessoas com obesidade, os incentivos fiscais a construtoras e o selo de acessibilidade. Incluiu prioridade e segurança no embarque e desembarque no transporte coletivo."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "2e8240610dfa",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

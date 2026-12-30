@@ -1,0 +1,28 @@
+{
+ "chave": "PL-442-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3081117"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3197021"
+   ],
+   "texto": "Trocou o critério do prazo de 24 horas para analisar medida protetiva: em vez de casos de risco elevado, como ameaça de morte ou histórico de violência, passou a valer quando houver registro de tentativa de feminicídio. Incluiu o uso, sempre que possível, do Formulário Nacional de Avaliação de Risco."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f6a08ed76107",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "senado-6776",
+ "prop": "PEC-45-2019",
+ "titulo": "Teto para as alíquotas dos novos impostos sobre o consumo",
+ "trecho": "fixa na Constituição limites máximos para as alíquotas de referência do novo imposto e da nova contribuição sobre bens e serviços, que valem na revisão anual pelo Senado até 2033",
+ "contexto": "No imposto, há um limite para os Municípios, um para os Estados e um para o Distrito Federal.",
+ "fonte": [
+  "EMENDA 806 PLEN - PEC 45/2019",
+  "2023-11-08",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/eb269796-d343-4c44-ba3d-06e75870e586"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "327be1d1ad37",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

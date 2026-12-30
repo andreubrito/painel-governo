@@ -1,0 +1,28 @@
+{
+ "chave": "PL-31-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3075916"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196422"
+   ],
+   "texto": "Deu nova redação à regra que estende o documento de identificação nacional aos profissionais da educação escolar básica e aos trabalhadores das escolas em funções pedagógicas, administrativas, técnicas, operacionais e de apoio, indispensáveis à educação no ambiente escolar."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "9f25d5e21a24",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

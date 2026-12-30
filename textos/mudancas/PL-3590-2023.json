@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3590-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-07-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2301689"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211241"
+   ],
+   "texto": "Trocou o relatório de estado do veículo antes do leilão, com avaliação de componentes e sistemas, por informações dadas sempre que possível, sem valor de garantia. Incluiu a venda extrajudicial de bens apreendidos, expropriados ou depositados judicialmente, mesmo com restrições em discussão, com autorização judicial quando couber."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ec4eb97c23be",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

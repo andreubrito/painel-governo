@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4338-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-09-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324556"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207693"
+   ],
+   "texto": "Ampliou o subsídio do gás natural para outras matérias-primas, como biometano, etanol e hidrogênio, limitou os beneficiários a quem fabrica amônia e ureia para uso agropecuário e trocou o prazo do programa, até o fim de 2028, por 10 anos. Tirou as receitas de petróleo da União como fonte do programa e o repasse da sobra anual ao ano seguinte."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "5a5380808982",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

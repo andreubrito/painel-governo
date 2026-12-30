@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4559-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3000205"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3141177"
+   ],
+   "texto": "Trocou o crime amplo de discurso terrorista, com pena de quatro a oito anos, pelo de incitar publicamente ato de terrorismo, com 2 a 6 anos, também para apologia e ensino de técnicas. Saíram as menções a violência por rivalidade política e a ideologias como socialismo, comunismo, fascismo e nazismo. O aumento pelo uso da internet caiu do dobro para um terço."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "8df2cc1fa77e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-228-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-02-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078173"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3204305"
+   ],
+   "texto": "Transferiu das instituições de pagamento para lojas e plataformas o dever de oferecer a validação, que passou a ser feita depois da compra, e não antes de pagar. Restringiu o acesso aos dados do fornecedor a quem comprou. Tirou o prazo mínimo de cinco anos para guardar registros, agora sujeito às regras do Banco Central e de prevenção à lavagem de dinheiro."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "cab2647cdcc5",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

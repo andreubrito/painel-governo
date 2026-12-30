@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1379-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-07-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3166455"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-18",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6b6c4fd4-02cd-4d67-abe0-2267c8a2879e"
+   ],
+   "texto": "Tirou, da regra que amplia o limite das linhas de financiamento, a indicação de que seriam usados recursos das devoluções à União."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "eaaa37439bd2",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

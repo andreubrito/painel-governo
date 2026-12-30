@@ -1,0 +1,20 @@
+{
+ "id": "senado-6879",
+ "prop": "PLP-175-2024",
+ "titulo": "Contingenciamento de emendas parlamentares",
+ "trecho": "autoriza contingenciar emendas parlamentares até a mesma proporção das demais despesas discricionárias, seguindo as prioridades indicadas pelo Legislativo",
+ "contexto": null,
+ "fonte": [
+  "P.S 189/2024 - PLEN",
+  "2024-11-18",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/533a87d1-43ac-488f-b704-8704bc952316"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "83472345337d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

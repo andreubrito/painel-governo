@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4250-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-11-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2816039"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192697"
+   ],
+   "texto": "Trocou, entre os crimes hediondos, o furto de fios de cobre pelo furto e roubo de componentes de redes de energia e telecomunicação. Tirou as regras de registro e documentação na compra e venda de fios de cobre, as multas e as mudanças de pena no Código Penal. Passou a suspender por até 10 dias corridos obrigações regulatórias afetadas por esses furtos e roubos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "31779f70176e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

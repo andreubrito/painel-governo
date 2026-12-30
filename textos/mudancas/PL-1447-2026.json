@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1447-2026",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2026-03-26",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/e21bad82-5613-4470-a937-329011950801"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-12-10",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f4ce91e4-82fe-4af5-a777-9914619b73a6"
+   ],
+   "texto": "Passou a prever a coleta biométrica de mãe e recém-nascido como alteração da lei da Declaração de Nascido Vivo e do Estatuto da Criança e do Adolescente. Incluiu a proibição de a empresa contratada usar os dados para fim próprio, vendê-los ou guardá-los após o contrato, salvo obrigação legal. Condicionou a implementação à viabilidade técnica e orçamentária e à capacidade dos estabelecimentos de saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bc43cbd9691e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

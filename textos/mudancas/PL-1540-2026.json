@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1540-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-03-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107130"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169653"
+   ],
+   "texto": "Tirou o objetivo de reduzir a carga tributária sobre a venda em feiras e, nas medidas locais que a União pode apoiar, a menção a outros tributos municipais além de taxas. Passou a considerar feira livre também o espaço privado e incluiu a articulação com compras públicas de alimentos. Passou a valer sessenta dias após a publicação, e não mais na data dela."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "28b16e05a95d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

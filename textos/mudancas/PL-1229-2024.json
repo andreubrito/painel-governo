@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1229-2024",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2024-04-12",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/9a0af1a3-42c4-4b09-bd0c-bfd17ccec6fa"
+   ],
+   "para": [
+    "texto aprovado em comissão do Senado",
+    "2026-11-25",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5a6d3d3c-f4d0-4497-8a8a-70b29d777d9d"
+   ],
+   "texto": "Especificou que o teste a que o condutor é submetido é o de alcoolemia ou toxicológico e trocou a expressão \"sinistro de trânsito\" por \"acidente de trânsito\"."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "7bb6bcd4f9ac",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

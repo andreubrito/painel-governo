@@ -1,0 +1,28 @@
+{
+ "chave": "PL-7223-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072774"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-23",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142331"
+   ],
+   "texto": "Ampliou o selo para abranger também o combate à discriminação, previu a sua renovação e a divulgação em site oficial dos órgãos premiados e passou a exigir a efetiva responsabilização administrativa dos envolvidos em assédio ou discriminação, em vez de medidas de responsabilização."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f1aedab3b55a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

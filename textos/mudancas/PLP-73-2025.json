@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-73-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-04-01",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/49912c42-bc5b-4474-ac21-578ebfad04f0"
+   ],
+   "para": [
+    "texto aprovado pelo Senado",
+    "2026-06-16",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d51339a8-41d1-431d-bee2-3325559e357b"
+   ],
+   "texto": "Ampliou a proteção das agências reguladoras contra o bloqueio de gastos: passou a alcançar as despesas com suas atividades, não só as atividades-fim, e tirou a condição de que fossem custeadas com receitas próprias, taxas de fiscalização ou fundos criados para isso."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a49872ea8103",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

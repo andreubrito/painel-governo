@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5251-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023997"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199025"
+   ],
+   "texto": "Trocou a lei de justiça climática e racial por uma Política Nacional de Combate ao Racismo Ambiental, que prevê análise de impacto racial em todo licenciamento ambiental entre as ações prioritárias e um plano nacional com horizonte de dez anos. Tirou a criação do Observatório Nacional de Justiça Climática."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "bd603fad61d7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

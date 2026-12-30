@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5157-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-10-14",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021752"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3187952"
+   ],
+   "texto": "Trocou a criação de um programa de pré-natal odontológico por uma diretriz da Política Nacional de Saúde Bucal para a gestação e até a criança completar dois anos. Trocou o atendimento obrigatório de toda gestante do SUS desde o primeiro trimestre por acesso garantido no pré-natal, preferencialmente desde o primeiro trimestre, observadas as disponibilidades orçamentárias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "41429b6963f6",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

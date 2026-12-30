@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1095-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-03-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2242795"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2941297"
+   ],
+   "texto": "Incluiu no programa de fomento ao artesanato a prioridade a mulheres chefes de família, indígenas, quilombolas e pessoas com deficiência, além de capacitação, acesso a microcrédito, estímulo a cooperativas e relatório anual. No artigo de abertura, trocou a autorização para criar o conselho do artesanato pela criação direta."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "86691848127e",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

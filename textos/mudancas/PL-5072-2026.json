@@ -1,0 +1,28 @@
+{
+ "chave": "PL-5072-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-08-13",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172248"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-12-04",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210057"
+   ],
+   "texto": "Restringiu a gratuidade, antes para todos os inscritos no Enem, a quem foi isento da taxa de inscrição, limitou a despesa anual da União a 0,001% da receita corrente líquida e condicionou o benefício a dotação orçamentária e disponibilidade financeira."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "23866265cbb0",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

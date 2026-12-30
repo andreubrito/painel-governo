@@ -1,0 +1,20 @@
+{
+ "id": "senado-6830",
+ "prop": "PLP-233-2023",
+ "titulo": "Quem é obrigado a pagar o seguro de acidentes de trânsito",
+ "trecho": "torna o SPVAT obrigatório só para donos de veículos sem cobertura de outros seguros e planos privados de assistência à saúde",
+ "contexto": "Para quem aderir, pagar o seguro é requisito para licenciar, transferir e dar baixa no veículo. A indenização é devida mesmo com veículo não identificado ou inadimplente envolvido.",
+ "fonte": [
+  "EMENDA 4 - PLP 233/2023",
+  "2024-04-23",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3bd36511-f0fd-482b-afb0-68e52566b411"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d5b513dad24f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

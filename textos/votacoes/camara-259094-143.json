@@ -1,0 +1,20 @@
+{
+ "id": "camara-259094-143",
+ "prop": "PEC-45-2019",
+ "titulo": "Limite do imposto cobrado na extração",
+ "trecho": "limita a 1% do valor de mercado do produto a alíquota, na extração, do imposto que atinge bens e serviços ligados a danos à saúde ou ao meio ambiente",
+ "contexto": null,
+ "fonte": [
+  "texto enviado à promulgação",
+  "2023-12-20",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f446e0a5-9da2-4dd8-8498-b57b67c69c49"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a6da19850d84",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

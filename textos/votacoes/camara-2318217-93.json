@@ -1,0 +1,20 @@
+{
+ "id": "camara-2318217-93",
+ "prop": "PLP-235-2019",
+ "titulo": "Custo Aluno Qualidade",
+ "trecho": "define o Custo Aluno Qualidade como referência de investimento por aluno da educação básica, calculado pelo Ministério da Educação",
+ "contexto": "O cálculo parte de redes de ensino que cumprem padrões mínimos de qualidade e têm desempenho consistente. A aplicação considera o orçamento de cada ente e as necessidades locais.",
+ "fonte": [
+  "EMP 10",
+  "2025-09-03",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2992599"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "ec68722bcb06",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "senado-6901",
+ "prop": "PLP-68-2024",
+ "titulo": "Trava para a soma das alíquotas do IBS e da CBS",
+ "trecho": "manda o governo enviar projeto para cortar subsídios e benefícios se a estimativa das alíquotas de referência do IBS e da CBS somar mais de 25%",
+ "contexto": "A estimativa, para as alíquotas aplicadas a partir de 2033, deve ir ao Congresso em até 60 dias após a lei entrar em vigor. O projeto de corte tem prazo de até 90 dias.",
+ "fonte": [
+  "EMENDA 2201 PLEN - PLP 68/2024",
+  "2024-12-12",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bd7096be-45f5-456f-90e8-77495932dd25"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "70cda7bb275a",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

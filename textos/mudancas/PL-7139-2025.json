@@ -1,0 +1,28 @@
+{
+ "chave": "PL-7139-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-12-22",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3072680"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209677"
+   ],
+   "texto": "Passou a exigir análise de risco hidrológico e climático nas licitações de obras e serviços de engenharia de saneamento, com os custos das medidas no orçamento. Trocou o desempate por soluções baseadas na natureza e plano de contingência climática pela preferência a quem comprove práticas de adaptação. Impediu o contratado de alegar força maior em eventos dentro dos cenários do edital."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f0bc1d715ced",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

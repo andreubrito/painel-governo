@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-114-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-06-19",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2439555"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2996946"
+   ],
+   "texto": "Passou a citar portarias, resoluções e instruções normativas entre os atos sujeitos, no que couber, às regras de elaboração de leis. Passou a exigir que os atos normativos fiquem em repositório oficial eletrônico, público, centralizado e atualizado. Fixou que o poder público deve promover o disposto na lei em até cento e oitenta dias da publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "41a05f661c88",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

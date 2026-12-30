@@ -1,0 +1,20 @@
+{
+ "id": "camara-2454704-76",
+ "prop": "PL-1847-2024",
+ "titulo": "Depósitos judiciais na meta de resultado fiscal",
+ "trecho": "ajusta a redação para que a regra sobre saldos não reclamados, contados como receita na meta fiscal, se aplique também a valores equivalentes ao fluxo dos depósitos judiciais e extrajudiciais",
+ "contexto": null,
+ "fonte": [
+  "ERD 1",
+  "2024-09-11",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2475969"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "de4b82ca66e7",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

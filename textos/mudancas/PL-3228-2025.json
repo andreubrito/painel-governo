@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3228-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-07-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2948682"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196352"
+   ],
+   "texto": "Trocou, nas escolas, o direito de escolher o tecido por medidas de adaptação de uniformes, quando necessárias e com avaliação individual, e deixou de atribuir as despesas às instituições de ensino. Manteve no trabalho a escolha do tecido, com custo do empregador. Adiou a vigência para 90 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "dc0385859ae3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-2893-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-06-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3142379"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-08",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3193663"
+   ],
+   "texto": "Trocou a exigência de elevador, plataforma, rampa ou outro equipamento no embarque remoto por escada móvel pela garantia de meios de acesso ou de apoio compatíveis com as necessidades de pessoas com deficiência, com mobilidade reduzida ou idosas. Manteve obrigatória a assistência especial, com procedimentos definidos pelo órgão regulador. Deixou de citar gestantes e lactantes."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a1de600bb01b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

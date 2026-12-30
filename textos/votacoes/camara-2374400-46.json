@@ -1,0 +1,20 @@
+{
+ "id": "camara-2374400-46",
+ "prop": "PL-3626-2023",
+ "titulo": "Proibição de apostar para endividados e inscritos em programas sociais",
+ "trecho": "proíbe de apostar os devedores inscritos em entidades de proteção ao crédito, as pessoas do Cadastro Único e os beneficiários do BPC",
+ "contexto": null,
+ "fonte": [
+  "EMP 26",
+  "2023-09-13",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327908"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0b76f3c7caa3",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

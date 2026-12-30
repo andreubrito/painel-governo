@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1413-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2877660"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196763"
+   ],
+   "texto": "Deu nova redação à lista de quem tem acesso ao crédito rural, com produtores rurais, agricultores familiares, extrativistas não predatórios, quilombolas, ribeirinhos, indígenas e outros povos tradicionais, assistidos por instituições competentes, além de quem, sem ser produtor rural, desenvolva atividades ligadas ao setor."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "71602ec63756",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

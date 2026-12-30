@@ -1,0 +1,28 @@
+{
+ "chave": "PL-3888-2024",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2024-10-10",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484159"
+   ],
+   "para": [
+    "texto inicial com as emendas aprovadas em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145783"
+   ],
+   "texto": "Passou a condicionar a isenção de tarifa à falta de transporte escolar público entre a casa do estudante e a escola. Tirou a expressão “pelas instituições públicas de ensino” de um parágrafo do projeto."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "728ea9bbeb19",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

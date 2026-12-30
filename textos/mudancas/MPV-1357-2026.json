@@ -1,0 +1,28 @@
+{
+ "chave": "MPV-1357-2026",
+ "etapas": [
+  {
+   "onde": "no Congresso",
+   "de": [
+    "texto inicial",
+    "2026-05-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3131650"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-09-04",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4e656319-e4ac-4797-8133-b5548c4e468e"
+   ],
+   "texto": "Zerou o imposto de importação de medicamentos sem similar nacional trazidos por pessoa física, para uso próprio, contra doenças raras ou negligenciadas. Obrigou plataformas de comércio eletrônico a verificar dados de vendedores e a cooperar contra produtos ilegais, com penas que incluem multa e proibição de operar. Criou avaliações periódicas dos efeitos da taxação das remessas sobre emprego, indústria e preços."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "c6271976ecfe",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

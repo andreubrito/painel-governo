@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4501-2020",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2020-09-08",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/19de9fa0-aeaa-4c01-8bad-9d40c0b9388e"
+   ],
+   "para": [
+    "texto aprovado em turno no Senado",
+    "2026-12-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bdbf23ac-6b4e-4a0b-aef5-1afa23746ae4"
+   ],
+   "texto": "Ampliou a proibição a produtos com altos teores de calorias, gorduras, açúcar ou sal ou com adoçantes e tirou a vedação específica a frituras. Estendeu as regras a quem fornece ou entrega alimentos dentro das escolas e reduziu de três para uma o mínimo de opções diárias de lanche saudável. Proibiu açúcar, inclusive suco natural, em escolas infantis que atendem menores de dois anos."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "3465937f9e3d",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

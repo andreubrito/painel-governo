@@ -1,0 +1,20 @@
+{
+ "id": "camara-2541109-40",
+ "prop": "PLP-163-2025",
+ "titulo": "Gastos de defesa fora do limite de despesas",
+ "trecho": "tira dos limites de despesas primárias os gastos com projetos estratégicos de defesa classificados como RP3",
+ "contexto": null,
+ "fonte": [
+  "EMP 1",
+  "2025-09-18",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3002478"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a022e20026cd",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

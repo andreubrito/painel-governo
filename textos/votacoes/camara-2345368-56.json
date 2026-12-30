@@ -1,0 +1,20 @@
+{
+ "id": "camara-2345368-56",
+ "prop": "MPV-1150-2022",
+ "titulo": "Regularização de terras de até 4 módulos fiscais sem vistoria no local",
+ "trecho": "permite ao Incra verificar os requisitos para regularizar imóveis de até 4 módulos fiscais pela análise dos documentos e por sensoriamento remoto, com vistoria no local obrigatória em hipóteses definidas",
+ "contexto": "Há vistoria obrigatória, por exemplo, em caso de embargo ou infração ambiental federal, conflito registrado na Ouvidoria Agrária Nacional ou pedido feito por procuração.",
+ "fonte": [
+  "EMC 15",
+  "2023-02-03",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2248058"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "000094793622",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1035-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-03-17",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868193"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-02",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196423"
+   ],
+   "texto": "Tirou o Vale Saúde Mental para Trabalhadores, o Dia Nacional sobre depressão e os espaços de descompressão em grandes empresas. Incluiu a prevenção de riscos psicossociais no trabalho e vedou incentivo fiscal e selo a empresas com afastamentos por transtornos mentais ligados ao trabalho, certas condenações ou autuações ou dispensas discriminatórias."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "a7e35da0d500",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

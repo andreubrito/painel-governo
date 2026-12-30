@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5961-2025",
+ "etapas": [
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto inicial",
+    "2025-11-25",
+    "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a7416715-ea10-4bf7-ac47-f265c0100b29"
+   ],
+   "para": [
+    "texto final do Senado",
+    "2026-05-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/773971b9-d9b3-4544-957a-ba0562a76610"
+   ],
+   "texto": "Incluiu autorização para o BNDES constituir subsidiárias e regras para um fundo garantir riscos de crédito direto a micro, pequenas e médias empresas exportadoras. Tirou a lista de órgãos do Comitê Gestor do fundo de exportação, cuja composição passa a ser definida em regulamento."
+  },
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto final do Senado",
+    "2026-05-14",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/773971b9-d9b3-4544-957a-ba0562a76610"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-08-18",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172246"
+   ],
+   "texto": "Tirou acréscimos às regras do fundo garantidor sobre participação mínima da instituição administradora, compra de cotas, compartilhamento ou transferência de riscos e subscrição de risco."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "b2c66a25bf3b",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

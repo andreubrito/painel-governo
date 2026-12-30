@@ -1,0 +1,42 @@
+{
+ "chave": "PL-2071-2022",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2022-07-15",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2198822"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-06-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145252"
+   ],
+   "redacao": true
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-06-12",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145252"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-12-03",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e293bd07-9e6b-4449-a6a9-dc7bdd1f775e"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "141b23145f03",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

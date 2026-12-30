@@ -1,0 +1,42 @@
+{
+ "chave": "PLP-230-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-11-03",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037247"
+   ],
+   "para": [
+    "texto aprovado pela Câmara",
+    "2026-08-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173567"
+   ],
+   "texto": "Trocou a validade de 5 anos do benefício tributário por vigência até 31 de dezembro de 2031. Incluiu a garantia, havendo orçamento, de internet de qualidade com recursos do Fust em todas as escolas públicas de educação básica. Passou a exigir indicadores de qualidade da conectividade na prestação de contas, com sanções a quem descumprir as obrigações."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto aprovado pela Câmara",
+    "2026-08-31",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3173567"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5f4fdef0-7fe7-459f-91ea-509566ad4fd7"
+   ],
+   "texto": "Ampliou a lista de regras fiscais que não se aplicam à prorrogação do benefício tributário."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "d21893144dd9",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

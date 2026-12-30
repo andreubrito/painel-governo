@@ -1,0 +1,28 @@
+{
+ "chave": "PLP-100-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3111431"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3171115"
+   ],
+   "texto": "Passou a contar no limite de despesas diretas o combustível dos sistemas isolados, os custos de gestão dos encargos e fundos e os encargos de operação e segurança do sistema elétrico. Mudou a base do limite dos subsídios indiretos, antes o impacto vigente na publicação, para o impacto anual calculado pela ANEEL, sem passar o limite do ano anterior corrigido pelo IPCA."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "91ae71d42063",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

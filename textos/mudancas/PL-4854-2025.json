@@ -1,0 +1,28 @@
+{
+ "chave": "PL-4854-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-09-30",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009947"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209576"
+   ],
+   "texto": "Tirou a oferta de cesariana eletiva a partir da 39ª semana e a opção da gestante pela cesariana a qualquer momento: a via de parto passa a ser decidida entre as alternativas clinicamente indicadas. Incluiu medidas contra maus-tratos e procedimentos sem consentimento, salvo urgência ou risco à saúde."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "f6e36b237e45",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

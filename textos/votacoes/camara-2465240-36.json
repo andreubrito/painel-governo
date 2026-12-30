@@ -1,0 +1,20 @@
+{
+ "id": "camara-2465240-36",
+ "prop": "PL-3118-2024",
+ "titulo": "Receitas da assistência estudantil e reserva de vagas",
+ "trecho": "manda aplicar em programas de ações afirmativas com reserva de vagas certas receitas destinadas à assistência estudantil",
+ "contexto": null,
+ "fonte": [
+  "texto final do Senado",
+  "2024-10-17",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a3bb57c-8942-4717-bb6d-15cb46b3bf2a"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "620b40b680b1",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chave": "PL-5608-2023",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2023-11-21",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2361649"
+   ],
+   "para": [
+    "texto final aprovado pela Câmara",
+    "2024-03-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391992"
+   ],
+   "texto": "Tirou os incentivos fiscais e creditícios da lista de benefícios das empresas que receberem o Selo Rosa."
+  },
+  {
+   "onde": "no Senado",
+   "de": [
+    "texto final aprovado pela Câmara",
+    "2024-03-05",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391992"
+   ],
+   "para": [
+    "texto enviado à sanção",
+    "2026-11-13",
+    "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a8a9ec99-ca3c-4f3d-ad2b-3578e1260e0f"
+   ],
+   "redacao": true
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "0f5703dc7365",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

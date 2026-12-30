@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1879-2026",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2026-04-16",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115026"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-11-25",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3196860"
+   ],
+   "texto": "Estendeu a gratuidade no embarque e desembarque dos aeroportos, antes voltada a motoristas de aplicativo, a carros particulares, táxis, transporte coletivo e outros veículos. Ampliou a tolerância de 10 para 25 minutos, ou até 30 em casos justificados, deu a fiscalização à ANAC e passou a vigência para 180 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "58300fc37541",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

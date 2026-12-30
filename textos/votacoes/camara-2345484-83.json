@@ -1,0 +1,20 @@
+{
+ "id": "camara-2345484-83",
+ "prop": "MPV-1153-2022",
+ "titulo": "Seguros obrigatórios no transporte rodoviário de cargas",
+ "trecho": "torna obrigatórios, para transportadores de cargas pessoas físicas ou cooperativas, seguros contra acidentes com a carga, roubo da carga e danos a terceiros",
+ "contexto": null,
+ "fonte": [
+  "EMP 7",
+  "2023-04-27",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264822"
+ ],
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "18d2f9293263",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}

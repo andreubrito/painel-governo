@@ -1,0 +1,28 @@
+{
+ "chave": "PL-1517-2025",
+ "etapas": [
+  {
+   "onde": "na Câmara",
+   "de": [
+    "texto inicial",
+    "2025-04-07",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2881351"
+   ],
+   "para": [
+    "texto do substitutivo aprovado em comissão da Câmara",
+    "2026-12-09",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129400"
+   ],
+   "texto": "Ampliou a regra de cancelamento dos serviços contratados pela internet para os contratos por meio eletrônico ou digital, mas admitiu exigir outro canal por razão técnica ou de segurança comprovada. Incluiu aviso antes da renovação automática e fixou a vigência em 90 dias após a publicação."
+  }
+ ],
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "assinatura": "64714ad6633f",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
