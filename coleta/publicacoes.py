@@ -51,6 +51,8 @@ MINIMO_PAGINAS = 4
 CONFERIR = 200             # endereços conferidos por execução
 RELER = 45                 # dias até reler a lista inteira de um portal: título corrigido e arquivo apagado
 LEITORES = 16
+LEITURA = 2                # muda quando a leitura do acervo tem de recomeçar em todos os portais
+QUEDAS = 4                 # quantas vezes um portal pode cair numa execução antes de ficar para a próxima
 VEZ = 40                   # segundos de cada portal, no máximo, antes de passar a vez: na primeira leitura, todos avançam juntos
 GOV = "https://www.gov.br"
 FUNAG = "https://funag.gov.br/biblioteca-nova/produto/1-{}"
@@ -133,7 +135,11 @@ def candidato(x):
 def ler_portal(site, e, fim):
     """Atualiza em `e` a lista de candidatos de um portal: o que entrou desde a última leitura e, no tempo que sobra, o resto do acervo.
 
-    `topo`: os primeiros endereços da última leitura, para saber onde parar. `listados`: até que posição o acervo já foi lido. `fim`: chegou ao fim."""
+    `topo`: os primeiros endereços da última leitura, para saber onde parar. `listados`: até que posição o acervo já foi lido. `fim`: chegou ao fim.
+    O portal que cai no meio não perde o que já tinha dado: a lista guarda as páginas lidas, e a próxima vez continua dali."""
+    if e.get("leitura") != LEITURA:                                 # a leitura anterior saltava as páginas lidas antes de uma queda: começa outra, sem perder a lista
+        e.update(leitura=LEITURA, topo=[], listados=0, fim=False)
+        e.pop("vistos", None)
     if not e.get("versao"):
         e["versao"] = versao(site)
     if e.get("fim") and (dt.date.fromisoformat(_hoje()) - dt.date.fromisoformat(e["desde"])).days > RELER:
@@ -142,32 +148,38 @@ def ler_portal(site, e, fim):
     passo, ler = PASSO[e["versao"]], PAGINA_DE[e["versao"]]
     topo, primeiros, novos, acervo, n, mais = set(e.get("topo") or []), [], {}, {}, 0, True
     achou = not topo
-    while topo and mais and not achou and time.time() < fim:        # 1. o que entrou desde a última leitura
-        itens, mais = ler(site, n)
-        for x in itens:
-            if (x[0] or x[1]) in topo:
-                achou = True
-                break
-            primeiros.append(x[0] or x[1])
-            novos[x[0]] = x
-        n += passo
-        if not achou and (not mais or n > 100 * passo):             # nada do que se conhecia: o acervo mudou de endereço, e começa outra leitura
-            e.update(listados=n, fim=not mais)
-            topo, achou = set(), True
-    if topo and achou:
-        e["listados"] = e.get("listados", 0) + len(primeiros)
-    if achou:
-        e["topo"] = (primeiros + list(e.get("topo") or []))[:40]
-    n = max(0, e.get("listados", 0) - passo)
-    while achou and not e.get("fim") and time.time() < fim:         # 2. o acervo, de onde parou
-        itens, mais = ler(site, n)
-        acervo.update((x[0], x) for x in itens)
-        if not e["topo"]:
-            e["topo"] = [x[0] or x[1] for x in itens[:40]]
-        n += len(itens)
-        e["listados"], e["fim"] = n, not mais
-        if "vistos" in e:
-            e["vistos"] += [x[0] for x in itens if x[0]]
+    leu, queda = False, None
+    try:
+        while topo and mais and not achou and time.time() < fim:        # 1. o que entrou desde a última leitura
+            itens, mais = ler(site, n)
+            leu = True
+            for x in itens:
+                if (x[0] or x[1]) in topo:
+                    achou = True
+                    break
+                primeiros.append(x[0] or x[1])
+                novos[x[0]] = x
+            n += passo
+            if not achou and (not mais or n > 100 * passo):             # nada do que se conhecia: o acervo mudou de endereço, e começa outra leitura
+                e.update(listados=n, fim=not mais)
+                topo, achou = set(), True
+        if topo and achou:
+            e["listados"] = e.get("listados", 0) + len(primeiros)
+        if achou:
+            e["topo"] = (primeiros + list(e.get("topo") or []))[:40]
+        n = max(0, e.get("listados", 0) - passo)
+        while achou and not e.get("fim") and time.time() < fim:         # 2. o acervo, de onde parou
+            itens, mais = ler(site, n)
+            leu = True
+            acervo.update((x[0], x) for x in itens)
+            if not e["topo"]:
+                e["topo"] = [x[0] or x[1] for x in itens[:40]]
+            n += len(itens)
+            e["listados"], e["fim"] = n, not mais
+            if "vistos" in e:
+                e["vistos"] += [x[0] for x in itens if x[0]]
+    except Exception as erro:  # noqa: BLE001  o que se leu até aqui vale; a queda segue adiante depois de guardado
+        queda = erro
     antes = {c[0]: n for c in e.get("itens", []) if (n := candidato(c[:4]))}      # a regra do que é publicação pode ter mudado
     if "vistos" in e and e["fim"]:                                  # a lista inteira foi relida: o que não apareceu saiu do portal
         vivos = set(e.pop("vistos")) | set(novos)
@@ -176,8 +188,13 @@ def ler_portal(site, e, fim):
     velhos = {u: c for u, x in acervo.items() if (c := candidato(x))}
     for u, c in [*antes.items(), *velhos.items()]:
         lista.setdefault(u, velhos.get(u, c))
-    e["itens"], e["em"] = list(lista.values()), _hoje()
-    e.pop("erro", None)
+    e["itens"] = list(lista.values())
+    if leu and achou:                                               # o que há de mais novo foi lido hoje
+        e["em"] = _hoje()
+    if queda:
+        raise queda
+    if leu:
+        e.pop("erro", None)
     return e
 
 
@@ -368,6 +385,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     sites = sorted({p["site"] for p in pastas.values() if p.get("site")})
     meta = comeco + 0.5 * (fim - comeco)
 
+    quedas = Counter()
+
     def ler(site):
         e = portais.setdefault(site, {})
         try:
@@ -377,6 +396,7 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
                 ler_portal(site, e, min(meta, time.time() + cada))
         except Exception as erro:  # noqa: BLE001  um portal fora do ar não derruba os outros: vale o que já se tinha dele
             e["erro"] = porque([erro])[:200]
+            quedas[site] += 1
             if e.get("em") and (dt.date.fromisoformat(_hoje()) - dt.date.fromisoformat(e["em"])).days >= 3:
                 e.pop("versao", None)       # pode ter passado para a versão nova
         return site
@@ -384,8 +404,8 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     with ThreadPoolExecutor(LEITORES) as ex:
         while vez and time.time() < meta:
             list(ex.map(ler, vez))
-            vez = [s for s in vez if s != "funag" and not portais[s].get("fim") and not portais[s].get("erro")]
-    falhas = [s for s in sites if portais[s].get("erro")]
+            vez = [s for s in vez if s != "funag" and quedas[s] < QUEDAS and (portais[s].get("erro") or not portais[s].get("fim"))]
+    falhas = [s for s in sites if portais[s].get("erro") and portais[s].get("em") != _hoje()]
     if len(falhas) > len(sites) / 2:
         raise FalhaDeColeta(f"{len(falhas)} de {len(sites)} portais sem resposta; {portais[falhas[0]]['erro']}")
     avisos += [f"{GOV}/{s}: sem resposta; vale a lista anterior ({portais[s]['erro']})" for s in falhas]

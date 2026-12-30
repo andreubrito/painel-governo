@@ -52,7 +52,7 @@ def gerar(r, pastas, acentos, gravar):
                                            "u": x["u"] + "/@@display-file/file" if gov else x.get("pdf") or x["u"], "o": x["u"].rsplit("/", 1)[0] if gov else x["u"], "n": x["n"] if x["n"] > 1 else None}.items() if v})
         if site:
             portal = d["portais"].get(site) or {}
-            portais[s] = {k: v for k, v in {"url": "https://funag.gov.br/biblioteca-nova/" if site == "funag" else PORTAL.format(site), "em": portal.get("em"), "sit": _situacao(site, portal, len(meus)), "atraso": bool(portal.get("erro")),
+            portais[s] = {k: v for k, v in {"url": "https://funag.gov.br/biblioteca-nova/" if site == "funag" else PORTAL.format(site), "em": portal.get("em"), "sit": _situacao(site, portal, len(meus)), "atraso": bool(portal.get("erro")) and portal.get("em") != d["em"],
                                             "de": "funag" if site == "funag" else "justica" if p.get("trecho") else None}.items() if v}
         if site:                    # pasta recém-criada, sem portal em textos/governo/pastas.json: a ficha fica sem a aba
             por[s] = {"n": len(meus), "ate": meus[0]["d"] if meus else None, "tipos": Counter(x["k"] for x in meus).most_common()}
