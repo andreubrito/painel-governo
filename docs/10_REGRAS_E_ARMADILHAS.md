@@ -6,7 +6,7 @@ Lista por assunto do que vale como regra e do que já deu errado. A primeira par
 
 O texto que vale está no `CLAUDE.md` da raiz do `painel-governo` e nas instruções do projeto. Em resumo:
 
-- Só dado público; todo número com fonte e data; nada eleitoral; sem IA dentro do site nesta fase.
+- Só dado público; todo número com fonte e data; nada eleitoral; nenhum número criado por IA.
 - Site estático sem framework, com ECharts 5.5.1; identidade do modelo A.
 - Autor dos commits `Andre Brito <andre.ubrito@gmail.com>`; ramo próprio e pedido de revisão; nada de `force push` na `main`.
 - Dado fora do git; validação antes de publicar; segredo nunca em arquivo nem em conversa.

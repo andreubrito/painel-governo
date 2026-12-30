@@ -43,13 +43,12 @@ Valem até o André decidir de outro modo. Não as trate como decisão final e n
 1. Só dado público. Posição do governo, prioridades e mapas de apoio são internos e não entram; cada pessoa pode marcar as suas no navegador.
 2. Todo número aparece com fonte e data. Nenhum número é criado por IA.
 3. Nada de pesquisa eleitoral, modelo preditivo ou análise de campanha. O resultado oficial do TSE entra só como contexto de ficha.
-4. Sem IA dentro do site nesta fase. Texto feito por IA, quando houver, chega pronto e revisado.
-5. Protótipo quer dizer completo e pronto para uso real. Não entregue tela pela metade nem botão sem função.
-6. Identidade: modelo A · Dois plenários (verde `#0E6B45` para a Câmara, azul `#1B4B9B` para o Senado, preto `#101513` para o resto; letra Archivo; cantos retos; sem cartões; só tema claro). A cor é reservada a significado. O André pediu uma identidade que não pareça feita pelo Claude: evite os lugares-comuns de painel genérico.
-7. Site estático em HTML, CSS e JavaScript sem framework, com ECharts 5.5.1. Não introduza React, Vue ou outro framework sem autorização.
-8. Sempre que uma página que o André compartilha for atualizada (os simuladores, por exemplo), gere e entregue também o arquivo HTML único. Ele envia o arquivo por WhatsApp.
-9. Linguagem de trabalho do Congresso e do orçamento, com glossário. Nenhum nome de tabela na tela.
-10. Filtros na URL, exportação em CSV em toda tabela, largura de 390 a 1.920 pixels sem rolagem horizontal.
+4. Protótipo quer dizer completo e pronto para uso real. Não entregue tela pela metade nem botão sem função.
+5. Identidade: modelo A · Dois plenários (verde `#0E6B45` para a Câmara, azul `#1B4B9B` para o Senado, preto `#101513` para o resto; letra Archivo; cantos retos; sem cartões; só tema claro). A cor é reservada a significado. O André pediu uma identidade que não pareça feita pelo Claude: evite os lugares-comuns de painel genérico.
+6. Site estático em HTML, CSS e JavaScript sem framework, com ECharts 5.5.1. Não introduza React, Vue ou outro framework sem autorização.
+7. Sempre que uma página que o André compartilha for atualizada (os simuladores, por exemplo), gere e entregue também o arquivo HTML único. Ele envia o arquivo por WhatsApp.
+8. Linguagem de trabalho do Congresso e do orçamento, com glossário. Nenhum nome de tabela na tela.
+9. Filtros na URL, exportação em CSV em toda tabela, largura de 390 a 1.920 pixels sem rolagem horizontal.
 
 ## Regras de engenharia
 - **Autor dos commits:** `Andre Brito <andre.ubrito@gmail.com>`. Configure o git no início de cada thread. Mensagens em português, curtas, com prefixo (`feat:`, `fix:`, `data:`, `docs:`, `refactor:`, `chore:`, `style:`).
