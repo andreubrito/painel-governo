@@ -105,7 +105,7 @@ def conferir_texto(campo, texto, fonte, digitos, valores, limite=None):
     for m in re.finditer(r"\d[\d.,]*\d|\d", texto):
         if not confere_numero(m.group(), texto[m.end():], digitos, valores):
             erros.append(f"{campo}: número '{m.group()}' não está na fonte")
-    fonte = re.sub(r"-\s*\n\s*", "-", fonte)  # palavra com hífen quebrada no fim da linha do PDF
+    fonte = re.sub(r"-\s*\n\s*|(?<=\w)-\s+", "-", fonte)  # palavra com hífen quebrada no fim da linha do PDF ("Centro- Oeste")
     fonte_sa = sem_acento(fonte)
     for m in EXTENSO.finditer(texto):
         if not re.search(r"(?<![a-z])" + sem_acento(m.group()) + r"(?![a-z])", fonte_sa):

@@ -267,8 +267,9 @@ def sem_ia(regs, hoje):
 
 def refazer():
     rel = ler(os.path.join(PASTA, "relatorio.json"), [])
+    ja = {k for f in glob.glob(os.path.join(PASTA, "lotes", "refazer-*.txt")) for k in open(f, encoding="utf-8").read().split()}   # uma reescrita só
     for tipo in TIPOS.values():
-        ruins = [x for x in rel if x["tipo"] == tipo and x["situacao"].startswith("reprovado") and not x["lote"].startswith("refazer")]
+        ruins = [x for x in rel if x["tipo"] == tipo and x["situacao"].startswith("reprovado") and x["id"] not in ja]
         for c in _cestos([(x, x["id"], len(fonte_de(tipo, x["id"]) or "")) for x in ruins], tipo):
             n = len(glob.glob(os.path.join(PASTA, "lotes", f"refazer-{tipo[0]}-*.txt"))) + 1
             nome = f"refazer-{tipo[0]}-{n:02d}"

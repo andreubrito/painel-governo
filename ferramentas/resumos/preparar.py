@@ -328,6 +328,8 @@ def e_texto_de_lei(txt):
 def so_emendas(txt):
     """Texto de uma Casa que traz só as emendas dela ao projeto da outra ("Emendas do Senado ao Projeto de Lei
     nº 2.672, de 2025 ... EMENDA Nº 1"), sem o projeto: falta a base a que as emendas se aplicam."""
+    if re.search(r"\bemendas?\s+d[oa]\s+(?:senado|c[âa]mara)[^.]{0,60}?\s+ao\s+projeto|\bemenda\s+(?:n[º°o.]*\s*1|única)\s*\(\s*corresponde", txt[:1500], re.I):
+        return True
     m = re.search(r"\bEMENDA\s+(?:ÚNICA|N[º°o.]\s*1(?!\d))", txt[:4000])
     return bool(m) and not re.search(r"decreta\s*:|\bArt\.\s*1(?!\d)", txt[:m.start()], re.I)
 

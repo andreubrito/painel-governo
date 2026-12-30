@@ -81,6 +81,18 @@ def _abre(c, chave):
     return t if re.search(r"\bArt(?:igo)?\.? ?(?:1(?!\d)|[úu]nico)", t[:4000], re.I) else ""
 
 
+def so_a_da_camara(chave, api):
+    """Até 2018 cada Casa numerava as suas propostas: a PEC 81/2015 da Câmara e a do Senado são duas. Vale a da Câmara, que é a do resumo."""
+    ano, (cam, sen) = chave[-4:], (api.get("cam"), api.get("sen"))
+    duas = ano < "2019" and cam and sen and all((x.get("apresentacao") or "")[:4] == ano for x in (cam, sen))
+    return api | {"sen": None} if duas else api
+
+
+def pela_metade(t, antes, url):
+    """PDF em que só as primeiras páginas têm texto e o resto é imagem: sem vigência, sem assinatura e muito menor do que a versão de antes."""
+    return len(t) < len(antes) / 2 and not re.search(r"\bentra(?:r[áa])?\s+(?:em\s+)?vigor|\bassinad[oa]\b|\bsala d|\bpresidente d", texto(url) or "", re.I)
+
+
 def volta_ao_senado(api):
     """O projeto do Senado que a Câmara trocou inteiro ganha número novo ao voltar, e a primeira versão dele já é a da Câmara."""
     return not api.get("cam") and any("(Substitutivo-CD)" in (d.get("identificacao") or "") for d in (api.get("sen") or {}).get("documentos") or [])
@@ -132,7 +144,7 @@ def etapas(chave, api):
         achou = None
         for x in sorted(firmes or xs, key=lambda x: (x["nivel"] == 5, x["data"], x["nivel"], x["pref"]), reverse=True)[:5]:
             t = _abre(x, chave)
-            if t and not (x.get("recorte") != "emendas" and so_emendas(t)):
+            if t and not (x.get("recorte") != "emendas" and (so_emendas(t) or pela_metade(t, antes["txt"], x["url"]))):
                 achou = dict(x, txt=t)
                 break
         if not achou:
@@ -199,6 +211,7 @@ def preparar(chave):
     api = ler(os.path.join(PASTA, "api", chave + ".json"))
     if api is None:
         return {"chave": chave, "erro": "sem os metadados"}
+    api = so_a_da_camara(chave, api)
     ementa = f"{(api.get('cam') or {}).get('ementa') or ''} {(api.get('sen') or {}).get('ementa') or ''}"
     if chave.startswith("PDL-") and re.search(r"radiodifus|servi[çc]o de (?:sons|m[úu]sica)", ementa, re.I):
         return {"chave": chave, "etapas": []}      # aprova ou não a concessão de rádio e TV: o Congresso não muda o ato

@@ -26,8 +26,14 @@ só vai ao site o que passou nas duas.
 - Aprovados: 321 projetos (38 só com mudança de redação) e 244 votações. Em 25 votações o texto oficial preparado não era o trecho
   votado (emenda da outra Casa, subemenda, projeto apensado) e a página mostra só a regra fixa. Um projeto reprovou em todas as leituras.
 - Na primeira passada, 76 de 591 reprovaram; a reescrita resolveu 67, e 8 dos 9 últimos foram corrigidos um a um.
-- Faltam 550 projetos, com 7,5 milhões de caracteres de fonte (média de 14 mil, contra 8 mil no bloco 2): uns 44 lotes e, pela conta
-  de cima, perto de 20 milhões de tokens. É estimativa.
+
+## Quanto custou o bloco 3 (30/12/2026, das 14h10 às 14h25)
+
+- Os 550 projetos que faltavam, em 43 lotes, com até 23 agentes ao mesmo tempo: 95 agentes e 18,3 milhões de tokens até o limite da
+  janela de 5 horas, que cortou outros 12 no meio. Quem estava gravando perde só o próprio lote: cada arquivo vale assim que sai.
+- 482 aprovados. Ficaram pela metade 66, que esperam segunda leitura ou reescrita. O PL 4293/2025 e o PL 2403/2026 ficam sem texto.
+- A conferência de uma amostra achou seis projetos comparados com o texto errado: o Senado tinha publicado só as emendas dele, ou o PDF
+  tinha texto só na primeira página. `mudancas.py` agora pula os dois casos (`so_emendas` e `pela_metade`).
 
 ## O que o programa resolve sem IA
 
