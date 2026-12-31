@@ -1,22 +1,22 @@
 {
  "chave": "PL-896-2023",
  "rotulo": "PL 896/2023",
- "dica": "Inclui a misoginia, conduta que exterioriza ódio ou aversão às mulheres, entre os crimes da Lei nº 7.716 e aplica pena em dobro a crime cometido contra a mulher no contexto de violência doméstica e familiar.",
+ "dica": "Inclui a misoginia, conduta que exterioriza ódio ou aversão às mulheres, entre os crimes da Lei nº 7.716 e muda o art. 141 do Código Penal para dobrar a pena, nos casos desse artigo, quando o crime é contra a mulher em contexto de violência doméstica e familiar.",
  "ficha": "Na Lei nº 7.716, passam a ser punidos também os crimes praticados em razão de misoginia, entendida como conduta que exteriorize ódio ou aversão às mulheres. A misoginia entra no crime de injuriar alguém, ofendendo-lhe a dignidade ou o decoro, e no de praticar, induzir ou incitar discriminação ou preconceito. No art. 141 do Código Penal, o crime cometido contra a mulher no contexto de violência doméstica e familiar tem a pena aplicada em dobro.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2612930",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/156025",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107208"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d7b939fd-cd84-42fe-97a8-4e36b31229bd"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107208",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d7b939fd-cd84-42fe-97a8-4e36b31229bd",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-03-25",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

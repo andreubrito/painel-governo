@@ -4,13 +4,14 @@
  "dica": "Permite que empresas tributadas pelo lucro real deduzam do Imposto sobre a Renda devido os gastos com programas de capacitação em tecnologia da informação e comunicação para empregados de 18 a 29 anos, até 5% do imposto devido.",
  "ficha": "A dedução vale para programas feitos em parceria com ao menos uma entre instituições públicas de ensino superior, Institutos Federais, escolas técnicas públicas estaduais ou municipais, SENAI e SENAT. Não pode ser usada para calcular a base da Contribuição Social sobre o Lucro Líquido (CSLL), e o impacto orçamentário fica limitado a R$ 100.000.000,00 ao ano. A lei também prevê que União, Estados, Distrito Federal e Municípios estimulem programas de capacitação de jovens em habilidades tecnológicas, em parceria com instituições públicas de ensino.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2667569",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169285",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cf0add70-f72e-43e6-bc7b-1644be7f89a8"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f2b3e030-c499-4332-a3b1-6cdb61c3e6e5"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cf0add70-f72e-43e6-bc7b-1644be7f89a8",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado em comissão do Senado",
- "texto_lido_data": "2026-12-08",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f2b3e030-c499-4332-a3b1-6cdb61c3e6e5",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-17",
  "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

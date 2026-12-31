@@ -2,21 +2,21 @@
  "chave": "PLN-16-2025",
  "rotulo": "PLN 16/2025",
  "dica": "Abre crédito especial de R$ 10,55 milhões ao Orçamento de Investimento da União, em favor da Companhia Docas do Rio Grande do Norte, para a ação Substituição de Defensas do Porto de Maceió, com dotações parcialmente anuladas.",
- "ficha": "Abre crédito especial de R$ 10,55 milhões ao Orçamento de Investimento da União em favor da Companhia Docas do Estado do Rio Grande do Norte, para a ação Substituição de Defensas do Porto de Maceió, que trata das defensas dos berços 2, 3 e 4 do porto. Os recursos vêm da anulação parcial de dotações.",
+ "ficha": "Abre crédito especial de R$ 10,55 milhões ao Orçamento de Investimento da União em favor da Companhia Docas do Estado do Rio Grande do Norte, para a ação Substituição de Defensas do Porto de Maceió. Os recursos vêm da anulação parcial de dotações, entre elas a da construção da nova sede no Porto de Maceió.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2557818",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170406",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3052989"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9f01d51-5448-4999-84cf-ffee13bd27ce"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3052989",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e9f01d51-5448-4999-84cf-ffee13bd27ce",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-12-22",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

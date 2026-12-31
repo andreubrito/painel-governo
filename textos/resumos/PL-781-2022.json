@@ -4,13 +4,14 @@
  "dica": "Inclui o atendimento individualizado periódico entre os serviços de apoio especializado da educação especial, inclusive na educação de jovens e adultos e no ensino remoto, sem exigir diagnóstico, laudo ou documento de profissional de saúde.",
  "ficha": "Os educandos serão avaliados por estudo de caso. O atendimento será orientado, registrado e acompanhado pelo Plano de Atendimento Educacional Especializado (PAEE), elaborado a partir de estudo de caso e atualizado conforme as necessidades do educando. A União colaborará com Estados, Distrito Federal e Municípios, com apoio técnico e financeiro, conforme regulamento.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2665603",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/152539",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c1d26fde-f928-43e7-8d1e-1332ef6d56b1"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b61e8b39-bcc1-4901-a8f6-6a2a726b60b2"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c1d26fde-f928-43e7-8d1e-1332ef6d56b1",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final do Senado",
- "texto_lido_data": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b61e8b39-bcc1-4901-a8f6-6a2a726b60b2",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-11",
  "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

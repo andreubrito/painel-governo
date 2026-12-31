@@ -4,13 +4,14 @@
  "dica": "Declara o Município de Condado, no Estado de Pernambuco, como Capital Nacional do Folguedo Cavalo-Marinho.",
  "ficha": "Declara o Município de Condado, no Estado de Pernambuco, como Capital Nacional do Folguedo Cavalo-Marinho. A lei entra em vigor na data de sua publicação.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2665140",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174463",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/40d8d285-a589-45ca-9665-1dc2ec19b3f2"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6d65df0b-03b5-4e49-852b-ceb5b6b855e8"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/40d8d285-a589-45ca-9665-1dc2ec19b3f2",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final do Senado",
- "texto_lido_data": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/6d65df0b-03b5-4e49-852b-ceb5b6b855e8",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-11",
  "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

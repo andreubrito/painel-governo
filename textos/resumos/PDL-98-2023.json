@@ -6,10 +6,12 @@
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2355135",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157314",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3d00f0f3-a43c-495e-8170-644ac0fa371b"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267944"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3d00f0f3-a43c-495e-8170-644ac0fa371b",
- "fonte_lida_em": "2026-12-03",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2267944",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2023-05-03",
  "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

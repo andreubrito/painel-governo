@@ -1,22 +1,22 @@
 {
  "chave": "PL-4173-2023",
  "rotulo": "PL 4173/2023",
- "dica": "Trata da tributação de aplicações em fundos de investimento no País e da renda de pessoas físicas residentes no País em aplicações financeiras, entidades controladas e trusts no exterior.",
- "ficha": "A pessoa física residente no País declara separadamente, na Declaração de Ajuste Anual, os rendimentos de aplicações financeiras e de lucros e dividendos de entidades controladas no exterior, sujeitos ao Imposto sobre a Renda das Pessoas Físicas à alíquota de 15%, sem dedução da base de cálculo. O imposto pago no exterior pode ser deduzido, se houver compensação prevista em acordo internacional ou reciprocidade. Altera as Leis nºs 11.033, 8.668 e 10.406 (Código Civil).",
+ "dica": "Tributa em 15%, no ajuste anual, rendimentos de aplicações financeiras e de lucros e dividendos de entidades controladas no exterior de pessoas físicas residentes no País, e trata ainda da tributação de fundos de investimento no País e de trusts no exterior.",
+ "ficha": "A pessoa física residente no País declara separadamente, na Declaração de Ajuste Anual, os rendimentos de aplicações financeiras e de lucros e dividendos de entidades controladas no exterior, sujeitos ao Imposto sobre a Renda à alíquota de 15%, sem dedução da base de cálculo. Os lucros de controladas enquadradas nas hipóteses da lei são tributados em 31 de dezembro de cada ano. O imposto pago no país de origem das aplicações pode ser deduzido, com limites, se houver compensação prevista em acordo internacional ou reciprocidade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2383287",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/160970",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a4ccbc6a-35d4-449c-8cc9-aef6549c39b6"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2352395"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/a4ccbc6a-35d4-449c-8cc9-aef6549c39b6",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2352395",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2023-10-30",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

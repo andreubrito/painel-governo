@@ -1,18 +1,18 @@
 {
  "chave": "PL-1707-2024",
  "rotulo": "PL 1707/2024",
- "dica": "Autoriza cooperativas de geração compartilhada formadas por produtores rurais do Pronaf a usar crédito rural para construir usinas de fontes renováveis, se toda a energia for para atividades agropecuárias dos associados. Institui também o PROSAFs e o Programa Nacional de Florestas Produtivas.",
- "ficha": "Inclui cooperativas, exceto as de crédito, de micro, pequeno e médio porte entre as entidades elegíveis à garantia do Fundo Garantidor de Operações (FGO). Do montante do art. 4º da Lei nº 14.042, de 19 de agosto de 2020, R$ 400 milhões devem ficar disponíveis, por até 18 meses, para garantias a operações de crédito de cooperativas de geração compartilhada em usinas de microgeração e minigeração de energia fotovoltaica.",
+ "dica": "Autoriza o uso de crédito rural em usinas solares de geração compartilhada de cooperativas de agricultores familiares do Pronaf, se toda a energia for para a produção agropecuária dos associados. Cria o Prosafs e o Programa Nacional de Florestas Produtivas.",
+ "ficha": "Inclui cooperativas, exceto as de crédito, com projetos de microgeração ou minigeração distribuída entre as entidades elegíveis à garantia do Fundo Garantidor de Operações (FGO). Poderão ser disponibilizados até R$ 400.000.000,00, por até 18 meses da regulamentação, para garantir crédito de cooperativas de geração compartilhada em usinas fotovoltaicas. O Prosafs é o Programa Nacional de Desenvolvimento de Sistemas Agroflorestais de Base Agroecológica.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2432423",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988843"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/28558921-47ad-4842-8482-5060b1da9fec"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2988843",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2025-09-01",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/28558921-47ad-4842-8482-5060b1da9fec",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

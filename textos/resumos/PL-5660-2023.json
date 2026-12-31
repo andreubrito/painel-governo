@@ -2,21 +2,21 @@
  "chave": "PL-5660-2023",
  "rotulo": "PL 5660/2023",
  "dica": "Institui o Dia Nacional do Hip-Hop, comemorado todo ano em 11 de agosto, e a Semana de Valorização da Cultura Hip-Hop, realizada na semana dessa data.",
- "ficha": "Cria o Dia Nacional do Hip-Hop, todo ano em 11 de agosto, e a Semana de Valorização da Cultura Hip-Hop, realizada anualmente na semana desse dia. Segundo a exposição de motivos, a data comemora o registro da chegada da cultura hip-hop ao Brasil.",
+ "ficha": "Cria o Dia Nacional do Hip-Hop, comemorado todo ano em 11 de agosto, e a Semana de Valorização da Cultura Hip-Hop, realizada anualmente na semana desse dia.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2406096",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171674",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363298"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044570"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2363298",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3044570",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-17",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

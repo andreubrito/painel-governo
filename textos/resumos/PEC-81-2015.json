@@ -1,22 +1,22 @@
 {
  "chave": "PEC-81-2015",
  "rotulo": "PEC 81/2015",
- "dica": "Acrescenta o inciso LXXIX ao artigo 5º da Constituição para tornar imprescritível o crime de homicídio doloso.",
- "ficha": "Acrescenta ao artigo 5º da Constituição o inciso LXXIX, com a redação: constitui crime imprescritível a prática de homicídio doloso. A emenda entra em vigor na data de sua publicação.",
+ "dica": "Muda o art. 24 da Constituição para incluir a proteção ao idoso entre os temas sobre os quais a União, os Estados e o Distrito Federal legislam concorrentemente.",
+ "ficha": "Acrescenta o inciso XVII, proteção ao idoso, ao art. 24 da Constituição Federal, que trata da competência para legislar concorrentemente da União, dos Estados e do Distrito Federal. A emenda entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/1549368",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/121883",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1356628"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f0cf62e5-cea8-4f4a-a8bd-5625820959be"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1356628",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f0cf62e5-cea8-4f4a-a8bd-5625820959be",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2025-05-21",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

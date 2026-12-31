@@ -2,21 +2,21 @@
  "chave": "PL-1707-2025",
  "rotulo": "PL 1707/2025",
  "dica": "Cria medidas excepcionais para parcerias entre a administração pública e organizações da sociedade civil em estado de calamidade pública: parcerias emergenciais, mudança de parcerias existentes e prestação de contas simplificada.",
- "ficha": "Autoriza a administração pública a firmar parcerias emergenciais com organizações da sociedade civil, alterar planos de trabalho de parcerias já firmadas, prorrogar, suspender ou encerrar parcerias impactadas e adotar prestação de contas simplificada. Nas parcerias emergenciais, o chamamento público poderá ser dispensado. As medidas dependem da declaração ou do reconhecimento do estado de calamidade pública pelo Poder Executivo.",
+ "ficha": "Autoriza a administração pública a firmar parcerias emergenciais com organizações da sociedade civil, alterar planos de trabalho de parcerias já firmadas, prorrogar, suspender ou encerrar parcerias impactadas que não possam ser alteradas e adotar prestação de contas simplificada. Nas parcerias emergenciais, o chamamento público poderá ser dispensado. As medidas dependem da declaração ou do reconhecimento do estado de calamidade pública pelo Poder Executivo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2497990",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169948",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887411"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d28b12af-c8cf-4ecb-b359-e427662b3b87"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887411",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d28b12af-c8cf-4ecb-b359-e427662b3b87",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-03-26",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

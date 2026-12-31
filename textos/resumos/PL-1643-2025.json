@@ -5,12 +5,13 @@
  "ficha": "O laço terá as cores rosa, lilás, azul, verde e amarelo, dispostas gradualmente das extremidades ao centro, nessa sequência, com o amarelo na parte central. O uso do símbolo é opcional, e a falta dele não afeta o exercício de direitos e garantias previstos em lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2496974",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208244"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177140",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213346"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208244",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final aprovado pela Câmara",
- "texto_lido_data": "2026-12-02",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213346",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
  "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

@@ -2,14 +2,17 @@
  "chave": "PL-3776-2025",
  "rotulo": "PL 3776/2025",
  "dica": "Institui o programa 60digital, com oficinas de capacitação tecnológica para a população idosa sobre uso de smartphones, serviços bancários e públicos digitais, navegação segura na internet e redes sociais.",
- "ficha": "Institui o Programa Nacional de Oficinas Digitais para a Terceira Idade (60digital), para promover a inclusão digital da população idosa por meio de oficinas de capacitação tecnológica. O programa será implementado em parceria com centros de convivência, escolas públicas, universidades e instituições da sociedade civil. As oficinas abordam smartphones e aplicativos de comunicação, serviços bancários e públicos digitais, navegação segura e prevenção a golpes digitais e uso seguro das redes sociais. Podem atuar como instrutores professores voluntários, estudantes e servidores públicos capacitados.",
+ "ficha": "Institui o Programa Nacional de Oficinas Digitais para a Terceira Idade (60digital), para promover a inclusão digital da população idosa por meio de oficinas de capacitação tecnológica, em parceria com centros de convivência, escolas públicas, universidades e instituições da sociedade civil. As oficinas abordam smartphones, serviços bancários e públicos digitais, navegação segura, prevenção a golpes e uso das redes sociais. Podem ser instrutores professores voluntários, estudantes do ensino médio, superior ou de cursos técnicos e servidores públicos capacitados.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2541071",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967908"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177133",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213349"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967908",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213349",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

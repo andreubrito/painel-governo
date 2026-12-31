@@ -2,16 +2,17 @@
  "chave": "PL-4774-2023",
  "rotulo": "PL 4774/2023",
  "dica": "Autoriza o CODEFAT, o Banco do Brasil e o Banco do Nordeste do Brasil a renegociar, em condições especiais, dívidas do FUNPROGER contratadas há pelo menos 7 anos e registradas como inadimplentes até 31 de dezembro de 2022.",
- "ficha": "Cria a renegociação extraordinária no FUNPROGER, que o mutuário pode solicitar. Autoriza prazos e formas de pagamento especiais, como diferimento, moratória e descontos de até 100% dos encargos e multas, conforme a renda familiar, sem reduzir o valor original da operação. Na repactuação, o pagamento é feito em até 120 meses, com juros equivalentes à Taxa de Longo Prazo (TLP), reduzida em até 1,50% conforme a renda. Fica de fora quem cometeu inaplicação, desvio de finalidade ou fraude, salvo irregularidade sanada.",
+ "ficha": "Cria a renegociação extraordinária no FUNPROGER, que o mutuário pode solicitar. Autoriza prazos e formas de pagamento especiais, como diferimento, moratória e descontos de até 100% dos encargos e multas, conforme a renda familiar, sem reduzir o valor original da operação. Na repactuação, o pagamento é feito em até 120 meses, com juros equivalentes à Taxa de Longo Prazo (TLP), reduzida em até 1,50% conforme a renda. Fica de fora quem comprovadamente cometeu inaplicação, desvio de finalidade ou fraude, salvo se a irregularidade for sanada ou, na inaplicação, se o objeto financiado tiver sido comprovadamente implantado ou adquirido.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2392226",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210351"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177132",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213332"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210351",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final aprovado pela Câmara",
- "texto_lido_data": "2026-12-03",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213332",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

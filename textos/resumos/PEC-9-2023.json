@@ -1,22 +1,22 @@
 {
  "chave": "PEC-9-2023",
  "rotulo": "PEC 9/2023",
- "dica": "Impõe aos partidos políticos a obrigatoriedade da aplicação de recursos financeiros para as candidaturas de pessoas pretas e pardas, estabelece parâmetros para regularizar e refinanciar débitos dos partidos e reforça a imunidade tributária deles.",
- "ficha": "Impõe aos partidos políticos a obrigatoriedade da aplicação de recursos financeiros para as candidaturas de pessoas pretas e pardas. Estabelece parâmetros e condições para a regularização e o refinanciamento de débitos de partidos políticos. Reforça a imunidade tributária dos partidos políticos prevista na Constituição Federal.",
+ "dica": "Obriga os partidos a aplicar em candidaturas de pessoas pretas e pardas 30% dos recursos do fundo eleitoral e do fundo partidário destinados a campanhas, cria programa para regularizar dívidas dos partidos sem juros e multas e reforça a imunidade tributária deles.",
+ "ficha": "Dos recursos do fundo eleitoral e do fundo partidário destinados a campanhas, 30% devem ir a candidaturas de pessoas pretas e pardas. A aplicação feita antes da promulgação é dada por cumprida se o que faltou for aplicado nas 4 eleições seguintes, a partir de 2026. No Refis dos partidos, os débitos levam só correção monetária, em até 60 meses (previdenciários) ou 180 meses (demais). Nos processos em que a decisão, a execução, a inscrição em dívida ativa ou a inadimplência tenham mais de 5 anos, a imunidade alcança as sanções tributárias, exceto as previdenciárias, e resulta no cancelamento delas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2352476",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164727",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247263"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cc43c527-6a7d-40a3-9c81-9f8788ab7997"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2247263",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/cc43c527-6a7d-40a3-9c81-9f8788ab7997",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2024-08-22",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,18 +1,18 @@
 {
  "chave": "PL-5807-2025",
  "rotulo": "PL 5807/2025",
- "dica": "Inclui bebidas e suplementos alimentares no crime de falsificação de alimentos, cria o crime de posse de artefatos e embalagens para falsificá-los e inclui na Lei dos Crimes Hediondos a forma qualificada pelo resultado morte ou lesão corporal grave ou gravíssima.",
- "ficha": "Altera o Código Penal: o crime de falsificar ou adulterar alimentos passa a abranger bebidas e suplementos alimentares, com reclusão de 4 a 8 anos e multa; se resultar morte, reclusão de 5 a 15 anos e multa. Cria o crime de manter rótulos, embalagens, selos ou maquinário destinados à falsificação, com reclusão de 4 a 8 anos e multa. Exige do revendedor varejista de combustíveis informação clara sobre a origem do combustível vendido.",
+ "dica": "Inclui bebidas e suplementos no crime de adulterar alimentos (4 a 8 anos de reclusão) e pune com 3 a 6 anos quem possui rótulos, embalagens ou máquinas destinados à falsificação para comercializar o produto ou obter vantagem indevida.",
+ "ficha": "Muda o Código Penal para punir a falsificação de alimentos, bebidas e suplementos, e de produtos derivados do tabaco. A condenação por conduta dolosa proíbe atividades de compra, venda, distribuição ou depósito desses produtos por 5 anos, contados do cumprimento ou extinção da pena. A pena pela posse de itens para falsificar aumenta de metade para reincidente ou quem atua no comércio do ramo. Fixa em 2 a 5 anos de reclusão a pena do art. 1º da Lei nº 8.176 e permite ao poder público criar políticas de rastreabilidade de bebidas alcoólicas, derivados do tabaco e outros produtos sensíveis.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/374450",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171596",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039267"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/092527f8-7f9b-491d-9eda-9462f6e9411e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3039267",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2025-11-11",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/092527f8-7f9b-491d-9eda-9462f6e9411e",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

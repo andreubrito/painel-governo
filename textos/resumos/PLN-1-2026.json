@@ -1,22 +1,22 @@
 {
  "chave": "PLN-1-2026",
  "rotulo": "PLN 1/2026",
- "dica": "Substitui o Anexo V da Lei nº 15.346, de 14 de janeiro de 2026, que estima a receita e fixa a despesa da União para 2026, por um novo anexo.",
- "ficha": "O Anexo V da Lei nº 15.346, de 14 de janeiro de 2026, que estima a receita e fixa a despesa da União para 2026, passa a vigorar na forma do anexo da proposição. Esse anexo traz quadro de autorizações específicas relativas a despesas de pessoal e encargos sociais para 2026, para criação e provimento de cargos, funções e gratificações, entre eles os do Poder Legislativo e do Poder Judiciário.",
+ "dica": "Substitui o Anexo V da Lei nº 15.346, de 14 de janeiro de 2026, que traz as autorizações específicas para despesas de pessoal e encargos sociais da União em 2026.",
+ "ficha": "O novo anexo autoriza, para 2026, a criação e o provimento de cargos, funções e gratificações, entre eles os do Poder Legislativo, do Poder Judiciário e do Poder Executivo, e a concessão de vantagens, aumentos de remuneração e alterações de estrutura de carreiras.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2612637",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173378",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106436"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e65fb41c-ef3c-45b5-9199-1ff5c320362b"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106436",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e65fb41c-ef3c-45b5-9199-1ff5c320362b",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

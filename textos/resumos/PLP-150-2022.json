@@ -1,17 +1,18 @@
 {
  "chave": "PLP-150-2022",
  "rotulo": "PLP 150/2022",
- "dica": "Institui a Política Nacional de Bioeconomia, com objetivos, princípios, diretrizes e instrumentos, em articulação com o planejamento do desenvolvimento nacional equilibrado. Define bioeconomia como modelo de desenvolvimento baseado no uso sustentável da biodiversidade.",
- "ficha": "Entre os objetivos da política estão promover o desenvolvimento em bases ambientalmente sustentáveis, com inclusão produtiva de povos indígenas, comunidades tradicionais e agricultores familiares, fortalecer a competitividade da produção de base biológica e estimular instrumentos financeiros para fomentar a bioeconomia. O texto altera também outras leis.",
+ "dica": "Institui a Política Nacional de Bioeconomia, com objetivos, princípios e diretrizes. Define bioeconomia como modelo produtivo e econômico baseado em justiça, ética e inclusão, com uso sustentável, regeneração e conservação da biodiversidade.",
+ "ficha": "Entre os objetivos estão o desenvolvimento em bases ambientalmente sustentáveis, com inclusão produtiva de povos indígenas, comunidades tradicionais e agricultores familiares, a competitividade da produção de base biológica e o estímulo a instrumentos financeiros para fomentar a bioeconomia. Entre as diretrizes está o acesso ao crédito rural para atividades e cadeias produtivas da bioeconomia. Altera também outras leis, entre elas a de Licitações e Contratos Administrativos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2341099",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208203"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177004",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d313b55a-ba0d-4d87-b620-5287570846d5"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3208203",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
- "texto_lido_data": "2026-12-02",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d313b55a-ba0d-4d87-b620-5287570846d5",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

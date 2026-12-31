@@ -1,17 +1,18 @@
 {
  "chave": "PL-4754-2024",
  "rotulo": "PL 4754/2024",
- "dica": "Prevê a perda automática de cargo, função pública ou mandato eletivo, e de outros efeitos fora da área penal, para quem for condenado por feminicídio, estupro, estupro de vulnerável ou por crimes do Estatuto da Criança e do Adolescente listados na lei.",
- "ficha": "Muda o § 2º do art. 92 do Código Penal. Quem for condenado por feminicídio, estupro, estupro de vulnerável ou por crimes listados do Estatuto da Criança e do Adolescente perde automaticamente o cargo, a função pública ou o mandato eletivo, além de sofrer outros efeitos fora da área penal. A lei vale a partir da data de sua publicação.",
+ "dica": "Prevê a perda automática de cargo, função pública ou mandato eletivo, e outros efeitos fora da área penal, em caso de condenação por estupro ou estupro de vulnerável.",
+ "ficha": "Muda o § 2º do art. 92 do Código Penal, que alcança condenados por crime contra a mulher por razões da condição do sexo feminino, por estupro, por estupro de vulnerável e por crimes listados do Estatuto da Criança e do Adolescente. A lei prevê, para estupro e estupro de vulnerável, a perda automática de cargo, função pública ou mandato eletivo, além de outros efeitos fora da área penal. Vale a partir da data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2476909",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194079"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177244",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220223"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3194079",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
- "texto_lido_data": "2026-12-09",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3220223",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-22",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

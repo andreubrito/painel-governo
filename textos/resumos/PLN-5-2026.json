@@ -1,22 +1,22 @@
 {
  "chave": "PLN-5-2026",
  "rotulo": "PLN 5/2026",
- "dica": "Acrescenta R$ 3.154.928,00 ao orçamento do Ministério da Integração e do Desenvolvimento Regional, para reforçar dotações, com dinheiro remanejado de outra dotação do orçamento.",
- "ficha": "O valor reforça a ação de transferência dos recursos da cobrança às agências de águas, que beneficia a Agência Nacional de Águas e Saneamento Básico. O dinheiro vem da anulação de outra dotação orçamentária. Uma mensagem do Presidente da República reduziu o valor original, ao retirar a parte destinada a projetos públicos de irrigação de interesse social.",
+ "dica": "Acrescenta R$ 3.154.928,00 ao orçamento para a Agência Nacional de Águas e Saneamento Básico transferir às agências de águas os recursos da cobrança, com dinheiro retirado de outra dotação.",
+ "ficha": "O reforço atende bacias como as dos rios São Francisco, Doce, Paraíba do Sul, Paranaíba e Grande. O dinheiro vem da anulação de dotação do Fundo Nacional de Desenvolvimento da Educação para integralização de cotas pela União em fundo privado que custeia a poupança de incentivo à permanência e conclusão escolar de estudantes do ensino médio.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2618622",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173741",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168832"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ddf4a3b4-1b76-46e0-a471-8781ff6bb74d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168832",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/ddf4a3b4-1b76-46e0-a471-8781ff6bb74d",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

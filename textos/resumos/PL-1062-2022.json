@@ -1,17 +1,18 @@
 {
  "chave": "PL-1062-2022",
  "rotulo": "PL 1062/2022",
- "dica": "Prevê que o poder público incentivará a manutenção e o fortalecimento de creches e pré-escolas nas instituições referidas no art. 22 da lei do Programa de Permanência Parental na Educação (Propepe), com prioridade aos filhos de estudantes beneficiários do PAE.",
- "ficha": "Acrescenta parágrafos ao art. 23 da Lei nº 14.914, de 3 de julho de 2024. O incentivo observa a autonomia institucional, as normas da educação infantil e a disponibilidade orçamentária. Poderá ocorrer em regime de colaboração com o Distrito Federal e os Municípios. A lei entra em vigor na data de sua publicação.",
+ "dica": "Prevê que o poder público incentivará creches e pré-escolas nas instituições referidas no art. 22 da Lei nº 14.914, no âmbito do Programa de Permanência Parental na Educação (Propepe), com prioridade de atendimento aos filhos de estudantes beneficiários do PAE.",
+ "ficha": "Acrescenta parágrafos ao art. 23 da Lei nº 14.914, de 3 de julho de 2024, para o poder público incentivar, no âmbito das instituições referidas no art. 22, a manutenção e o fortalecimento de creches e pré-escolas. O incentivo observa a autonomia institucional, as normas da educação infantil e a disponibilidade orçamentária, e poderá ocorrer em regime de colaboração com o Distrito Federal e os Municípios.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2665153",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/152873",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/09aebc81-fce3-483e-b9ed-897c9c9f5263"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3831bd39-3973-478f-a2a5-cf5244c8c013"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/09aebc81-fce3-483e-b9ed-897c9c9f5263",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final do Senado",
- "texto_lido_data": "2026-12-09",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/3831bd39-3973-478f-a2a5-cf5244c8c013",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

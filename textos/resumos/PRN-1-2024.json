@@ -1,15 +1,17 @@
 {
  "chave": "PRN-1-2024",
  "rotulo": "PRN 1/2024",
- "dica": "Cria a Comissão Mista Permanente para Proteção de Dados, Inteligência Artificial e Segurança Cibernética (CMCIBER), com 11 senadores, 11 deputados federais e igual número de suplentes.",
- "ficha": "Cria a Comissão Mista Permanente para Proteção de Dados, Inteligência Artificial e Segurança Cibernética (CMCIBER), com 11 senadores, 11 deputados federais e igual número de suplentes. Compete a ela elaborar e analisar proposições sobre esses temas, acompanhar e fiscalizar as políticas públicas do Governo Federal na área, realizar audiências públicas e propor ao Poder Executivo a adoção de políticas públicas sobre o tema. Aplicam-se a ela, no que couber, as normas das comissões mistas.",
+ "dica": "Cria a Comissão Mista Permanente para Proteção de Dados, Inteligência Artificial e Segurança Cibernética (CMCIBER), com onze senadores, onze deputados federais e igual número de suplentes.",
+ "ficha": "Cria a Comissão Mista Permanente para Proteção de Dados, Inteligência Artificial e Segurança Cibernética (CMCIBER), com onze senadores, onze deputados federais e igual número de suplentes. Compete a ela elaborar e analisar proposições sobre esses temas, acompanhar e fiscalizar as políticas públicas do Governo Federal na área, realizar audiências públicas e propor ao Poder Executivo a adoção de políticas públicas sobre o tema. Aplicam-se a ela, no que couber, as normas das comissões mistas.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/162284",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/15e1450d-7058-40b3-af08-7f6fec42b784"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/38ef1a08-c1dd-4a0b-a53a-bcd5e4dbd4b9"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/15e1450d-7058-40b3-af08-7f6fec42b784",
- "fonte_lida_em": "2026-12-08",
- "escrito_em": "2026-12-08",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/38ef1a08-c1dd-4a0b-a53a-bcd5e4dbd4b9",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

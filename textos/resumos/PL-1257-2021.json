@@ -1,16 +1,18 @@
 {
  "chave": "PL-1257-2021",
  "rotulo": "PL 1257/2021",
- "dica": "Muda o Estatuto do Idoso para dizer que a preservação da saúde mental inclui intervenções intersetoriais para acesso e capacitação no uso de tecnologias de informação e comunicação.",
- "ficha": "Acrescenta parágrafo único ao art. 2º da Lei nº 10.741: a preservação da saúde mental compreende intervenções intersetoriais e articuladas para o acesso e a capacitação no uso de tecnologias de informação e comunicação para promoção, prevenção e atenção aos transtornos mentais e cognitivos, de acordo com as normas regulamentadoras. Vale cento e oitenta dias após a publicação.",
+ "dica": "Muda o Estatuto da Pessoa Idosa para incluir, na preservação da saúde mental e cognitiva, ações para acesso e capacitação no uso de tecnologias de informação e comunicação.",
+ "ficha": "Acrescenta o § 8º ao art. 15 da Lei nº 10.741: na atenção integral à saúde da pessoa idosa, a preservação da saúde mental e cognitiva compreende intervenções intersetoriais e articuladas voltadas ao acesso e à capacitação no uso de tecnologias de informação e comunicação, para prevenção e atenção aos transtornos mentais e cognitivos, conforme as normas regulamentadoras. Vale 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2277100",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172474",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1986601"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/83d01231-a34f-4395-a609-62bec62c19a2"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1986601",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/83d01231-a34f-4395-a609-62bec62c19a2",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-26",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

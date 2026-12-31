@@ -2,17 +2,17 @@
  "chave": "PLP-80-2026",
  "rotulo": "PLP 80/2026",
  "dica": "Prorroga até 8 de janeiro de 2032 a não incidência do Adicional ao Frete para a Renovação da Marinha Mercante (AFRMM) nas navegações de cabotagem, interior fluvial e lacustre, desde que a origem ou o destino seja porto na Região Norte ou Nordeste.",
- "ficha": "Altera a Lei nº 14.301, de 7 de janeiro de 2022, para prorrogar até 8 de janeiro de 2032 a não incidência do Adicional ao Frete para a Renovação da Marinha Mercante (AFRMM), prevista no art. 17 da Lei nº 9.432, de 8 de janeiro de 1997. Vale para as navegações de cabotagem, interior fluvial e lacustre, desde que a origem ou o destino seja porto na Região Norte ou Nordeste do País.",
+ "ficha": "Altera a Lei nº 14.301, de 7 de janeiro de 2022, para prorrogar até 8 de janeiro de 2032 a não incidência do Adicional ao Frete para a Renovação da Marinha Mercante (AFRMM), prevista no art. 17 da Lei nº 9.432, de 8 de janeiro de 1997. Vale para as navegações de cabotagem, interior fluvial e lacustre, desde que a origem ou o destino seja porto na Região Norte ou Nordeste do País. Não se aplicam à lei complementar e aos atos do Poder Executivo dela decorrentes o art. 14-A da Lei Complementar nº 101, o art. 6º-A da Lei Complementar nº 200 e o art. 149 da Lei nº 15.321.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611992",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175516",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172238"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f1f1005e-02c0-459a-9dec-9fee00288db6"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3172238",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-08-14",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/f1f1005e-02c0-459a-9dec-9fee00288db6",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-10",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

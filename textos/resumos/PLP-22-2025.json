@@ -1,18 +1,18 @@
 {
  "chave": "PLP-22-2025",
  "rotulo": "PLP 22/2025",
- "dica": "Revalida os restos a pagar não processados de 2019 a 2022 que estavam vigentes em dezembro de 2024 e foram cancelados, que poderão ser liquidados até o final do exercício de 2026.",
- "ficha": "A prorrogação vale só para despesas cujo procedimento licitatório tenha sido iniciado ou relativas a convênios em fase de resolução de cláusula suspensiva. Não podem ser pagos valores para obras e serviços sob investigação ou com indício de irregularidade apontado pelo Tribunal de Contas da União, salvo conclusão favorável das apurações ou se as irregularidades forem sanadas no prazo.",
+ "dica": "Revalida restos a pagar não processados de 2019 a 2022, vigentes em dezembro de 2024 e cancelados, para liquidação até o fim de 2026, só em despesas com licitação iniciada ou de convênios e instrumentos congêneres em fase de resolver cláusula suspensiva.",
+ "ficha": "O prazo maior para liquidar vale só para restos a pagar não processados de despesas cuja licitação tenha sido iniciada ou de convênios e instrumentos congêneres em fase de resolução de cláusula suspensiva. Os revalidados devem observar a Lei Complementar nº 101, de 2000, e a Lei Complementar nº 210, de 2024. Dos valores revalidados, não podem ser pagos os de obras e serviços sob investigação ou com indícios de irregularidade apontados pelo Tribunal de Contas da União, salvo conclusão favorável das apurações que autorize a continuidade ou irregularidade sanada no prazo da lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2485066",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/167182",
   "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7cb12b74-078a-43d9-8a89-7972851a44e6"
  ],
  "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/7cb12b74-078a-43d9-8a89-7972851a44e6",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-31",
  "texto_lido_desc": "texto enviado à sanção",
  "texto_lido_data": "2025-03-19",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

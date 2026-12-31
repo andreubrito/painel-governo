@@ -1,19 +1,18 @@
 {
  "chave": "PL-2979-2023",
  "rotulo": "PL 2979/2023",
- "dica": "Obriga o poder público a adotar ações de educação financeira, fiscal, previdenciária e securitária, por meio dos órgãos responsáveis pela educação, pela arrecadação e controle dos tributos, pela previdência social e pelos seguros, na Lei de Diretrizes e Bases da Educação Nacional.",
- "ficha": "Define educação fiscal como o processo formativo, desenvolvido ao longo do processo educacional, que promova de forma articulada e progressiva entre as etapas de ensino a compreensão crítica da função socioeconômica das finanças e dos tributos, incluindo a importância deles para financiar as políticas públicas e a necessidade do controle social dos recursos públicos aplicados.",
+ "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional para que a educação financeira seja componente curricular do ensino fundamental e do ensino médio, como tema transversal e integrador.",
+ "ficha": "Acrescenta o § 12 ao art. 26 da Lei nº 9.394, de 20 de dezembro de 1996 (Lei de Diretrizes e Bases da Educação Nacional). A educação financeira será componente curricular do ensino fundamental e do ensino médio como tema transversal e integrador. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2368275",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171326",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023979",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/8033d544-aa26-4bd1-afd4-6e80f5336d00"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213726"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3023979",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara com as emendas do Senado",
- "texto_lido_data": "2026-07-16",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213726",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "PEC-31-2007",
  "rotulo": "PEC 31/2007",
- "dica": "Altera o Sistema Tributário Nacional e unifica a legislação do ICMS: o imposto terá alíquotas uniformes em todo o território nacional, em número máximo de seis, com limites mínimo de sete por cento e máximo de vinte e cinco por cento, definidos por resolução do Senado Federal.",
- "ficha": "Prevê um Conselho Tributário Nacional, órgão consultivo composto por representantes do Senado Federal, da Câmara dos Deputados e do Tribunal de Contas da União, além de outros membros convidados da sociedade. Lei complementar sobre o ICMS poderá ser proposta por um terço dos Governadores de Estado e do Distrito Federal ou por mais da metade das Assembléias Legislativas. Lei estadual poderá estabelecer adicional de até cinco pontos percentuais em operações intra-estaduais com combustíveis e mais três mercadorias, bens ou serviços, e redução de até seis pontos percentuais para óleo diesel e outros combustíveis com ele misturados.",
+ "dica": "Desvincula até 2032 30% de parte das receitas da União, muda o limite de renda do abono salarial, reserva recursos do Fundeb à criação de matrículas em tempo integral e trata das verbas indenizatórias que ficam fora do limite de remuneração no serviço público.",
+ "ficha": "Até 31 de dezembro de 2032, desvincula 30% da arrecadação da União com contribuições sociais e de intervenção no domínio econômico, taxas e receitas patrimoniais, com exceções. A partir de 2026, Estados, DF e Municípios destinam no mínimo 4% dos fundos do Fundeb à criação de matrículas em tempo integral, até atingir as metas do Plano Nacional de Educação. O limite de renda do abono passa a ser corrigido pelo INPC, ou substituto, a partir de 2026, com piso de 1,5 salário mínimo. Ficam fora do limite de remuneração as verbas indenizatórias previstas em lei nacional aplicada a todos os Poderes e órgãos autônomos e, até essa lei, as previstas na legislação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/347421",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/80629",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=449540"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846245"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=449540",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846245",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-12-19",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

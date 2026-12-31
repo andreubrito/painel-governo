@@ -1,22 +1,22 @@
 {
  "chave": "PL-2337-2021",
  "rotulo": "PL 2337/2021",
- "dica": "Cria imposto de renda de 15% retido na fonte sobre lucros e dividendos pagos ou creditados a partir de 1º de janeiro de 2022, com exceções, e muda regras do imposto de renda de pessoas físicas e jurídicas e da CSLL.",
- "ficha": "O imposto atinge também lucros e dividendos remetidos a beneficiários no exterior e é considerado devido exclusivamente na fonte. Ficam de fora, entre outros, lucros distribuídos à empresa controladora ou sob controle comum e à titular de 10% ou mais do capital votante. Pessoas físicas residentes no País ficam isentas dos lucros recebidos de empresa no lucro presumido com receita bruta do ano anterior abaixo do limite previsto no inciso II do art. 3º da Lei Complementar nº 123, de 14 de dezembro de 2006.",
+ "dica": "Cria imposto de renda retido na fonte sobre lucros e dividendos pagos ou creditados a partir de 1º de janeiro de 2022, com exceções, e muda regras do imposto de renda de pessoas físicas e jurídicas e da CSLL.",
+ "ficha": "O imposto atinge também lucros remetidos ao exterior. Ficam de fora, entre outros, lucros apurados pela escrituração mercantil e distribuídos a empresa no Brasil que seja controladora, esteja sob controle societário comum ou, sob condição contábil, detenha 10% ou mais do capital votante. Pessoas físicas residentes no País ficam isentas sobre lucros de empresa no lucro presumido com receita bruta do ano anterior abaixo do limite do inciso II do art. 3º da Lei Complementar nº 123 e que não se enquadre nas hipóteses do § 4º desse artigo.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2288389",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/149730",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fe36c9bb-87b5-4782-863c-b3c255b6bdf7"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2068086"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/fe36c9bb-87b5-4782-863c-b3c255b6bdf7",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2068086",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2021-09-01",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

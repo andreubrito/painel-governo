@@ -5,12 +5,13 @@
  "ficha": "Semiárido é a região de baixa pluviosidade delimitada pelo Conselho Deliberativo da Sudene. Os Estados com território no Semiárido devem elaborar planos de ação de combate à desertificação e mitigação dos efeitos da seca, com apoio técnico da União. O zoneamento indica, no mínimo, zonas de infraestrutura econômica, de atividades econômicas, de conservação da biodiversidade, de restauração ecológica e de potencial para energia solar e eólica.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2361928",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213720"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177008",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213455"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213720",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final aprovado pela Câmara",
- "texto_lido_data": "2026-12-08",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213455",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-15",
  "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

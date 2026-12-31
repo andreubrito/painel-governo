@@ -1,22 +1,22 @@
 {
  "chave": "PL-226-2022",
  "rotulo": "PL 226/2022",
- "dica": "Troca, na lei de diretrizes e bases da educação, a expressão Transtornos Globais do Desenvolvimento por transtorno do espectro autista, ao tratar de educação especial.",
+ "dica": "Muda a terminologia da Lei de Diretrizes e Bases da Educação Nacional para usar a expressão transtorno do espectro autista nos trechos sobre atendimento educacional especializado e educação especial.",
  "ficha": "Atualiza a Lei de Diretrizes e Bases da Educação Nacional para usar a expressão transtorno do espectro autista no atendimento educacional especializado gratuito, na definição de educação especial, nos direitos assegurados aos educandos e no artigo sobre ampliação do atendimento na rede pública regular de ensino. A mudança é de terminologia.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2314408",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171916",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2134596"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045733"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2134596",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3045733",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-12-02",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

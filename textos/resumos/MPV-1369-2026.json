@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1369-2026",
  "rotulo": "MPV 1369/2026",
- "dica": "Altera a lei do Programa de Gerenciamento de Benefícios do INSS para incluir nele os processos e serviços administrativos cujo prazo de análise tenha superado 30 dias ou que estejam com prazo judicial expirado.",
- "ficha": "Altera a Lei nº 15.201, que institui o Programa de Gerenciamento de Benefícios do INSS. O programa tem como objetivo analisar os processos de reconhecimento inicial de direitos e fazer reavaliações e revisões de benefícios previdenciários e assistenciais. Passam a integrá-lo também os processos e serviços administrativos cujo prazo de análise tenha superado 30 dias ou que estejam com prazo judicial expirado.",
+ "dica": "Reduz o prazo para entrada no Programa de Gerenciamento de Benefícios (PGB): integram o programa os processos e serviços administrativos cujo prazo de análise tenha superado 30 dias ou que estejam com prazo judicial expirado.",
+ "ficha": "Muda a lei do Programa de Gerenciamento de Benefícios (PGB), do Instituto Nacional do Seguro Social e do Departamento de Perícia Médica Federal, para reduzir o prazo: integram o programa os processos e serviços administrativos cujo prazo de análise tenha superado 30 dias ou que estejam com prazo judicial expirado. O programa também busca viabilizar a análise do reconhecimento inicial de direitos e fazer reavaliações e revisões de benefícios previdenciários e assistenciais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2634392",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174796",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157737"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22e4e1fa-f976-47d5-b534-0f49f98e8b6d"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3157737",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/22e4e1fa-f976-47d5-b534-0f49f98e8b6d",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2026-09-04",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

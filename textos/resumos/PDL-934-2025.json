@@ -1,22 +1,22 @@
 {
  "chave": "PDL-934-2025",
  "rotulo": "PDL 934/2025",
- "dica": "Aprova o texto do Acordo de Escazú, acordo regional sobre acesso à informação, participação pública e acesso à justiça em assuntos ambientais na América Latina e no Caribe, assinado em Nova York em 27 de setembro de 2018.",
- "ficha": "Aprova o texto do Acordo de Escazú, assinado em Nova York em 27 de setembro de 2018. O decreto declara que o Brasil, ao ratificar, aplicará todas as disposições conforme a Constituição Federal e a legislação brasileira, observados a soberania nacional, a segurança jurídica e a proteção de informações sensíveis e estratégicas. Diz que a ratificação não limita as competências nacionais nem afasta as normas internas de proteção de dados, inclusive a Lei nº 13.709. Atos que possam levar à denúncia ou à revisão do Acordo dependem de aprovação do Congresso Nacional.",
+ "dica": "Aprova o Acordo de Escazú, sobre acesso à informação, participação pública e acesso à justiça em assuntos ambientais na América Latina e no Caribe, com a declaração de que suas disposições devem ser aplicadas conforme a Constituição e a legislação brasileira.",
+ "ficha": "Aprova o Acordo de Escazú, assinado em Nova York em 27 de setembro de 2018. Ao ratificar, o Brasil declara que todas as disposições devem ser aplicadas conforme a Constituição Federal e a legislação brasileira, com soberania nacional, segurança jurídica e proteção de informações sensíveis e estratégicas. A ratificação não limita as competências nacionais nem afasta as normas internas, em especial de proteção de dados, assegurada a proteção das informações identificáveis dos produtores rurais e de suas propriedades. Atos que possam resultar em denúncia ou revisão, e ajustes complementares que acarretem encargos ou compromissos gravosos ao patrimônio nacional, dependem do Congresso.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2581961",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171607",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040112"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041125"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3040112",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3041125",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-11-11",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1346-2026",
  "rotulo": "MPV 1346/2026",
- "dica": "Acrescenta R$ 20.429.000,00 ao orçamento, como despesa urgente: R$ 16.429.000 para crédito-instalação a famílias assentadas no Paraná e R$ 4.000.000 para ações do Incra no estado.",
- "ficha": "Acrescenta R$ 20.429.000,00 ao orçamento, como despesa urgente, em favor do Ministério do Desenvolvimento Agrário e Agricultura Familiar e de Operações Oficiais de Crédito. Ao Instituto Nacional de Colonização e Reforma Agrária vão R$ 4.000.000, para desenvolvimento e gestão ambiental para o público da reforma agrária no Estado do Paraná. Para a concessão de crédito-instalação às famílias assentadas no Estado do Paraná vão R$ 16.429.000.",
+ "dica": "Acrescenta R$ 20.429.000,00 ao orçamento, como despesa urgente, para reconstrução e apoio a famílias afetadas por tornados no Paraná.",
+ "ficha": "Abre crédito extraordinário de R$ 20.429.000,00 em favor do Ministério do Desenvolvimento Agrário e Agricultura Familiar e de Operações Oficiais de Crédito. O dinheiro é destinado à reconstrução e ao apoio a famílias afetadas por tornados no Paraná.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2612633",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173376",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106415"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163096"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106415",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3163096",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-07-17",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -1,22 +1,22 @@
 {
  "chave": "PLP-11-2026",
  "rotulo": "PLP 11/2026",
- "dica": "Amplia o rol de situações a que não se aplica a redução linear de incentivos e benefícios fiscais da Lei Complementar nº 224, de 26 de dezembro de 2025, e muda a Lei Complementar nº 221, de 18 de novembro de 2025.",
- "ficha": "Passa a constar do rol de situações a que não se aplica a redução linear, na Lei Complementar nº 224, de 26 de dezembro de 2025, incentivos ou benefícios de pessoa jurídica sem fins lucrativos, incentivos para doações e patrocínios dedutíveis diretamente do imposto sobre a renda devido e benefícios relativos à aquisição de automóveis por pessoa com deficiência. Na Lei Complementar nº 221, de 18 de novembro de 2025, para o exercício de 2026, um montante adicional de até 50% do limite do inciso II do caput, referente a despesas com projetos estratégicos em defesa nacional, não será contabilizado na meta de resultado primário nem no limite de despesas.",
+ "dica": "Poupa da redução linear de benefícios fiscais os incentivos a doações e patrocínios deduzidos do imposto de renda e os benefícios para compra de carro por pessoa com deficiência, entre outros, e deixa fora da meta fiscal de 2026 um gasto adicional com defesa.",
+ "ficha": "Na Lei Complementar nº 224, inclui entre as exceções à redução linear os incentivos para doações e patrocínios dedutíveis do imposto sobre a renda e os benefícios para aquisição de automóveis por pessoa com deficiência, e reescreve a exceção de entidades sem fins lucrativos. Na Lei Complementar nº 221, para 2026, até 50% do limite do inciso II do caput, para projetos estratégicos de defesa nacional, fica como adicional fora da meta de resultado primário e do limite de despesas. O que for empenhado assim é descontado do limite de 2027.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2629280",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172550",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139812"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/84d9eabe-907c-4861-915f-4e8c1925af37"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3139812",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/84d9eabe-907c-4861-915f-4e8c1925af37",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-05-28",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

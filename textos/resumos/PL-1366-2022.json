@@ -5,10 +5,12 @@
  "ficha": "Muda a descrição do Código 20 do Anexo VIII da Lei nº 6.938, de 31 de agosto de 1981, para excluir a silvicultura. A nova redação lista, entre outras atividades, a exploração econômica da madeira ou lenha e subprodutos florestais nativos e a criação e exploração econômica de fauna silvestre. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2324721",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2175957"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2419748"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2175957",
- "fonte_lida_em": "2026-12-03",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2419748",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-05-14",
  "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

@@ -1,17 +1,17 @@
 {
  "chave": "PL-657-2025",
  "rotulo": "PL 657/2025",
- "dica": "Muda a LDB para impedir que se negue as adaptações pedagógicas previstas na educação especial ao estudante que apresentar diagnóstico clínico ou laudo médico de deficiência, transtorno do espectro autista ou altas habilidades/superdotação.",
- "ficha": "Muda o art. 59 da Lei nº 9.394, de 20 de dezembro de 1996. O acesso às adaptações pedagógicas não poderá ser negado ao educando que apresentar diagnóstico clínico ou laudo médico que identifique deficiência, transtorno do espectro autista (TEA) ou altas habilidades/superdotação. A instituição de ensino continua obrigada a realizar avaliações pedagógicas para identificar, por iniciativa própria, necessidades educacionais específicas dos estudantes, promovendo as adaptações que julgar pertinentes.",
+ "dica": "Cria a Política Nacional de Educação Especial Inclusiva, para estudantes com deficiência, com transtorno do espectro autista e com altas habilidades ou superdotação, nas redes pública e privada, com direito a inclusão em classes e escolas comuns com apoio.",
+ "ficha": "Abrange todos os níveis, etapas e modalidades da educação escolar. Para os fins da Política, o estudante com transtorno do espectro autista é considerado pessoa com deficiência. Entre as diretrizes estão o Atendimento Educacional Especializado, preferencialmente nas escolas comuns, e a garantia de acolhimento e apoios educacionais independentemente de diagnóstico, laudo, relatório ou outro documento de profissional de saúde.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2485273",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950397"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218635"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950397",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
- "texto_lido_data": "2025-07-08",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218635",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,16 +1,19 @@
 {
  "chave": "PL-6088-2023",
  "rotulo": "PL 6088/2023",
- "dica": "Fixa em cinco mil metros quadrados a fração mínima de parcelamento do imóvel rural, mudando a Lei nº 5.868, de 12 de dezembro de 1972.",
- "ficha": "Altera a Lei nº 5.868, de 12 de dezembro de 1972. O § 1º do art. 8º passa a dizer que a fração mínima de parcelamento será de cinco mil metros quadrados, e o § 2º do mesmo artigo é revogado.",
+ "dica": "Fixa em 5.000 m² a fração mínima de parcelamento do imóvel rural, desde que o imóvel tenha infraestrutura viária e energética adequada.",
+ "ficha": "Altera a Lei nº 5.868, de 12 de dezembro de 1972. A fração mínima de parcelamento passa a ser de 5.000 m² (cinco mil metros quadrados), desde que o imóvel seja provido de infraestrutura viária e energética adequada. Revoga as alíneas do § 1º e o § 2º do art. 8º dessa lei.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2414905",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173900",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378769"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107885",
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d0eda362-38bf-4345-8e29-625f1621e348"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2378769",
- "fonte_lida_em": "2026-12-10",
- "escrito_em": "2026-12-10",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107885",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara com as emendas do Senado",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

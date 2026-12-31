@@ -5,10 +5,12 @@
  "ficha": "Muda o artigo 6º da Constituição para incluir o saneamento básico entre os direitos sociais. A lista passa a ser: a educação, a saúde, o saneamento básico, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância e a assistência aos desamparados. A emenda entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/124779",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7b6c163e-d9f3-49b4-b781-2a75250e3d28"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9abe1bc5-008d-47ca-a09e-a4fd5c6a6e7a"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7b6c163e-d9f3-49b4-b781-2a75250e3d28",
- "fonte_lida_em": "2026-12-03",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9abe1bc5-008d-47ca-a09e-a4fd5c6a6e7a",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2025-05-05",
  "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

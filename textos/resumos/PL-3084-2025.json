@@ -1,22 +1,22 @@
 {
  "chave": "PL-3084-2025",
  "rotulo": "PL 3084/2025",
- "dica": "Institui o Adicional de Qualificação (AQ) para servidores das carreiras do Poder Judiciário, por capacitação, cursos, títulos e certificações em áreas de interesse dos órgãos, calculado em múltiplos de um Valor de Referência.",
- "ficha": "Altera a Lei nº 11.416. O AQ vale 5 vezes o Valor de Referência (VR) para o título de Doutor e 3,5 vezes para o de Mestre, cada um limitado a uma única titulação. Cria o Anexo X, com o VR, e revoga o § 6º do art. 14. A implementação depende de autorização expressa da despesa em anexo específico da Lei Orçamentária Anual, com dotação suficiente.",
+ "dica": "Muda as regras do Adicional de Qualificação (AQ) dos servidores das carreiras do Poder Judiciário, pago por capacitação, cursos, títulos e certificações em áreas de interesse dos órgãos e calculado em múltiplos de um Valor de Referência.",
+ "ficha": "Altera a Lei nº 11.416. O AQ vale 5 vezes o Valor de Referência (VR) para o título de Doutor e 3,5 vezes para o de Mestre, cada um limitado a uma única titulação. O VR é de 6,5% do valor integral da CJ-1. A implementação depende de autorização expressa da despesa em anexo específico da lei orçamentária anual do ano de publicação, com dotação suficiente.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2528613",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/171673",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942481"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/306097f2-f9d1-4139-ba6f-ea28c0039635"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942481",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/306097f2-f9d1-4139-ba6f-ea28c0039635",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-11-27",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
