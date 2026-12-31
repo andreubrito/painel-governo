@@ -39,5 +39,6 @@ function le(token, tipo) {
 }
 // a chave com que as tarefas do Claude leem o site fechado: só leitura, nunca a página admin. Somar 1 a login.leitura derruba a anterior
 const leitura = () => assina("tarefas", "leitura", { v: LOGIN.leitura });
+const valeLeitura = (token) => { const { dado } = le(token, "leitura"); return !!dado && dado.v === LOGIN.leitura; };
 
-module.exports = { conta, segredo, assina, le, leitura, SESSAO_S: PRAZO.sessao };
+module.exports = { conta, segredo, assina, le, leitura, valeLeitura, SESSAO_S: PRAZO.sessao };

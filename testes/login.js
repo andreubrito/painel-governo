@@ -83,6 +83,8 @@ const srv = http.createServer((q, r) => { let c = ''; q.on('data', x => { c += x
   // a chave de leitura das tarefas: abre página e dado, só para ler, e nunca a página admin; a sessão não serve de chave, nem a chave de sessão
   const leitura = (await pede('sessao?leitura=1')).j.leitura; A.deepStrictEqual(await abertas([...SITE, ...DADO], { sem: true, aut: leitura, html: true }), todas([...SITE, ...DADO], 200));
   A.strictEqual((await vai('/admin', { sem: true, aut: leitura, html: true })).s, 302); A.strictEqual((await vai(DADO[0], { sem: true, aut: leitura, metodo: 'POST' })).s, 401); A.strictEqual((await vai(DADO[0], { sem: true, aut: sessao })).s, 401); A.strictEqual((await comBiscoito(leitura, () => vai(DADO[0]))).s, 401); A.strictEqual((await pede('sessao', { sem: true, aut: leitura })).j.email, undefined);
+  // a chave se confere também com o site aberto, e a sessão não passa por ela
+  for (const [aut, v] of [[leitura, true], [sessao, false], ['x', false]]) A.deepStrictEqual((await auth('me', { sem: true, aut })).j, { ligado: true, leitura: v });
   // trocar login.leitura derruba a chave, e trocar login.sessao derruba todo mundo
   borda = await carrega({ fechado: true, leitura: CFG.login.leitura + 1 }); A.strictEqual((await vai(DADO[0], { sem: true, aut: leitura })).s, 401); A.strictEqual((await vai(DADO[0])).s, 200);
   borda = await carrega({ fechado: true, sessao: CFG.login.sessao + 1 }); A.strictEqual((await vai(DADO[0])).s, 401);
