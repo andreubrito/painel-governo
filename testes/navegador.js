@@ -1234,7 +1234,7 @@ const letraEToque = () => {
     for (const w of so('admin', [1280, 390])) {
       const ctx = await nav.newContext({ viewport: { width: w, height: 844 }, extraHTTPHeaders: extra, acceptDownloads: true }), pg = await ctx.newPage(), L = `${String(w).padStart(4)} admin:`, erros = [], id = '11111111-1111-4111-8111-111111111111';
       pg.on('console', m => { if (m.type() === 'error') erros.push(m.text()); }); pg.on('pageerror', e => erros.push(String(e)));
-      let sessao = { ligado: false, falta: ['GOOGLE_SERVICE_ACCOUNT_KEY', 'RESEND_API_KEY'] }, eu = { ligado: false }, pedido = null, saiu = 0; const mandados = [];
+      let sessao = { ligado: false, falta: ['GOOGLE_SERVICE_ACCOUNT_KEY', 'RESEND_API_KEY'] }, eu = { ligado: false }, pedido = null, saiu = 0, segura = null; const mandados = [];
       const texto = '# Em resumo\n\nRecife tem **1.487.526** habitantes [F1].\n\n# Para a conversa\n\n## Água\n\nA obra foi retomada em dezembro de 2026 [E1].\n\n# Quem governa\n\nO prefeito tomou posse em 2025 [F2].\n\n# O que falta saber\n\n- Quem recebe.\n';
       const pronto = { texto, fora: 0, sub: 'Pernambuco.', dia: '2026-12-30', fatos: { F1: { t: 'População: 1.487.526', f: 'IBGE', d: '2026-12-30', u: 'https://exemplo.com/a' }, F2: { t: 'Posse em 2025', f: 'TSE', d: '2026-12-30', u: 'https://exemplo.com/b' } }, achados: [{ c: 'E1', d: '2026-12-22', v: 'Jornal', t: 'Obra retomada', u: 'https://exemplo.com/c', tr: 'a obra foi retomada em dezembro de 2026' }] };
       const agora = () => pg.evaluate(() => new Date(Date.now()).toISOString());   // o relógio do navegador, que o teste acerta pelo dia do dado
@@ -1252,7 +1252,7 @@ const letraEToque = () => {
       await ctx.addInitScript(() => { let p; Object.defineProperty(window, 'PAINEL', { configurable: true, get: () => p, set: v => { p = { ...v, demo: localStorage.getItem('teste:aberto') === 's' }; } }); });
       await ctx.route('**/api/auth/**', async r => {
         const q = r.request(), j = x => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(x) });
-        if (/me$/.test(q.url())) return j(eu);
+        if (/me$/.test(q.url())) { if (segura) await segura; return j(eu); }
         if (/logout$/.test(q.url())) { saiu++; eu = { ligado: true }; return j({ ok: true }); }
         mandados.push(['request', q.postDataJSON()]); return j({ ok: true, mensagem: 'Se este e-mail estiver na lista de acesso, o link chega em instantes.' });
       });
@@ -1277,6 +1277,11 @@ const letraEToque = () => {
         sessao = { ligado: true, email: 'dona@exemplo.com', tarefa: [], planilha: 'https://docs.google.com/spreadsheets/d/x/edit' }; eu = { ligado: true, email: 'dona@exemplo.com', acesso: 'admin' }; await abre('/admin', '#adQ'); await pg.waitForFunction(() => document.querySelector('#conta').innerHTML, null, { timeout: 8000 }); const v2 = await cabeca();
         await ctx.grantPermissions(['clipboard-read', 'clipboard-write']); await pg.click('#adLeitura'); await pg.waitForSelector('#adChave :is(.msg,input)', { timeout: 8000 }); const chave = await pg.evaluate(async () => ({ copiou: await navigator.clipboard.readText().catch(() => ''), campo: (document.querySelector('#adLe') || {}).value || '', tela: document.querySelector('#adChave').textContent })), folhaAcesso = await pg.getAttribute('.ad-q a[target="_blank"]', 'href');
         confere(v2.join() === 'true,true' && (chave.copiou || chave.campo) === 'chave-de-leitura' && !/chave-de-leitura/.test(chave.tela) && folhaAcesso === sessao.planilha, `${L} o cabeçalho leva o admin à página, que abre a planilha de acesso e copia a chave de leitura`, { v2, chave, folhaAcesso });
+        // da segunda página em diante, os dois nascem com ela, sem esperar o servidor, e o menu não anda quando ele responde; o e-mail não fica no navegador
+        let solta; segura = new Promise(r => { solta = r; }); await pg.goto(base + '/', { waitUntil: 'domcontentloaded' }); await pg.waitForFunction(() => document.querySelector('#conta').innerHTML, null, { timeout: 8000 });
+        const lugar = () => pg.evaluate(() => [[...document.querySelectorAll('#conta :is(a,button)')].map(x => x.textContent).join(), Math.round(document.querySelector('.cs__conta').getBoundingClientRect().left), Math.round(document.querySelector('.cs-nav').getBoundingClientRect().left)].join(' ')), cedo = await lugar(), guardado = await pg.evaluate(() => JSON.stringify({ ...localStorage }));
+        solta(); segura = null; await pg.waitForFunction(() => /dona@/.test(document.querySelector('#conta').textContent), null, { timeout: 8000 }); const tarde = await lugar();
+        confere(/^Admin,Sair /.test(cedo) && cedo === tarde && !/@/.test(guardado), `${L} “Admin” e “Sair” nascem com a página, e o menu não anda quando o servidor responde`, { cedo, tarde, guardado });
         // com o site aberto, quem entrou vê "Admin" e "Sair" no canto direito da capa (no celular, no fim do menu), e sair deixa a pessoa na capa, sem os dois
         await pg.evaluate(() => localStorage.setItem('teste:aberto', 's')); await pg.goto(base + '/', { waitUntil: 'networkidle' }); await pg.waitForFunction(() => document.querySelector('#conta').innerHTML, null, { timeout: 8000 });
         if (w <= 900) await pg.click('#menuBt');
