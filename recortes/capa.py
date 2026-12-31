@@ -1,4 +1,4 @@
-"""Recorte da capa (capa.json): o que os três painéis da primeira página mostram.
+"""Recorte da capa (capa.json): o que os blocos da primeira página mostram (o do Briefing vem de scripts/montar_site.py).
 
 Não calcula nada novo: junta números que os outros recortes já gravaram nesta mesma rodada, para a capa abrir com um arquivo só.
 Cada parte é independente: se faltar a de uma área, a capa abre com as outras.
@@ -8,10 +8,33 @@ import os
 import unicodedata
 
 ANOS = 7            # quantas colunas de emendas a capa mostra: os anos mais novos
+MINISTERIOS = 6     # quantos ministérios o bloco Governo Federal mostra
 
 
 def sem_acento(t):
     return "".join(ch for ch in unicodedata.normalize("NFD", t) if not unicodedata.combining(ch)).lower()
+
+
+def _governo(g):
+    """O dinheiro livre dos ministérios no ano, os maiores e a troca de ministros: os mesmos números da página Governo (site/js/paginas/governo.js)."""
+    ano = g["ano"]
+    com = sorted((p for p in g["pastas"] if (p.get("livre") or {}).get(ano)), key=lambda p: -p["livre"][ano][0])
+    if not com:
+        return None
+    anunciados = [p["anuncio"] for p in g["pastas"] if p.get("anuncio")]
+    return {"ano": ano, "livre": [sum(p["livre"][ano][i] for p in com) for i in range(3)], "pastas": len(g["pastas"]),
+            "maiores": [[p["slug"], p["curto"], p["livre"][ano][0], p["livre"][ano][2]] for p in com[:MINISTERIOS]],
+            "trocas": sum(1 for a in anunciados if not a.get("fica")), "assume": g.get("assume"), "fonte": (g.get("fontes") or {}).get("orc") or g.get("fonte")}
+
+
+def _supremo(s):
+    """As ações julgadas no ano mais novo e o que se decidiu: a conta da página Leis no Supremo, por ação e não por julgamento."""
+    ano = max(j["d"][:4] for j in s["itens"])
+    por = {}
+    for j in s["itens"]:
+        if j["d"][:4] == ano:
+            por[j["r"]] = por.get(j["r"], 0) + len(j["a"])
+    return {"ano": ano, "acoes": sum(por.values()), "por": sorted(por.items(), key=lambda x: (x[0] == "outro", -x[1])), "fonte": s["fonte"]}
 
 
 def _ler(saida, nome):
@@ -43,5 +66,10 @@ def gerar(saida, gravar):
         j = m["campos_estados"].index("municipios")
         c["cidades"] = {"municipios": len(m["linhas"]), "estados": sorted([[x[0], x[1], x[j]] for x in m["estados"]], key=lambda x: sem_acento(x[1])),
                         "fonte": (ref.get("fontes") or {}).get("transferencias")}
+    g, s = _ler(saida, "governo.json"), _ler(saida, "supremo.json")
+    if g and g.get("pastas") and _governo(g):
+        c["governo"] = _governo(g)
+    if s and s.get("itens"):
+        c["supremo"] = _supremo(s)
     gravar(saida, "capa.json", c)
     return c

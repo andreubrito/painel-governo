@@ -694,6 +694,7 @@
     ['/municipios?aba=prefeitos', 'Prefeitos', 'Quem está no cargo e o partido', 'prefeitos|prefeito|prefeita|prefeitas|prefeituras|prefeitura'],
     ['/municipios?aba=repasses', 'Repasses da União', 'O que a União pagou a cada prefeitura', 'repasses da uniao|repasses|repasse|transferencias'],
     ['/municipios?aba=programas', 'Programas federais', 'Bolsa Família, Minha Casa, Mais Médicos e Novo PAC', 'programas federais|programas|bolsa familia|minha casa minha vida|mais medicos|novo pac|pac'],
+    ['/briefing', 'Briefing', 'As notícias do dia, reunidas toda manhã, com o link de cada uma', 'briefing|briefing do dia|noticias|noticias do dia|noticia|jornais|clipping|manchetes'],
     ['/dossie', 'Dossiê', 'Estado, cidade, parlamentar ou ministério em uma ou duas páginas A4', 'dossie|dossies|dossie de uma folha|uma folha|folha|viagem|audiencia|reuniao'],
     ['/coalizoes', 'Simulador de coalizões', 'Que partidos fazem maioria em 2027', 'coalizoes|coalizao|simulador de coalizoes|simulador|simuladores'],
     ['/comissoes', 'Simulador de comissões e blocos', 'Como as vagas se dividem em 2027', 'comissoes e blocos|simulador de comissoes|simulador|simuladores'],
@@ -945,8 +946,8 @@
   // o item do menu e a aba do campo de cor que correspondem ao endereço: caminho e, quando há, o corte (?aba=)
   function marcarAbas() {
     const limpo = c => c.replace(/\.html$/, '').replace(/\/$/, '') || '/', rota = limpo(location.pathname), aba = param('aba', '');
-    const area = document.documentElement.dataset.area;
-    document.querySelectorAll('.cs-nav__area').forEach(a => { if (a.parentNode.dataset.ar === area) a.setAttribute('aria-current', 'true'); });
+    const { area, menu = area } = document.documentElement.dataset;
+    document.querySelectorAll('.cs-nav__area').forEach(a => { if (a.parentNode.dataset.ar === menu) a.setAttribute('aria-current', 'true'); });
     ['.cs-nav__sub a', '.cs-nav__mais a', '.cab .abas a'].forEach(q => {
       const ls = [...document.querySelectorAll(q)].map(a => { const u = new URL(a.href); return { a, ok: limpo(u.pathname) === rota, aba: u.searchParams.get('aba') || '' }; });
       // corte sem aba própria (?aba=comissoes nas bancadas): vale a página

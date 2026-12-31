@@ -53,6 +53,13 @@ jobs:
           path: dados/nota
           key: nota-${{ github.run_id }}
           restore-keys: nota-
+      # as últimas edições do briefing seguem no site
+      - name: Briefing do dia
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/briefing
+          key: briefing-${{ github.run_id }}
+          restore-keys: briefing-
       # o texto entra como variável, e não no meio do comando
       - name: Confere a nota
         env:

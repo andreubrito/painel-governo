@@ -11,6 +11,7 @@ import time
 from ferramentas.nota import conferir
 from ferramentas.nota.preparar import REPO, guardado
 
+FILA = ("rotina.yml", "nota.yml", "briefing.yml")     # o mesmo grupo no GitHub (rotina-producao)
 ESPERA = 540          # segundos; a publicação leva de 3 a 4 minutos, e a rotina da manhã pode estar no fim
 
 
@@ -25,6 +26,11 @@ def execucoes(arquivo, n=5):
     return api(f"repos/{REPO}/actions/workflows/{arquivo}/runs?per_page={n}")["workflow_runs"]
 
 
+def fila_ocupada():
+    """Uma das rotinas que publicam o site está em andamento. Um pedido novo na fila do GitHub derruba o que já espera nela: só se envia com ela vazia."""
+    return any(r["status"] != "completed" for a in FILA for r in execucoes(a))
+
+
 def main():
     fim = time.time() + ESPERA
     rascunho, leitura = conferir.ler("dados/nota/rascunho.json"), conferir.ler("dados/nota/segunda-leitura.json") or {}
@@ -33,8 +39,7 @@ def main():
     if leitura.get("veredito") != "aprovada" or leitura.get("frases") != [f["t"] for f in rascunho["frases"]]:
         print("PARE: falta a segunda leitura aprovar exatamente este texto (dados/nota/segunda-leitura.json).")
         return 1
-    # um pedido novo na fila do GitHub derruba o que já espera nela: só se envia com a fila vazia
-    while any(r["status"] != "completed" for a in ("rotina.yml", "nota.yml") for r in execucoes(a)):
+    while fila_ocupada():
         if time.time() > fim:
             print("ESPERE: há uma rotina em andamento. Rode este comando de novo quando ela acabar.")
             return 3

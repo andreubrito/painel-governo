@@ -61,7 +61,7 @@ def cabecalho(topo, busca=True, menu=True):
 
 
 # área da página: o item marcado no menu e as abas do alto
-AREAS = {"congresso", "governo", "emendas", "cidades", "simuladores", "geral"}
+AREAS = {"congresso", "governo", "emendas", "cidades", "simuladores", "briefing", "geral"}
 ABAS_GERAL = '<li><a href="/sobre">Fontes e método</a></li><li><a href="/dados">Saúde dos dados</a></li>'
 # o que há em cada página, em poucas palavras: a linha pequena embaixo do nome da aba, em tela larga
 NOTAS_ABAS = {"/congresso": "O resumo do dia", "/congresso/pauta": "Sessões e reuniões", "/congresso/prazos": "MPs, sanção e vetos",
@@ -193,6 +193,15 @@ def gravar_glossario(saida):
     return len(termos)
 
 
+def gravar_briefing(origem, recortes):
+    """As últimas edições do briefing (ferramentas/briefing), uma por arquivo, e briefing.json, com a mais nova em poucas linhas para a capa."""
+    dias = sorted(os.path.basename(a)[:-5] for a in glob.glob(os.path.join(origem, "20??-??-??.json")))
+    for d in dias:
+        gravar(os.path.join(recortes, "briefing", d + ".json"), ler(os.path.join(origem, d + ".json")))
+    ed = json.loads(ler(os.path.join(origem, dias[-1] + ".json"))) if dias else {}
+    gravar(os.path.join(recortes, "briefing.json"), json.dumps({"dias": dias} | {k: ed[k] for k in ("dia", "hora", "n", "veiculos") if k in ed} | ({"t": ed["abre"]["t"], "v": ed["abre"]["v"]} if ed else {}), ensure_ascii=False))
+
+
 def descricao(meta, corpo):
     """A descrição da página: a do cabeçalho dela ou o texto fixo logo abaixo do título."""
     m = re.search(r'<p class="cab__sub"[^>]*>(.*?)</p>', corpo, re.S)
@@ -261,6 +270,7 @@ def montar(dados, saida):
             if area not in AREAS:
                 raise SystemExit(f"{rel}: área desconhecida: {area}")
             corpo = corpo.replace("<!--abas-->", abas(topo, area))
+            menu = f' data-menu="{meta["menu"]}"' if meta.get("menu") else ""   # item do alto que não é o da área: a página do Supremo tem as abas do Congresso
             scripts = []
             scripts.append(f'<script src="/js/painel.js?v={versoes["js/painel.js"]}" defer></script>')
             for js in meta.get("js", []):
@@ -271,7 +281,7 @@ def montar(dados, saida):
             # o que aparece quando alguém manda o endereço por mensagem: o título, a descrição da página e o ícone
             sobre = html.escape(sub(descricao(meta, corpo) or cfg["descricao"]), quote=True)
             pagina = f"""<!DOCTYPE html>
-<html lang="pt-BR" data-area="{area}">
+<html lang="pt-BR" data-area="{area}"{menu}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -310,6 +320,7 @@ def montar(dados, saida):
         # a última nota do dia (ferramentas/nota). Vai como está, com a data: é a capa que só a mostra no dia dela (site/js/paginas/capa.js)
         nota = os.path.join(dados, "nota", "nota.json")
         gravar(os.path.join(saida, "recortes", "nota.json"), ler(nota) if os.path.isfile(nota) else "{}")
+        gravar_briefing(os.path.join(dados, "briefing"), os.path.join(saida, "recortes"))
     if resumos:
         gravar_resumos(saida, resumos)
     termos = gravar_glossario(saida)

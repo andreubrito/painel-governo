@@ -169,6 +169,14 @@ jobs:
           path: dados/nota
           key: nota-${{ github.run_id }}
           restore-keys: nota-
+      # e as últimas edições do briefing (.github/workflows/briefing.yml), pelo mesmo motivo
+      - name: Briefing do dia
+        if: steps.rede.outputs.trocar != 'sim'
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/briefing
+          key: briefing-${{ github.run_id }}
+          restore-keys: briefing-
       - name: Monta e publica na Vercel
         if: steps.rede.outputs.trocar != 'sim'
         env:
