@@ -9,8 +9,9 @@
 import CONFIG from "./config/site.json";
 
 export const config = {
-  // tudo, menos o login, o que ele usa (estilo, scripts, letra e ícones, sem dado nenhum) e as rotas que conferem o próprio acesso
-  matcher: ["/((?!api/auth/|api/admin/|login$|estilo/|vendor/|js/|_vercel/|favicon\\.(?:svg|ico)$|icone-\\d+\\.png$|robots\\.txt$).*)"],
+  // tudo, menos o login, o que ele usa (estilo, scripts, letra e ícones, sem dado nenhum), as rotas que conferem o próprio acesso e a base
+  // de prefeitos, que já é pública em andreubrito/prefeitos-em-exercicio: o robô de lá a lê daqui todo dia, sem chave
+  matcher: ["/((?!api/auth/|api/admin/|login$|estilo/|vendor/|js/|_vercel/|favicon\\.(?:svg|ico)$|icone-\\d+\\.png$|robots\\.txt$|recortes/prefeitos_base\\.json$|recortes/prefeitos_cobertura\\.json$|recortes/prefeitos_saidas\\.json$).*)"],
 };
 
 const LOGIN = CONFIG.login;

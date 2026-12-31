@@ -64,6 +64,7 @@ jobs:
         if: steps.rede.outputs.trocar != 'sim'
         env:
           PAINEL_PRAZO_TOTAL: "3600"
+          PAINEL_PRAZO_FONTE: "1000"   # do zero, a Câmara leva de 500 a 540 s num dia normal, e o prazo comum é de 600: com ela lenta, o teste caía
           PAINEL_TEMPO_PAC: "180"   # o Transferegov é lento; aqui basta uma parte da lista, na produção ela termina na próxima rotina
           # cada pedido de revisão parte do zero: aqui os coletores de prefeitos leem só um pedaço do país
           PAINEL_CADSUAS_SEGUNDOS: "90"

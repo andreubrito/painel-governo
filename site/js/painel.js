@@ -1031,19 +1031,19 @@
       if (nav && nav.classList.contains('aberta') && !nav.contains(ev.target) && !bt.contains(ev.target)) abrirMenu(false);
     });
 
-    if (CFG.demo) {
-      const f = document.getElementById('semLogin'); if (f) f.hidden = false;
-    } else if (document.getElementById('conta')) {
+    const f = document.getElementById('semLogin'); if (f && CFG.demo) f.hidden = false;
+    // quem entrou vê "Admin" (se for) e "Sair" no canto direito, com o site aberto ou fechado
+    if (document.getElementById('conta')) {
       const sai = para => fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => { location.href = para; });
       if (!NO_LOGIN) fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(u => {
-        if (u && u.fora) sai('/login?err=fora');   // saiu da planilha de acesso
+        if (u && u.fora && !CFG.demo) sai('/login?err=fora');   // saiu da planilha de acesso
         if (!u || !u.email) return;
         ['conta', 'contaMenu'].forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
-          el.innerHTML = `<span class="cs__quem">${esc(u.email)} · </span>${u.acesso === 'admin' ? '<a href="/admin">Admin</a> · ' : ''}<button type="button">Sair</button>`;
+          el.innerHTML = `<span class="cs__quem">${esc(u.email)}</span>${u.acesso === 'admin' ? '<a href="/admin">Admin</a>' : ''}<button type="button">Sair</button>`;
           el.hidden = false;
-          el.querySelector('button').onclick = () => sai('/login');
+          el.querySelector('button').onclick = () => sai(CFG.demo ? '/' : '/login');
         });
       }).catch(() => {});
     }
