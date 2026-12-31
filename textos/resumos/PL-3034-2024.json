@@ -2,21 +2,21 @@
  "chave": "PL-3034-2024",
  "rotulo": "PL 3034/2024",
  "dica": "Autoriza a União a criar a Companhia Docas de Alagoas, por divisão da Companhia Docas do Rio Grande do Norte, para administrar o Porto Organizado de Maceió, e a contratar o BNDES sem licitação para apoiar estatais.",
- "ficha": "Autoriza a União a criar a Companhia Docas de Alagoas, empresa pública vinculada ao Ministério de Portos e Aeroportos, por cisão parcial da Codern, para administrar a infraestrutura do Porto Organizado de Maceió. Os bens e os contratos de trabalho dos empregados da Codern ligados ao porto passam para a nova empresa. Também autoriza contratar o BNDES, sem licitação, para apoiar estatais na reorganização societária, da governança e das atribuições, por contratos de até dois anos, prorrogáveis por mais um.",
+ "ficha": "Autoriza a União a criar a Companhia Docas de Alagoas, empresa pública vinculada ao Ministério de Portos e Aeroportos, por cisão parcial da Codern, para administrar o Porto Organizado de Maceió. Ativos, passivos e contratos de trabalho ligados à administração do porto passam para a nova empresa. Autoriza a União a contratar o BNDES, sem licitação, para apoiar estatais e entidades que controla em reorganização societária sem transferência do controle acionário à iniciativa privada, governança, estratégia e atribuições, por contratos de até 2 anos, prorrogáveis por mais 1.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2450771",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/166907",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2459382"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841402"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2459382",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2841402",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2024-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

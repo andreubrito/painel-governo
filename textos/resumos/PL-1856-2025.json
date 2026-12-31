@@ -1,22 +1,22 @@
 {
  "chave": "PL-1856-2025",
  "rotulo": "PL 1856/2025",
- "dica": "Denomina \"Viaduto Papa Francisco\" o viaduto rodoviário do Km 2,3 da BR-488, no Município de Aparecida, Estado de São Paulo.",
- "ficha": "Dá o nome de \"Viaduto Papa Francisco\" ao viaduto rodoviário localizado no Km 2,3 da rodovia BR-488, no Município de Aparecida, Estado de São Paulo. O texto descreve a BR-488 como a rodovia que liga a BR 116 (Rodovia Presidente Dutra) ao Santuário Nacional de Nossa Senhora Aparecida. A lei entra em vigor na data de sua publicação.",
+ "dica": "Denomina \"Viaduto Papa Francisco\" o viaduto do Km 2,3 da rodovia BR-488, no Município de Aparecida, Estado de São Paulo.",
+ "ficha": "Dá o nome de \"Viaduto Papa Francisco\" ao viaduto localizado no Km 2,3 da BR-488, rodovia que liga a BR-116, Rodovia Presidente Dutra, ao Santuário Nacional de Nossa Senhora Aparecida, no Município de Aparecida, Estado de São Paulo. A lei entra em vigor na data de sua publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2500260",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/169950",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891628"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/601236e5-6380-49c8-9b56-4d3a5f632bdf"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891628",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/601236e5-6380-49c8-9b56-4d3a5f632bdf",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-09-16",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

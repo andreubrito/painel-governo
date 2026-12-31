@@ -1,22 +1,22 @@
 {
  "chave": "PL-2088-2023",
  "rotulo": "PL 2088/2023",
- "dica": "Autoriza o Poder Executivo a adotar contramedidas, como restrição às importações e suspensão de concessões comerciais, de investimentos e de obrigações de propriedade intelectual, em resposta a ações unilaterais de país ou bloco econômico.",
- "ficha": "Autoriza o Poder Executivo a adotar contramedidas, como direito de natureza comercial sobre importações e suspensão de concessões ou obrigações em acordos comerciais e de propriedade intelectual. Aplica-se a ações, políticas ou práticas de país ou bloco econômico que interfiram em escolhas soberanas do Brasil, violem acordos comerciais ou sejam medidas unilaterais ambientais mais onerosas que as brasileiras. As contramedidas deverão ser, na medida do possível, proporcionais ao impacto econômico, e consultas diplomáticas serão realizadas para mitigar ou anular os efeitos das medidas e contramedidas.",
+ "dica": "Autoriza o Poder Executivo a adotar contramedidas, como restrição às importações e suspensão de concessões comerciais e de propriedade intelectual, contra ações unilaterais de país ou bloco econômico que prejudiquem a competitividade internacional do Brasil.",
+ "ficha": "Vale para ações que interfiram em escolhas soberanas do Brasil, procurando impedir ou obter a cessação, a modificação ou a adoção de ato ou prática no País por aplicação ou ameaça de medidas comerciais, financeiras ou de investimentos; que violem acordos comerciais ou prejudiquem benefícios do Brasil neles; ou que sejam medidas ambientais unilaterais mais onerosas que os padrões brasileiros. As contramedidas devem ser, na medida do possível, proporcionais ao impacto econômico, e haverá consultas diplomáticas para mitigar ou anular os efeitos das medidas e contramedidas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2492307",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157055",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2877291"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880016"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2877291",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2880016",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-04-08",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

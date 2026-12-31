@@ -1,22 +1,22 @@
 {
  "chave": "PLP-77-2026",
  "rotulo": "PLP 77/2026",
- "dica": "Ressalva de certas regras fiscais as proposições de 2026 que concedem benefício tributário em áreas de livre comércio ou crédito de PIS/Pasep e Cofins em compras de materiais, e as que tratam de licença-paternidade e salário-paternidade.",
- "ficha": "Ressalva de dispositivos da Lei nº 15.321 e da Lei Complementar nº 101 as proposições que concedam benefício tributário em 2026 no regime para áreas de livre comércio, se a renúncia estiver na estimativa de receita da lei orçamentária ou tiver compensação. O mesmo vale para as que autorizem crédito de PIS/Pasep e Cofins na compra de determinados materiais ou isentem a venda de desperdícios, resíduos e aparas. As que disponham sobre licença-paternidade e salário-paternidade ficam ressalvadas do art. 29, inciso II, da Lei nº 15.321, e suas despesas não observarão o art. 5º-A da Lei Complementar nº 200.",
+ "dica": "Exclui, em 2026, de certas regras fiscais, nas condições que fixa, propostas de benefício tributário em áreas de livre comércio, de crédito de PIS/Pasep e Cofins em certos materiais com isenção na venda de desperdícios, resíduos e aparas, e de licença e salário-paternidade.",
+ "ficha": "Em 2026, propostas de benefício tributário no regime de áreas de livre comércio ficam ressalvadas do art. 29, inciso I, da Lei nº 15.321 e do art. 14-A da Lei Complementar nº 101, se a renúncia estiver na estimativa de receita do orçamento ou tiver compensação. A ressalva, também do art. 14 da Lei Complementar nº 101, vale para as que autorizem crédito de PIS/Pasep e Cofins na compra de certos materiais e isentem a venda de desperdícios, resíduos e aparas. As de licença e salário-paternidade, atendido o § 5º do art. 195 da Constituição, ficam ressalvadas do inciso II do mesmo art. 29, e suas despesas não seguem o art. 5º-A da Lei Complementar nº 200.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2611717",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/173289",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104102"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104953"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104102",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104953",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-03-25",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

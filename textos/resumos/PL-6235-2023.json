@@ -1,16 +1,18 @@
 {
  "chave": "PL-6235-2023",
  "rotulo": "PL 6235/2023",
- "dica": "Institui a Letra de Crédito do Desenvolvimento (LCD), título de crédito emitido por bancos de desenvolvimento, com emissão limitada a R$ 10 bilhões por ano por instituição financeira, e define a tributação dos rendimentos pelo Imposto sobre a Renda na fonte.",
- "ficha": "A LCD é título de crédito nominativo, transferível e de livre negociação, emitido sob a forma escritural, com vencimento não inferior a 12 meses. Seus rendimentos pagam Imposto sobre a Renda exclusivamente na fonte: 0% para pessoa física residente no País e 15% para pessoa jurídica. A emissora divulga relatório anual de efetividade. Altera as Leis nºs 13.483, de 21 de setembro de 2017, e 11.076, de 30 de dezembro de 2004.",
+ "dica": "Institui a Letra de Crédito do Desenvolvimento (LCD), título emitido por bancos de desenvolvimento e pelo BNDES, com emissão limitada a R$ 10 bilhões por ano por instituição, e define o Imposto sobre a Renda sobre os rendimentos.",
+ "ficha": "Cria título de crédito nominativo, transferível e de livre negociação, com vencimento não inferior a 12 meses. Os rendimentos pagam Imposto sobre a Renda exclusivamente na fonte: 0% para pessoa física residente no País e 15% para pessoa jurídica tributada pelo lucro real, presumido ou arbitrado, isenta ou do Simples Nacional. O Conselho Monetário Nacional disciplina a emissão e pode alterar o limite anual. A emissora divulga relatório anual de efetividade.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2416733",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/164069",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cb4bb8e-ba4a-4152-ad50-055f764a79ab"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424474"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/3cb4bb8e-ba4a-4152-ad50-055f764a79ab",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2424474",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-05-14",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

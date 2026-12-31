@@ -1,22 +1,22 @@
 {
  "chave": "PLN-9-2026",
  "rotulo": "PLN 9/2026",
- "dica": "Acrescenta R$ 4.208.728,00 ao orçamento, como despesa nova, para o Tribunal Regional Eleitoral de Alagoas comprar um imóvel contíguo à antiga sede e o Tribunal Regional do Trabalho do Paraná comprar um terreno do IBGE.",
- "ficha": "O terreno servirá à futura obra de ampliação do edifício sede do tribunal do trabalho. O crédito inclui valores para demolição, levantamento planialtimétrico e projetos arquitetônicos. Os recursos vêm da anulação de dotações orçamentárias.",
+ "dica": "Acrescenta R$ 4.208.728,00 ao orçamento para o Tribunal Regional Eleitoral de Alagoas comprar um imóvel para anexo da sede e para ampliar a sede do Tribunal Regional do Trabalho do Paraná, com dinheiro de dotações anuladas.",
+ "ficha": "Destina R$ 283.728 à compra, em Maceió, de imóvel para anexo do edifício-sede do Tribunal Regional Eleitoral de Alagoas e R$ 3.925.000 à ampliação do edifício-sede do Tribunal Regional do Trabalho da 9ª Região, em Curitiba. Os recursos vêm da anulação de dotações de julgamento de causas nas Justiças Eleitoral e do Trabalho.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2623362",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174075",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126714"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bbe0a1ab-7547-4ce8-83d6-ab405ddfb116"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126714",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bbe0a1ab-7547-4ce8-83d6-ab405ddfb116",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-21",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

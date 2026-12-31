@@ -2,21 +2,21 @@
  "chave": "PL-576-2021",
  "rotulo": "PL 576/2021",
  "dica": "Cria regras para o uso de bens da União no mar e em outros corpos hídricos sob seu domínio para gerar energia offshore, com outorga do Poder Executivo por autorização ou concessão.",
- "ficha": "Cria regras para o aproveitamento de bens da União na geração offshore de energia, em área do mar territorial, da plataforma continental, da zona econômica exclusiva (ZEE) ou de outro corpo hídrico sob domínio da União. O direito de uso é outorgado pelo Poder Executivo, por autorização, na oferta permanente, ou por concessão com licitação, na oferta planejada de prismas energéticos. É vedado constituir prismas em áreas de rotas de navegação, áreas protegidas pela legislação ambiental, áreas tombadas e áreas reservadas a exercícios das Forças Armadas. Altera as Leis nº 9.478, de 1997, nº 9.991, de 2000, e nº 10.438, de 2002.",
+ "ficha": "Cria regras para o aproveitamento de bens da União na geração offshore de energia, em área do mar territorial, da plataforma continental, da zona econômica exclusiva (ZEE) ou de outro corpo hídrico sob domínio da União. O direito de uso é outorgado pelo Poder Executivo, por autorização, na oferta permanente, ou por concessão com licitação, na oferta planejada de prismas energéticos. É vedado constituir prismas em áreas de rotas de navegação, protegidas pela legislação ambiental, tombadas como paisagem em sítios turísticos ou reservadas a exercícios das Forças Armadas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2334482",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/146793",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2205028"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/204de41b-e1f5-4a3d-804f-6f565ab62b93"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2205028",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/204de41b-e1f5-4a3d-804f-6f565ab62b93",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto final do Senado",
+ "texto_lido_data": "2022-08-26",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

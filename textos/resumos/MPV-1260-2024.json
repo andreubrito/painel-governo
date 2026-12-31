@@ -1,22 +1,22 @@
 {
  "chave": "MPV-1260-2024",
  "rotulo": "MPV 1260/2024",
- "dica": "Acrescenta R$ 1.659.821.159,00 ao orçamento, como despesa urgente, para os Ministérios da Agricultura e Pecuária, da Ciência, Tecnologia e Inovação, do Desenvolvimento Agrário e Agricultura Familiar, de Portos e Aeroportos e para Operações Oficiais de Crédito.",
- "ficha": "Acrescenta R$ 1.659.821.159,00 ao orçamento, como despesa urgente. Entre os itens estão R$ 998.121.600 para a formação de estoques públicos pela Companhia Nacional de Abastecimento, R$ 425.968.000 em transferência de recursos reconhecidos pelo Poder Concedente à concessionária do Aeroporto Internacional de Porto Alegre, R$ 84.768.000 para crédito-instalação às famílias assentadas e R$ 74.721.024 para gestão ambiental no público da reforma agrária.",
+ "dica": "Acrescenta R$ 1.659.821.159,00 ao orçamento, como despesa urgente, para os Ministérios da Agricultura e Pecuária, da Ciência, Tecnologia e Inovação, do Desenvolvimento Agrário e Agricultura Familiar, de Portos e Aeroportos e Operações Oficiais de Crédito, diante da calamidade no Rio Grande do Sul.",
+ "ficha": "Acrescenta R$ 1.659.821.159,00 ao orçamento, como despesa urgente, para enfrentar a calamidade pública no Rio Grande do Sul. Entre os itens estão R$ 998.121.600 para a formação de estoques públicos pela Companhia Nacional de Abastecimento, R$ 425.968.000 em transferência de recursos reconhecidos pelo Poder Concedente à concessionária do Aeroporto Internacional de Porto Alegre, R$ 84.768.000 para crédito-instalação às famílias assentadas e R$ 74.721.024 para gestão ambiental no público da reforma agrária.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2459456",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/165572",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2480886"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e4838188-bb74-49ba-a48c-e32b1148b577"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2480886",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/e4838188-bb74-49ba-a48c-e32b1148b577",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2025-02-06",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

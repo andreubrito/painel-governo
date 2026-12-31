@@ -4,13 +4,14 @@
  "dica": "Inscreve o nome de Herbert José de Souza, o Betinho, no Livro dos Heróis e Heroínas da Pátria, depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília, Distrito Federal.",
  "ficha": "Inscreve o nome de Herbert José de Souza, o Betinho, no Livro dos Heróis e Heroínas da Pátria, depositado no Panteão da Pátria e da Liberdade Tancredo Neves, em Brasília, Distrito Federal. A lei entra em vigor na data de sua publicação.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2665144",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174084",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d417d8e1-1fba-4554-ad73-345b97db0945"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/667625ef-69a2-4a83-bdfc-067b267872a2"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d417d8e1-1fba-4554-ad73-345b97db0945",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto final do Senado",
- "texto_lido_data": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/667625ef-69a2-4a83-bdfc-067b267872a2",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-11",
  "escrito_em": "2026-12-11",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

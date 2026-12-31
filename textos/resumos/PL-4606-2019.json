@@ -1,16 +1,18 @@
 {
  "chave": "PL-4606-2019",
  "rotulo": "PL 4606/2019",
- "dica": "Proíbe qualquer alteração, adaptação, edição, supressão ou adição nos textos da Bíblia Sagrada, em seus capítulos e versículos, e garante a pregação do seu conteúdo em todo o território nacional.",
- "ficha": "Proíbe qualquer alteração, adaptação, edição, supressão ou adição nos textos da Bíblia Sagrada, composta pelo Antigo e pelo Novo Testamento, em seus capítulos e versículos. Garante a pregação do seu conteúdo em todo o território nacional.",
+ "dica": "Proíbe qualquer alteração, adaptação, edição, supressão ou adição nos textos da Bíblia Sagrada, em seus capítulos e versículos, garante a pregação do seu conteúdo em todo o território nacional e assegura a liberdade de tradução a partir de manuscritos canônicos.",
+ "ficha": "Proíbe qualquer alteração, adaptação, edição, supressão ou adição nos textos da Bíblia Sagrada, composta pelo Antigo e pelo Novo Testamento, em seus capítulos e versículos. Garante a pregação do seu conteúdo em todo o território nacional. Assegura a liberdade de tradução a partir de manuscritos canônicos reconhecidos pelas igrejas cristãs, a liberdade hermenêutica e a de produzir, circular ou publicar versões comentadas, infantis, acadêmicas ou artísticas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2216376",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/155307",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6916629f-1f20-4747-8a7d-b90ed711e7d6"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/64563353-2f0e-49b1-a79e-1b8b65ccda31"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/6916629f-1f20-4747-8a7d-b90ed711e7d6",
- "fonte_lida_em": "2026-12-05",
- "escrito_em": "2026-12-05",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/64563353-2f0e-49b1-a79e-1b8b65ccda31",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-03",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

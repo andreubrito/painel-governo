@@ -1,22 +1,22 @@
 {
  "chave": "PLN-10-2026",
  "rotulo": "PLN 10/2026",
- "dica": "Abre crédito especial de R$ 11.528.608,00 para ministérios pagarem contribuições a organismos internacionais e para ações e obras de segurança pública, com doação e anulação de dotações.",
- "ficha": "Do total, R$ 9.895.208,00 vêm de excesso de arrecadação de doações e R$ 1.633.400,00 da anulação de dotações. A maior parte vai ao Fundo Nacional de Segurança Pública para o Plano AMAS, pago com doação do BNDES, e para bases operacionais em Altamira e Araguatins e obras em andamento em Presidente Dutra, Rorainópolis e Uraimutã. Há também contribuições da Universidade Federal do Sul e Sudeste do Pará, do Ministério do Planejamento e Orçamento e do Instituto Nacional da Propriedade Industrial.",
+ "dica": "Abre crédito especial de R$ 11.528.608,00 para ministérios pagarem contribuições a organismos e para construir unidades operacionais e administrativas de segurança pública (Plano Amas), com doações e anulação de dotações.",
+ "ficha": "Do total, R$ 9.895.208,00 vêm de excesso de arrecadação de Doações Nacionais e R$ 1.633.400,00 da anulação de dotações. O Fundo Nacional de Segurança Pública recebe R$ 9.895.208 para as unidades do Plano Amas. Há também contribuições da Universidade Federal do Sul e Sudeste do Pará, do Instituto Nacional da Propriedade Industrial e do Ministério do Planejamento e Orçamento.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2623363",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174076",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168834"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4450ce01-5fc2-4ca7-848d-cc82e4aaf81e"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3168834",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/4450ce01-5fc2-4ca7-848d-cc82e4aaf81e",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

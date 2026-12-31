@@ -2,15 +2,17 @@
  "chave": "PL-2978-2023",
  "rotulo": "PL 2978/2023",
  "dica": "Muda a lei da Sociedade Anônima do Futebol: ela não responde pelas obrigações do clube de origem, salvo as expressamente transferidas, e o clube paga as dívidas anteriores com receitas próprias e parte das receitas vindas da sociedade.",
- "ficha": "O clube recebe 50% dos dividendos e de outras remunerações pagos pela sociedade para quitar as obrigações anteriores. A sociedade deve ter ao menos um membro independente no conselho de administração e um no conselho fiscal, conforme a Comissão de Valores Mobiliários. Administrador residente no exterior deve constituir representante no País para receber citações durante a gestão e nos 6 anos seguintes.",
+ "ficha": "O clube ou pessoa jurídica original paga as dívidas anteriores com receitas próprias, 50% dos dividendos e outras remunerações recebidas da sociedade e, se adotada a opção do inciso I do art. 13, 20% de valores mensais não financeiros auferidos por ela. Enquanto o clube permanecer acionista e registrar essas dívidas, a sociedade deve distribuir dividendo mínimo de 25% do lucro líquido ajustado. A sociedade deve ter ao menos um membro independente no conselho de administração e um no conselho fiscal. Administrador residente no exterior deve constituir representante no País para receber citações durante a gestão e, no mínimo, nos 6 anos seguintes.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2439777",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158031",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435462"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129593"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2435462",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3129593",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-05-15",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

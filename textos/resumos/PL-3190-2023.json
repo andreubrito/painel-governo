@@ -2,15 +2,17 @@
  "chave": "PL-3190-2023",
  "rotulo": "PL 3190/2023",
  "dica": "Muda as leis do Programa Nacional de Microcrédito Produtivo Orientado e das organizações da sociedade civil de interesse público para fomentar o microcrédito, definindo microcrédito, microcrédito produtivo orientado e microfinanças.",
- "ficha": "Entidades do programa poderão destinar às microfinanças um adicional de até 20% do limite do somatório dos saldos devedores do tomador em microcrédito produtivo orientado. O CMN estabelecerá limites diferenciados de juros conforme o custo de captação, e haverá condições especiais de acesso a recursos do FAT para instituições sem fins lucrativos. Operações de microcrédito com instituições financeiras não impedem a qualificação como organização da sociedade civil de interesse público.",
+ "ficha": "Entidades do programa poderão destinar às microfinanças um adicional de até 20% do limite do somatório dos saldos devedores do microcrédito produtivo orientado do tomador na mesma entidade. O CMN estabelecerá limites diferenciados de juros conforme o custo de captação. Não impedem a qualificação como organização da sociedade civil de interesse público as operações de microcrédito e microfinanças realizadas com instituições financeiras na forma de recebimento de repasses, venda de operações realizadas ou atuação como mandatárias.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2481266",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/158350",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845364"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092668"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2845364",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3092668",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-03-06",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

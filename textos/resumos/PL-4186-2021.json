@@ -2,15 +2,17 @@
  "chave": "PL-4186-2021",
  "rotulo": "PL 4186/2021",
  "dica": "Muda o Código Civil para fixar em vinte anos o prazo para pedir reparação civil nos crimes contra a dignidade sexual de crianças e adolescentes, contado a partir de quando a vítima completar 18 anos.",
- "ficha": "Acrescenta o § 6º ao art. 206 do Código Civil: a pretensão de reparação civil das vítimas de crimes contra a dignidade sexual de crianças e adolescentes, previstos no Código Penal ou em legislação especial, prescreve em vinte anos. O prazo passa a ser contado a partir da data em que a vítima completar 18 anos. Entra em vigor na data da publicação.",
+ "ficha": "Acrescenta o § 6º ao art. 206 do Código Civil: prescreve em vinte anos a pretensão de reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual previstos no Código Penal, no Estatuto da Criança e do Adolescente ou em legislação especial. O prazo é contado a partir da data em que a vítima completar 18 anos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2309048",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/161596",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2112494"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a29419a-f8fb-4910-8411-df77d1a0e963"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2112494",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/2a29419a-f8fb-4910-8411-df77d1a0e963",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-19",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -2,21 +2,21 @@
  "chave": "PLP-299-2026",
  "rotulo": "PLP 299/2026",
  "dica": "Altera a Lei Complementar nº 200, de 2023, e outras leis para dar ao Poder Executivo federal novos instrumentos de gestão, como a autorização para limitar empenho e movimentação financeira e para reduzir a compensação de débitos tributários.",
- "ficha": "Autoriza o Poder Executivo federal, na Lei Complementar nº 200, de 30 de agosto de 2023, a limitar empenho e movimentação financeira quando o resultado primário ficar dentro do intervalo inferior de tolerância, e a reduzir a compensação de débitos de tributos administrados pela Receita Federal do Brasil com créditos de outros tributos, em percentuais definidos por ato do Poder Executivo. A partir de 2027, no exercício em que forem adotadas as medidas de contingenciamento, o crescimento real da despesa não será superior a 2% ao ano. Na Lei Complementar nº 176, limita a R$ 2 bilhões por exercício, até 2030, a entrega prevista no inciso I do art. 1º.",
+ "ficha": "Autoriza o Poder Executivo federal a limitar empenho e movimentação financeira quando o resultado primário ficar no intervalo inferior de tolerância da meta e, adotada a medida, a reduzir a compensação de tributos federais, em percentuais definidos por ato próprio. A partir de 2027, nos anos com contingenciamento, o crescimento real da despesa não passará de 2% ao ano. Até 2030, limita a R$ 2 bilhões por exercício uma entrega prevista na Lei Complementar nº 176, com o saldo recomposto de 2028 a 2030.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2655570",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/176328",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199234"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203680"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199234",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3203680",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-11-24",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

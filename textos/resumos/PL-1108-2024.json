@@ -2,17 +2,17 @@
  "chave": "PL-1108-2024",
  "rotulo": "PL 1108/2024",
  "dica": "Institui a Semana Nacional de Enfrentamento das Parasitoses Intestinais, celebrada todo ano na semana que incluir o dia 25 de junho, com atividades de prevenção, diagnóstico e tratamento dessas doenças.",
- "ficha": "Nessa semana deverão ser realizadas, entre outras, campanhas de conscientização, ações educativas em escolas e comunidades, capacitação de profissionais de saúde e distribuição de materiais informativos.",
+ "ficha": "Na semana que incluir o dia 25 de junho, deverão ser realizadas atividades de prevenção, diagnóstico e tratamento das parasitoses intestinais, incluídas, entre outras, campanhas de conscientização, ações educativas em escolas e comunidades, capacitação de profissionais de saúde e distribuição de materiais informativos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2424803",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174790",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145256"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c5d7a772-4ab1-43fb-b807-285a896c7d41"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3145256",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara",
- "texto_lido_data": "2026-06-17",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c5d7a772-4ab1-43fb-b807-285a896c7d41",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -2,17 +2,17 @@
  "chave": "PL-4266-2023",
  "rotulo": "PL 4266/2023",
  "dica": "Cria o crime de feminicídio (matar mulher por razões da condição do sexo feminino), com reclusão de 20 a 40 anos, e aplica pena em dobro à ameaça contra a mulher por essas razões. Altera ainda a Lei de Execução Penal.",
- "ficha": "Cria o crime de feminicídio, com reclusão de 20 a 40 anos, aumentada de 1/3 até a metade em casos como gestação, vítima menor de 14 anos ou maior de 60 anos e descumprimento de medidas protetivas de urgência. A pena é aplicada em dobro na ameaça e em triplo na contravenção praticadas contra a mulher por razões da condição do sexo feminino. O preso condenado por crime contra a mulher por essas razões não poderá usufruir da visita íntima ou conjugal. Para o condenado primário por feminicídio, a Lei de Execução Penal passa a prever 55% da pena, vedado o livramento condicional.",
+ "ficha": "Cria o crime de feminicídio, com reclusão de 20 a 40 anos, aumentada de 1/3 até a metade em casos como gestação, vítima menor de 14 anos ou maior de 60 anos e descumprimento de certas medidas protetivas de urgência. Na ameaça contra a mulher por razões da condição do sexo feminino, a pena é aplicada em dobro; na contravenção do art. 21 da Lei das Contravenções Penais, nas mesmas condições, em triplo. O preso condenado por crime contra a mulher por razões da condição do sexo feminino não poderá ter visita íntima ou conjugal.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2410466",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159661",
   "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2401188"
  ],
  "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2401188",
- "fonte_lida_em": "2026-12-11",
+ "fonte_lida_em": "2026-12-31",
  "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
  "texto_lido_data": "2024-04-10",
- "escrito_em": "2026-12-11",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

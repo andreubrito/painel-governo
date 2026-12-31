@@ -1,18 +1,18 @@
 {
  "chave": "PL-2616-2024",
  "rotulo": "PL 2616/2024",
- "dica": "Permite ao juiz, em caso de falta grave, revogar parte ou até a integralidade do tempo de pena remido, observado o art. 57, com a contagem recomeçando a partir da data da infração disciplinar.",
- "ficha": "Muda o art. 127 da Lei nº 7.210, de 11 de julho de 1984, a Lei de Execução Penal. Em caso de falta grave, o juiz poderá revogar parte ou até a integralidade do tempo remido, observado o art. 57, e a contagem recomeça a partir da data da infração disciplinar.",
+ "dica": "Obriga o juiz, em caso de falta grave do preso, a revogar todo o tempo de pena remido e fixa prazo de 30 dias para o juiz da execução declarar a remição.",
+ "ficha": "Muda a Lei de Execução Penal. Em caso de falta grave, o juiz revogará a integralidade do tempo remido, e a contagem recomeça a partir da data da infração disciplinar. A remição será declarada pelo juiz da execução no prazo de 30 dias, ouvidos o Ministério Público e a defesa.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2443767",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443437",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2483987"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177178",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219357"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2443437",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
- "texto_lido_data": "2024-11-05",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219357",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

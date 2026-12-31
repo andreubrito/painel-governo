@@ -1,22 +1,22 @@
 {
  "chave": "PLN-18-2026",
  "rotulo": "PLN 18/2026",
- "dica": "Altera o art. 4º da Lei nº 15.346, de 14 de janeiro de 2026, que estima a receita e fixa a despesa da União para 2026, para ajustar as autorizações de suplementação e remanejamento.",
- "ficha": "Muda o art. 4º da Lei nº 15.346, de 14 de janeiro de 2026: no inciso III do § 1º, as alíneas e a h tratam de despesas equiparadas por decisão judicial às da alínea d, executadas no exterior pelo Ministério das Relações Exteriores, de projetos estratégicos em defesa nacional no Ministério da Defesa e das subfunções 125, 541, 542 e 543 no Ministério do Meio Ambiente e Mudança do Clima. Muda também o inciso II do § 2º, sobre anulação de dotações, e acrescenta ao § 3º o inciso VII, sobre as ações 0A81 (PRONAF) e 0A84 (PROEX).",
+ "dica": "Muda o art. 4º da lei do orçamento da União de 2026 (Lei nº 15.346) para ajustar as autorizações de suplementação e remanejamento de verbas.",
+ "ficha": "Na lista de despesas do § 1º, inciso III, do art. 4º, ficam as executadas no exterior pelo Ministério das Relações Exteriores, as de projetos estratégicos em defesa nacional (Lei Complementar nº 221, de 2025) no Ministério da Defesa e as das subfunções normatização e fiscalização, preservação e conservação ambiental, controle ambiental e recuperação de áreas degradadas no Ministério do Meio Ambiente e Mudança do Clima. No § 3º, para o Poder Executivo, no que não couber na forma e nos limites dos demais incisos, os remanejamentos só podem ser feitos após a divulgação do relatório de avaliação de receitas e despesas primárias do quinto bimestre de 2026.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2634107",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174743",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149930"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/31ccb680-7e84-4a32-ac05-87a33707947b"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3149930",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/31ccb680-7e84-4a32-ac05-87a33707947b",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

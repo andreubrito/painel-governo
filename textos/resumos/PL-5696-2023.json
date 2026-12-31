@@ -1,16 +1,18 @@
 {
  "chave": "PL-5696-2023",
  "rotulo": "PL 5696/2023",
- "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional e a lei da alimentação escolar para garantir água potável nas escolas e permitir o uso de recursos financeiros em saneamento básico nas escolas, inclusive em caráter emergencial.",
- "ficha": "Inclui a oferta de água potável, conforme as normas do Ministério da Saúde, entre os itens do art. 4º da Lei de Diretrizes e Bases da Educação Nacional e a garantia de água tratada e potável entre as diretrizes da alimentação escolar. Estados, Distrito Federal e municípios devem promover infraestrutura e ações de saneamento nos estabelecimentos sob sua responsabilidade. O poder público deve incentivar sistemas de aproveitamento da água da chuva, sempre que viável.",
+ "dica": "Muda a Lei de Diretrizes e Bases da Educação Nacional e a lei da alimentação escolar para garantir o acesso a água potável nas escolas e permitir o uso de recursos financeiros em saneamento básico nas escolas, inclusive em caráter emergencial.",
+ "ficha": "Inclui água potável e infraestrutura física e sanitária adequadas no art. 4º da Lei de Diretrizes e Bases e a garantia de acesso a água potável entre as diretrizes da alimentação escolar. Prevê implementar infraestruturas e ações de saneamento básico nos estabelecimentos escolares. O poder público deve incentivar o aproveitamento da água da chuva nas instituições de ensino, sempre que viável e economicamente sustentável, e fornecer apoio técnico para implantar esses sistemas.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2406521",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163142",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/68f4a1d4-e3de-4b39-956e-e2949b87b824"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/738adf46-cb77-478b-b3f7-4e04c1a2c3f3"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/68f4a1d4-e3de-4b39-956e-e2949b87b824",
- "fonte_lida_em": "2026-12-04",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/738adf46-cb77-478b-b3f7-4e04c1a2c3f3",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-11-05",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

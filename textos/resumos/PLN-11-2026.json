@@ -1,22 +1,22 @@
 {
  "chave": "PLN-11-2026",
  "rotulo": "PLN 11/2026",
- "dica": "Reforça com R$ 56.250.092,00 o orçamento da Justiça Federal, da Justiça do Trabalho e do Ministério Público da União, em especial para obras de edifícios-sede e despesas de moradia de servidores.",
- "ficha": "A Justiça Federal recebe reforço para edifícios-sede em Juazeiro do Norte, Foz do Iguaçu e Blumenau e para a climatização do edifício-sede do Tribunal Regional Federal da 4ª Região, em Porto Alegre. A Justiça do Trabalho cobre auxílio-moradia e aluguéis de servidores em Alagoas e no interior do Piauí. O Ministério Público da União recebe reforço para o edifício-sede da Procuradoria da República de Natal. Os recursos vêm da anulação de dotações.",
+ "dica": "Reforça com R$ 56.250.092,00 o orçamento da Justiça Federal, da Justiça do Trabalho e do Ministério Público da União, para obras de edifícios-sede, conservação de patrimônio, julgamento de causas e outras despesas, com anulação de dotações.",
+ "ficha": "Há recursos para os edifícios-sede da Justiça Federal em Juazeiro do Norte, Foz do Iguaçu e Blumenau e da Procuradoria da República de Natal, para conservação do patrimônio na 4ª Região da Justiça Federal e para julgamento de causas na 6ª Região. A Justiça do Trabalho recebe recursos para ajuda de custo ou auxílio-moradia em Alagoas e no Piauí.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2623364",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174077",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126713"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bd282458-80b9-4ec8-9b66-d4af6ffecbc0"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126713",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bd282458-80b9-4ec8-9b66-d4af6ffecbc0",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

@@ -2,16 +2,17 @@
  "chave": "PL-555-2026",
  "rotulo": "PL 555/2026",
  "dica": "Agrava a pena dos crimes de homicídio e de lesão corporal praticados contra criança, adolescente ou pessoa maior de 60 anos: sendo doloso o homicídio, a pena aumenta de um a dois terços.",
- "ficha": "Muda o Código Penal para agravar a pena de homicídio e de lesão corporal contra criança, adolescente ou pessoa maior de 60 anos. Na lesão corporal, o aumento de um terço previsto para os casos dos §§ 4º e 6º do art. 121 passa a ser de um a dois terços quando a vítima está nesses grupos. Inclui também o homicídio contra criança ou adolescente como inciso IX do § 2º do art. 121.",
+ "ficha": "Muda o Código Penal para agravar a pena de homicídio e de lesão corporal contra criança, adolescente ou pessoa maior de 60 anos. No homicídio doloso contra essas pessoas, a pena aumenta de um a dois terços. Na lesão corporal, o aumento de um terço previsto para os casos dos §§ 4º e 6º do art. 121 passa a ser de um a dois terços quando a vítima está nesses grupos.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2667596",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/172675",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9fbb0219-fac4-4c02-af9d-ec1d77a847e6"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/47e9c58f-33d1-44a9-826e-64cde0710896"
  ],
- "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9fbb0219-fac4-4c02-af9d-ec1d77a847e6",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado em comissão do Senado",
- "texto_lido_data": "2026-12-09",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/47e9c58f-33d1-44a9-826e-64cde0710896",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-17",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,17 +1,18 @@
 {
  "chave": "PL-4734-2024",
  "rotulo": "PL 4734/2024",
- "dica": "Obriga o fornecedor, nos contratos com renovação automática, a assegurar cancelamento imediato e simplificado, e a avisar o consumidor com ao menos 3 dias de antecedência antes de começar a cobrar após período gratuito de teste.",
- "ficha": "Acrescenta o art. 39-A ao Código de Defesa do Consumidor. O cancelamento tem efeito imediato e suspende cobranças futuras, salvo em contrato com prazo determinado cancelado antes do fim, em que incidem os encargos previstos no contrato. Em renovação automática por 12 meses ou mais, o fornecedor avisa o consumidor com ao menos 30 dias de antecedência. Após teste gratuito, o aviso informa a data do fim da gratuidade e a data e o valor da primeira cobrança.",
+ "dica": "Obriga o fornecedor, nos contratos com renovação automática, a assegurar cancelamento imediato e simplificado, e a avisar o consumidor, em regra com ao menos 3 dias de antecedência, do fim de período gratuito de teste que leve à cobrança automática.",
+ "ficha": "Acrescenta o art. 39-A ao Código de Defesa do Consumidor. O cancelamento tem efeito imediato e suspende cobranças futuras, salvo em contrato com prazo determinado cancelado antes do fim, em que incidem os encargos previstos no contrato. Em renovação automática por 12 meses ou mais, o fornecedor avisa o consumidor com ao menos 30 dias de antecedência. O aviso do fim do teste gratuito informa essa data e a data e o valor da primeira cobrança; se o teste durar 3 dias ou menos, o aviso é feito na contratação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2476625",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212371"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177005",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213541"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212371",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto do substitutivo aprovado pelo Plenário da Câmara",
- "texto_lido_data": "2026-12-08",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3213541",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-15",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

@@ -1,22 +1,22 @@
 {
  "chave": "PLN-13-2026",
  "rotulo": "PLN 13/2026",
- "dica": "Reforça com R$ 488.112.855,00 o orçamento de Encargos Financeiros da União para pagar as parcelas de 2026 das cotas do Fundo Financeiro para o Desenvolvimento da Bacia do Prata e do BID-Invest.",
- "ficha": "O dinheiro permite ao Brasil pagar as parcelas de 2026 das cotas do Fundo Financeiro para o Desenvolvimento da Bacia do Prata e do BID-Invest. Os recursos vêm da anulação de dotações orçamentárias.",
+ "dica": "Reforça com R$ 488.112.855,00 o orçamento de Encargos Financeiros da União para integralizar cotas de capital em bancos internacionais (FONPLATA e BID-Invest), com anulação de dotações.",
+ "ficha": "O crédito suplementar paga a integralização de cotas em rodadas específicas de capital de bancos internacionais. Os recursos vêm da anulação de dotações, entre elas a de soluções informatizadas da Secretaria Especial da Receita Federal do Brasil e do Conselho Administrativo de Recursos Fiscais.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2623370",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174079",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126717"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bef71bfe-80e1-446e-94c9-85a5e617f4af"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3126717",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/bef71bfe-80e1-446e-94c9-85a5e617f4af",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-11-12",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

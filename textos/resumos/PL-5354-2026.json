@@ -4,11 +4,14 @@
  "dica": "Institui o Dia Nacional da Limpeza, celebrado todo ano em 20 de setembro. A data pode ter mutirões de limpeza, campanhas educativas e ações de reconhecimento dos profissionais da limpeza urbana.",
  "ficha": "Institui o Dia Nacional da Limpeza, celebrado todo ano em 20 de setembro. A data tem como objetivos, entre outros, estimular ações coletivas e voluntárias de limpeza de espaços de uso comum e fomentar a educação ambiental e sanitária. As ações podem ser promovidas pelo poder público em cooperação com instituições de ensino e pesquisa, cooperativas de catadores, empresas e outros, observadas as disponibilidades orçamentárias, sendo vedada a criação de despesa obrigatória.",
  "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2667566",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/175783",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/84ac3832-d1ba-4ddc-a4ec-a520105a499e"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a9fd9645-1d8a-4eb3-8212-8c717a5f4a53"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/84ac3832-d1ba-4ddc-a4ec-a520105a499e",
- "fonte_lida_em": "2026-12-10",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a9fd9645-1d8a-4eb3-8212-8c717a5f4a53",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pelo Senado",
+ "texto_lido_data": "2026-12-17",
  "escrito_em": "2026-12-10",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

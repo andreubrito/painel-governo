@@ -1,22 +1,22 @@
 {
  "chave": "PL-1246-2021",
  "rotulo": "PL 1246/2021",
- "dica": "Obriga empresas públicas, sociedades de economia mista, suas subsidiárias e controladas a reservar 30% das vagas de titulares do conselho de administração para mulheres; companhias abertas podem aderir. Altera as Leis nºs 6.404 e 13.303.",
- "ficha": "Obriga empresas públicas, sociedades de economia mista, suas subsidiárias e controladas, e outras companhias com maioria do capital votante da União, de Estado ou de Município, a reservar 30% das vagas de titulares do conselho de administração para mulheres; companhias abertas podem aderir. Do total reservado, pelo menos 30% vão para mulheres negras ou com deficiência. A reserva pode ser preenchida aos poucos: 10% a partir da primeira eleição do conselho após a lei, 20% da segunda e 30% da terceira. Conselho de empresa estatal que descumprir a lei fica impedido de deliberar.",
+ "dica": "Obriga empresas públicas, sociedades de economia mista, suas subsidiárias e controladas a reservar a mulheres no mínimo 30% das vagas de titulares do conselho de administração; companhias abertas podem aderir.",
+ "ficha": "A obrigação alcança também outras companhias em que União, Estado, Distrito Federal ou Município tenha a maioria do capital votante. Das vagas reservadas, pelo menos 30% vão para mulheres negras ou com deficiência, depois de atingida a reserva de 30%. O preenchimento pode ser gradual: mínimo de 10%, 20% e 30% a partir da primeira, segunda e terceira eleições do conselho após a lei. Conselho de empresa estatal ou de controle público que descumprir a lei fica impedido de deliberar.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2277019",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159377",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94538e10-1e93-4d36-b2f4-cebcf90cd658"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/37b9ac70-53a7-4e45-a23d-72adf01c2f76"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/94538e10-1e93-4d36-b2f4-cebcf90cd658",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/37b9ac70-53a7-4e45-a23d-72adf01c2f76",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2025-06-25",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

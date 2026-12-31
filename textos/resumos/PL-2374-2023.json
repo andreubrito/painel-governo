@@ -1,18 +1,18 @@
 {
  "chave": "PL-2374-2023",
  "rotulo": "PL 2374/2023",
- "dica": "Inclui as escolas comunitárias, confessionais ou filantrópicas sem fins lucrativos e conveniadas com o Poder Público entre as beneficiárias do Programa Nacional de Alimentação Escolar e do Programa Dinheiro Direto na Escola, com repasse direto do FNDE no primeiro.",
- "ficha": "Muda a Lei nº 11.947, de 16 de junho de 2009. Os recursos do Programa Nacional de Alimentação Escolar passam a ser repassados em parcelas, diretamente pelo FNDE, aos Estados, ao Distrito Federal, aos Municípios, às escolas federais e a essas escolas comunitárias, confessionais ou filantrópicas. O Programa Dinheiro Direto na Escola passa a dar assistência financeira suplementar também a elas. Vale 180 dias após a publicação.",
+ "dica": "Inclui as escolas comunitárias, confessionais ou filantrópicas sem fins lucrativos e conveniadas com o poder público entre os destinatários dos recursos do Programa Nacional de Alimentação Escolar e permite que os recebam diretamente.",
+ "ficha": "Muda a Lei nº 11.947, de 16 de junho de 2009. Essas escolas receberão os recursos da alimentação escolar em parcelas, como os Estados, o Distrito Federal e os Municípios. Elas poderão escolher receber os repasses diretamente ou por meio das redes estaduais e municipais, conforme regulamento do Conselho Deliberativo do Fundo Nacional de Desenvolvimento da Educação (FNDE). Vale 180 dias após a publicação.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2360367",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268837",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2359472"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177181",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219322"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2268837",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto inicial com as emendas aprovadas em comissão da Câmara",
- "texto_lido_data": "2023-12-13",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3219322",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

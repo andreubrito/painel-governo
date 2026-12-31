@@ -1,19 +1,18 @@
 {
  "chave": "PL-6461-2019",
  "rotulo": "PL 6461/2019",
- "dica": "Institui o Estatuto do Aprendiz e muda a CLT: aprendizagem profissional é a formação técnico-profissional de pessoas de 14 a 24 anos incompletos e de pessoas com deficiência sem limite de idade. Também exclui certas funções da base de cálculo da cota de aprendizagem.",
- "ficha": "Órgãos da administração direta, autarquias e fundações públicas podem contratar aprendiz conforme previsão orçamentária, e União, Estados, Distrito Federal e Municípios ficam autorizados a instituir programas de incentivo. Ficam fora da base da cota, por exemplo, aprendizes com contratos vigentes e funções sob contrato de safra. No auto de infração, o cálculo usa R$ 1.500,00 por aprendiz não contratado, vezes os meses de cota descumprida, limitados a cinco meses.",
+ "dica": "Institui o Estatuto do Aprendiz e muda a CLT: aprendizagem profissional é a formação técnico-profissional, com contrato de trabalho próprio, de pessoas de 14 a 24 anos incompletos e de pessoas com deficiência sem limite de idade máxima.",
+ "ficha": "Órgãos públicos da administração direta, autarquias e fundações públicas podem contratar aprendiz, conforme previsão orçamentária, e União, Estados, Distrito Federal e Municípios ficam autorizados a instituir programas de incentivo à aprendizagem. As normas de aprendizagem não podem ser objeto de negociação coletiva, salvo para condição mais favorável ao aprendiz. O contrato tem duração máxima de 2 anos, com exceções.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2234260",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/174061",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125623",
-  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/d701d6a3-5393-479f-9d3c-46838c69305d"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218735"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3125623",
- "fonte_lida_em": "2026-12-11",
- "texto_lido_desc": "texto aprovado pela Câmara com as emendas do Senado",
- "texto_lido_data": "2026-12-03",
- "escrito_em": "2026-12-11",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218735",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

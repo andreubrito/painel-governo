@@ -6,10 +6,12 @@
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2283136",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/168171",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2012392"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/300d8cfd-2fd0-4a9e-a338-649c132561e8"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2012392",
- "fonte_lida_em": "2026-12-03",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/300d8cfd-2fd0-4a9e-a338-649c132561e8",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à promulgação",
+ "texto_lido_data": "2025-10-01",
  "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

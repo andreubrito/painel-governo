@@ -2,15 +2,17 @@
  "chave": "PL-1026-2024",
  "rotulo": "PL 1026/2024",
  "dica": "Reduz a 0% por 60 (sessenta) meses as alíquotas de tributos sobre o resultado de empresas do setor de eventos no Perse, como hotéis, bufês, produção teatral e musical, bares, restaurantes, agências de viagem e parques de diversão, e revoga dispositivo de medida provisória.",
- "ficha": "Fixa em R$ 15.000.000.000,00 o custo fiscal máximo do benefício, de abril de 2024 a dezembro de 2026; o benefício se extingue no mês seguinte àquele em que for demonstrado que o limite foi atingido. Exige habilitação prévia pela Secretaria Especial da Receita Federal do Brasil e exclui empresas inativas nos anos-calendários de 2017 a 2021. Revoga dispositivo da Medida Provisória nº 1.202, de 28 de dezembro de 2023.",
+ "ficha": "Só vale para empresas que, em 18 de março de 2022, tinham uma das atividades listadas como principal ou preponderante. Bares, restaurantes, agências de viagem e parques, entre outros, precisam de regularidade no Cadastur nessa data ou obtida até 30 de maio de 2023. No lucro real ou arbitrado, a redução vale só para parte dos tributos em 2025 e 2026. Fixa em R$ 15.000.000.000,00 o custo máximo de abril de 2024 a dezembro de 2026 e extingue o benefício no mês seguinte à demonstração, em audiência no Congresso, de que o limite foi atingido.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2424079",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/163229",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d2be86f6-8225-4870-9cb3-4dc1b4b08877"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413262"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/d2be86f6-8225-4870-9cb3-4dc1b4b08877",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2413262",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto final aprovado pela Câmara",
+ "texto_lido_data": "2024-04-23",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

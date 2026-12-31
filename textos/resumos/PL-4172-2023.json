@@ -1,22 +1,22 @@
 {
  "chave": "PL-4172-2023",
  "rotulo": "PL 4172/2023",
- "dica": "Institui um pacto nacional para retomar obras e serviços de engenharia da educação básica e profissionalizante e da saúde; na educação, abrange os paralisados ou inacabados que receberam repasses do FNDE.",
- "ficha": "Estados, Distrito Federal e Municípios com obras paralisadas ou inacabadas poderão manifestar ao FNDE interesse em retomá-las, com novo termo de compromisso (obra inacabada) ou termo aditivo (obra paralisada) e repactuação de valores e prazos. A repactuação de prazos terá vigência máxima de 24 meses, com uma única prorrogação, pelo FNDE, por igual período. Empresas declaradas inidôneas não participam do pacto em licitação. Altera também a Lei nº 10.260, de 12 de julho de 2001.",
+ "dica": "Institui um pacto nacional para retomar obras e serviços de engenharia da educação básica e profissionalizante e da saúde; na educação, abrange os paralisados ou inacabados com repasses do FNDE no âmbito do Plano de Ações Articuladas.",
+ "ficha": "Na educação, o pacto contempla obras e serviços de engenharia de infraestrutura da educação básica e profissionalizante que tenham recebido repasses do FNDE, no âmbito do Plano de Ações Articuladas, e estejam paralisados ou inacabados na entrada em vigor da lei. São inacabados os que têm instrumento vencido e não foram concluídos. Empresas declaradas inidôneas pelo poder público não podem participar do pacto em qualquer licitação. Altera também a Lei nº 10.260, de 12 de julho de 2001.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2383286",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/159902",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c862a033-aa1c-4027-92a3-8bf82f592dca"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9df70851-a75c-4e54-ba9c-5d5983228ff2"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c862a033-aa1c-4027-92a3-8bf82f592dca",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/9df70851-a75c-4e54-ba9c-5d5983228ff2",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2023-10-18",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }

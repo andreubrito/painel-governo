@@ -5,10 +5,13 @@
  "ficha": "Reconhece o soldadinho-do-araripe como ave símbolo da Chapada do Araripe. O Poder Público promoverá ações estratégicas de preservação, com diretrizes como criar unidades de conservação públicas e incentivar as privadas na área de ocorrência da espécie, incentivar a pesquisa científica e fazer educação ambiental. Também prevê reduzir a perda de habitat por incêndios florestais e expansão agropecuária e imobiliária, compatibilizar a gestão de recursos hídricos da bacia e reduzir a remoção de indivíduos.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2455490",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470362"
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/176840",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207748"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2470362",
- "fonte_lida_em": "2026-12-03",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207748",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto aprovado pela Câmara",
+ "texto_lido_data": "2026-12-08",
  "escrito_em": "2026-12-04",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {

@@ -1,22 +1,22 @@
 {
  "chave": "PL-5228-2019",
  "rotulo": "PL 5228/2019",
- "dica": "Altera a CLT para instituir o contrato de primeiro emprego e o contrato de recolocação profissional. A proposição tem o apelido oficial de Lei Bruno Covas.",
- "ficha": "Altera a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para instituir o contrato de primeiro emprego e o contrato de recolocação profissional. A proposição tem o apelido oficial de Lei Bruno Covas.",
+ "dica": "Cria o contrato de primeiro emprego, por prazo determinado, para pessoas de 18 a 29 anos sem vínculo formal de emprego anterior e que atendam a condições de estudo, com depósito de FGTS de 2% a 6%. A proposição tem o apelido oficial de Lei Bruno Covas.",
+ "ficha": "Cria na CLT o contrato de primeiro emprego para quem tem de 18 a 29 anos, sem vínculo formal anterior, e está matriculado no ensino superior, profissional ou de jovens e adultos, concluiu o superior ou o profissional, ou não os concluiu e está fora da sala de aula (e deve voltar à escola). Vale só para novos postos, com limite em regra de 10% dos empregados, e dura de 6 a 24 meses. O FGTS é de 2% para microempresa, 4% para empresa de pequeno porte e entidades como associações e sindicatos e 6% para as demais. A contribuição à seguridade social é de 10%, redução que não vale para microempreendedores individuais nem para optantes do Simples Nacional.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2285157",
   "https://www25.senado.leg.br/web/atividade/materias/-/materia/138998",
-  "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8c6f0973-af0a-4b18-9552-3c24767b6c68"
+  "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a4c1fe70-bfe3-455f-87e9-6eec8c7ffc7f"
  ],
- "texto_lido": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/8c6f0973-af0a-4b18-9552-3c24767b6c68",
- "fonte_lida_em": "2026-12-03",
- "escrito_em": "2026-12-04",
+ "texto_lido": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a4c1fe70-bfe3-455f-87e9-6eec8c7ffc7f",
+ "fonte_lida_em": "2026-12-31",
+ "texto_lido_desc": "texto enviado à sanção",
+ "texto_lido_data": "2026-05-28",
+ "escrito_em": "2026-12-31",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
   "segunda_leitura": "aprovado",
-  "leitura_humana": "aprovado",
-  "leitura_humana_em": "2026-12-04",
-  "leitura_humana_nota": "aprovado em bloco pelo André, lendo no site"
+  "leitura_humana": "pendente"
  }
 }
