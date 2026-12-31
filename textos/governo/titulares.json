@@ -22,7 +22,28 @@
     {"pasta": "defesa", "nome": "Márcio Elias Rosa", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
     {"pasta": "relacoes-exteriores", "nome": "Audo Araújo Faleiro", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
     {"pasta": "cidades", "nome": "Gilberto Kassab", "fonte": "Agência Brasil", "data": "2026-12-26", "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-kassab-em-cidades-e-fatima-bezerra-na-pasta-de-mulheres"},
-    {"pasta": "mulheres", "nome": "Fátima Bezerra", "fonte": "Agência Gov", "data": "2026-12-26", "url": "https://agenciagov.ebc.com.br/noticias/202612/presidente-lula-anuncia-fatima-bezerra-como-nova-ministra-das-mulheres"}
+    {"pasta": "mulheres", "nome": "Fátima Bezerra", "fonte": "Agência Gov", "data": "2026-12-26", "url": "https://agenciagov.ebc.com.br/noticias/202612/presidente-lula-anuncia-fatima-bezerra-como-nova-ministra-das-mulheres"},
+    {"pasta": "relacoes-institucionais", "nome": "Isnaldo Bulhões Jr.", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "gsi", "nome": "Tomás Paiva", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "agricultura", "nome": "Domingos Neto", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "ciencia-e-tecnologia", "nome": "João Campos", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "comunicacoes", "nome": "Jader Filho", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "desenvolvimento-agrario", "nome": "Fernanda Machiaveli", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "industria-e-comercio", "nome": "Aguinaldo Ribeiro", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "direitos-humanos", "nome": "Marcelo Freixo", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "educacao", "nome": "Rafael Fonteles", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "empreendedorismo", "nome": "Luciana Santos", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "esporte", "nome": "Claudio Cajado", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "integracao", "nome": "Pedro Lucas Fernandes", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "justica", "nome": "Marco Aurélio de Carvalho", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "meio-ambiente", "nome": "Jorge Viana", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "pesca", "nome": "Murilo Galdino", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "planejamento", "nome": "Bruno Moretti", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "portos-e-aeroportos", "nome": "Anderson Pomini", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "povos-indigenas", "nome": "Joenia Wapichana", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "previdencia", "nome": "Paulo Pimenta", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "transportes", "nome": "Renan Filho", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"},
+    {"pasta": "turismo", "nome": "Moses Rodrigues", "fonte": "Agência Gov", "data": "2026-12-31", "url": "https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio"}
   ],
   "novas": [
     {"nome": "Secretaria de Projetos Estratégicos para o Desenvolvimento e Soberania", "titular": "Miriam Belchior", "fonte": "Agência Gov", "data": "2026-12-24", "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia"},
@@ -34,6 +55,9 @@
     {"nome": "Flávio Dino", "pasta": "justica", "ate": "2024-01-31"},
     {"nome": "Nísia Verônica Trindade Lima", "pasta": "saude", "ate": "2025-12-31"},
     {"nome": "Sônia Guajajara", "pasta": "povos-indigenas", "ate": "2026-12-31"},
-    {"nome": "Silvio Almeida", "pasta": "direitos-humanos", "ate": "2024-12-31"}
+    {"nome": "Silvio Almeida", "pasta": "direitos-humanos", "ate": "2024-12-31"},
+    {"nome": "Alexandre Silveira", "pasta": "minas-e-energia", "ate": "2027-01-05"},
+    {"nome": "Mauro Vieira", "pasta": "relacoes-exteriores", "ate": "2027-01-05"},
+    {"nome": "Wolney Queiroz", "pasta": "previdencia", "ate": "2027-01-05"}
   ]
 }

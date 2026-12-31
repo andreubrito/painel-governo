@@ -31,7 +31,8 @@ Ministério sem linha aqui aparece com o nome oficial, sem orçamento por códig
 - `anunciados`: `pasta`, `nome`, `fonte`, `url`, `data`. Só anúncio do próprio governo, com o endereço. Quem já está no cargo e fica entra também: a ficha
   diz que continua. O anúncio sai sozinho quando o registro traz a pessoa, ou 45 dias depois da posse.
 - `novas`: ministérios anunciados que o Siorg ainda não tem, com o titular.
-- `antigos`: ex-ministros que algum pedido de convocação chama só pelo nome, com o ministério que ocupavam e até quando.
+- `antigos`: ex-ministros que algum pedido de convocação chama só pelo nome, com o ministério que ocupavam e até quando. Só os que saíram até a posse de
+  05/01/2027: dali em diante a coleta guarda sozinha quem deixa o cargo.
 
 **Numa troca de ministro:** não é preciso fazer nada; o registro traz o nome e a data. Se a posse já houve e o registro atrasa, acrescente uma linha em
 `confirmados`, com a notícia oficial. `/dados` avisa quais anunciados ainda não chegaram ao registro.
@@ -39,7 +40,8 @@ Ministério sem linha aqui aparece com o nome oficial, sem orçamento por códig
 ## `nomes.json`
 
 Nome civil, como está no registro, e o nome por que a pessoa é conhecida ("ANTONIO WALDEZ GOES DA SILVA": "Waldez Góes"). Só para quem não é nem foi
-deputado ou senador: o de quem foi vem dos cadastros da Câmara e do Senado.
+deputado ou senador: o de quem foi vem dos cadastros da Câmara e do Senado. As exceções são Jorge Viana, senador antes de 2019, e João Campos, que a Câmara
+registra como "João H. Campos".
 
 ## `fundos.json`
 

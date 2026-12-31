@@ -4,7 +4,8 @@ Uso: python testes/conferir_governo.py
 Sai com código 1 se alguma regra der resposta diferente da esperada.
 
 1. Troca de ministro: quem está à frente vem do registro oficial. O anúncio aparece até a posse, sai quando o registro traz a pessoa e não fica
-   para sempre se o registro não mudar. É o que faz a troca entrar pela atualização dos dados, sem mexer na página.
+   para sempre se o registro não mudar. É o que faz a troca entrar pela atualização dos dados, sem mexer na página. Quem sai continua ligado aos
+   pedidos do seu tempo.
 2. Pasta criada, renomeada ou extinta no cadastro do governo entra, muda de nome ou sai sozinha, mesmo sem linha em textos/governo/pastas.json.
 3. A quem se dirige cada pedido de convocação: quem é chamado, e não o assunto; mais de um ministro; só pelo nome; pasta que ainda não existia.
 4. O que diz a mensagem de indicação ao Senado: nome, cargo e grupo.
@@ -19,6 +20,7 @@ import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
+from coleta.governo import quem_saiu  # noqa: E402
 from tratamento.pastas import DIAS_DO_ANUNCIO, TEXTOS, Pastas  # noqa: E402
 
 POSSE = dt.date(2027, 1, 5)
@@ -34,10 +36,14 @@ FATOS = {"assume": POSSE.isoformat(), "confirmados": [{"pasta": "justica", "nome
 REGISTRO = [(10, "Ministério da Saúde", "ANA INVENTADA DA SILVA", "2025-03-10"), (20, "Ministério da Fazenda", "Elisa Quimera", "2023-01-01"), (30, "Ministério da Educação", "Fábio Utopia", "2025-07-01")]
 
 
-def montar(base, hoje, cadastro=CADASTRO, registro=REGISTRO, fatos=FATOS, parl=None):
+def do_registro(linhas):
+    return [{"orgao": o, "orgao_nome": n, "nome": p, "desde": d} for o, n, p, d in linhas]
+
+
+def montar(base, hoje, cadastro=CADASTRO, registro=REGISTRO, fatos=FATOS, parl=None, antes=()):
     """As pastas como a rotina as vê num dia, com um cadastro e um registro escritos aqui."""
     for pasta, nome, dado in (("ministerios", "ministerios.json", {"pastas": [{"cod": c, "nome": n, "sigla": s} for c, n, s in cadastro], "ligadas": [[90, "Agência Nacional de Fantasia", "ANF", 1]]}),
-                              ("titulares", "titulares.json", {"em": hoje.isoformat(), "titulares": [{"orgao": o, "orgao_nome": n, "nome": p, "desde": d} for o, n, p, d in registro]})):
+                              ("titulares", "titulares.json", {"em": hoje.isoformat(), "titulares": do_registro(registro), "antes": list(antes)})):
         os.makedirs(os.path.join(base, pasta), exist_ok=True)
         with open(os.path.join(base, pasta, nome), "w", encoding="utf-8") as f:
             json.dump(dado, f)
@@ -82,6 +88,15 @@ def principal():
         confere("depois do prazo, só o registro", (quem(tarde, "fazenda"), tarde.novas()), (("Elisa Quimera", None), []))
         saiu = REGISTRO + [(40, "Ministério da Justiça", "Hugo Efetivo", "2027-01-05")]
         confere("quem assumiu depois da confirmação escrita à mão prevalece", quem(montar(base, POSSE + dt.timedelta(days=2), registro=saiu), "justica")[0], "Hugo Efetivo")
+
+        xara = {"camara-1": {"nome": "Ana Inventada", "nome_civil": "Ana Maria Outra"}, "camara-2": {"nome": "Bruno Imaginário", "nome_civil": "Bruno Imaginário Pereira"}}
+        com = montar(base, POSSE - dt.timedelta(days=7), parl=xara)
+        confere("quem continua no cargo não ganha a ficha do parlamentar de mesmo nome; quem assume ganha a sua", [com.por_slug[s]["anuncio"]["pid"] for s in ("saude", "fazenda")], [None, "camara-2"])
+        saida = quem_saiu({"titulares": do_registro(REGISTRO)}, do_registro(novo), POSSE + dt.timedelta(days=1))
+        confere("a coleta guarda quem deixou o cargo, com as datas", saida, [{"orgao": 20, "nome": "Elisa Quimera", "desde": "2023-01-01", "ate": "2027-01-06"}])
+        confere("sem troca nova, o que estava guardado fica", quem_saiu({"titulares": do_registro(novo), "antes": saida}, do_registro(novo), POSSE + dt.timedelta(days=9)), saida)
+        trocada, pedido = montar(base, POSSE + dt.timedelta(days=2), registro=novo, antes=saida), "Requer a convocação da Senhora Elisa Quimera a fim de explicar o corte."
+        confere("depois da troca, o pedido que só diz o nome de quem saiu segue no ministério; um pedido novo, não", [trocada.chamados(pedido, d) for d in ("2026-05-01", "2027-03-01")], [["fazenda"], []])
 
         # 2. o cadastro muda, e a lista muda junto
         criada = montar(base, POSSE + dt.timedelta(days=10), cadastro=CADASTRO + [(6, "Ministério das Hipóteses", "MHIP")], registro=REGISTRO + [(60, "Ministério das Hipóteses", "CAIO SUPOSTO", "2027-01-05")])
