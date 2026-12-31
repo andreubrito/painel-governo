@@ -1,15 +1,17 @@
 {
  "chave": "PL-634-2026",
  "rotulo": "PL 634/2026",
- "dica": "Altera o Código Civil para permitir que o testador nomeie, por testamento, guardiões para animal de estimação de que seja tutor e destine bens ou parte do patrimônio ao custeio do cuidado do animal.",
- "ficha": "Acrescenta o art. 1.897-A ao Código Civil. Sem indicação de guardião, ou se ele recusar ou não puder, o juiz da sucessão nomeia guardião idôneo, ouvido o Ministério Público, preferencialmente entre herdeiros ou pessoas com vínculo afetivo com o animal. O guardião presta contas em juízo da administração dos recursos, na forma e periodicidade definidas pelo juiz.",
+ "dica": "Permite indicar, por testamento ou ato de última vontade, guardiões para o animal de estimação do falecido, com a possibilidade de reservar até um décimo do patrimônio para custear o cuidado.",
+ "ficha": "Inclui no Código Civil a permissão para indicar, por testamento ou ato de última vontade, um ou mais guardiões para o animal de estimação do falecido e reservar até um décimo do patrimônio para as despesas, com prestação de contas em juízo. Se o indicado recusar ou não puder, o juiz nomeia outro, ouvido o Ministério Público. Sem indicação, os herdeiros em acordo podem definir o guardião por escritura pública, cumpridos os requisitos legais. A guarda provisória cabe ao indicado ou, na falta ou recusa dele, aos herdeiros que moram no mesmo imóvel ou a quem tiver a posse direta das chaves.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2603692",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085791"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192271"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3085791",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3192271",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",

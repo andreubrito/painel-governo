@@ -1,0 +1,18 @@
+{
+ "chave": "PL-1734-2024",
+ "rotulo": "PL 1734/2024",
+ "dica": "Cria o regime disciplinar da Polícia Federal e da Polícia Civil do Distrito Federal e revoga trechos da Lei nº 4.878, de 1965.",
+ "ficha": "Cria o regime disciplinar da Polícia Federal e da Polícia Civil do Distrito Federal. Também revoga dispositivos da Lei nº 4.878, de 3 de dezembro de 1965.",
+ "fontes": [
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/163441"
+ ],
+ "texto_lido": null,
+ "fonte_lida_em": "2026-12-30",
+ "escrito_em": "2026-12-30",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
