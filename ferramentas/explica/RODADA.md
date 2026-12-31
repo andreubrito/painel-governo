@@ -3,7 +3,22 @@
 Pedido e aprovado pelo André em 30/12/2026, com o passado incluído, no Sonnet, dentro da assinatura dele e sem API. O passado
 vai em blocos: o Claude diz o tamanho do bloco, espera o sim dele, e ele mede o uso da janela de 5 horas antes e depois.
 **Nenhum bloco começa sem o sim.** O percentual que ele lê soma os outros trabalhos do momento; por isso a conta de tokens só do
-bloco vai junto. Depois do passado, a rodada pega só o que ganhou texto novo ou foi votado na semana.
+bloco vai junto. O passado terminou em 30/12/2026. Desde 02/01/2027, a rodada da semana pega só o que ganhou texto novo ou foi votado.
+
+## Rodada da semana (sábados de madrugada)
+
+Autorizada pelo André em 31/12/2026 ("da mudança atualiza desde já"), aos sábados, com até 60 itens por rodada. Semana comum tem uns
+10 projetos e 3 votações, perto de 1 milhão de tokens. Mais do que isso (`--limite` maior, bloco extra) pede a palavra dele.
+
+1. `python3 -m ferramentas.explica.semana`, em segundo plano: numa semana de Plenário cheio são uns 400 projetos a comparar, e a Câmara
+   e o Senado derrubam conexões. Se parar no meio, `--continua` retoma. O programa guarda a mesa da rodada anterior, acha o que andou
+   desde a última (`ferramentas/explica/semana.json`), compara, mostra a fila e separa os lotes.
+2. Sem lote nenhum: `python3 -m ferramentas.explica.rodada montar` e `git status textos/`. Se nada mudou, a rodada acaba aqui, sem
+   pedido de revisão e sem mensagem ao André; a próxima olha desde a mesma data.
+3. Com lotes: passos 3 a 6 de "Passos", abaixo. O que passa do limite fica para o sábado seguinte.
+4. `python3 -m ferramentas.explica.semana fechar` anota até onde a rodada foi e o que espera a próxima.
+5. Pedido de revisão com `textos/mudancas/`, `textos/votacoes/` e `ferramentas/explica/semana.json`; testes; junção; conferência na
+   produção; três linhas ao André: quantos entraram, quantos ficaram sem texto e o consumo.
 
 O método é o dos resumos (`ferramentas/resumos/RODADA.md`): um programa acha os textos oficiais e compara; o Sonnet escreve; o
 teste automático confere números e nomes contra a fonte; outro Sonnet faz a segunda leitura; quem reprova ganha uma reescrita;
