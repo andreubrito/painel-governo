@@ -1,15 +1,17 @@
 {
  "chave": "PL-780-2026",
  "rotulo": "PL 780/2026",
- "dica": "Define quem pode receber, de hospitais e outros estabelecimentos de saúde públicos e privados, informações básicas sobre o estado de saúde de paciente que não pode manifestar vontade: pessoa autorizada por ele, cônjuge ou companheiro, parentes diretos, irmãos e representante legal.",
- "ficha": "Podem pedir as informações a pessoa previamente autorizada pelo paciente, o cônjuge ou companheiro, ascendentes, descendentes, irmãos e o representante legal; a autorização cadastrada tem prioridade. Só podem ser dados o estado geral de saúde, o risco ou a estabilidade do quadro, a confirmação de procedimentos emergenciais, a necessidade de comparecimento de familiar e a identificação do estabelecimento e da unidade de internação. É vedado fornecer prontuário completo ou resultados integrais de exames, salvo autorização do paciente ou decisão judicial.",
+ "dica": "Obriga serviços e profissionais de saúde a fornecer a pessoas legitimadas, mediante solicitação, informações essenciais sobre o estado de saúde de paciente que não consegue expressar sua vontade, com limites de privacidade e sigilo.",
+ "ficha": "Obriga serviços e profissionais de saúde a fornecer informações essenciais sobre paciente que não consegue expressar sua vontade, limitadas ao estritamente necessário. Sem manifestação prévia dele ou representante designado, podem pedir o representante legal ou, subsidiariamente, cônjuge ou companheiro, parentes até o segundo grau e a pessoa de referência ou cuidador que comprovadamente participe do cuidado. Veda o acesso irrestrito ao prontuário, com ressalvas. Com indícios de risco à integridade do paciente, como em violência doméstica, a equipe pode restringir ou negar informações, mediante avaliação fundamentada e registro no prontuário.",
  "fontes": [
   "https://www.camara.leg.br/propostas-legislativas/2604874",
-  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088354"
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216574"
  ],
- "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088354",
- "fonte_lida_em": "2026-12-07",
- "escrito_em": "2026-12-07",
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216574",
+ "fonte_lida_em": "2026-12-30",
+ "texto_lido_desc": "texto do substitutivo aprovado em comissão da Câmara",
+ "texto_lido_data": "2026-12-16",
+ "escrito_em": "2026-12-30",
  "feito_por": "IA, a partir do texto oficial",
  "conferencia": {
   "teste_automatico": "aprovado",
