@@ -132,10 +132,12 @@ class Pastas:
         self.registro_em = reg["em"]
         por_id = {t["orgao"]: t for t in reg["titulares"]}
         por_nome = {_plano(t["orgao_nome"]): t for t in reg["titulares"]}
+        orgaos = {p["eagendas"]: p["slug"] for p in self.lista if p["eagendas"]}
         for p in self.lista:
             p["titular"] = None
             t = por_id.get(p["eagendas"]) if p["eagendas"] else por_nome.get(_plano(p["nome"]))
             if t:
+                orgaos[t["orgao"]] = p["slug"]
                 nome, pid = self._nome_em_uso(t["nome"])
                 p["titular"] = {"nome": nome, "desde": t["desde"], "pid": pid, "fonte": "e-Agendas, da Controladoria-Geral da União", "url": "https://eagendas.cgu.gov.br/", "data": reg["em"]}
             for c in self.fatos.get("confirmados") or []:
@@ -144,9 +146,11 @@ class Pastas:
                     p["titular"] = {"nome": c["nome"], "desde": c.get("desde"), "pid": self._pid(c["nome"]), "interino": bool(c.get("interino")), "fonte": c["fonte"], "url": c["url"], "data": c["data"]}
             p["anuncio"] = self._anuncio(p)
         # "a convocação do Senhor Wolney Queiroz Maciel", sem dizer a pasta: vale a que a pessoa ocupava na data do pedido. Quem está no cargo vem do
-        # registro oficial; de quem já saiu, só os que algum pedido chama apenas pelo nome (titulares.json, antigos)
+        # registro oficial; quem já saiu, do que a coleta guardou a cada troca ("antes") e, de antes dela, de titulares.json ("antigos")
         self._por_titular = [(_plano(n), p["slug"], p["titular"]["desde"] or "9", "9") for p in self.lista if p["titular"]
                              for n in {p["titular"]["nome"], (por_id.get(p["eagendas"]) or {}).get("nome") or p["titular"]["nome"]} if " " in n]
+        self._por_titular += [(_plano(n), orgaos[x["orgao"]], x["desde"] or "", x["ate"]) for x in reg.get("antes") or [] if x["orgao"] in orgaos
+                              for n in {self._nome_em_uso(x["nome"])[0], x["nome"]} if " " in n]
         self._por_titular += [(_plano(x["nome"]), x["pasta"], "", x["ate"]) for x in self.fatos.get("antigos") or [] if x["pasta"] in self.por_slug]
 
     def _pid(self, nome):
@@ -164,7 +168,7 @@ class Pastas:
         dia = dt.date.fromisoformat(assume)
         if (fica and self.hoje >= dia) or self.hoje > dia + dt.timedelta(days=DIAS_DO_ANUNCIO):
             return None
-        return {"nome": a["nome"], "pid": self._pid(a["nome"]), "fica": fica, "assume": assume, "fonte": a["fonte"], "url": a["url"], "data": a["data"]}
+        return {"nome": a["nome"], "pid": p["titular"]["pid"] if fica else self._pid(a["nome"]), "fica": fica, "assume": assume, "fonte": a["fonte"], "url": a["url"], "data": a["data"]}
 
     def novas(self):
         """Pastas anunciadas que ainda não existem no cadastro do governo."""

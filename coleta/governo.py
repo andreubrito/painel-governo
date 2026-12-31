@@ -73,6 +73,17 @@ def _pagina(k):
     return r
 
 
+def quem_saiu(anterior, lista, hoje):
+    """Quem já esteve à frente de cada órgão, com as datas. O e-Agendas só mostra quem está no cargo, e há pedido de convocação que chama o ministro
+    só pelo nome: sem esta memória, ele perderia o ministério no dia da troca."""
+    agora = {(x["orgao"], x["nome"]) for x in lista}
+    antes = {(x["orgao"], x["nome"], x["desde"]): x for x in anterior.get("antes") or []}
+    for x in anterior.get("titulares") or []:
+        if (x["orgao"], x["nome"]) not in agora:
+            antes[x["orgao"], x["nome"], x["desde"]] = {k: x.get(k) for k in ("orgao", "nome", "desde")} | {"ate": hoje.isoformat()}
+    return list(antes.values())
+
+
 def titulares(destino, cfg, hoje=None, log=print, base_anterior=None):
     os.makedirs(destino, exist_ok=True)
     hoje = hoje or dt.date.today()
@@ -91,7 +102,9 @@ def titulares(destino, cfg, hoje=None, log=print, base_anterior=None):
             break
     if not lista:
         raise FalhaDeColeta("e-Agendas: nenhuma autoridade máxima na busca")
-    gravar_json(os.path.join(destino, "titulares.json"), {"em": hoje.isoformat(), "titulares": lista})
+    velho = os.path.join(base_anterior or "", "titulares.json")
+    anterior = json.load(open(velho, encoding="utf-8")) if base_anterior and os.path.exists(velho) else {}
+    gravar_json(os.path.join(destino, "titulares.json"), {"em": hoje.isoformat(), "titulares": lista, "antes": quem_saiu(anterior, lista, hoje)})
     log(f"  titulares: {len(lista)} autoridades máximas de órgãos federais no e-Agendas; a mais recente assumiu em {max(x['desde'] or '' for x in lista)}")
     return {"titulares": len(lista), "sem_data": sum(1 for x in lista if not x["desde"]), "ultima_posse": max(x["desde"] or "" for x in lista), "avisos": []}
 
