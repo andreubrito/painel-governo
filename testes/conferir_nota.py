@@ -9,6 +9,7 @@ Sai com código 1 se alguma regra falhar. Os casos são fictícios; com --recort
 3. O endereço que vai ao site sai do fato, e só leva ao site ou a agência oficial.
 4. A rotina e a da nota dividem a fila e a cópia guardada: sem a mesma lista de caminhos, o GitHub não acha o dado.
 5. Quem escreve lê os fatos e a última nota do que a rotina guardou no GitHub, e nunca do site, que pode pedir login.
+   Os dois agentes da rodada abrem com poucas ferramentas: é o que segura o gasto de cada manhã.
 """
 import copy
 import datetime as dt
@@ -196,5 +197,9 @@ confere(preparar.guardado("nota-publicada") == {}, "sem pacote guardado, a leitu
 confere(preparar.mais_nova({"dia": "2026-12-29", "hora": "07:12"}, None, {}, {"dia": "2026-12-30", "hora": "07:09"})["dia"] == "2026-12-30" and preparar.mais_nova(None, {}) == {}, "a última nota é a de data mais nova")
 fontes = {x: open(os.path.join(RAIZ, "ferramentas", "nota", x), encoding="utf-8").read() for x in ("preparar.py", "publicar.py")}
 confere(not [x for x, t in fontes.items() if re.search(r"endereco|/recortes/|quadropolitico", t)], "nenhum passo da rodada depende de abrir o site")
+rodada = open(os.path.join(RAIZ, "ferramentas", "nota", "RODADA.md"), encoding="utf-8").read()
+for nome, usa in (("nota-redator", "Bash, Read, Write"), ("nota-leitor", "Read, Write")):
+    t = open(os.path.join(RAIZ, ".claude", "agents", nome + ".md"), encoding="utf-8").read()
+    confere(f"\nname: {nome}\n" in t and f"\ntools: {usa}\nmodel: sonnet\n" in t and f"`{nome}`" in rodada, f"o agente {nome} abre com poucas ferramentas e está na rodada")
 print("tudo certo" if not ruim else f"{ruim} falha(s)")
 sys.exit(1 if ruim else 0)
