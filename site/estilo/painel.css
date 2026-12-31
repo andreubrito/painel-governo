@@ -74,7 +74,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 :where(.cs) button{cursor:pointer}
 :where(.cs) a{color:inherit}
 .cs :focus-visible{outline:2px solid var(--area);outline-offset:3px;border-radius:3px}
-.cs__linha{max-width:var(--larg);margin:0 auto;display:flex;align-items:center;gap:8px 32px;min-height:64px;padding:10px var(--m)}
+.cs__linha{max-width:var(--larg);margin:0 auto;display:flex;align-items:center;gap:8px 26px;min-height:64px;padding:10px var(--m)}
 /* o nome do site: o símbolo (o Q em forma de quadro, o mesmo da aba do navegador), o nome e o selo, na mesma linha de base */
 .cs__marca{display:grid;grid-template-columns:auto auto auto;align-content:center;align-items:baseline;gap:0 11px;flex:none;min-height:44px;color:var(--ink);text-decoration:none}
 .cs__marca:hover{color:var(--ink)}
@@ -86,7 +86,7 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 .cs__lupa{flex:none;width:17px;height:17px;fill:none;stroke:var(--sec);stroke-width:1.5;stroke-linecap:round}
 .cs__busca input{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;outline:0;font-size:15px;-webkit-appearance:none;appearance:none}
 .cs__busca input::-webkit-search-cancel-button{display:none}
-.cs__busca input::placeholder{color:var(--ter);opacity:1}
+.cs__busca input::placeholder{color:var(--ter);opacity:1}.cs__busca input:placeholder-shown{text-overflow:ellipsis}
 .cs__busca > button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a busca grande da capa: o mesmo formulário, com o botão à vista */
 .cs__busca--capa{max-width:560px;height:52px;margin:18px auto 0;padding:0 6px 0 20px;gap:12px;border-radius:26px;text-align:left}
@@ -118,13 +118,13 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 /* as áreas; no computador, só a linha de cima: as páginas de cada uma ficam nas abas da própria página (.abas) */
 .cs-nav{flex:none;margin-left:auto}
 :where(.cs-nav) ul{list-style:none;margin:0;padding:0}   /* com peso baixo: a margem do menu do celular (.cs-nav__areas) vale mais */
-.cs-nav__areas{display:flex;align-items:center;gap:0 28px}
+.cs-nav__areas{display:flex;align-items:center;gap:0 24px}
 .cs-nav__sub,.cs-nav__mais,.cs-nav li.cs-nav__conta{display:none}
 .cs-nav__area{display:flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
 .cs-nav__area:hover{color:var(--area)}
 .cs-nav__area[aria-current]{color:var(--area);font-weight:500}
-@media screen and (max-width:1240px){   /* falta largura para tudo na mesma linha: o selo desce para baixo do nome */
-  .cs__linha{gap:8px 22px}.cs-nav__areas{gap:0 20px}
+@media screen and (max-width:1279px){   /* falta largura para tudo na mesma linha: o selo desce para baixo do nome */
+  .cs__linha{gap:8px 18px}.cs-nav__areas{gap:0 18px}.cs__conta{gap:0 13px}
   .cs__marca{grid-template-columns:auto auto}
   .cs__simbolo{grid-row:1 / span 2}
   .cs__nome{line-height:26px}
