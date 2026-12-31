@@ -1035,17 +1035,25 @@
     // quem entrou vê "Admin" (se for) e "Sair" no canto direito, com o site aberto ou fechado
     if (document.getElementById('conta')) {
       const sai = para => fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => { location.href = para; });
-      if (!NO_LOGIN) fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(u => {
-        if (u && u.fora && !CFG.demo) sai('/login?err=fora');   // saiu da planilha de acesso
-        if (!u || !u.email) return;
-        ['conta', 'contaMenu'].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.innerHTML = `<span class="cs__quem">${esc(u.email)}</span>${u.acesso === 'admin' ? '<a href="/admin">Admin</a>' : ''}<button type="button">Sair</button>`;
-          el.hidden = false;
-          el.querySelector('button').onclick = () => sai(CFG.demo ? '/' : '/login');
-        });
-      }).catch(() => {});
+      // o navegador guarda só o acesso de quem entrou ("admin" ou "viewer"), sem o e-mail: os dois já nascem com a página, e o menu não anda quando a resposta chega
+      const CC = 'painel-governo:conta', guarda = v => { try { if (v) localStorage.setItem(CC, v); else localStorage.removeItem(CC); } catch (e) { /* navegador sem armazenamento */ } };
+      const conta = (acesso, email) => ['conta', 'contaMenu'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = acesso ? `<span class="cs__quem">${esc(email || '')}</span>${acesso === 'admin' ? '<a href="/admin">Admin</a>' : ''}<button type="button">Sair</button>` : '';
+        if (id === 'contaMenu') el.hidden = !acesso;
+        if (acesso) el.querySelector('button').onclick = () => { guarda(''); sai(CFG.demo ? '/' : '/login'); };
+      });
+      if (!NO_LOGIN) {
+        let antes = ''; try { antes = localStorage.getItem(CC) || ''; } catch (e) { /* idem */ }
+        if (antes) conta(antes);
+        fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(u => {
+          if (!u) return;
+          if (u.fora && !CFG.demo) sai('/login?err=fora');   // saiu da planilha de acesso
+          const acesso = u.email ? u.acesso || 'viewer' : '';
+          guarda(acesso); if (acesso || antes) conta(acesso, u.email);
+        }).catch(() => {});
+      }
     }
     if (!NO_LOGIN) json('meta.json').then(m => {
       const g = document.getElementById('geradoEm');
