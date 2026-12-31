@@ -1,16 +1,24 @@
-/* Capa: a busca, o dia num quadro de contorno fino e os três painéis (Congresso, Emendas, Estados e municípios), do mesmo tamanho;
-   depois a lista de quem usa e os estados. Os números vêm de capa.json, mapa/novos.json e hoje.json, e as frases são montadas aqui,
-   por regra fixa. A exceção é a nota do dia (nota.json), escrita por IA fora do site e conferida contra os dados (ferramentas/nota). */
+/* Capa: a busca, o dia num quadro de contorno fino, dois blocos grandes (Governo Federal e Congresso) e quatro menores à direita (Emendas,
+   Estados e municípios, STF e Briefing); depois a lista de quem usa e os estados. Os números vêm de capa.json, mapa/novos.json e hoje.json, e as
+   frases são montadas aqui, por regra fixa. As exceções são a nota do dia (nota.json) e o título do briefing (briefing.json), escritos por IA
+   fora do site e conferidos (ferramentas/nota e ferramentas/briefing). */
 (function () {
   'use strict';
   const { esc, json, data, diaSemana, lProp } = P, { n, R, pc, plural, part, lk, lMun, lPar, cols, pontos } = Q;
   const el = id => document.getElementById(id);
   const SETA = '<svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>';
   const curta = d => data(d).slice(0, 5);
-  const porta = (id, forte, frase, fig, leg) => { const [a, b, c, d] = ['strong', 'p', '.porta__fig', '.porta__leg'].map(s => el(id).querySelector(s)); a.innerHTML = forte; b.innerHTML = frase; c.innerHTML = fig; d.innerHTML = leg; };
+  const porta = (id, forte, frase, fig, leg) => { const [a, b, c, d] = ['strong', 'p', '.porta__fig', '.porta__leg'].map(s => el(id).querySelector(s)); a.innerHTML = forte; b.innerHTML = frase; c.innerHTML = fig; if (d) d.innerHTML = leg; };
   const semDado = id => porta(id, '', 'Dados indisponíveis nesta atualização. Veja a <a href="/dados">saúde dos dados</a>.', '', '');
 
-  // ---------- os três painéis ----------
+  // ---------- os dois blocos grandes ----------
+  function governo(g) {
+    if (!g) return semDado('pGoverno');
+    const [aut, , pago] = g.livre, troca = g.trocas && g.assume && P.hojeISO() <= g.assume;
+    porta('pGoverno', R(aut), `de dinheiro livre nos ministérios em ${g.ano}, fora o gasto obrigatório. ${pc(100 * pago / aut, 0)} já pagos.`,
+      Q.bh(g.maiores.map(([slug, nome, a, p]) => [lk(`/ministerio?id=${slug}&aba=orcamento`, esc(nome)), R(a), a, p])),
+      `Os ${n(g.maiores.length)} maiores, em gasto livre e Novo PAC. A parte escura já foi paga.${troca ? ` Em ${curta(g.assume)}, <a href="/governo?troca=1#lista">${n(g.trocas)} dos ${n(g.pastas)} ministérios trocam de ministro</a>.` : ''}`);
+  }
   function congresso(c) {
     if (!c || !c.deputados.length) return semDado('pCongresso');
     const l = c.deputados.map(([id, nome, partido, uf, gov]) => ({ id, nome, partido, uf, gov })), g = l.filter(x => x.gov >= 50).length, fora = c.total - l.length;
@@ -18,24 +26,37 @@
       Q.nuvem(l, { v: x => x.gov, forte: x => x.gov >= 50, faixa: 5, lado: 2, W: 320, H: 214, eixo: [0, 50, 100], alt: 'Cada ponto é um deputado, da esquerda para a direita conforme a parte das votações em que acompanhou o governo' }),
       `Cada ponto é um deputado, pela parte das votações em que acompanhou o governo.${fora ? ` ${plural(fora, 'deputado tem', 'deputados têm')} menos de ${c.minimo} votações e ${fora === 1 ? 'fica' : 'ficam'} de fora.` : ''}`);
   }
+
+  // ---------- os quatro menores: o número, uma frase e um desenho pequeno; o título leva à área ----------
   function emendas(e) {
     if (!e || !e.serie.length) return semDado('pEmendas');
     const [ano, emp, pago] = e.serie.find(x => x[0] === e.ano) || e.serie[e.serie.length - 1];
-    porta('pEmendas', R(emp), `empenhados em ${ano}. ${pc(100 * pago / emp, 0)} já foram pagos.`,
-      cols(e.serie.map(([a, x, y]) => [a, x, Math.min(x, y), `<b>${a}</b><br>${R(x)} empenhados<br>${R(y)} pagos`]), 226, { topo: v => n(v / 1e9, 0), alt: `Emendas empenhadas por ano, em bilhões de reais: ${e.serie.map(x => `${x[0]}, ${n(x[1] / 1e9, 0)}`).join('; ')}` }),
-      `Em bilhões de reais. A parte escura já foi paga. ${esc(e.fonte.fontes[0])}${e.arquivo ? `, arquivo de ${data(e.arquivo)}` : ''}.`);
+    porta('pEmendas', R(emp), `empenhados em ${ano}, ${pc(100 * pago / emp, 0)} já pagos. As colunas começam em ${e.serie[0][0]}.`,
+      cols(e.serie.map(([a, x, y]) => [a, x, Math.min(x, y), `<b>${a}</b><br>${R(x)} empenhados<br>${R(y)} pagos`]), 72, { rot: 0, alt: `Emendas empenhadas por ano, em bilhões de reais: ${e.serie.map(x => `${x[0]}, ${n(x[1] / 1e9, 0)}`).join('; ')}` }));
   }
   function cidades(c, m) {
     if (!c) return semDado('pCidades');
-    if (!m || !m.pontos.length) return porta('pCidades', n(c.municipios), 'municípios brasileiros, cada um com a sua página.', '', '');
+    if (!m || !m.pontos.length) return porta('pCidades', n(c.municipios), 'municípios brasileiros, cada um com a sua página.', '');
     const mx = m.novos.length ? m.novos[0][2] : 1; let d = '';   // h.01: ver pontos(), em pecas.js
     for (let i = 0; i < m.pontos.length; i += 2) d += `M${m.pontos[i]} ${m.pontos[i + 1]}h.01`;
     // do menor para o maior: o maior valor fica por cima
-    const g = m.novos.slice().reverse().map(([x, y, v, nome, uf, id]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><circle class="nv" cx="${x}" cy="${y}" r="${(5 + 17 * Math.sqrt(v / mx)).toFixed(1)}" data-d="${esc(`<b>${esc(nome)} (${uf})</b><br>${R(v)} empenhados`)}"/></a>`).join('');
+    const g = m.novos.slice().reverse().map(([x, y, v, nome, uf, id]) => `<a href="/municipio?id=${id}" tabindex="-1" aria-label="${esc(nome)}"><circle class="nv" cx="${x}" cy="${y}" r="${(4 + 18 * Math.sqrt(v / mx)).toFixed(1)}" data-d="${esc(`<b>${esc(nome)} (${uf})</b><br>${R(v)} empenhados`)}"/></a>`).join('');
     porta('pCidades', m.novos.length ? `${n(m.municipios)}<small> de ${n(c.municipios)}</small>` : n(c.municipios),
-      m.novos.length ? `municípios receberam empenho novo de emenda entre ${curta(m.de)} e ${curta(m.ate)}, ${R(m.com)}.` : 'municípios brasileiros, cada um com a sua página.',
-      `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="group" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`,
-      m.novos.length ? `Cada ponto é um município. Os coloridos receberam; quanto maior, mais dinheiro.${m.sem > 0 ? ` Outros ${R(m.sem)} da semana não têm cidade definida.` : ''}` : 'Cada ponto é um município.');
+      m.novos.length ? `municípios receberam ${R(m.com)} em emendas novas de ${curta(m.de)} a ${curta(m.ate)}.` : 'municípios brasileiros, cada um com a sua página.',
+      `<svg class="pt br" viewBox="0 0 ${m.w} ${m.h}" role="group" aria-label="Mapa do Brasil em que cada ponto é um município; os destacados receberam empenho novo de emenda"><path class="c" stroke-width="7" d="${d}"/>${g}</svg>`);
+  }
+  const DECIDIU = { derrubou: 'Derrubou', omissao: 'Viu omissão', suspendeu: 'Suspendeu', leitura: 'Fixou a leitura', manteve: 'Manteve', outro: 'Outros' };
+  function supremo(s) {
+    if (!s) return semDado('pSupremo');
+    porta('pSupremo', n(s.acoes), `${s.acoes === 1 ? 'ação julgada' : 'ações julgadas'} em ${s.ano} sobre normas federais.`,
+      `<ul>${s.por.slice(0, 4).map(([r, q]) => `<li><a href="/congresso/supremo?resultado=${r}"><span>${esc(DECIDIU[r] || r)}</span><b>${n(q)}</b></a></li>`).join('')}</ul>`);
+  }
+  // a edição da manhã, ou a última que houver, com a data dela
+  function briefing(b) {
+    const cx = el('pBriefing').querySelector('p');
+    if (!b || !b.dia || !b.t) { cx.textContent = 'As notícias do dia, reunidas toda manhã. Nenhuma edição guardada agora.'; return; }
+    const k = P.faltam(b.dia), quando = k === 0 ? '' : k === -1 ? 'Edição de ontem. ' : `Edição de ${curta(b.dia)}. `;
+    cx.outerHTML = `<p class="porta__man"><a href="/briefing">${esc(b.t)}</a></p><p class="porta__pe">${quando}${plural(b.n, 'notícia', 'notícias')} de ${plural(b.veiculos, 'veículo', 'veículos')}, às ${esc(P.hora(b.hora))}.</p>`;
   }
   function estados(c) {
     if (!c) return;
@@ -109,15 +130,16 @@
 
   function iniciar() {
     lista();
-    document.querySelectorAll('.porta__ir a').forEach(a => a.insertAdjacentHTML('beforeend', SETA));
+    document.querySelectorAll('.porta__ir a, .portas__lado h2 a').forEach(a => a.insertAdjacentHTML('beforeend', SETA));
     const saude = json('saude.json').then(s => Object.keys(s.fontes).filter(k => !s.fontes[k].ok)).catch(() => []);
     json('capa.json').then(async c => {
-      congresso(c.congresso); emendas(c.emendas); estados(c.cidades);
+      governo(c.governo); congresso(c.congresso); emendas(c.emendas); supremo(c.supremo); estados(c.cidades);
       cidades(c.cidades, await json('mapa/novos.json').catch(() => null));
-      const fs = [...new Set(['congresso', 'emendas', 'cidades'].flatMap(k => (c[k] && c[k].fonte && c[k].fonte.fontes) || []))];
+      const fs = [...new Set(['governo', 'congresso', 'emendas', 'cidades', 'supremo'].flatMap(k => (c[k] && c[k].fonte && c[k].fonte.fontes) || []))];
       const f = await saude;
       el('capaFonte').innerHTML = `${f.length ? `${f.length > 2 ? `${n(f.length)} fontes ficaram fora da última atualização` : `Fora da última atualização: ${f.map(k => esc(P.FONTES[k] || k)).join(' e ')}`}. Vale o último dado bom. <a href="/dados">Detalhes</a><br>` : ''}Fontes: ${esc(fs.join(', '))} e Congresso Nacional (prazos). A data de cada uma está na <a href="/dados">saúde dos dados</a>. Malha municipal do IBGE. Bandeiras: Wikimedia Commons, domínio público.`;
     }).catch(e => P.falha('#capaAviso', e, 'os números da capa'));
+    json('briefing.json').then(briefing, () => briefing(null));
     // o quadro não espera a nota por mais de três segundos
     const daNota = Promise.race([json('nota.json').catch(() => null), new Promise(ok => setTimeout(ok, 3000, null))]);
     json('hoje.json').then(P.noDia).then(async h => hoje(h, await daNota)).catch(e => P.falha('#capaHoje', e, 'o dia de hoje'));

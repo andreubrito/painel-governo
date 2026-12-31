@@ -160,6 +160,9 @@ jobs:
       - name: Nota do dia (os fatos que ela pode usar e o que a reprova, em casos fictícios e nos fatos do dia)
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_nota.py --recortes dados/recortes
+      - name: Briefing e blocos da capa (a leitura da edição, o que a reprova, a ida ao site e os números da capa, em casos fictícios e nos recortes do dia)
+        if: steps.rede.outputs.trocar != 'sim'
+        run: python testes/conferir_briefing.py --recortes dados/recortes
       - name: Cores nos tokens do estilo e contraste de leitura
         if: steps.rede.outputs.trocar != 'sim'
         run: python testes/conferir_cores.py

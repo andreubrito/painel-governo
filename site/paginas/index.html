@@ -14,12 +14,16 @@
 <section class="agora" id="capaHoje" aria-label="Hoje"><p class="carregando">Carregando o dia…</p></section>
 <div id="capaAviso"></div>
 <div class="portas">
+  <section data-area="governo" id="pGoverno" aria-labelledby="hGoverno"><h2 id="hGoverno">Governo Federal</h2><strong></strong><p></p><div class="porta__fig"></div><p class="porta__leg"></p>
+    <ul class="porta__ir"><li><a href="/governo">Ministérios</a></li><li><a href="/governo?aba=agenda">Agenda dos ministros</a></li><li><a href="/governo?aba=requerimentos">Requerimentos de informação</a></li><li><a href="/governo?aba=indicacoes">Indicações ao Senado</a></li></ul></section>
   <section data-area="congresso" id="pCongresso" aria-labelledby="hCongresso"><h2 id="hCongresso">Congresso</h2><strong></strong><p></p><div class="porta__fig"></div><p class="porta__leg"></p>
     <ul class="porta__ir"><li><a href="/congresso/pauta">Pauta e prazos</a></li><li><a href="/congresso/votacoes">Votações</a></li><li><a href="/congresso/proposicoes">Proposições do governo</a></li><li><a href="/congresso/bancadas">Bancadas e lideranças</a></li></ul></section>
-  <section data-area="emendas" id="pEmendas" aria-labelledby="hEmendas"><h2 id="hEmendas">Emendas</h2><strong></strong><p></p><div class="porta__fig"></div><p class="porta__leg"></p>
-    <ul class="porta__ir"><li><a href="/emendas?aba=autores">Por autor</a></li><li><a href="/emendas?aba=partidos">Por partido</a></li><li><a href="/emendas?aba=municipios">Por município</a></li><li><a href="/emendas?aba=areas">Por área</a></li></ul></section>
-  <section data-area="cidades" id="pCidades" aria-labelledby="hCidades"><h2 id="hCidades">Estados e municípios</h2><strong></strong><p></p><div class="porta__fig porta__fig--mapa"></div><p class="porta__leg"></p>
-    <ul class="porta__ir"><li><a href="/estados">Comparar os estados</a></li><li><a href="/municipios">Todos os municípios</a></li><li><a href="/municipios?aba=prefeitos">Prefeitos em exercício</a></li><li><a href="/municipios?aba=programas">Programas federais</a></li></ul></section>
+  <div class="portas__lado">
+    <section data-area="emendas" id="pEmendas"><h2><a href="/emendas">Emendas</a></h2><strong></strong><p></p><div class="porta__fig"></div></section>
+    <section data-area="cidades" id="pCidades"><h2><a href="/estados">Estados e municípios</a></h2><strong></strong><p></p><div class="porta__fig"></div></section>
+    <section data-area="supremo" id="pSupremo"><h2><a href="/congresso/supremo">STF</a></h2><strong></strong><p></p><div class="porta__fig"></div></section>
+    <section data-area="briefing" id="pBriefing"><h2><a href="/briefing">Briefing</a></h2><p></p></section>
+  </div>
 </div>
 <section class="estados" id="capaLista" aria-labelledby="tLista" hidden><h2 id="tLista">Sua lista</h2><div class="ests" id="capaItens"></div><a class="ver" href="/congresso#lista">Ver o andamento de cada item</a></section>
 <section class="estados" id="estados" aria-labelledby="tUfs"><h2 id="tUfs">Estados</h2><div class="ests" id="capaUfs"></div></section>

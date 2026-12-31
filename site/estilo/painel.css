@@ -59,7 +59,7 @@ main:focus{outline:0}
    O mesmo cabeçalho serve ao painel e às páginas dos simuladores: ferramentas/montar.py copia este trecho, mais os
    tokens do :root, para a folha delas. Por isso ele não depende de regra nenhuma de fora e só usa classes suas (cs).
    Uma linha só, presa no alto: o nome, a busca e as áreas. A altura vai para --topo-fixo: painel.js mede, e os valores
-   daqui valem até o script rodar. Até 1.080 px a busca recolhe atrás do botão Buscar; até 900 px as áreas vão para o Menu.
+   daqui valem até o script rodar. Até 1.240 px a busca recolhe atrás do botão Buscar; até 1.010 px as áreas vão para o Menu.
    Na capa não há busca no cabeçalho: ela é a primeira coisa da página. */
 :root{--topo-fixo:64px}
 html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
@@ -74,13 +74,13 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 :where(.cs) button{cursor:pointer}
 :where(.cs) a{color:inherit}
 .cs :focus-visible{outline:2px solid var(--area);outline-offset:3px;border-radius:3px}
-.cs__linha{max-width:var(--larg);margin:0 auto;display:flex;align-items:center;gap:8px 32px;min-height:64px;padding:10px var(--m)}
-/* o nome do site: o símbolo (o Q em forma de quadro, o mesmo da aba do navegador), o nome e o selo, na mesma linha de base */
-.cs__marca{display:grid;grid-template-columns:auto auto auto;align-content:center;align-items:baseline;gap:0 11px;flex:none;min-height:44px;color:var(--ink);text-decoration:none}
+.cs__linha{max-width:var(--larg);margin:0 auto;display:flex;align-items:center;gap:8px 22px;min-height:64px;padding:10px var(--m)}
+/* o nome do site: o símbolo (o Q em forma de quadro, o mesmo da aba do navegador), o nome e, embaixo dele, o selo: com sete áreas falta largura para tudo na mesma linha */
+.cs__marca{display:grid;grid-template-columns:auto auto;align-content:center;align-items:baseline;gap:0 11px;flex:none;min-height:44px;color:var(--ink);text-decoration:none}
 .cs__marca:hover{color:var(--ink)}
-.cs__simbolo{align-self:center;width:28px;height:28px;fill:var(--area)}   /* múltiplo de 14: as bordas caem em pixel inteiro */
-.cs__nome{font-size:23px;font-weight:500;line-height:32px;letter-spacing:-.022em;white-space:nowrap}
-.cs__selo{font-size:13px;line-height:18px;color:var(--sec);white-space:nowrap}
+.cs__simbolo{grid-row:1 / span 2;align-self:center;width:28px;height:28px;fill:var(--area)}   /* múltiplo de 14: as bordas caem em pixel inteiro */
+.cs__nome{font-size:23px;font-weight:500;line-height:26px;letter-spacing:-.022em;white-space:nowrap}
+.cs__selo{grid-column:2;font-size:13px;line-height:16px;color:var(--sec);white-space:nowrap}
 .cs__busca{position:relative;flex:0 1 330px;display:flex;align-items:center;min-width:0;height:44px;margin-right:auto;padding:0 4px 0 14px;gap:9px;border-radius:22px;background:var(--tinta)}
 .cs__busca:focus-within{box-shadow:0 0 0 2px var(--area)}.cs__busca input:focus-visible{outline:0}   /* o contorno é o da caixa inteira */
 .cs__lupa{flex:none;width:17px;height:17px;fill:none;stroke:var(--sec);stroke-width:1.5;stroke-linecap:round}
@@ -118,19 +118,12 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
 /* as áreas; no computador, só a linha de cima: as páginas de cada uma ficam nas abas da própria página (.abas) */
 .cs-nav{flex:none;margin-left:auto}
 :where(.cs-nav) ul{list-style:none;margin:0;padding:0}   /* com peso baixo: a margem do menu do celular (.cs-nav__areas) vale mais */
-.cs-nav__areas{display:flex;align-items:center;gap:0 28px}
+.cs-nav__areas{display:flex;align-items:center;gap:0 20px}
 .cs-nav__sub,.cs-nav__mais,.cs-nav li.cs-nav__conta{display:none}
 .cs-nav__area{display:flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
 .cs-nav__area:hover{color:var(--area)}
 .cs-nav__area[aria-current]{color:var(--area);font-weight:500}
-@media screen and (max-width:1240px){   /* falta largura para tudo na mesma linha: o selo desce para baixo do nome */
-  .cs__linha{gap:8px 22px}.cs-nav__areas{gap:0 20px}
-  .cs__marca{grid-template-columns:auto auto}
-  .cs__simbolo{grid-row:1 / span 2}
-  .cs__nome{line-height:26px}
-  .cs__selo{grid-column:2;line-height:16px}
-}
-@media screen and (max-width:1080px){
+@media screen and (max-width:1240px){
   .cs__marca{margin-right:auto}   /* na capa não há o botão Buscar, e o menu fica à direita do mesmo jeito */
   .cs__bt--busca{display:inline-flex}
   .cs-nav{margin-left:0}
@@ -138,12 +131,12 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__busca:not(.cs__busca--capa){display:none;order:9;flex:1 0 100%}
   .cs--busca .cs__busca:not(.cs__busca--capa){display:flex}
 }
-@media screen and (min-width:901px) and (max-width:1010px){   /* com "Admin" e "Sair", a linha só cabe mais apertada */
+@media screen and (min-width:1011px) and (max-width:1160px){   /* com "Admin" e "Sair", a linha só cabe mais apertada */
   .cs__linha{gap:8px 14px}.cs-nav__areas{gap:0 14px}.cs__conta{gap:0 11px}
   .cs__nome{font-size:21px}.cs-nav__area{font-size:14px}.cs__conta{font-size:13px}
   .cs__bt--busca{padding:0 13px;font-size:14px}
 }
-@media screen and (max-width:900px){
+@media screen and (max-width:1010px){
   :root{--topo-fixo:60px}
   .cs__linha{gap:8px;min-height:60px;padding:8px var(--m)}
   .cs__conta{display:none}
@@ -166,9 +159,9 @@ html{scroll-padding-top:calc(var(--topo-fixo) + 14px)}
   .cs__quem{overflow-wrap:anywhere}
 }
 @media screen and (max-width:600px){
-  .cs-nav__areas{grid-template-columns:minmax(0,1fr)}
+  .cs-nav__areas{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(116px,1fr);column-gap:12px}.cs-nav__areas > li:has(> .cs-nav__sub):not([data-ar="simuladores"]){grid-column:1/-1}   /* STF, Briefing e Simuladores dividem a última linha */
   .cs-nav__areas > li{padding:4px 0 10px}
-  .cs-nav__sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0 12px}   /* três por linha: as cinco áreas cabem na tela sem rolar */
+  .cs-nav__sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0 12px}   /* três por linha: as sete áreas cabem na tela sem rolar */
   .cs-nav__sub a{height:100%;line-height:1.2;font-size:15px}
   .cs__marca{gap:0 9px}
   .cs__nome{font-size:19px;line-height:23px}
@@ -750,18 +743,61 @@ span.av{display:grid;place-items:center;color:var(--congresso);font-size:13px;ov
 .agora :is(li b,small){display:block;font-size:inherit;font-weight:400}.agora li b{color:var(--ink)}.agora b a{color:var(--area)}
 .agora a:hover{text-decoration:underline;text-underline-offset:3px}
 .agora .ja > span:first-child{color:var(--atencao);font-weight:500}
-.portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.portas > section{min-width:0;background:var(--tinta);border-radius:20px;padding:28px 28px 14px;display:grid;grid-template-rows:auto auto auto 1fr auto auto}
+/* dois blocos grandes (Governo Federal e Congresso) e, à direita, quatro menores empilhados na mesma altura */
+.portas{display:grid;grid-template-columns:minmax(0,12fr) minmax(0,12fr) minmax(0,11fr);gap:20px}
+.portas section{min-width:0;background:var(--tinta);border-radius:20px}.portas > section{padding:28px 28px 14px;display:grid;grid-template-rows:auto auto auto 1fr auto auto}
 .portas h2{font-size:24px;line-height:30px}
 .portas strong{display:block;height:52px;margin-top:16px;font-size:46px;line-height:52px;font-weight:300;letter-spacing:-.035em;white-space:nowrap}
 .portas strong small{line-height:1;font-size:22px;letter-spacing:-.01em;color:var(--sec);margin-left:3px;font-weight:300}
 .portas p{font-size:15px;line-height:21px;margin-top:4px;min-height:42px}
 .porta__fig{height:252px;display:flex;flex-direction:column;justify-content:flex-end;margin-top:18px}
-.porta__fig--mapa{align-items:center}.porta__fig--mapa svg{height:252px;width:auto}
+.porta__fig .bh{margin:0 0 -6px}.porta__fig .bh li{padding:6px 0;line-height:20px}.porta__fig .bh a{text-decoration:none}
+.portas__lado{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:16px;min-width:0}
+.portas__lado section{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto auto 1fr;gap:0 18px;padding:16px 22px 14px}
+.portas__lado h2{grid-column:1/-1;font-size:18px;line-height:24px}.portas__lado h2 a{display:flex;justify-content:space-between;align-items:center;text-decoration:none}
+.portas__lado h2 a::after{content:"";position:absolute;inset:0;border-radius:20px}   /* o bloco inteiro leva à área; o que tem endereço próprio fica por cima */
+.portas__lado h2 svg{width:7px;height:12px;fill:none;stroke:var(--sec);stroke-width:1.5}
+.portas__lado strong{height:auto;margin-top:6px;font-size:30px;line-height:36px;letter-spacing:-.03em}.portas__lado strong small{font-size:16px}
+.portas__lado p{font-size:14px;line-height:19px;margin-top:2px;min-height:0;color:var(--sec)}
+.portas__lado .porta__fig{grid-column:2;grid-row:2/4;height:auto;margin:0;align-self:end}
+.portas__lado .cols{gap:5px;margin:0}
+.portas__lado .br{display:block;height:88px;width:auto;margin:0 auto -4px}.portas__lado .nv{stroke-width:0}
+.portas__lado .porta__fig :is(a,[data-d]){position:relative;z-index:1}
+.portas__lado .porta__fig ul{font-size:14px;line-height:19px}.portas__lado .porta__fig li a{display:flex;justify-content:space-between;gap:8px;padding:1px 0;text-decoration:none;color:var(--sec)}
+.portas__lado .porta__fig li a:hover{color:var(--area)}.portas__lado .porta__fig li b{font-weight:400;color:var(--ink)}
+#pBriefing p{grid-column:1/-1}#pBriefing .porta__pe{align-self:end;margin-top:6px}#pBriefing .porta__man{margin-top:6px;font-size:16px;line-height:22px;color:var(--ink)}.porta__man a{position:relative;z-index:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-decoration:none!important}
 .portas .porta__leg{font-size:13px;line-height:18px;color:var(--sec);margin:14px 0;min-height:36px}
 .portas .porta__ir{border-top:1px solid var(--line-2)}
 .porta__ir a{display:flex;justify-content:space-between;align-items:center;height:46px;border-bottom:1px solid var(--line-2)}.porta__ir li:last-child a{border:0}
 .porta__ir svg{width:7px;height:12px;fill:none;stroke:var(--sec);stroke-width:1.5}
+/* briefing do dia: a edição em colunas de texto, sem foto; fio fino entre as notas */
+.bri__alto{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.bri__alto nav{margin-left:auto;display:flex;gap:22px}
+.bri .fatos{margin-top:18px}
+.bri__ir{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:10px}.bri__ir a{display:inline-flex;align-items:center;min-height:44px;color:var(--area);text-decoration:none}.bri__ir a:hover{text-decoration:underline}
+.bri :is(h2,h3,h4) a{text-decoration:none}.bri :is(h2,h3,h4) a:hover{color:var(--area)}
+.bri__m{font-size:13px;line-height:18px;color:var(--sec)}
+.bri__n p:not(.bri__m){margin-top:8px;font-size:15px;line-height:23px;text-wrap:pretty}
+.bri__n h3{margin-top:3px;font-size:18px;line-height:25px;letter-spacing:-.01em}
+.bri__d{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 48px;margin-top:14px;padding-top:26px;border-top:1px solid var(--line)}
+.bri__d > div > .bri__n + .bri__n{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.bri__abre h2{margin-top:4px;font-size:30px;line-height:38px;letter-spacing:-.02em}.bri__n.bri__abre p:not(.bri__m){margin-top:12px;font-size:17px;line-height:27px;max-width:68ch}
+.bri__s{margin-top:48px;padding-top:22px;border-top:1px solid var(--line-2);scroll-margin-top:calc(var(--topo-fixo) + 8px)}.bri__s > h2{font-size:24px;line-height:30px}
+.bri__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px;margin-top:18px}
+.bri__op{columns:3;column-gap:44px;margin-top:18px}.bri__op .q{margin-bottom:30px}.bri__op .q > h3{margin:0 0 4px;font-size:16px;line-height:24px;font-weight:500;break-after:avoid}.bri__op .q + .q::before{display:none}
+.bri__l > li,.bri__ag > li{padding:10px 0;border-top:1px solid var(--line);break-inside:avoid}
+.bri__l h4{margin:1px 0 0;font-size:15px;line-height:22px;font-weight:400}.bri__l p:not(.bri__m){margin-top:3px;font-size:14px;line-height:21px;color:var(--sec)}.bri__l blockquote{margin:3px 0 0;font-size:15px;line-height:22px}
+.bri__ag > li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 12px;font-size:15px;line-height:22px}.bri__ag > li > :first-child{color:var(--sec)}
+.bri__n .ver{display:none}
+@media screen and (max-width:1080px){.bri__d{gap:0 36px}.bri__g{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}.bri__op{columns:2;column-gap:36px}}
+@media screen and (max-width:700px){
+  .bri__d,.bri__g{grid-template-columns:minmax(0,1fr)}.bri__op{columns:auto}.bri__g{gap:0;margin-top:6px}
+  .bri__d > div{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.bri__abre h2{font-size:26px;line-height:33px}
+  .bri__g .bri__n{padding:16px 0 6px;border-top:1px solid var(--line)}.bri__g .bri__n:first-child{border-top:0}
+  /* no celular a nota abre com três linhas, para a edição inteira caber numa passada de olhos */
+  .bri__g .bri__n:not(.aberta) p:not(.bri__m){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .bri__g .bri__n p:not(.bri__m),.bri__l :is(h4,blockquote),.bri__ag > li{font-size:16px;line-height:24px}
+  .bri__g .bri__n .ver{display:inline-flex;align-items:center;min-height:44px}
+}
 .estados{padding-top:72px}.estados h2{font-size:24px;line-height:30px;margin-bottom:14px}
 .ests{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 16px;font-size:15px}
 .ests a{display:flex;align-items:center;gap:10px;min-height:44px;line-height:20px}
@@ -1338,12 +1374,8 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .fatos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .q.t{grid-column:1/-1}.q.t + .q.t{margin-top:36px}.q.t + .q.t::before{display:none!important}
   .tipos{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .portas{grid-template-columns:minmax(0,1fr)}
-  .portas p,.portas .porta__leg{min-height:0}
-  .porta__fig{height:auto}
-  .porta__fig .cols .h{height:180px!important}
-  .porta__fig{max-width:440px}
-  .porta__fig--mapa{align-items:flex-start}.porta__fig--mapa svg{height:auto;width:100%}
+  .portas{grid-template-columns:repeat(2,minmax(0,1fr))}.portas__lado{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:20px}
+  .portas > section{padding:24px 22px 10px}.porta__fig{height:auto;min-height:252px}.portas__lado .porta__fig{min-height:0}
   .agora{gap:0}.agora > div{padding:16px 20px 18px}.agora > div + div::before{left:0}.agora header{padding:7px 20px}.agora__nota{padding:14px 20px 12px}
   .abas--area a{padding:0 clamp(6px,1.4vw - 5.4px,12px);font-size:17px}
   .tres{gap:14px}.tres > section{padding:22px 20px 6px}.tres__f strong{font-size:54px;line-height:60px}.tres__f .pal{font-size:36px}
@@ -1352,12 +1384,6 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
 @media screen and (min-width:861px) and (max-width:1080px){.fch .fatos > :nth-child(4){border-left:0;padding-left:0}.fch .fatos > :nth-child(n+4){border-top:1px solid var(--line)}
   /* até quatro números cabem numa linha só */
   .fch .fatos--k:not(:has(> :nth-child(5))){grid-template-columns:repeat(var(--k),minmax(0,1fr))}.fch .fatos--k:not(:has(> :nth-child(5))) > :nth-child(4){border-top:0;border-left:1px solid var(--line);padding-left:20px}}
-/* capa entre o celular e o computador: em cada painel, o número e os atalhos de um lado e o desenho do outro */
-@media screen and (min-width:601px) and (max-width:1080px){
-  .portas > section{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;gap:0 44px;padding-bottom:22px}
-  .portas > section > *{grid-column:1}.portas .porta__ir{grid-row:4/6;align-self:end;margin-top:22px}
-  .portas .porta__fig{grid-column:2;grid-row:1/5;margin-top:0;max-width:none}.portas .porta__leg{grid-column:2;grid-row:5;margin-bottom:0}
-}
 /* Letra e toque em tela estreita: até 860 px a página é lida de perto e tocada com o dedo: nada abaixo de 13 px e todo
    controle com pelo menos 44 px de altura de toque. Link que é título de item de lista ganha área de toque maior sem
    mudar de desenho. testes/navegador.js mede a 390 px. */
@@ -1423,7 +1449,10 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .agora > div{margin-top:12px;padding:10px 0;border-top:1px solid var(--line)}.agora > div + div{margin-top:0}.agora > div + div::before{display:none}
   .agora__nota{margin-top:8px;padding:0;border:0}.agora__nota p:first-child{font-size:16px;line-height:24px}
   .agora h3{margin-bottom:2px;font-size:16px;line-height:23px}.agora ul{gap:0 10px}.agora li{padding:4px 0}
-  .portas > section{border-radius:16px;padding:22px 20px 8px}
+  .portas p,.portas .porta__leg{min-height:0}.portas .porta__fig{height:auto;min-height:0}.portas__lado section{grid-template-columns:minmax(0,1fr) 128px}
+  .portas section{border-radius:16px}.portas > section{padding:22px 20px 8px}
+  .porta__fig .bh a::after{content:"";position:absolute;inset:-13px 0}.porta__fig .bh a{position:relative}.porta__fig .bh li{padding:11px 0}
+  .portas__lado p{font-size:15px;line-height:21px}.portas__lado .porta__fig li a{min-height:44px;align-items:center}.portas__lado .porta__fig ul{font-size:15px}
   .estados{padding-top:48px}.ests{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cabf{padding-top:14px}.cabf h1{font-size:38px;line-height:44px}
   .cabf__nome{gap:14px}
@@ -1540,6 +1569,7 @@ html:has(.abas--so){--abas:58px}.abas--so small{display:none}   /* a nota de alg
   .rk li{grid-template-columns:20px 34px minmax(0,1fr);gap:0 10px}
   .lin.r{margin-right:84px}
 }
+@media screen and (max-width:700px){.portas,.portas__lado{grid-template-columns:minmax(0,1fr)}.portas__lado{gap:14px}.portas{gap:14px}}
 @media screen and (max-width:480px){
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,92 @@
+# Briefing do dia: recebe a edição da manhã (ferramentas/briefing/RODADA.md), confere outra vez e publica o site com ela. Não coleta nada: usa o
+# dado que a última rotina guardou. Leva de 3 a 4 minutos.
+#
+# Divide a fila com a rotina e com a nota (mesmo grupo): as três publicam a produção e não podem rodar juntas. Quem dispara é
+# ferramentas/briefing/publicar.py, que espera a fila ficar vazia. Edição reprovada não publica nada, e o site segue com a anterior.
+name: briefing
+
+on:
+  workflow_dispatch:
+    inputs:
+      edicao:
+        description: "A edição, em JSON comprimido (ferramentas/briefing/publicar.py)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rotina-producao
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_WWT2pJOuJxuCrzuKDUArzpBq
+  VERCEL_PROJECT_ID: prj_7VXGn7oHFfukUI4e42imDkUt3F79
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # os mesmos três caminhos da rotina, na mesma ordem: o GitHub só acha a cópia guardada se a lista for igual
+      - name: Dado da última rotina
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dados/base
+            dados/recortes
+            dados/historico.json
+          key: painel-dados-briefing-${{ github.run_id }}
+          restore-keys: painel-dados-
+      # sem dado guardado não há site a montar, e publicar tiraria o que está no ar
+      - name: Confere se o dado veio
+        run: test -s dados/recortes/capa.json
+      - name: Nota do dia
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/nota
+          key: nota-${{ github.run_id }}
+          restore-keys: nota-
+      - name: Edições anteriores
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/briefing
+          key: briefing-${{ github.run_id }}
+          restore-keys: briefing-
+      # a edição entra como variável, e não no meio do comando
+      - name: Confere a edição
+        env:
+          EDICAO: ${{ inputs.edicao }}
+        run: |
+          python -m pip install --quiet --disable-pip-version-check -r requirements.txt
+          python -m ferramentas.briefing.receber
+      # as rotinas da tarde e a nota publicam o site de novo e buscam as edições aqui
+      - name: Guarda as edições
+        uses: actions/cache/save@v4
+        with:
+          path: dados/briefing
+          key: briefing-${{ github.run_id }}
+      - name: Monta e publica na Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npm install --global --no-audit --no-fund vercel@66.6.0
+          bash scripts/publicar.sh
+      # é por aqui, e não pelo site, que a rodada sabe que edição está no ar: o site pode pedir login
+      - name: Diz que edição foi publicada
+        uses: actions/upload-artifact@v4
+        with:
+          name: briefing-publicado
+          path: dados/briefing/briefing.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
