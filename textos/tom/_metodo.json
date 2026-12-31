@@ -77,11 +77,16 @@
    "comparados": 85,
    "iguais": 82,
    "sinal_trocado": 0
+  },
+  "2026-12-31-1725": {
+   "comparados": 418,
+   "iguais": 407,
+   "sinal_trocado": 0
   }
  },
  "segunda_leitura": {
-  "comparados": 19444,
-  "iguais": 18445,
+  "comparados": 19862,
+  "iguais": 18852,
   "sinal_trocado": 4,
   "desde": "2026-12-07"
  }
