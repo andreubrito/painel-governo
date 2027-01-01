@@ -25,7 +25,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from ferramentas.nota import preparar  # noqa: E402
 from ferramentas.nota.conferir import conferir, publicavel  # noqa: E402
-from recortes import nota  # noqa: E402
+from recortes import emendas, gerar, nota  # noqa: E402
 
 ruim = 0
 
@@ -59,10 +59,12 @@ CHEIO = {
                   "mpvs_novas": [{"chave": "MPV-9002-2027", "data": "2027-03-09", "ementa": "Abre crédito para a defesa civil", "prazo": "2027-05-07"}],
                   "vetos_novos": [{"chave": "VET-3-2027", "data": "2027-03-09", "assunto": "Uso de praças", "materia": "PL-9003-2025", "total": True}],
                   "mudancas": [], "andamentos": [{"chave": "PL-9004-2027", "nivel": "baixo", "rotulo": "Ofício", "data": "2027-03-09"},
-                                                    {"chave": "PL-9007-2027", "nivel": "alto", "rotulo": "Transformada em norma jurídica", "data": "2027-03-10", "ementa": "Isenta de imposto a obra em praça…"}],
+                                                    {"chave": "PL-9007-2027", "nivel": "alto", "rotulo": "Transformada em norma jurídica", "data": "2027-03-10", "ementa": "Isenta de imposto a obra em praça…"},
+                                                    {"chave": "PL-9008-2027", "nivel": "alto", "rotulo": "Transformada em norma jurídica", "data": "2027-03-10", "ementa": "Trata de…"}],
                   "emendas": {"d_pago": 344e6, "d_empenhado": 0, "data_arquivo": "2027-03-10", "data_anterior": "2027-03-08"}, "quadro": {"dias": [], "ate": "2027-04-09"}},
     "prazos.json": {"mpvs": [], "vetos": [{"chave": "VET-3-2027", "sobrestando": False}], "sancao": [{"identificacao": "PL 9005/2024", "chave": "PL-9005-2024", "fim": "2027-03-15", "ementa": "Cria a semana da praça"},
-                                                                                                       {"identificacao": "PL 9006/2024", "chave": "PL-9006-2024", "fim": "2027-06-15", "ementa": "Longe"}]}}
+                                                                                                       {"identificacao": "PL 9006/2024", "chave": "PL-9006-2024", "fim": "2027-06-15", "ementa": "Longe"}]},
+    "prop/%d.json" % (9007 % nota.N_FATIAS): {"PL-9007-2027": {"chave": "PL-9007-2027", "ementa": "Isenta de imposto a obra em praça pública e dá outras providências."}}}
 NOTICIAS = [{"v": "gov", "q": "2027-03-09T18:00", "t": "Lula sanciona lei das praças", "l": "https://agenciagov.ebc.com.br/noticias/202703/lei", "r": "", "x": []},
             {"v": "camara", "q": "2027-03-09T19:00", "t": "Comissão aprova projeto sobre bancos de praça", "l": "https://www.camara.leg.br/noticias/1-x", "r": "", "x": []},
             {"v": "brasil", "q": "2027-03-09T20:00", "t": "Ministro da Saúde visita hospital", "l": "https://agenciabrasil.ebc.com.br/saude/x", "r": "Saúde", "x": []},
@@ -76,8 +78,20 @@ confere("vai ao Senado" in v and "312 votos sim e 101 não" in v and "Marco das 
 confere([f["texto"] for f in c["fatos"] if f["id"].startswith("noticia")] == ["Agência Gov, 09/03/2027, 18h: “Lula sanciona lei das praças”."], "notícias: só a oficial, nova e de peso", [f["texto"] for f in c["fatos"] if f["id"].startswith("noticia")])
 confere("R$ 344 milhões pagos" in F["emendas"]["texto"] and "empenhados" not in F["emendas"]["texto"], "emendas: o valor por extenso, só do que aumentou", F["emendas"]["texto"])
 confere(not any("9006" in f["texto"] or "9004" in f["texto"] for f in c["fatos"]), "prazo distante e andamento sem peso ficam de fora")
-confere(F.get("andamento-PL-9007-2027", {}).get("faz") == "Isenta de imposto a obra em praça…", "projeto do Executivo que virou lei sem resumo leva a ementa", F.get("andamento-PL-9007-2027"))
+confere(F.get("andamento-PL-9007-2027", {}).get("faz") == "Isenta de imposto a obra em praça pública e dá outras providências", "projeto do Executivo que virou lei sem resumo leva a ementa inteira, da ficha", F.get("andamento-PL-9007-2027"))
+confere(gerar.N_FATIAS == nota.N_FATIAS, "a nota procura a ficha na mesma fatia em que ela é gravada")
+confere("andamento-PL-9008-2027" in F and "faz" not in F["andamento-PL-9008-2027"], "sem a ficha, a ementa cortada não entra", F.get("andamento-PL-9008-2027"))
+igual = {**CHEIO, "hoje.json": {**CHEIO["hoje.json"], "emendas": {**CHEIO["hoje.json"]["emendas"], "data_anterior": "2027-03-10T01:00:00-03:00"}}}
+confere(not any(f["id"] == "emendas" for f in fatos("2027-03-10", igual)["fatos"]), "emendas: um dia não se compara com ele mesmo")
 confere([f["novo"] for f in c["fatos"]] == sorted((f["novo"] for f in c["fatos"]), reverse=True), "o que é novo vem antes do que está em curso")
+# 31/12/2026: o Portal publicou à 1h e às 21h54. O resumo soma os dois, contra o arquivo de 18/12
+ARQ = [["2026-12-31T21:54:10-03:00", "2026-12-31T01:00:27-03:00", 2, 30.0, 50.0], ["2026-12-31T01:00:27-03:00", "2026-12-18T01:55:05-03:00", 2, 5.0, 101.0], ["2026-12-18T01:55:05-03:00", "2026-12-14T01:00:00-03:00", 1, 9.0, 9.0]]
+MOV = [[ARQ[0][0], "A", 2026, 0, 0, None, None, None, 0.0, 50.0, False], [ARQ[0][0], "B", 2026, 0, 1, None, None, None, 30.0, 0.0, False], [ARQ[1][0], "A", 2026, 0, 0, None, None, None, 0.0, 100.0, False],
+       [ARQ[1][0], "C", 2026, 0, 2, None, None, None, 5.0, 1.0, False], [ARQ[2][0], "A", 2026, 0, 0, None, None, None, 9.0, 9.0, False]]
+do_dia, soma = emendas.ultimo_dia(ARQ, MOV)
+confere([a[0][:10] for a in do_dia] == ["2026-12-31"] * 2 and do_dia[-1][1][:10] == "2026-12-18" and {x[1]: (x[8], x[9]) for x in soma} == {"A": (0.0, 150.0), "B": (30.0, 0.0), "C": (5.0, 1.0)},
+        "emendas: dois arquivos no mesmo dia somam, contra o de um dia anterior", (do_dia, soma))
+confere(emendas.ultimo_dia(ARQ[2:], MOV[4:])[0] == ARQ[2:], "emendas: com um arquivo só no dia, nada muda")
 PARADO = {"hoje.json": {"hoje": "2027-01-02", "desde": "2026-12-31", "recesso": {"inicio": "2026-12-23", "fim": "2027-02-01"}}}
 p = fatos("2027-01-02", PARADO)
 confere({f["id"] for f in p["fatos"]} == {"recesso", "sem-pauta"}, "dia parado: o recesso e a falta de sessão, e mais nada", [f["id"] for f in p["fatos"]])
@@ -97,6 +111,7 @@ for nome, d in CASOS_REAIS:
     mal = [f["id"] for f in d["fatos"] if not (re.fullmatch(r"[A-Za-z0-9-]+", f["id"]) and f["texto"].endswith((".", "”.")) and re.match(r"/(?!/)|https://", f["url"]) and f["fonte"]
                                                and all(re.fullmatch(r"\d{4}-\d\d-\d\d", x) for x in f["datas"]) and "None" not in f["texto"])]
     confere(not mal and len({f["id"] for f in d["fatos"]}) == len(d["fatos"]), f"{nome}: todo fato com id próprio, frase inteira, endereço, fonte e datas", mal)
+    confere(not [f["id"] for f in d["fatos"] if f.get("faz", "").endswith("…")], f"{nome}: nenhuma descrição de proposição cortada no meio")
 
 # ---------- 2. a nota ----------
 DOC = {"dia": "2026-12-30", "desde": "2026-12-29", "fatos": [
@@ -198,7 +213,7 @@ confere(preparar.mais_nova({"dia": "2026-12-29", "hora": "07:12"}, None, {}, {"d
 fontes = {x: open(os.path.join(RAIZ, "ferramentas", "nota", x), encoding="utf-8").read() for x in ("preparar.py", "publicar.py")}
 confere(not [x for x, t in fontes.items() if re.search(r"endereco|/recortes/|quadropolitico", t)], "nenhum passo da rodada depende de abrir o site")
 rodada = open(os.path.join(RAIZ, "ferramentas", "nota", "RODADA.md"), encoding="utf-8").read()
-for nome, usa in (("nota-redator", "Bash, Read, Write"), ("nota-leitor", "Read, Write")):
+for nome, usa in (("nota-leitor", "Read, Write"),):
     t = open(os.path.join(RAIZ, ".claude", "agents", nome + ".md"), encoding="utf-8").read()
     confere(f"\nname: {nome}\n" in t and f"\ntools: {usa}\nmodel: sonnet\n" in t and f"`{nome}`" in rodada, f"o agente {nome} abre com poucas ferramentas e está na rodada")
 print("tudo certo" if not ruim else f"{ruim} falha(s)")

@@ -112,6 +112,19 @@ def _loc(ibge_mun, ibge_uf, localidade):
     return "R", None
 
 
+def ultimo_dia(arquivos, novos):
+    """Os arquivos do dia mais recente, do último ao primeiro, e o que eles somam por emenda. O Portal às vezes publica mais de um no mesmo dia (em 31/12/2026,
+    à 1h e às 21h54): o resumo vale pelo dia inteiro, contra o último arquivo de um dia anterior. Assim a tela não perde o que saiu no primeiro, e a nota do
+    dia não compara uma data com ela mesma."""
+    do_dia = [a for a in arquivos if a[0][:10] == arquivos[0][0][:10]]
+    soma = {}
+    for x in novos:
+        if x[0][:10] == arquivos[0][0][:10]:
+            y = soma.setdefault(x[1], [*x[:8], 0.0, 0.0])
+            y[8], y[9] = _r(y[8] + x[8]), _r(y[9] + x[9])
+    return do_dia, list(soma.values())
+
+
 def gerar(m, saida, gravar, fonte, raiz, coleta=None):
     coleta = coleta or {}
     base = os.path.join(m.base, "emendas")
@@ -282,10 +295,10 @@ def gerar(m, saida, gravar, fonte, raiz, coleta=None):
             pa[3] += float(dp or 0)
         arquivos = [[d, v[0], v[1], _r(v[2]), _r(v[3])] for d, v in sorted(por_arq.items(), reverse=True)]
         if arquivos:
-            d0 = arquivos[0][0]
-            ult = sorted([x for x in novos if x[0] == d0 and x[9] > 0], key=lambda x: -x[9])
-            resumo_novos = {"data_arquivo": d0, "data_anterior": arquivos[0][1], "n": arquivos[0][2], "d_empenhado": arquivos[0][3],
-                            "d_pago": arquivos[0][4], "n_pagas": len(ult),
+            do_dia, soma = ultimo_dia(arquivos, novos)
+            ult = sorted([x for x in soma if x[9] > 0], key=lambda x: -x[9])
+            resumo_novos = {"data_arquivo": do_dia[0][0], "data_anterior": do_dia[-1][1], "n": len(soma), "d_empenhado": _r(sum(a[3] for a in do_dia)),
+                            "d_pago": _r(sum(a[4] for a in do_dia)), "n_pagas": len(ult),
                             "top": [{"codigo": x[1], "autor": (autores[x[4]]["n"] if x[4] is not None else x[5]),
                                      "pid": autores[x[4]]["pid"] if x[4] is not None else None,
                                      "destino": (mun_ibge.get(x[6]) or [None])[0] if x[6] and x[6].isdigit() else (x[7] or None),

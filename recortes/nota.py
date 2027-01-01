@@ -19,6 +19,7 @@ from tratamento.manchetes import AGENCIAS
 from .capa import _ler, sem_acento
 
 JANELA = 15                 # dias à frente em que um prazo entra
+N_FATIAS = 512              # as fatias das fichas (prop/<n>.json), como em recortes/gerar.py
 ITENS = 8                   # quantos projetos de um mesmo prazo vão pelo nome; os outros entram só na conta
 NOTICIAS = 14
 VEICULOS = {"camara": "Agência Câmara", "senado": "Agência Senado", "gov": "Agência Gov", "brasil": "Agência Brasil", "agu": "Advocacia-Geral da União"}
@@ -83,6 +84,16 @@ class Fatos:
         c = r.get("conferencia") or {}
         return r.get("dica") if c.get("teste_automatico") == c.get("segunda_leitura") == "aprovado" and c.get("leitura_humana") != "reprovado" else None
 
+    def ementa(self, chave, tela=None):
+        """A ementa inteira, da ficha da proposição. Os recortes das telas guardam só as primeiras 140 a 220 letras (`tela`), e meia frase não serve de fato:
+        sem a ficha, a cortada fica de fora."""
+        if chave:
+            fatia = _ler(self.saida, f"prop/{int(chave.split('-')[1]) % N_FATIAS}.json") or {}
+            inteira = (fatia.get(chave) or {}).get("ementa")
+            if inteira:
+                return inteira.strip().rstrip(".")
+        return None if not tela or tela.endswith("…") else tela.strip().rstrip(".")
+
     def nome(self, chave, rot=None, ap=None):
         ap = ap or self.nomes.get(chave)
         return (rot or rotulo(chave)) + (f" ({ap.strip()})" if ap else "")
@@ -111,7 +122,8 @@ class Fatos:
     def medidas(self):
         for m in self.h.get("mpvs_novas") or []:
             prazo = f" Vale até {br(m['prazo'])}, se não for aprovada antes." if m.get("prazo") else ""
-            self.poe(f"mp-{m['chave']}", f"Medida provisória nova: {self.nome(m['chave'], ap=m.get('apelido'))}, de {br(m['data'])}. {m['ementa']}.{prazo}", ficha(m["chave"]), "Congresso Nacional",
+            e = self.ementa(m["chave"], m.get("ementa"))
+            self.poe(f"mp-{m['chave']}", f"Medida provisória nova: {self.nome(m['chave'], ap=m.get('apelido'))}, de {br(m['data'])}.{f' {e}.' if e else ''}{prazo}", ficha(m["chave"]), "Congresso Nacional",
                      novo=True, quadro=True, faz=self.faz(m["chave"]), regra="mpv", datas=[m["data"], m.get("prazo")])
 
     def vetos(self):
@@ -144,7 +156,7 @@ class Fatos:
     def andamentos(self):
         for a in [a for a in self.h.get("andamentos") or [] if a.get("nivel") == "alto"][:8]:
             self.poe(f"andamento-{a['chave']}", f"{self.nome(a['chave'], ap=a.get('apelido'))}, de autoria do Executivo: {a['rotulo']}, em {br(a['data'])}.", ficha(a["chave"]), "Câmara dos Deputados e Senado Federal",
-                     novo=True, quadro=True, faz=self.faz(a["chave"]) or a.get("ementa"), datas=[a["data"]])
+                     novo=True, quadro=True, faz=self.faz(a["chave"]) or self.ementa(a["chave"], a.get("ementa")), datas=[a["data"]])
 
     def agenda(self):
         h, rec = self.h, self.h.get("recesso")
@@ -179,7 +191,7 @@ class Fatos:
         for i, ((d, tipo), l) in enumerate(sorted(dias.items())):
             # primeiro os que têm nome de uso: são os que o leitor reconhece
             l = sorted(l, key=lambda x: not (x[2] or self.nomes.get(x[0])))
-            nomes = "; ".join(self.nome(k, r, ap) + ("" if ap or self.nomes.get(k) else f": {self.faz(k) or e}".rstrip(".")) for k, r, ap, e in l[:ITENS])
+            nomes = "; ".join(self.nome(k, r, ap) + (f": {o}".rstrip(".") if not (ap or self.nomes.get(k)) and (o := self.faz(k) or self.ementa(k, e)) else "") for k, r, ap, e in l[:ITENS])
             o_que = (f"Em {br(d)} acaba o prazo do Presidente da República para sancionar ou vetar {plural(len(l), 'projeto', 'projetos')}" if tipo == "sancao"
                      else f"Em {br(d)} {plural(len(l), 'medida provisória perde', 'medidas provisórias perdem')} a validade, se o Congresso não votar antes")
             self.poe(f"prazo-{tipo}-{d}", f"{o_que}{', entre eles' if tipo == 'sancao' and len(l) > ITENS else ''}: {nomes}.", ficha(l[0][0]) if len(l) == 1 and l[0][0] else f"/congresso?dia={d}#vence",
@@ -224,7 +236,8 @@ class Fatos:
 
     def emendas(self):
         e = self.h.get("emendas")
-        if e and not e.get("sem_comparacao") and (e.get("data_arquivo") or "")[:10] >= self.desde and (e["d_pago"] > 0 or e["d_empenhado"] > 0):
+        # dois arquivos com a mesma data não se comparam numa frase que só diz o dia (recortes/emendas.py junta os do mesmo dia)
+        if e and not e.get("sem_comparacao") and (e.get("data_arquivo") or "")[:10] >= self.desde and (e.get("data_anterior") or "")[:10] < e["data_arquivo"][:10] and (e["d_pago"] > 0 or e["d_empenhado"] > 0):
             partes = [f"{reais(e[k])} {t}" for k, t in (("d_pago", "pagos"), ("d_empenhado", "empenhados")) if e[k] > 0]
             self.poe("emendas", f"Emendas parlamentares: {' e '.join(partes)} a mais no arquivo de {br(e['data_arquivo'])} do Portal da Transparência, em relação ao de {br(e['data_anterior'])}.", "/emendas", "Portal da Transparência (CGU)",
                      novo=True, quadro=True, datas=[e["data_arquivo"], e["data_anterior"]])
