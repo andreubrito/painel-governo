@@ -1,0 +1,22 @@
+{
+ "chave": "MPV-1411-2026",
+ "rotulo": "MPV 1411/2026",
+ "dica": "Acrescenta R$ 15,9 milhões ao orçamento, como despesa urgente, para o Instituto Chico Mendes fazer fiscalização ambiental e prevenir e combater incêndios florestais.",
+ "ficha": "Acrescenta R$ 15,9 milhões ao orçamento, como despesa urgente, em favor do Ministério do Meio Ambiente e Mudança do Clima. O dinheiro vai para o Instituto Chico Mendes de Conservação da Biodiversidade, em ações nacionais de fiscalização ambiental e de prevenção e combate a incêndios florestais.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2668642",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177267",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221558"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221558",
+ "fonte_lida_em": "2027-01-01",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-30",
+ "escrito_em": "2027-01-01",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
