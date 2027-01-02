@@ -1,0 +1,22 @@
+{
+ "chave": "MPV-1410-2026",
+ "rotulo": "MPV 1410/2026",
+ "dica": "Acrescenta R$ 87.191.935,00 ao orçamento, como despesa urgente, para o Ibama prevenir e controlar incêndios florestais em áreas federais prioritárias e fazer fiscalização ambiental.",
+ "ficha": "Acrescenta R$ 87.191.935,00 ao orçamento, como despesa urgente, em favor do Ministério do Meio Ambiente e Mudança do Clima. O dinheiro vai para o Ibama. São R$ 46.874.098 para prevenção e controle de incêndios florestais em áreas federais prioritárias. Outros R$ 40.317.837 vão para controle e fiscalização ambiental.",
+ "fontes": [
+  "https://www.camara.leg.br/propostas-legislativas/2668641",
+  "https://www25.senado.leg.br/web/atividade/materias/-/materia/177266",
+  "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221557"
+ ],
+ "texto_lido": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221557",
+ "fonte_lida_em": "2027-01-01",
+ "texto_lido_desc": "texto inicial",
+ "texto_lido_data": "2026-12-30",
+ "escrito_em": "2027-01-01",
+ "feito_por": "IA, a partir do texto oficial",
+ "conferencia": {
+  "teste_automatico": "aprovado",
+  "segunda_leitura": "aprovado",
+  "leitura_humana": "pendente"
+ }
+}
