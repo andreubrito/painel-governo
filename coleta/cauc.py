@@ -56,17 +56,26 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
     if ant.get("versao") == versao and copiar_anterior(base_anterior, destino):
         log(f"  CAUC: sem arquivo novo desde {ant['em']}")
         return ant | {"consultado_em": hoje.isoformat(), "sem_mudanca": True}
-    entes, itens, datas, fora, n = {}, {}, set(), set(), {}
+    por_de, itens, datas, fora = {}, {}, set(), set()
     for de, nome in ARQUIVOS.items():
-        data, lidos, nomes, sem = _ler(baixar(recursos[nome]["url"], tempo=120, cabecalhos={"Accept": "*/*"}), de)
-        entes |= lidos
+        data, por_de[de], nomes, sem = _ler(baixar(recursos[nome]["url"], tempo=120, cabecalhos={"Accept": "*/*"}), de)
         itens |= nomes
         fora |= set(sem)
         datas.add(data)
-        n[de], n[f"{de}_com"] = len(lidos), sum(1 for x in lidos.values() if x)
     if len(datas) > 1:
         raise FalhaDeColeta(f"CAUC: os dois arquivos são de dias diferentes ({' e '.join(sorted(datas))})")
     em = datas.pop()
-    gravar_json(os.path.join(destino, "cauc.json"), {"em": em, "itens": itens, "fora": sorted(fora), "entes": entes})
-    log(f"  CAUC de {em}: {n['municipios_com']} de {n['municipios']} municípios e {n['estados_com']} de {n['estados']} estados com algum requisito a comprovar")
-    return n | {"em": em, "itens": len(itens), "fora": sorted(fora), "versao": versao, "consultado_em": hoje.isoformat(), "avisos": []}
+    # Requisito a comprovar para todos os estados e todas as prefeituras é o serviço que ainda não tem o dado do ano, não o ente: no arquivo
+    # de 01/01/2027, o mínimo de gastos com saúde veio assim para os 5.596. Fica de fora da conta, como o "Desabilitado", e aparece em /dados.
+    listas = [x for lidos in por_de.values() for x in lidos.values()]
+    todos = sorted(set.intersection(*map(set, listas))) if listas else []
+    por_de = {de: {k: [c for c in x if c not in todos] for k, x in lidos.items()} for de, lidos in por_de.items()}
+    entes, n = {k: x for lidos in por_de.values() for k, x in lidos.items()}, {}
+    for de, lidos in por_de.items():
+        n[de], n[f"{de}_com"] = len(lidos), sum(1 for x in lidos.values() if x)
+    avisos = [f"o requisito {c} ({itens.get(c, c)}) veio a comprovar para todos os estados e prefeituras no arquivo de {dt.date.fromisoformat(em):%d/%m/%Y}; fica de fora da conta"
+              for c in todos]
+    gravar_json(os.path.join(destino, "cauc.json"), {"em": em, "itens": itens, "fora": sorted(fora), "para_todos": todos, "entes": entes})
+    log(f"  CAUC de {em}: {n['municipios_com']} de {n['municipios']} municípios e {n['estados_com']} de {n['estados']} estados com algum requisito a comprovar"
+        + (f" (fora da conta, a comprovar para todos: {', '.join(todos)})" if todos else ""))
+    return n | {"em": em, "itens": len(itens), "fora": sorted(fora), "para_todos": todos, "versao": versao, "consultado_em": hoje.isoformat(), "avisos": avisos}
