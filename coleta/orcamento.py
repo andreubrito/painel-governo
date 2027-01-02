@@ -84,14 +84,22 @@ def coletar(destino, cfg, hoje=None, log=print, base_anterior=None):
         os.remove(arq)
         return dict(zip(("linhas", "orgaos", "atualizado", "empenhado", "pago", "divida"), r))
 
+    avisos = []
     for ano, r in em_paralelo(um, trazer, 2):
         if isinstance(r, Exception):
             raise r
+        if not r["linhas"]:     # o arquivo do ano novo sai antes da lei, com as linhas e os valores zerados (visto em 02/01/2027, no de 2027)
+            os.remove(os.path.join(destino, f"{ano}.parquet"))
+            if ano == str(hoje.year) and hoje.month <= 4:
+                del arquivos[ano]
+                avisos.append(f"o Siop já tem o arquivo de {ano}, mas sem valores; o orçamento de {ano} entra quando a lei sair")
+                continue
+            raise FalhaDeColeta(f"o orçamento de {ano} veio sem valores")
         arquivos[ano].update(r)
     shutil.rmtree(tmp, ignore_errors=True)
     ultimo = max(arquivos)
     resumo = {"arquivos": arquivos, "baixados": len(trazer), "ultimo_ano": int(ultimo), "orgaos": arquivos[ultimo]["orgaos"],
-              "arquivo_modificado_em": arquivos[ultimo]["modificado_em"], "avisos": []}
+              "arquivo_modificado_em": arquivos[ultimo]["modificado_em"], "avisos": avisos}
     log(f"  orçamento: {min(arquivos)} a {ultimo} ({len(trazer)} arquivos baixados agora); em {ultimo}, {resumo['orgaos']} órgãos e "
         f"R$ {arquivos[ultimo]['atualizado'] / 1e9:.0f} bilhões, R$ {arquivos[ultimo]['divida'] / 1e9:.0f} bilhões de dívida pública")
     return resumo
